@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nhs-epilepsy-market-insights"
+version = "1.0.0"
+description = "Commercial market analysis of epilepsy prescribing in England from real NHS data: molecule trends, price erosion, ICB variation and an opportunity matrix, delivered as a stakeholder workbook and insights memo"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Atharv Patil" }]
+requires-python = ">=3.11"
+dependencies = ["pandas>=2.2", "numpy>=1.26", "matplotlib>=3.8", "openpyxl>=3.1", "certifi"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+epilepsy-market = "epilepsy_market.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
