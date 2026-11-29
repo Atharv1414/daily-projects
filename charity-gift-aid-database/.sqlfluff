@@ -1,0 +1,18 @@
+[sqlfluff]
+dialect = postgres
+templater = raw
+max_line_length = 100
+
+[sqlfluff:indentation]
+indent_unit = space
+tab_space_size = 4
+
+[sqlfluff:rules:capitalisation.keywords]
+capitalisation_policy = lower
+
+[sqlfluff:rules:capitalisation.functions]
+extended_capitalisation_policy = lower
+
+[sqlfluff:rules:references.keywords]
+# Plain column names such as name, method, action and title read better than workarounds.
+ignore_words = name,method,action,title,search
