@@ -1,0 +1,5 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Framework, nullable, analyzers and warnings-as-errors come from Directory.Build.props. -->
+
+</Project>

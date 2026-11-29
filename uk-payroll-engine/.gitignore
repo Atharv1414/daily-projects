@@ -1,0 +1,10 @@
+bin/
+obj/
+TestResults/
+*.user
+.vs/
+.idea/
+*.db
+.DS_Store
+*.db-shm
+*.db-wal

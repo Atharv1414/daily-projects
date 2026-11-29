@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Payroll.Domain/Payroll.Domain.csproj" />
+    <Project Path="src/Payroll.Application/Payroll.Application.csproj" />
+    <Project Path="src/Payroll.Api/Payroll.Api.csproj" />
+    <Project Path="src/Payroll.Bench/Payroll.Bench.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Payroll.Tests/Payroll.Tests.csproj" />
+  </Folder>
+</Solution>
