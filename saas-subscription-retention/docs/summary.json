@@ -1,0 +1,81 @@
+{
+  "accounts": 2500,
+  "account_months": 19902,
+  "closing_mrr": 1219050.0,
+  "arr": 14628600.0,
+  "active_accounts": 1608,
+  "last_12m": {
+    "new": 787940.0,
+    "expansion": 140462.0,
+    "reactivation": 0.0,
+    "contraction": 50326.0,
+    "churn": 173430.0
+  },
+  "avg_monthly_logo_churn_last_12m": 0.049,
+  "nrr_latest": 0.9061,
+  "grr_latest": 0.7788,
+  "month_3_logo_retention": 0.8129,
+  "month_12_logo_retention": 0.5256,
+  "survival_12m_by_plan": {
+    "Enterprise": 0.8456,
+    "Growth": 0.6615,
+    "Starter": 0.4258
+  },
+  "median_survival_by_plan": {
+    "Enterprise": null,
+    "Growth": null,
+    "Starter": 12.0
+  },
+  "logrank_plan": {
+    "statistic": 204.26,
+    "p_value": 4.4274397135898347e-45,
+    "dof": 2
+  },
+  "drivers": {
+    "plan": {
+      "monthly_churn": {
+        "Starter": 0.0718,
+        "Growth": 0.0326,
+        "Enterprise": 0.0105
+      },
+      "chi2_p_value": 1.5630188623659004e-49
+    },
+    "billing": {
+      "monthly_churn": {
+        "Monthly": 0.0732,
+        "Annual": 0.012
+      },
+      "chi2_p_value": 9.551958184476555e-79
+    },
+    "onboarding_completed": {
+      "monthly_churn": {
+        "False": 0.07,
+        "True": 0.0376
+      },
+      "chi2_p_value": 6.56278110891522e-22
+    },
+    "channel": {
+      "monthly_churn": {
+        "Paid Search": 0.0633,
+        "Outbound": 0.046,
+        "Organic": 0.0453,
+        "Partner": 0.0346
+      },
+      "chi2_p_value": 1.9569009248937836e-08
+    },
+    "region": {
+      "monthly_churn": {
+        "North America": 0.0502,
+        "EU": 0.0491,
+        "UK": 0.0478
+      },
+      "chi2_p_value": 0.8318959859358213
+    }
+  },
+  "starter_price_rise": {
+    "rate_before": 0.0698,
+    "rate_after": 0.1057,
+    "z": 3.49,
+    "p_value": 0.0004765226872080645
+  }
+}

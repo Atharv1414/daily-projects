@@ -43,6 +43,7 @@ Every project solves a realistic business problem, ships with tests and its own 
 | 031 | 2026-11-29 | [💷 UK Payroll Engine](uk-payroll-engine/) | Software Engineer | C# / .NET 10, ASP.NET Core minimal APIs, EF Core + SQLite: cumulative PAYE (Scottish bands, K-code limit, week 53), NI categories + director method, student loans, auto-enrolment, idempotent four-eyes pay runs, P32, xUnit |
 | 032 | 2026-11-29 | [🎗 Charity Donations & Gift Aid Database](charity-gift-aid-database/) | Software Engineer | SQL / PostgreSQL 17: forced row-level security, monthly partitions, EXCLUDE constraints, SKIP LOCKED Direct Debit queue, advisory-locked Gift Aid claims (recursive CTE packing), audit triggers, GDPR erasure; 102 SQL assertions |
 | 033 | 2026-11-29 | [🏘 Property Listings Entity Resolution](property-listings-entity-resolution/) | Data Engineer | Python, DuckDB (SCD2, QUALIFY, migrations): multi-format portal feeds, blocking, Fellegi-Sunter with EM, cannot-link clustering, stable ids with merge/split lineage, golden records with provenance, held-out evaluation vs exact-key baseline |
+| 034 | 2026-11-29 | [📉 SaaS Subscription Retention Analysis](saas-subscription-retention/) | Data Analyst | Python, pandas, SciPy, matplotlib: MRR bridge, NRR/GRR, cohort retention, Kaplan-Meier + log-rank, churn hazards with Wilson CIs, price-rise z-test |
 
 ## Portfolio projects
 

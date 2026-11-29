@@ -1,0 +1,28 @@
+SaaS Subscription Retention - summary
+========================================
+Accounts analysed        : 2,500 (19,902 account-months)
+Closing MRR / ARR        : £1,219,050 / £14,628,600
+Active accounts          : 1,608
+NRR / GRR (trailing 12m) : 90.6% / 77.9%
+Avg monthly logo churn   : 4.9%
+Logo retention M3 / M12  : 81.3% / 52.6%
+12-month survival by plan: Enterprise 84.6%, Growth 66.1%, Starter 42.6%
+Log-rank (plan)          : chi2=204.26, p=4.4e-45
+
+Last 12 months MRR movements (£):
+  new               787,940
+  expansion         140,462
+  reactivation            0
+  contraction        50,326
+  churn             173,430
+
+Monthly churn by driver:
+  plan                  Starter 7.2%, Growth 3.3%, Enterprise 1.1%  (chi2 p=1.6e-49)
+  billing               Monthly 7.3%, Annual 1.2%  (chi2 p=9.6e-79)
+  onboarding_completed  False 7.0%, True 3.8%  (chi2 p=6.6e-22)
+  channel               Paid Search 6.3%, Outbound 4.6%, Organic 4.5%, Partner 3.5%  (chi2 p=2.0e-08)
+  region                North America 5.0%, EU 4.9%, UK 4.8%  (chi2 p=8.3e-01)
+
+Starter price rise (Apr 2025): churn 7.0% -> 10.6% (z=3.49, p=4.8e-04)
+
+Charts and summary.json written to docs/
