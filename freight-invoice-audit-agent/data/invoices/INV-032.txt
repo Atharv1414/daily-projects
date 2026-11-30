@@ -1,0 +1,18 @@
+Calder Freight Lines
+Dyehouse Lane, Brighouse
+
+TOTAL DUE: £891.24
+
+Dear Accounts Payable,
+
+Please find our invoice CFL/26/88660 dated 30th November 2026 for the following consignments:
+
+  SHP-400523 (next day), 2 pallet(s), 691kg: carriage £82.35, fuel £12.97, pod paper £3.00, tail lift £18.00
+  SHP-400379 (two day), 6 pallet(s), 3390kg: carriage £171.18, fuel £28.24, pod paper £3.00, tail lift £18.00, waiting £12.00
+  SHP-400865 (next day), 2 pallet(s), 602kg: carriage £125.17, fuel £20.65, pod paper £3.00, timed £25.00, waiting £24.00
+  SHP-400473 (two day), 4 pallet(s), 3002kg: carriage £145.26, fuel £22.88, pod paper £3.00, timed £25.00
+
+Goods value excluding VAT £742.70; VAT £148.54. Our VAT number is GB206994343.
+
+Kind regards,
+Credit Control

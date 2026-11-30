@@ -1,0 +1,20 @@
+PENNINE PALLET EXPRESS LTD
+Unit 9, Calder Park, Huddersfield
+VAT Reg No: GB 441 8207 69
+
+INVOICE No: PPE76633
+Invoice date: 30/11/2026
+Bill to: Halden Home Goods Ltd, Wakefield WF2 7AU
+
+| Consignment | Service | Pallets | Kg | Freight £ | Fuel £ | Extras £ |
+|---|---|---|---|---|---|---|
+| SHP-400460 | PALLET_48 | 2 | 1671 | 75.50 | 10.38 | POD_PAPER 3.00, TAIL_LIFT 18.00 |
+| SHP-400707 | PALLET_24 | 6 | 5211 | 193.37 | 26.59 | POD_PAPER 3.00, TAIL_LIFT 18.00 |
+| SHP-400221 | PALLET_48 | 1 | 305 | 46.00 | 6.67 | POD_PAPER 3.00 |
+| SHP-400822 | PALLET_24 | 1 | 938 | 71.68 | 9.86 | POD_PAPER 3.00 |
+
+Sub-total: £488.05
+VAT @ 20%: £97.61
+Invoice total: £585.66
+
+Payment terms 30 days.

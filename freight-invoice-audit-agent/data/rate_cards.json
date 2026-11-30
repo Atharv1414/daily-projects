@@ -1,0 +1,155 @@
+[
+ {
+  "carrier": "Pennine Pallet Express",
+  "first_pallet": {
+   "A": {
+    "PALLET_48": "38.50",
+    "PALLET_24": "46.97"
+   },
+   "B": {
+    "PALLET_48": "46.00",
+    "PALLET_24": "56.12"
+   },
+   "C": {
+    "PALLET_48": "58.75",
+    "PALLET_24": "71.68"
+   },
+   "D": {
+    "PALLET_48": "72.40",
+    "PALLET_24": "88.33"
+   }
+  },
+  "extra_pallet": {
+   "A": {
+    "PALLET_48": "24.00",
+    "PALLET_24": "29.28"
+   },
+   "B": {
+    "PALLET_48": "29.50",
+    "PALLET_24": "35.99"
+   },
+   "C": {
+    "PALLET_48": "36.25",
+    "PALLET_24": "44.22"
+   },
+   "D": {
+    "PALLET_48": "44.80",
+    "PALLET_24": "54.66"
+   }
+  },
+  "heavy_per_100kg": "3.10",
+  "fuel_percent_by_month": {
+   "2026-09": "16.00",
+   "2026-10": "14.50",
+   "2026-11": "13.75"
+  },
+  "accessorials": {
+   "TAIL_LIFT": "18.00",
+   "TIMED": "25.00",
+   "WAITING": "12.00",
+   "POD_PAPER": "3.00"
+  }
+ },
+ {
+  "carrier": "Northway Haulage",
+  "first_pallet": {
+   "A": {
+    "PALLET_48": "40.04",
+    "PALLET_24": "48.85"
+   },
+   "B": {
+    "PALLET_48": "47.84",
+    "PALLET_24": "58.36"
+   },
+   "C": {
+    "PALLET_48": "61.10",
+    "PALLET_24": "74.54"
+   },
+   "D": {
+    "PALLET_48": "75.30",
+    "PALLET_24": "91.86"
+   }
+  },
+  "extra_pallet": {
+   "A": {
+    "PALLET_48": "24.96",
+    "PALLET_24": "30.45"
+   },
+   "B": {
+    "PALLET_48": "30.68",
+    "PALLET_24": "37.43"
+   },
+   "C": {
+    "PALLET_48": "37.70",
+    "PALLET_24": "45.99"
+   },
+   "D": {
+    "PALLET_48": "46.59",
+    "PALLET_24": "56.84"
+   }
+  },
+  "heavy_per_100kg": "3.10",
+  "fuel_percent_by_month": {
+   "2026-09": "17.00",
+   "2026-10": "15.50",
+   "2026-11": "14.75"
+  },
+  "accessorials": {
+   "TAIL_LIFT": "18.00",
+   "TIMED": "25.00",
+   "WAITING": "12.00",
+   "POD_PAPER": "3.00"
+  }
+ },
+ {
+  "carrier": "Calder Freight Lines",
+  "first_pallet": {
+   "A": {
+    "PALLET_48": "41.58",
+    "PALLET_24": "50.73"
+   },
+   "B": {
+    "PALLET_48": "49.68",
+    "PALLET_24": "60.61"
+   },
+   "C": {
+    "PALLET_48": "63.45",
+    "PALLET_24": "77.41"
+   },
+   "D": {
+    "PALLET_48": "78.19",
+    "PALLET_24": "95.39"
+   }
+  },
+  "extra_pallet": {
+   "A": {
+    "PALLET_48": "25.92",
+    "PALLET_24": "31.62"
+   },
+   "B": {
+    "PALLET_48": "31.86",
+    "PALLET_24": "38.87"
+   },
+   "C": {
+    "PALLET_48": "39.15",
+    "PALLET_24": "47.76"
+   },
+   "D": {
+    "PALLET_48": "48.38",
+    "PALLET_24": "59.03"
+   }
+  },
+  "heavy_per_100kg": "3.10",
+  "fuel_percent_by_month": {
+   "2026-09": "18.00",
+   "2026-10": "16.50",
+   "2026-11": "15.75"
+  },
+  "accessorials": {
+   "TAIL_LIFT": "18.00",
+   "TIMED": "25.00",
+   "WAITING": "12.00",
+   "POD_PAPER": "3.00"
+  }
+ }
+]

@@ -1,0 +1,14 @@
+Northway Haulage plc - electronic invoice
+invoice_number=NWH-85233
+invoice_date=2026-11-30
+supplier_vat=GB730259151
+customer=HALDEN HOME GOODS
+
+ref,service,pallets,kg,freight,fuel,extras
+SHP-400226,PALLET_24,2,1894,120.53,17.78,POD_PAPER=3.00
+SHP-400331,PALLET_24,4,3001,212.51,32.94,POD_PAPER=3.00;TIMED=25.00
+SHP-400677,PALLET_48,3,1316,89.96,13.94,POD_PAPER=3.00;TAIL_LIFT=18.00
+
+net=539.66
+vat=107.93
+gross=647.59
