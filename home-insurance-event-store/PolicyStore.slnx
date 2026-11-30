@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PolicyStore.Domain/PolicyStore.Domain.csproj" />
+    <Project Path="src/PolicyStore.EventStore/PolicyStore.EventStore.csproj" />
+    <Project Path="src/PolicyStore.Application/PolicyStore.Application.csproj" />
+    <Project Path="src/PolicyStore.Api/PolicyStore.Api.csproj" />
+    <Project Path="src/PolicyStore.Bench/PolicyStore.Bench.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PolicyStore.Tests/PolicyStore.Tests.csproj" />
+  </Folder>
+</Solution>
