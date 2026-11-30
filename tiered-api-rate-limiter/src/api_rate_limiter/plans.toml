@@ -1,0 +1,47 @@
+# Fair-usage plans for the Northline Rail open data API.
+#
+# A request must pass every rule in its plan. Costs are charged per operation, so an
+# expensive journey search uses up allowance five times faster than a station lookup.
+
+[costs]
+stations = 1
+departures = 2
+journeys = 5
+usage = 0
+
+# Hobbyists and students: short bursts, a modest steady rate, a daily cap.
+[plans.free]
+rules = [
+    { name = "burst", algorithm = "token_bucket", limit = 10, window = 1 },
+    { name = "minute", algorithm = "sliding_window_counter", limit = 60, window = 60 },
+    { name = "day", algorithm = "fixed_window", limit = 2000, window = 86400 },
+]
+
+# Paying app developers.
+[plans.pro]
+rules = [
+    { name = "burst", algorithm = "gcra", limit = 50, window = 1 },
+    { name = "minute", algorithm = "sliding_window_counter", limit = 1200, window = 60 },
+    { name = "day", algorithm = "fixed_window", limit = 250000, window = 86400 },
+]
+
+# Station screens and journey planners under contract: burst control only.
+[plans.partner]
+rules = [
+    { name = "burst", algorithm = "gcra", limit = 200, window = 1 },
+    { name = "minute", algorithm = "sliding_window_counter", limit = 9000, window = 60 },
+]
+
+# API keys are stored as SHA-256 hashes. The demo keys are "demo-free-key",
+# "demo-pro-key" and "demo-partner-key"; hash a new one with `api-rate-limiter hash-key`.
+[keys.9f8cfdb17116bf0e2a44e071454f25594cb9b8737bf331e6a2f0b30550572f29]
+client = "student-timetable-bot"
+plan = "free"
+
+[keys.1fbfd5e2a34698deb796eb78add256a067ec065519b8329b1eb85f5e2ef906d4]
+client = "commuter-app-ltd"
+plan = "pro"
+
+[keys.5f7b2ed74a9736a538a6fb5a5a1a76afdcdd0d177d7fc6e79c6b6843527d848d]
+client = "station-screens"
+plan = "partner"
