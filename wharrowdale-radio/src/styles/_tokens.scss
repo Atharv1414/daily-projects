@@ -1,0 +1,67 @@
+// Wharrowdale Radio: the colours of an old wireless. Cool enamel greys, a navy cabinet,
+// valve-glow amber for the needle and "music", and a signal blue for "talk".
+
+:root {
+  --ground: #eef1f4;
+  --surface: #fff;
+  --surface-2: #e3e8ee;
+  --ink: #141d2b;
+  --muted: #4a5568;
+  --line: #c6ced9;
+  --accent: #8a4700;
+  --needle: #e23b2e;
+  --music: #f2a516;
+  --music-ink: #3d2600;
+  --music-soft: #fdeccb;
+  --speech: #2d5fa8;
+  --speech-ink: #fff;
+  --speech-soft: #d9e4f5;
+  --overnight: #7b8696;
+  --overnight-soft: #e6e9ee;
+  --glass: #f8f6ee;
+  --glass-ink: #2b2a26;
+  --focus: #0b57d0;
+  --ok: #1d6b43;
+  --bad: #b3261e;
+  --shadow: 0 1px 2px rgb(20 29 43 / 8%), 0 6px 18px rgb(20 29 43 / 8%);
+  --cabinet: #141d2b;
+  --cabinet-ink: #f1f4f8;
+
+  color-scheme: light;
+
+  @media (prefers-color-scheme: dark) {
+    --ground: #0d121b;
+    --surface: #151c28;
+    --surface-2: #1d2635;
+    --ink: #e8edf4;
+    --muted: #a9b4c4;
+    --line: #2f3a4c;
+    --accent: #ffb84d;
+    --needle: #ff6b5e;
+    --music: #ffb84d;
+    --music-ink: #2a1a00;
+    --music-soft: #3a2a10;
+    --speech: #7fa8e8;
+    --speech-ink: #0d121b;
+    --speech-soft: #1c2c47;
+    --overnight: #8792a3;
+    --overnight-soft: #232b38;
+    --glass: #1a1712;
+    --glass-ink: #f3e7c9;
+    --focus: #8ab4ff;
+    --ok: #7fd1a3;
+    --bad: #ff8a80;
+    --shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 6px 18px rgb(0 0 0 / 30%);
+    --cabinet: #05080d;
+    --cabinet-ink: #f1f4f8;
+
+    color-scheme: dark;
+  }
+}
+
+$display: 'Big Shoulders Display Variable', 'Arial Narrow', sans-serif;
+$body: 'Figtree Variable', system-ui, sans-serif;
+$radius: 6px;
+$wide: 1180px;
+$bp-md: 760px;
+$bp-lg: 1020px;

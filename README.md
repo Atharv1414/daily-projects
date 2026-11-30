@@ -45,6 +45,7 @@ Every project solves a realistic business problem, ships with tests and its own 
 | 033 | 2026-11-29 | [🏘 Property Listings Entity Resolution](property-listings-entity-resolution/) | Data Engineer | Python, DuckDB (SCD2, QUALIFY, migrations): multi-format portal feeds, blocking, Fellegi-Sunter with EM, cannot-link clustering, stable ids with merge/split lineage, golden records with provenance, held-out evaluation vs exact-key baseline |
 | 034 | 2026-11-29 | [📉 SaaS Subscription Retention Analysis](saas-subscription-retention/) | Data Analyst | Python, pandas, SciPy, matplotlib: MRR bridge, NRR/GRR, cohort retention, Kaplan-Meier + log-rank, churn hazards with Wilson CIs, price-rise z-test |
 | 035 | 2026-11-30 | [🏠 Home Insurance Policy Event Store](home-insurance-event-store/) | Software Engineer | C# / .NET 10, ASP.NET Core minimal APIs, SQLite event store (optimistic concurrency, idempotency keys, append-only triggers), upcasters, snapshots, catch-up projections, bitemporal queries, xUnit |
+| 036 | 2026-11-30 | [📻 Wharrowdale Radio 97.1](wharrowdale-radio/) | Front-End Engineer | React 19, JavaScript, SCSS, SVG tuning dial (ARIA slider), UK time via Intl, iCalendar export, URL state, Vitest, Playwright + axe |
 
 ## Portfolio projects
 

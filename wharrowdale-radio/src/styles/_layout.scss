@@ -1,0 +1,169 @@
+@use 'tokens' as *;
+
+.masthead {
+  background: var(--cabinet);
+  color: var(--cabinet-ink);
+  border-bottom: 4px solid var(--music);
+
+  &__inner {
+    max-width: $wide;
+    margin: 0 auto;
+    padding: 0.75rem 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+  }
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: inherit;
+  text-decoration: none;
+  margin-right: auto;
+
+  &__mast {
+    width: 26px;
+    height: 34px;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  &__wave {
+    stroke: var(--music);
+  }
+
+  &__name {
+    font-family: $display;
+    font-weight: 800;
+    font-size: 1.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  &__freq {
+    font-family: $display;
+    font-weight: 700;
+    font-size: 1rem;
+    border: 2px solid var(--music);
+    color: var(--music);
+    border-radius: 999px;
+    padding: 0 0.5rem;
+  }
+}
+
+.menu-toggle {
+  display: none;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 2px solid currentcolor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.nav {
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  a {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    color: inherit;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 999px;
+
+    &:hover {
+      background: rgb(255 255 255 / 12%);
+    }
+
+    &[aria-current='page'] {
+      background: var(--music);
+      color: var(--music-ink);
+    }
+  }
+}
+
+@media (max-width: $bp-lg) {
+  .menu-toggle {
+    display: inline-block;
+  }
+
+  .nav {
+    display: none;
+    flex-basis: 100%;
+
+    &--open {
+      display: block;
+    }
+
+    ul {
+      flex-direction: column;
+      padding-bottom: 0.5rem;
+    }
+  }
+}
+
+@media (width <= 420px) {
+  .wordmark__name {
+    font-size: 1.25rem;
+  }
+}
+
+.page {
+  max-width: $wide;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+  min-height: 60vh;
+}
+
+.page-head {
+  max-width: 46rem;
+  margin-bottom: 1.5rem;
+
+  &__lede {
+    font-size: 1.15rem;
+    color: var(--muted);
+    margin: 0;
+  }
+}
+
+.footer {
+  background: var(--surface-2);
+  border-top: 1px solid var(--line);
+
+  &__inner {
+    max-width: $wide;
+    margin: 0 auto;
+    padding: 1.5rem 1rem 2.5rem;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  &__station {
+    font-family: $display;
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    margin: 0;
+  }
+
+  &__notice {
+    margin: 0;
+    color: var(--muted);
+    max-width: 52rem;
+  }
+}

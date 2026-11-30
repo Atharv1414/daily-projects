@@ -1,0 +1,275 @@
+@use 'tokens' as *;
+
+.hero {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+
+  @media (min-width: $bp-lg) {
+    grid-template-columns: 1.25fr 1fr;
+  }
+
+  &__kicker {
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.9rem;
+    margin: 0 0 0.5rem;
+  }
+
+  &__lede {
+    font-size: 1.2rem;
+    max-width: 36rem;
+  }
+}
+
+.onair {
+  background: var(--surface);
+  border-radius: $radius;
+  box-shadow: var(--shadow);
+  border-top: 10px solid var(--tone, var(--music));
+  padding: 1.25rem 1.5rem 1.5rem;
+
+  &__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  &__lamp {
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    background: var(--needle);
+    box-shadow: 0 0 0 4px rgb(226 59 46 / 20%);
+    animation: lamp 1.6s ease-in-out infinite;
+  }
+
+  &__title {
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    text-transform: uppercase;
+    margin: 0.4rem 0 0.2rem;
+
+    a {
+      color: var(--ink);
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  &__with {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+
+    span {
+      background: var(--tone-soft, var(--surface-2));
+      border-radius: 999px;
+      padding: 0.1rem 0.7rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+  }
+}
+
+@keyframes lamp {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.dial {
+  margin-top: 2.5rem;
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+}
+
+.tuner {
+  &__glass {
+    position: relative;
+    overflow: hidden;
+    height: 132px;
+    border-radius: 14px;
+    background:
+      linear-gradient(180deg, rgb(255 255 255 / 25%), transparent 40%),
+      var(--glass);
+    color: var(--glass-ink);
+    border: 8px solid var(--cabinet);
+    box-shadow: inset 0 2px 10px rgb(0 0 0 / 25%);
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+
+    &:active {
+      cursor: grabbing;
+    }
+
+    &:focus-visible {
+      outline-offset: 4px;
+    }
+  }
+
+  &__scale {
+    display: block;
+    will-change: transform;
+
+    &--animated {
+      transition: transform 0.18s ease-out;
+    }
+  }
+
+  &__tick line {
+    stroke: var(--glass-ink);
+    stroke-width: 1;
+  }
+
+  &__tick--day line {
+    stroke-width: 2.5;
+  }
+
+  &__day {
+    font-family: $display;
+    font-weight: 800;
+    font-size: 17px;
+    text-transform: uppercase;
+    fill: var(--glass-ink);
+  }
+
+  &__hour {
+    font-size: 11px;
+    font-weight: 600;
+    fill: var(--glass-ink);
+  }
+
+  &__block {
+    rect {
+      fill: var(--tone);
+    }
+
+    text {
+      font-size: 12px;
+      font-weight: 700;
+      fill: var(--tone-ink);
+    }
+  }
+
+  &__needle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 3px;
+    margin-left: -1.5px;
+    background: var(--needle);
+    box-shadow: 0 0 8px var(--needle);
+    pointer-events: none;
+  }
+
+  &__help {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin: 0.5rem 0 0;
+  }
+}
+
+.home__lower {
+  display: grid;
+  gap: 2rem;
+  margin-top: 2.5rem;
+
+  @media (min-width: $bp-lg) {
+    grid-template-columns: 1fr 2fr;
+  }
+}
+
+.upnext__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.upnext__item {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 0.75rem;
+  padding: 0.65rem 0 0.65rem 0.75rem;
+  border-left: 6px solid var(--tone);
+  border-bottom: 1px solid var(--line);
+
+  a {
+    color: var(--ink);
+    font-weight: 650;
+  }
+}
+
+.upnext__time {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.callouts {
+  display: grid;
+  gap: 1rem;
+
+  @media (min-width: $bp-md) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.callout {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.25rem;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--surface);
+  border-radius: $radius;
+  border: 1px solid var(--line);
+
+  &:hover {
+    border-color: var(--ink);
+  }
+
+  &__title {
+    font-family: $display;
+    font-weight: 800;
+    font-size: 1.6rem;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  &--schedule {
+    border-bottom: 6px solid var(--music);
+  }
+
+  &--volunteer {
+    border-bottom: 6px solid var(--speech);
+  }
+
+  &--promises {
+    border-bottom: 6px solid var(--needle);
+  }
+}
