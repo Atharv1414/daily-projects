@@ -229,6 +229,26 @@ def test_committed_dashboard_and_quality_report_are_current(tmp_path):
     from pathlib import Path
 
     root = Path(__file__).resolve().parents[1]
+    pattern = re.compile(r'(<script id="data" type="application/json">)(.*?)(</script>)', re.S)
     fresh = dashboard.build(tmp_path / "index.html").read_text(encoding="utf-8")
-    assert (root / "site" / "index.html").read_text(encoding="utf-8") == fresh, "run `gta6-launch build`"
+    committed = (root / "site" / "index.html").read_text(encoding="utf-8")
+    # The page around the data must match exactly; the data must match to rounding (platforms differ in the last digit).
+    assert pattern.sub("DATA", committed) == pattern.sub("DATA", fresh), "run `gta6-launch build`"
+    a, b = (json.loads(pattern.search(t).group(2)) for t in (committed, fresh))
+    _assert_close(a, b)
     assert (root / "docs" / "DATA_QUALITY.md").read_text(encoding="utf-8") == quality.markdown()
+
+
+def _assert_close(a, b, path="data"):
+    if isinstance(a, dict):
+        assert a.keys() == b.keys(), path
+        for k in a:
+            _assert_close(a[k], b[k], f"{path}.{k}")
+    elif isinstance(a, list):
+        assert len(a) == len(b), path
+        for i, (x, y) in enumerate(zip(a, b, strict=True)):
+            _assert_close(x, y, f"{path}[{i}]")
+    elif isinstance(a, float) or isinstance(b, float):
+        assert a == pytest.approx(b, rel=1e-6, abs=1e-9), path
+    else:
+        assert a == b, path

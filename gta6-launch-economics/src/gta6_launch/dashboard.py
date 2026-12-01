@@ -222,9 +222,20 @@ def data() -> dict:
     }
 
 
+def _stable(x):
+    """Round floats to 8 significant digits so the page is identical on every platform."""
+    if isinstance(x, float):
+        return float(f"{x:.8g}")
+    if isinstance(x, dict):
+        return {k: _stable(v_) for k, v_ in x.items()}
+    if isinstance(x, list | tuple):
+        return [_stable(v_) for v_ in x]
+    return x
+
+
 def build(path: Path, repo: str = REPO, generated: date | None = None) -> Path:
     page = asset("template.html")
-    payload = json.dumps(data(), separators=(",", ":")).replace("</", "<\\/")
+    payload = json.dumps(_stable(data()), separators=(",", ":")).replace("</", "<\\/")
     for marker, value in (
         ("/*__MODEL__*/", asset("model.js")),
         ("__DATA__", payload),
