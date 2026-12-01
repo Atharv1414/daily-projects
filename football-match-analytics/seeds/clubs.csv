@@ -1,0 +1,17 @@
+club_id,club_name,short_name,ground,capacity,attack,control,defence,finishing,press
+1,Ashworth Rovers,ASH,Mill Lane,24000,1.22,1.18,0.84,1.04,0.82
+2,Brindley Town,BRI,The Wharf,18500,1.10,1.05,0.92,0.97,0.55
+3,Calder Athletic,CAL,Holme Road,21000,1.15,1.12,0.88,1.10,0.74
+4,Dunmore United,DUN,Abbey Park,15200,0.95,0.98,1.02,0.95,0.40
+5,Elmswick City,ELM,Station Fields,27500,1.18,1.08,0.90,0.92,0.68
+6,Fernley Albion,FER,Kiln Street,12800,0.88,0.92,1.08,1.06,0.35
+7,Garrowby FC,GAR,The Maltings,11000,0.92,0.95,1.04,0.86,0.48
+8,Holloway Park,HOL,Ridge Stadium,16400,1.02,1.00,0.98,1.02,0.60
+9,Ingleby Wanderers,ING,Beck Meadow,9800,0.86,0.90,1.10,1.08,0.30
+10,Kestle Borough,KES,Quarry Ground,13700,0.98,1.02,0.97,0.99,0.52
+11,Lynfield Rangers,LYN,Cooper's Field,14900,1.04,0.97,0.95,1.12,0.44
+12,Marchbank Town,MAR,Gasworks Lane,10500,0.94,1.00,1.03,0.84,0.58
+13,Netherby Villa,NET,Brook Park,17300,1.06,1.04,0.94,1.00,0.66
+14,Otterburn Athletic,OTT,Saltings Road,8900,0.84,0.88,1.12,0.94,0.28
+15,Pelham Forest,PEL,Copse Lane,12100,0.90,0.94,1.06,0.88,0.38
+16,Ravensworth United,RAV,Northgate,19800,1.08,1.10,0.91,1.01,0.78

@@ -1,0 +1,150 @@
+version: 2
+
+models:
+  - name: dim_club
+    columns:
+      - name: club_id
+        data_tests: [unique, not_null]
+  - name: dim_player
+    columns:
+      - name: player_id
+        data_tests: [unique, not_null]
+      - name: club_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_club')
+                field: club_id
+  - name: dim_manager
+    description: Type 2 slowly changing dimension of manager spells (valid_from / valid_to).
+    columns:
+      - name: manager_spell_id
+        data_tests: [unique, not_null]
+      - name: valid_from
+        data_tests: [not_null]
+  - name: fct_match_events
+    description: Incremental event fact (delete+insert on event_id, watermark on ingested_at).
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]
+  - name: fct_team_matches
+    description: >
+      Club x match fact with goals, xG, shots, passing, PPDA, field tilt, win/draw/loss
+      probabilities from the goal distributions, expected points and rest days.
+    data_tests:
+      - unique:
+          arguments:
+            column_name: "match_id || '-' || club_id"
+    columns:
+      - name: expected_points
+        description: 3 x P(win) + P(draw), from shot-level xG.
+        data_tests: [not_null]
+      - name: points
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1, 3]
+                quote: false
+  - name: fct_matches
+    description: One row per match with both sides' goals, xG and expected points.
+    columns:
+      - name: match_id
+        data_tests: [unique, not_null]
+      - name: home_result
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["W", "D", "L"]
+  - name: mart_league_table
+    description: Final table with official tie-breakers and an expected-points table.
+    columns:
+      - name: club_id
+        data_tests: [unique, not_null]
+      - name: played
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [30]
+                quote: false
+  - name: mart_table_by_round
+    description: Position of every club after every round (running totals, ranked per round).
+  - name: mart_team_form
+    description: Longest unbeaten and winless runs (gaps-and-islands) and last-five form.
+    columns:
+      - name: club_id
+        data_tests: [unique]
+  - name: mart_finishing_luck
+    description: Goals minus xG with a z-score for each club and each player with 20+ shots.
+  - name: mart_elo_forecast
+    description: Elo-based pre-match probabilities (ASOF join) scored with the Brier score.
+  - name: mart_manager_change
+    description: Eight matches either side of each in-season manager change.
+  - name: mart_rest_days
+    description: Points and xG difference by rest days with 95% confidence intervals.
+  - name: mart_home_advantage
+    description: Home advantage by venue and kick-off slot (GROUPING SETS).
+  - name: mart_player_season
+    description: Player season totals, per-90 rates and within-position percentiles.
+    columns:
+      - name: player_id
+        data_tests: [unique, not_null]
+  - name: mart_top_players_by_position
+    description: Top three qualified players per outfield position (QUALIFY).
+
+unit_tests:
+  - name: dim_manager_builds_validity_ranges
+    model: dim_manager
+    given:
+      - input: ref('stg_manager_appointments')
+        rows:
+          - {club_id: 4, manager_name: Old Boss, appointed_on: "2023-01-01",
+             departure_reason: sacked}
+          - {club_id: 4, manager_name: New Boss, appointed_on: "2025-11-01",
+             departure_reason: null}
+    expect:
+      rows:
+        - {manager_spell_id: 4001, manager_name: Old Boss, valid_from: "2023-01-01",
+           valid_to: "2025-10-31", is_current: false}
+        - {manager_spell_id: 4002, manager_name: New Boss, valid_from: "2025-11-01",
+           valid_to: null, is_current: true}
+
+  - name: team_form_finds_longest_unbeaten_run
+    model: mart_team_form
+    given:
+      - input: ref('dim_club')
+        rows:
+          - {club_id: 1, club_name: Testers}
+      - input: ref('fct_team_matches')
+        rows:
+          - {club_id: 1, club_match_no: 1, result: L, xg_for: 1.0, xg_against: 2.0}
+          - {club_id: 1, club_match_no: 2, result: W, xg_for: 2.0, xg_against: 1.0}
+          - {club_id: 1, club_match_no: 3, result: D, xg_for: 1.0, xg_against: 1.0}
+          - {club_id: 1, club_match_no: 4, result: W, xg_for: 1.5, xg_against: 0.5}
+          - {club_id: 1, club_match_no: 5, result: L, xg_for: 0.5, xg_against: 1.5}
+          - {club_id: 1, club_match_no: 6, result: D, xg_for: 1.0, xg_against: 1.0}
+    expect:
+      rows:
+        - {club_id: 1, longest_unbeaten_run: 3, longest_winless_run: 2,
+           last_five_results: WDWLD, last_five_xg_difference: 1.0}
+
+  - name: league_table_applies_tie_breakers
+    model: mart_league_table
+    given:
+      - input: ref('dim_club')
+        rows:
+          - {club_id: 1, club_name: Alpha}
+          - {club_id: 2, club_name: Beta}
+          - {club_id: 3, club_name: Gamma}
+      - input: ref('fct_team_matches')
+        rows:
+          - {club_id: 1, result: W, goals_for: 1, goals_against: 0, points: 3,
+             xg_for: 1.0, xg_against: 0.5, expected_points: 2.0}
+          - {club_id: 2, result: W, goals_for: 3, goals_against: 2, points: 3,
+             xg_for: 1.0, xg_against: 0.5, expected_points: 2.0}
+          - {club_id: 3, result: W, goals_for: 2, goals_against: 0, points: 3,
+             xg_for: 1.0, xg_against: 0.5, expected_points: 1.0}
+    expect:
+      rows:
+        - {club_id: 3, league_position: 1, goal_difference: 2}
+        - {club_id: 2, league_position: 2, goal_difference: 1}
+        - {club_id: 1, league_position: 3, goal_difference: 1}

@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: raw_fixtures
+    description: >
+      Fixture list for the fictional Calder Vale League 2025-26: 16 clubs, double round robin.
+      Generated in SQL with the circle method; a few fixtures are postponed and replayed.
+    columns:
+      - name: match_id
+        data_tests: [unique, not_null]
+  - name: raw_players
+    description: Squad register, 22 players per club with generated names and positions.
+    columns:
+      - name: player_id
+        data_tests: [unique, not_null]
+  - name: raw_lineups
+    description: Team sheets; each of the 11 slots has exactly one occupant at any minute.
+  - name: gen_possessions
+    description: >
+      Simulation internals (one row per possession). Only raw_match_events reads it; analysis
+      models must use the event feed.
+  - name: raw_match_events
+    description: >
+      Event feed as delivered, including duplicate deliveries, version-2 corrections and
+      missing coordinates.

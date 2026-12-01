@@ -1,0 +1,18 @@
+version: 2
+
+exposures:
+  - name: recruitment_and_performance_pack
+    label: Weekly performance and recruitment pack
+    type: analysis
+    maturity: medium
+    description: >
+      The weekly pack the (fictional) Calder Vale League analytics team sends to club
+      performance staff: table vs expected table, finishing luck, form and player rankings.
+    owner:
+      name: League analytics team
+    depends_on:
+      - ref('mart_league_table')
+      - ref('mart_finishing_luck')
+      - ref('mart_team_form')
+      - ref('mart_top_players_by_position')
+      - ref('mart_manager_change')

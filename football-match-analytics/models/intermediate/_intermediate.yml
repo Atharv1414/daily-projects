@@ -1,0 +1,125 @@
+version: 2
+
+models:
+  - name: int_team_matches
+    description: Two rows per fixture, one from each club's point of view.
+  - name: int_shots
+    description: Shots with distance, angle and expected goals.
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]
+      - name: xg
+        description: Probability that a shot from this situation is scored (0-1).
+        data_tests: [not_null]
+  - name: int_possession_chains
+    description: Possession chains derived with gaps-and-islands over on-ball events.
+  - name: int_team_match_stats
+    description: Attacking, passing and pressing statistics per club per match.
+    columns:
+      - name: result
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["W", "D", "L"]
+  - name: int_goal_distributions
+    description: >
+      P(goals = k) per club per match from a recursive Poisson-binomial fold over shot xG.
+  - name: int_elo_ratings
+    description: One row per match with Elo ratings before and after, from a recursive CTE.
+    columns:
+      - name: match_id
+        data_tests: [unique, not_null]
+  - name: int_elo_history
+    description: Rating time series per club for ASOF lookups.
+
+unit_tests:
+  - name: possession_chains_split_when_the_club_changes
+    model: int_possession_chains
+    given:
+      - input: ref('stg_match_events')
+        rows:
+          - {event_id: 1, match_id: 1, period: 1, clock_seconds: 1, club_id: 1,
+             event_type: pass, x_coord: 30.0, is_on_ball: true}
+          - {event_id: 2, match_id: 1, period: 1, clock_seconds: 4, club_id: 1,
+             event_type: pass, x_coord: 45.0, is_on_ball: true}
+          - {event_id: 3, match_id: 1, period: 1, clock_seconds: 6, club_id: 2,
+             event_type: foul_committed, x_coord: 50.0, is_on_ball: false}
+          - {event_id: 4, match_id: 1, period: 1, clock_seconds: 8, club_id: 1,
+             event_type: shot, x_coord: 88.0, is_on_ball: true}
+          - {event_id: 5, match_id: 1, period: 1, clock_seconds: 12, club_id: 2,
+             event_type: interception, x_coord: 20.0, is_on_ball: true}
+          - {event_id: 6, match_id: 1, period: 2, clock_seconds: 2700, club_id: 2,
+             event_type: pass, x_coord: 50.0, is_on_ball: true}
+      - input: ref('int_shots')
+        rows:
+          - {event_id: 4, xg: 0.25, is_goal: false}
+    expect:
+      rows:
+        - {chain_no: 1, club_id: 1, n_actions: 3, n_passes: 2, ends_in_shot: true,
+           chain_xg: 0.25, furthest_x: 88.0}
+        - {chain_no: 2, club_id: 2, n_actions: 1, n_passes: 0, ends_in_shot: false,
+           chain_xg: 0, furthest_x: 20.0}
+        - {chain_no: 3, club_id: 2, n_actions: 1, n_passes: 1, ends_in_shot: false,
+           chain_xg: 0, furthest_x: 50.0}
+
+  - name: xg_model_geometry_and_penalties
+    model: int_shots
+    given:
+      - input: ref('stg_match_events')
+        rows:
+          - {event_id: 1, event_type: shot, x_coord: 89.5, y_coord: 50.0, is_header: false,
+             under_pressure: false, is_penalty: true, outcome: goal, is_goal: true}
+          - {event_id: 2, event_type: shot, x_coord: 89.5, y_coord: 50.0, is_header: false,
+             under_pressure: false, is_penalty: false, outcome: saved, is_goal: false}
+          - {event_id: 3, event_type: shot, x_coord: 80.0, y_coord: 70.0, is_header: true,
+             under_pressure: true, is_penalty: false, outcome: off_target, is_goal: false}
+          - {event_id: 4, event_type: pass, x_coord: 50.0, y_coord: 50.0}
+    expect:
+      rows:
+        - {event_id: 1, distance_m: 11.03, angle_deg: 36.7, is_on_target: true}
+        - {event_id: 2, distance_m: 11.03, angle_deg: 36.7, is_on_target: true}
+        - {event_id: 3, distance_m: 25.02, angle_deg: 14.1, is_on_target: false}
+
+  - name: goal_distribution_folds_two_shots
+    model: int_goal_distributions
+    given:
+      - input: ref('int_shots')
+        rows:
+          - {event_id: 1, match_id: 9, club_id: 1, xg: 0.5}
+          - {event_id: 2, match_id: 9, club_id: 1, xg: 0.2}
+      - input: ref('int_team_matches')
+        rows:
+          - {match_id: 9, club_id: 1}
+          - {match_id: 9, club_id: 2}
+    expect:
+      rows:
+        - {match_id: 9, club_id: 1, goals: 0, probability: 0.4}
+        - {match_id: 9, club_id: 1, goals: 1, probability: 0.5}
+        - {match_id: 9, club_id: 1, goals: 2, probability: 0.1}
+        - {match_id: 9, club_id: 2, goals: 0, probability: 1.0}
+
+  - name: team_match_stats_points_and_ppda
+    model: int_team_match_stats
+    given:
+      - input: ref('int_team_matches')
+        rows:
+          - {match_id: 1, club_id: 1, opponent_club_id: 2, is_home: true}
+          - {match_id: 1, club_id: 2, opponent_club_id: 1, is_home: false}
+      - input: ref('int_shots')
+        rows:
+          - {event_id: 10, match_id: 1, club_id: 1, is_goal: true, is_on_target: true,
+             xg: 0.4, is_penalty: false}
+          - {event_id: 11, match_id: 1, club_id: 2, is_goal: false, is_on_target: false,
+             xg: 0.1, is_penalty: false}
+      - input: ref('stg_match_events')
+        rows:
+          - {event_id: 1, match_id: 1, club_id: 2, event_type: pass, outcome: complete,
+             x_coord: 30.0, is_on_ball: true, is_defensive_action: false}
+          - {event_id: 2, match_id: 1, club_id: 2, event_type: pass, outcome: complete,
+             x_coord: 35.0, is_on_ball: true, is_defensive_action: false}
+          - {event_id: 3, match_id: 1, club_id: 1, event_type: tackle, outcome: complete,
+             x_coord: 70.0, is_on_ball: true, is_defensive_action: true}
+    expect:
+      rows:
+        - {club_id: 1, goals_for: 1, goals_against: 0, points: 3, result: W, ppda: 2.0}
+        - {club_id: 2, goals_for: 0, goals_against: 1, points: 0, result: L, ppda: null}

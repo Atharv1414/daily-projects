@@ -1,0 +1,21 @@
+version: 2
+
+seeds:
+  - name: clubs
+    description: >
+      The 16 fictional clubs of the Calder Vale League with their grounds and the hidden
+      "true" ratings used only by the data generator (attack, control, defence, finishing,
+      press). Analysis models never read the ratings.
+    columns:
+      - name: club_id
+        data_tests: [unique, not_null]
+  - name: manager_appointments
+    description: Manager appointment log; a club appears more than once after a change.
+    columns:
+      - name: club_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('clubs')
+                field: club_id

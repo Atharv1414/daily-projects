@@ -1,0 +1,47 @@
+name: football_analytics
+version: "1.0.0"
+config-version: 2
+profile: football_analytics
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+analysis-paths: ["analyses"]
+target-path: target
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  season_start: "2025-08-09"
+  # Points for a win/draw. Change to 2 for a pre-1981 style table.
+  win_points: 3
+  # Minimum minutes for a player to appear in per-90 rankings.
+  min_minutes_per90: 900
+  # Elo settings
+  elo_k: 20
+  elo_home_advantage: 60
+
+seeds:
+  football_analytics:
+    +schema: raw
+    manager_appointments:
+      +column_types:
+        club_id: integer
+        manager_name: varchar
+        appointed_on: date
+        departure_reason: varchar
+
+models:
+  football_analytics:
+    generated:
+      +materialized: table
+      +schema: raw
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: table
+      +schema: intermediate
+    marts:
+      +materialized: table
+      +schema: marts
