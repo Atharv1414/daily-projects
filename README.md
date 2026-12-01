@@ -52,6 +52,7 @@ Every project solves a realistic business problem, ships with tests and its own 
 | 040 | 2026-12-01 | [⚽ Football Match Event Analytics](football-match-analytics/) | Data Analyst | SQL (dbt + DuckDB): xG macro, recursive CTEs (Poisson-binomial expected points, Elo), gaps-and-islands possession chains, ASOF + SCD2 range joins, CUBE, incremental facts; 72 dbt tests |
 | 041 | 2026-12-01 | [🚑 A&E Admission Model: MLOps Lifecycle](ae-admission-mlops/) | Machine Learning Engineer | Python, scikit-learn, Pydantic: data contracts, dataset fingerprints, immutable registry with checksums + audit log, 6-check promotion gate (paired bootstrap), PSI drift, shadow scoring, rollback; vs triage-rule baseline and a never-retrained model |
 | 042 | 2026-12-01 | [🚲 Cycle Hire Table Format](cycle-hire-table-format/) | Data Engineer | Python, PyArrow/Parquet, DuckDB: Iceberg-style snapshots + manifests, optimistic-concurrency commits (atomic `os.link`, per-operation conflict checks), time travel, field-id schema evolution, partition + min/max pruning, compaction, GDPR delete + snapshot expiry |
+| 043 | 2026-12-01 | [🎮 GTA VI Launch Economics](gta6-launch-economics/) | Business / Data Analyst | Python, pandas, Wikimedia + market data APIs, Excel model with live formulas: $3.79bn revenue split, guidance check, streamer income model, Monte Carlo, launch benchmarks, event study; real data |
 
 ## Portfolio projects
 

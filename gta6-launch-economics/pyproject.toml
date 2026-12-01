@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gta6-launch-economics"
+version = "1.0.0"
+description = "Who earned what from the GTA VI launch: Take-Two's share of $3.79bn, what streamers made, and the launch's effect on the internet, from official filings, Wikipedia pageviews and share prices"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Atharv Patil" }]
+requires-python = ">=3.11"
+dependencies = ["pandas>=2.2", "numpy>=1.26", "matplotlib>=3.8", "openpyxl>=3.1", "certifi>=2024.2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5", "formulas>=1.2"]
+
+[project.scripts]
+gta6-launch = "gta6_launch.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
