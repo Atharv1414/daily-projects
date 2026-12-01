@@ -183,9 +183,9 @@ INSTANTIATE_TEST_SUITE_P(AllPolicies, PolicyInvariants,
                          ::testing::Combine(::testing::ValuesIn(pcc::all_policy_kinds()),
                                             ::testing::Values(std::size_t{1}, std::size_t{2},
                                                               std::size_t{7}, std::size_t{64})),
-                         [](const auto& info) {
-                             return std::string(pcc::to_string(std::get<0>(info.param))) + "_cap" +
-                                    std::to_string(std::get<1>(info.param));
+                         [](const auto& param_info) {
+                             return std::string(pcc::to_string(std::get<0>(param_info.param))) +
+                                    "_cap" + std::to_string(std::get<1>(param_info.param));
                          });
 
 }  // namespace

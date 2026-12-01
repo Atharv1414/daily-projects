@@ -46,7 +46,7 @@ INSTANTIATE_TEST_SUITE_P(
                       BadLine{"SETEX a abc v", "positive TTL"},
                       BadLine{"SETEX a 0 v", "positive TTL"}, BadLine{"STATS now", "no arguments"},
                       BadLine{"FLUSHALL", "unknown command"}),
-    [](const auto& info) { return "case" + std::to_string(info.index); });
+    [](const auto& param_info) { return "case" + std::to_string(param_info.index); });
 
 TEST(Execute, FullConversation) {
     ShardedCache cache(CacheConfig{});
