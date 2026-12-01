@@ -48,6 +48,7 @@ Every project solves a realistic business problem, ships with tests and its own 
 | 036 | 2026-11-30 | [📻 Wharrowdale Radio 97.1](wharrowdale-radio/) | Front-End Engineer | React 19, JavaScript, SCSS, SVG tuning dial (ARIA slider), UK time via Intl, iCalendar export, URL state, Vitest, Playwright + axe |
 | 037 | 2026-11-30 | [🧾 Freight Invoice Audit Agent](freight-invoice-audit-agent/) | Agentic AI Engineer | Python, Claude tool use (Anthropic SDK), Pydantic extraction with retry on validation error, deterministic contract audit, human approval, injection defence, tracing, 36-invoice eval + 12-case red team |
 | 038 | 2026-11-30 | [⏱ Tiered API Rate Limiter](tiered-api-rate-limiter/) | Software Engineer | Python, FastAPI, SQLite (WAL, `BEGIN IMMEDIATE`): fixed/sliding-log/sliding-counter/token-bucket/GCRA algorithms, all-or-nothing multi-rule plans, weighted costs, IETF RateLimit headers, Prometheus metrics, contention tests |
+| 039 | 2026-12-01 | [🗃 Product Catalogue Cache](product-catalogue-cache/) | Software Engineer | C++20, CMake, GoogleTest: W-TinyLFU (packed count-min sketch + doorkeeper), ARC, SLRU, LRU vs Belady optimum, hierarchical timer wheel, sharded store, single-flight loading |
 
 ## Portfolio projects
 
