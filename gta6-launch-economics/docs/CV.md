@@ -2,7 +2,7 @@
 
 ## Project title
 
-**GTA VI Launch Economics** · Python, SQL (DuckDB), Excel, Plotly · [link to repository or dashboard]
+**GTA VI Launch Economics** · Python, SQL (DuckDB), Excel, Plotly · https://atharv1414.github.io/gta6-launch-economics/
 
 ## CV bullets (pick 2-3)
 
@@ -36,4 +36,5 @@ Take-Two, $0.8bn for Sony and Microsoft, and roughly $17m for streamers. The mos
 public figures imply a quarter far above Take-Two's own outlook, which says something about what headline launch
 numbers really measure.
 
-Interactive dashboard, Excel model and code: [link]
+Interactive dashboard: https://atharv1414.github.io/gta6-launch-economics/
+Code, Excel model and method: https://github.com/Atharv1414/daily-projects/tree/main/gta6-launch-economics

@@ -10,7 +10,9 @@ insights team would get the next morning:
 2. **How much did the streamers earn** from the 420 million hours people spent watching?
 3. **What did the launch do to the internet**, and did investors react?
 
-**[Open the interactive dashboard](site/index.html)** (change the assumptions and watch the answers move) ·
+### **[▶ Open the live interactive dashboard](https://atharv1414.github.io/gta6-launch-economics/)**
+
+Change the assumptions and watch the answers move ·
 [One-page briefing](docs/BRIEFING.md) · [Excel model](reports/gta6_launch_economics.xlsx) ·
 [Interview notes](docs/INTERVIEW.md)
 
@@ -82,7 +84,8 @@ flowchart LR
 
 ## 📊 The interactive dashboard
 
-[site/index.html](site/index.html) is a single self-contained page (Plotly, no server): KPI tiles, scenario
+**Live: [atharv1414.github.io/gta6-launch-economics](https://atharv1414.github.io/gta6-launch-economics/)**. The source is [site/index.html](site/index.html), a
+single self-contained page (Plotly, no server): KPI tiles, scenario
 buttons and sliders that recompute the revenue split and streamer income live, the reconciliation chart, attention
 and event-study charts with hover detail, tornado charts, and the graded source table. It works in light and dark
 mode and on a phone. The calculations in the page are written in JavaScript and **tested against the Python model**
@@ -163,7 +166,7 @@ pytest                # 57 tests
 
 | Deliverable | Where |
 |---|---|
-| Interactive dashboard | [site/index.html](site/index.html) |
+| Interactive dashboard | [live](https://atharv1414.github.io/gta6-launch-economics/) · [source](site/index.html) |
 | Briefing with recommendations | [docs/BRIEFING.md](docs/BRIEFING.md) |
 | Excel model (formulas, scenario switch) | [reports/gta6_launch_economics.xlsx](reports/gta6_launch_economics.xlsx) |
 | SQL analyses | [sql/](sql/) |

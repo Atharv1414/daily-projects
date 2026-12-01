@@ -23,6 +23,9 @@ from gta6_launch.facts import FACTS, v
 
 DATA_DATE = date(2026, 12, 1)  # data runs to 30 November 2026
 REPO = "https://github.com/Atharv1414/daily-projects/tree/main/gta6-launch-economics"
+BRIEFING = "https://github.com/Atharv1414/daily-projects/blob/main/gta6-launch-economics/docs/BRIEFING.md"
+XLSX = "https://github.com/Atharv1414/daily-projects/raw/main/gta6-launch-economics/reports/gta6_launch_economics.xlsx"
+LIVE = "https://atharv1414.github.io/gta6-launch-economics/"
 LANG_NAMES = {
     "en": "English",
     "es": "Spanish",
@@ -240,6 +243,9 @@ def build(path: Path, repo: str = REPO, generated: date | None = None) -> Path:
         ("/*__MODEL__*/", asset("model.js")),
         ("__DATA__", payload),
         ("__REPO__", repo),
+        ("__BRIEFING__", BRIEFING),
+        ("__XLSX__", XLSX),
+        ("__LIVE__", LIVE),
         ("__GENERATED__", f"{(generated or DATA_DATE).day} {(generated or DATA_DATE):%B %Y}"),
     ):
         page = page.replace(marker, value)

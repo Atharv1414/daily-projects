@@ -6,6 +6,7 @@ import json
 import re
 import shutil
 import subprocess
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -164,8 +165,17 @@ def page(tmp_path_factory):
 
 
 def test_dashboard_has_no_unfilled_markers(page):
-    for marker in ("__DATA__", "__REPO__", "__GENERATED__", "/*__MODEL__*/"):
+    for marker in ("__DATA__", "__REPO__", "__BRIEFING__", "__XLSX__", "__LIVE__", "__GENERATED__", "/*__MODEL__*/"):
         assert marker not in page
+    assert "/tree/main/gta6-launch-economics/blob" not in page  # links are built per target, not appended
+
+
+def test_dashboard_links_point_at_real_paths(page):
+    links = re.findall(r'href="(https://[^"]+)"', page)
+    assert dashboard.BRIEFING in links and dashboard.XLSX in links and dashboard.REPO in links
+    assert dashboard.LIVE in links  # canonical
+    for path in ("docs/BRIEFING.md", "reports/gta6_launch_economics.xlsx"):
+        assert (Path(__file__).resolve().parents[1] / path).exists()
 
 
 def test_dashboard_embeds_valid_data(page):

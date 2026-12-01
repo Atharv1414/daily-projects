@@ -38,6 +38,12 @@
 - **Two models where the data is awkward.** Take-Two's returns were almost unrelated to the index in 2026, so the
   event study reports the market model and a beta = 1 model side by side, including where they disagree.
 
+## Publishing
+
+`gta6-launch build` writes `site/index.html`. The live copy is served by the portfolio site
+(`Atharv1414.github.io`, folder `public/gta6-launch-economics/`) at
+https://atharv1414.github.io/gta6-launch-economics/; after a rebuild, copy the new page there.
+
 ## Data problems found and fixed
 
 - **Renamed Wikipedia page:** Baldur's Gate 3's article moved during its launch window, splitting views across two
