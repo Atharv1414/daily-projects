@@ -12,7 +12,12 @@
 | `market.py` | Event study: market model on 120 trading days ending 20 days before the first event, plus a beta = 1 check. |
 | `workbook.py` | The Excel model. Money and streaming sheets are live formulas pointing at the Inputs and Facts sheets; the attention and market sheets hold values. |
 | `charts.py`, `report.py` | Charts and the generated Markdown (briefing, sources, assumptions). |
-| `cli.py` | `gta6-launch fetch / summary / build`. |
+| `warehouse.py`, `sql/` | DuckDB warehouse (long, tidy tables) and the attention, benchmark, language and event-study analyses in SQL. Tested to match the Python. |
+| `sensitivity.py` | One-at-a-time tornado sensitivity for Take-Two's share and streamer income. |
+| `forecast.py` | October-December Net Bookings forecast (weekly sales after launch) and the reconciliation with Take-Two's outlook, with Monte Carlo. |
+| `quality.py` | 16 data-quality checks; `gta6-launch build` stops if any fail. |
+| `dashboard.py`, `web/` | The interactive dashboard: data embedded as JSON, calculations in `web/model.js` (tested in Node against Python). |
+| `cli.py` | `gta6-launch fetch / check / summary / sql / build`. |
 
 ## Design decisions
 
@@ -24,6 +29,12 @@
   models, and `test_readme_numbers_match_the_model` checks the hand-written README figures.
 - **Excel is checked against Python.** The workbook is recalculated with the `formulas` library for all three
   scenarios and compared cell by cell with the Python model.
+- **One model, several front ends, one answer.** The money logic lives in Python; the dashboard re-implements it in
+  JavaScript so it can recompute in the browser, and the Excel model in formulas so finance can audit it. Tests run
+  all three for every scenario and require identical results. The SQL layer does the same for the attention and
+  event-study analyses.
+- **A gap is reported, not explained away.** The public figures and Take-Two's outlook do not reconcile. The
+  forecast module quantifies the gap and the briefing ranks explanations instead of headlining a "beat".
 - **Two models where the data is awkward.** Take-Two's returns were almost unrelated to the index in 2026, so the
   event study reports the market model and a beta = 1 model side by side, including where they disagree.
 

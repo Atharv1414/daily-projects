@@ -1,105 +1,97 @@
 # 🎮 GTA VI Launch Economics: Who Earned What
 
-Grand Theft Auto VI launched on 19 November 2026, and Rockstar announced **$3.79 billion in day-one retail sales**,
-the biggest launch in entertainment history. This project answers three questions a business or data analyst
-would get the next morning:
+**An end-to-end business and data analysis of the biggest entertainment launch in history, built from public data.**
 
-1. **How much did the company actually earn?** $3.79bn is what players paid, not what Take-Two received.
-2. **How much did the streamers earn** from the 420 million hours people spent watching the launch?
-3. **What did it do to the internet:** attention, network traffic and the share price?
+Grand Theft Auto VI launched on 19 November 2026 and Rockstar announced **$3.79 billion in day-one retail sales**.
+Everyone quoted that number; nobody broke it down. This project answers the questions a commercial, finance or
+insights team would get the next morning:
 
-It combines official filings, published measurements and data I downloaded myself (Wikipedia pageviews and share
-prices), keeps every number traceable to a graded source, and puts every estimate in a low / base / high range.
+1. **How much did the company actually earn?** And does it reconcile with the company's own outlook?
+2. **How much did the streamers earn** from the 420 million hours people spent watching?
+3. **What did the launch do to the internet**, and did investors react?
+
+**[Open the interactive dashboard](site/index.html)** (change the assumptions and watch the answers move) ·
+[One-page briefing](docs/BRIEFING.md) · [Excel model](reports/gta6_launch_economics.xlsx) ·
+[Interview notes](docs/INTERVIEW.md)
 
 ![Where the $3.79bn went](docs/images/1_money_split.png)
 
-## 📌 Findings
+## 📌 Key findings
 
 | Question | Answer (base case) | Range |
 |---|---|---|
 | What Take-Two kept from day one | **$2.39bn** (63% of $3.79bn) | $2.26bn to $2.59bn |
 | What Sony and Microsoft took in store fees | **$0.82bn** | |
 | Copies the money implies | **42.7m**: about 10m bought on launch day on top of 32.5m pre-orders | 38.8m to 47.1m |
-| Day one vs GTA VI's whole quarter in Take-Two's own outlook | **116%-150%**: the outlook looks conservative | |
+| Day one vs GTA VI's whole quarter in Take-Two's own outlook | **116%-150%**: the public figures and the outlook do not reconcile | |
 | What streamers earned in launch week | **$16.8m** (0.7 cents per dollar Take-Two made) | $7.9m to $33.6m |
 | What the streams would have cost as adverts | **$33.6m**, twice what creators earned | $8.4m to $75.6m |
 | Wikipedia attention on launch day | **750,227 views, 46x normal**; launch week 1.7x Cyberpunk 2077 | |
 | Share price | **+8.4% beyond the market on the results / pre-order news** (t = 3.9); launch week +9.7% but not significant (t = 1.7) | |
 | Network load | Pre-loads ≈ **6.8 exabytes**, 9% of everything DE-CIX carried in 2025 | |
 
-The full write-up, with recommendations, is in [docs/BRIEFING.md](docs/BRIEFING.md).
+### The most important finding is a question
 
-### 1. The company
+![Reconciliation gap](docs/images/7_reconciliation.png)
 
-Starting from the official $3.79bn, the model removes sales tax and VAT, the 30% digital store fee kept by Sony and
-Microsoft, and the retailer and console-maker share of boxed copies. Take-Two keeps about **$56 a copy**.
+Take-Two guided **$3.35-3.50bn** of Net Bookings for October-December, ten days before launch. Built up from the
+public figures, the quarter comes out at **$4.65-6.23bn**. A gap that size, for a company that already knew its
+pre-orders, means something in the public figures does not mean what it appears to. The briefing ranks three
+explanations (bundled or discounted copies valued at full retail, a conservative outlook, booking timing) and names
+the data that will settle it: Take-Two's results in February 2027. Reporting that gap honestly, instead of
+headlining a "51% beat", is the point.
 
-The most useful check is against Take-Two's own numbers. Ten days before launch it guided **$3.35-3.50bn** of Net
-Bookings for October-December. The rest of the company made $1.76bn in that quarter last year and was running 18%
-below last year, which leaves **$1.59-2.06bn** for GTA VI. Day one alone already covers 116-150% of that.
+### Where the uncertainty is
 
-### 2. The streamers
+![Sensitivity](docs/images/8_sensitivity.png)
 
-![Who earned what](docs/images/2_who_earned.png)
+Take-Two's share barely moves (each assumption, moved across its whole range, shifts it by about $100m or 4% at most), because the big
+deductions (a 30% store fee, VAT rates) are well known. Streamer income is different: it depends mostly on one
+number, Twitch income per hour watched, which no platform publishes. The project says so rather than hiding it.
 
-Streams Charts measured 420m hours watched in launch week across Twitch, YouTube and Kick, nearly three times the
-previous record. Using platform terms (Twitch creators keep 50% of subscriptions, Kick creators 95%) and published
-income-per-hour benchmarks, creators earned about **$16.8m** and the platforms about $11.2m. The most-watched
-streamer, TheBurntPeanut (11.43m hours), made roughly **$0.4m in a week**. The money was spread widely: 1,056
-channels set personal records.
-
-### 3. The internet
-
-![Wikipedia attention](docs/images/3_wikipedia_attention.png)
-
-| | |
-|---|---|
-| ![Launch comparison](docs/images/4_launch_comparison.png) | ![Languages](docs/images/5_languages.png) |
-
-- **Attention:** GTA VI's English Wikipedia page drew 750,227 views on launch day, 46x its October average, and
-  2.61m in launch week: the biggest launch week of seven big games since 2018, and the fastest fade (12% of peak by
-  day 11). Every one of ten language editions jumped at least 24x.
-- **Networks:** DE-CIX, the internet exchange operator, recorded a Frankfurt record of 22.30 Tbit/s (19% above its
-  previous record), about 13 full downloads of the 210 GB game every second. PlayStation Network had over 9,000
-  outage reports at midnight.
-
-![Share price](docs/images/6_share_price.png)
-
-- **Investors:** an event study against the Nasdaq-100 finds the clear reaction came on **10 November**, when
-  results described pre-orders as "unprecedented" (+8.4% beyond the market, t = 3.9). Launch week added +9.7%, within
-  normal swings (t = 1.7): the good news was mostly priced in already.
-
-## 🧭 How the analysis works
+## 🧭 What's in the project
 
 ```mermaid
 flowchart LR
-    F[Fact register<br/>graded A / B / C] --> MONEY[Revenue split<br/>tax, store fees, boxed channel]
-    A[Assumptions<br/>low / base / high] --> MONEY
-    MONEY --> UNITS[Implied copies<br/>and income per copy]
-    MONEY --> G[Check against<br/>Take-Two's outlook]
-    F --> S[Streamer income<br/>by platform]
-    A --> S
-    W[Wikipedia pageviews API] --> ATT[Spike, half-life,<br/>launch comparison, languages]
-    P[Share prices] --> ES[Event study<br/>two models]
-    MONEY --> MC[Monte Carlo<br/>20,000 draws]
-    S --> MC
-    G & MC & ATT & ES --> OUT[Briefing, Excel model,<br/>charts]
+    subgraph Inputs
+      F[Fact register<br/>29 facts, graded A/B/C]
+      A[Assumptions<br/>low / base / high + reasons]
+      W[Wikimedia API<br/>pageviews]
+      P[Market data API<br/>TTWO, QQQ, SONY]
+    end
+    W & P --> Q{Data-quality<br/>checks}
+    Q --> DB[(DuckDB<br/>warehouse)]
+    DB --> SQL[SQL analyses]
+    F & A --> MON[Revenue split<br/>& streamer model]
+    MON --> MC[Monte Carlo<br/>& tornado]
+    MON --> FC[Quarter forecast<br/>& reconciliation]
+    DB --> ATT[Attention, benchmarks,<br/>event study]
+    MC & FC & ATT & SQL --> OUT[Dashboard · Excel model ·<br/>briefing · charts]
 ```
 
-- **Fact register** ([docs/SOURCES.md](docs/SOURCES.md)): every published number with its source and a grade.
-  **A** official (Take-Two's SEC filings and press release), **B** measurement firm (Streams Charts, DE-CIX),
-  **C** press report or unconfirmed estimate. Calculated numbers never go in the register.
-- **Assumptions** ([docs/ASSUMPTIONS.md](docs/ASSUMPTIONS.md)): each estimate has low, base and high values and a
-  written reason. A Monte Carlo draws them all independently.
-- **Measured data** (`data/`, refreshed by `gta6-launch fetch`): daily Wikipedia views by people (not bots) from the
-  Wikimedia API, and daily share prices for TTWO, QQQ and SONY.
-- **Event study:** market model fitted on 120 quiet trading days, with abnormal returns tested by t-statistic. Take-
-  Two barely tracked the index this year (beta 0.06), so a beta = 1 model is shown alongside as a check.
+| Layer | What it does | Where |
+|---|---|---|
+| **Fact register** | Every published number with source, link, date and a reliability grade: **A** official (SEC filings, company release), **B** measurement firm (Streams Charts, DE-CIX), **C** unconfirmed | [facts.py](src/gta6_launch/facts.py), [SOURCES.md](docs/SOURCES.md) |
+| **Assumptions** | Every estimate as low / base / high, each with written reasoning | [assumptions.py](src/gta6_launch/assumptions.py), [ASSUMPTIONS.md](docs/ASSUMPTIONS.md) |
+| **Data collection** | Wikipedia pageviews (people, not bots) and daily prices through public APIs, saved to CSV | [fetch.py](src/gta6_launch/fetch.py), [data/](data/) |
+| **Data quality** | 16 automated checks (completeness, duplicates, renamed pages, bad price ticks, gaps); a failure stops the build | [quality.py](src/gta6_launch/quality.py), [DATA_QUALITY.md](docs/DATA_QUALITY.md) |
+| **SQL** | DuckDB warehouse with the attention, benchmark, language and event-study analyses in SQL (window functions, `FILTER`, `QUALIFY`, `regr_slope`), tested to match the Python | [sql/](sql/), [warehouse.py](src/gta6_launch/warehouse.py) |
+| **Models** | Revenue split, implied copies, outlook check, streamer income, Monte Carlo (20,000 draws), tornado sensitivity, quarter forecast | [money.py](src/gta6_launch/money.py), [sensitivity.py](src/gta6_launch/sensitivity.py), [forecast.py](src/gta6_launch/forecast.py) |
+| **Statistics** | Spike half-life fitting, launch benchmarking, market-model event study with t-tests and a robustness model | [attention.py](src/gta6_launch/attention.py), [market.py](src/gta6_launch/market.py) |
+| **Outputs** | Interactive dashboard, Excel model with live formulas, generated briefing, eight charts | [site/](site/), [reports/](reports/), [docs/](docs/) |
+
+## 📊 The interactive dashboard
+
+[site/index.html](site/index.html) is a single self-contained page (Plotly, no server): KPI tiles, scenario
+buttons and sliders that recompute the revenue split and streamer income live, the reconciliation chart, attention
+and event-study charts with hover detail, tornado charts, and the graded source table. It works in light and dark
+mode and on a phone. The calculations in the page are written in JavaScript and **tested against the Python model**
+by running them in Node for every scenario.
 
 ## 📗 The Excel model
 
 [reports/gta6_launch_economics.xlsx](reports/gta6_launch_economics.xlsx) holds the money calculations as **live
-formulas**:
+formulas** for finance users:
 
 | Sheet | What it holds |
 |---|---|
@@ -111,38 +103,75 @@ formulas**:
 | Attention, Market | Results of the Wikipedia and event-study analyses |
 | Sources | Every source link |
 
-The tests recalculate the workbook for all three scenarios and check it against the Python model.
+The tests recalculate the workbook for all three scenarios and compare it cell by cell with Python.
+
+## 🌐 The internet and the market
+
+![Wikipedia attention](docs/images/3_wikipedia_attention.png)
+
+| | |
+|---|---|
+| ![Launch comparison](docs/images/4_launch_comparison.png) | ![Languages](docs/images/5_languages.png) |
+
+- **Attention:** 750,227 English Wikipedia views on launch day, 46x the October average, and 2.61m in launch week:
+  the biggest of seven big launches since 2018, and the fastest fade (12% of peak by day 11). Every one of ten
+  language editions jumped at least 24x.
+- **Networks:** DE-CIX recorded a Frankfurt record of 22.30 Tbit/s, about 13 full downloads of the 210 GB game every
+  second; PlayStation Network had over 9,000 outage reports at midnight.
+
+![Share price](docs/images/6_share_price.png)
+
+- **Investors:** the clear reaction came on 10 November, when results called pre-orders "unprecedented". Launch week
+  was within normal swings for the stock: the good news was already priced in.
 
 ## 🚀 Run it
 
 ```bash
 pip install -e ".[dev]"
+gta6-launch check     # 16 data-quality checks
 gta6-launch summary   # headline numbers
-gta6-launch build     # Excel model, charts, briefing, sources and assumptions
-gta6-launch fetch     # refresh Wikipedia and share-price data (needs internet)
-pytest                # tests, including Excel vs Python for every scenario
+gta6-launch sql       # run the SQL analyses on DuckDB
+gta6-launch build     # dashboard, Excel model, charts, briefing, sources, assumptions, data-quality report
+gta6-launch fetch     # refresh the Wikipedia and price data (needs internet)
+pytest                # 57 tests
 ```
+
+## ✅ How it is tested
+
+- **Models by hand:** the split, streamer income and forecast are checked against hand calculations.
+- **Three implementations, one answer:** Python, SQL (DuckDB) and JavaScript (the dashboard) are tested against each
+  other, and the Excel formulas are recalculated and compared with Python.
+- **Statistics on known answers:** the event study recovers a planted shock in synthetic data; the half-life fit
+  recovers a known decay.
+- **Data checks catch real problems:** tests plant a renamed page and a bad price tick and confirm the checks fail.
+- **Docs can't drift:** generated documents must match the models, and README figures are checked against them.
 
 ## ⚠️ Limits
 
 - **Streamer income is the weakest estimate.** No platform publishes per-hour payouts; the range ($7.9m to $33.6m) is
   wide on purpose, and sponsorship deals are excluded.
+- **The reconciliation gap is unresolved** until Take-Two reports in February 2027; the forecast's week-one
+  calibration uses an unconfirmed (grade C) estimate.
 - **The platform split** of launch-week hours uses Streams Charts' pre-launch shares (Twitch 48%, YouTube and Kick
-  26% each); its own launch-week split was described only in words ("Twitch, then YouTube and Kick close").
-- **The outlook check** assumes pre-orders are booked at release. Take-Two's February 2027 results will confirm it.
-- **Wikipedia** measures curiosity, not sales, and over-represents English readers. Streams Charts' own pages block
+  26% each).
+- **Wikipedia** measures curiosity, not sales, and over-represents English readers. Streams Charts' pages block
   automated access, so its figures come from the outlets that reported them.
-- **Share prices:** Take-Two's daily returns were almost unrelated to the index this year, so the market model
-  adjusts very little; both models are shown, and they disagree on the three days around launch.
+- **Share prices:** Take-Two's daily returns were almost unrelated to the index in 2026, so two event-study models
+  are shown, and they disagree on the three days around launch.
 
 ## 🗂 Deliverables
 
 | Deliverable | Where |
 |---|---|
+| Interactive dashboard | [site/index.html](site/index.html) |
 | Briefing with recommendations | [docs/BRIEFING.md](docs/BRIEFING.md) |
 | Excel model (formulas, scenario switch) | [reports/gta6_launch_economics.xlsx](reports/gta6_launch_economics.xlsx) |
+| SQL analyses | [sql/](sql/) |
 | Fact register (graded sources) | [docs/SOURCES.md](docs/SOURCES.md) |
 | Assumptions | [docs/ASSUMPTIONS.md](docs/ASSUMPTIONS.md) |
-| Interview notes | [docs/INTERVIEW.md](docs/INTERVIEW.md) |
-| Charts | [docs/images/](docs/images/) |
+| Data-quality report | [docs/DATA_QUALITY.md](docs/DATA_QUALITY.md) |
+| Architecture and decisions | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
+| Interview notes and CV bullets | [docs/INTERVIEW.md](docs/INTERVIEW.md), [docs/CV.md](docs/CV.md) |
 | Raw data | [data/](data/) |
+
+Independent analysis, not affiliated with Rockstar Games or Take-Two Interactive.

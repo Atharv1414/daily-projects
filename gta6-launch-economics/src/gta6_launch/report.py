@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 from gta6_launch import attention as A
+from gta6_launch import forecast as FC
 from gta6_launch import market as K
 from gta6_launch import money as M
+from gta6_launch import sensitivity
 from gta6_launch.assumptions import ASSUMPTIONS
 from gta6_launch.facts import FACTS, v
 
@@ -80,6 +82,8 @@ def briefing() -> str:
     bench_d11 = A.benchmarks().set_index("game")["day11_vs_peak"]
     others = bench_d11.drop("Grand Theft Auto VI")
     launch3 = events.set_index("window").loc["[-1, +1]"]
+    fc_p = M.percentiles(FC.monte_carlo()["total"])
+    lead = sensitivity.tornado("creators").iloc[0]
     lines = [
         "# Briefing: GTA VI launch economics",
         "",
@@ -90,9 +94,9 @@ def briefing() -> str:
         f"1. **Take-Two:** of the {bn(v('day1_retail'))} players spent on day one, Take-Two kept about "
         f"**{bn(k['take_two_base'])}** ({k['take_two_share']:.0%}; range {bn(k['take_two_low'])} to "
         f"{bn(k['take_two_high'])}). Sony and Microsoft took about {bn(k['store_fees_base'])} in store fees.",
-        f"2. **Take-Two's own outlook looks low:** that one day is "
-        f"**{k['coverage_low']:.0%}-{k['coverage_high']:.0%}** of the GTA VI income implied by Take-Two's outlook "
-        "for the whole October-December quarter.",
+        f"2. **A gap to explain:** that one day is **{k['coverage_low']:.0%}-{k['coverage_high']:.0%}** of the GTA "
+        "VI income implied by Take-Two's own outlook for the whole October-December quarter, so the public "
+        "figures and the outlook do not reconcile. Section 2 lists the explanations to test.",
         f"3. **Streamers:** creators earned about **{m(k['creators_base'])}** from launch-week streams (range "
         f"{m(k['creators_low'])} to {m(k['creators_high'])}): {k['cents_per_dollar']:.1f} cents for every dollar "
         f"Take-Two made on day one. The same hours bought as adverts would have cost Take-Two about "
@@ -124,16 +128,49 @@ def briefing() -> str:
         f"{bn(k['mc_take_two_p90'])} (P10 to P90). The answer is robust because the biggest costs (store fee, "
         "tax) are well known.",
         "",
-        "**Check against Take-Two's outlook.** On 9 November Take-Two guided Net Bookings of "
+        "**What moves it** (one assumption at a time, the rest at base):",
+        "",
+        "| Assumption | At low | At high | Swing |",
+        "|---|---:|---:|---:|",
+        *[
+            f"| `{r.assumption}` | {bn(r.at_low)} | {bn(r.at_high)} | {m(r.swing)} |"
+            for r in sensitivity.tornado("take_two").itertuples()
+        ],
+        "",
+        "## 2. The reconciliation gap",
+        "",
+        "On 9 November Take-Two guided Net Bookings of "
         f"{bn(v('q3_guide_low'))}-{bn(v('q3_guide_high'))} for October-December. Without GTA VI the rest of the "
         f"company booked {bn(v('q3_fy26_bookings'))} in the same quarter last year and was running 18% below last "
         f"year in July-September. That leaves {bn(k['implied_low'])}-{bn(k['implied_high'])} for GTA VI. Day one "
-        f"alone covers {k['coverage_low']:.0%}-{k['coverage_high']:.0%} of it. The outlook was set ten days before "
-        "launch, when pre-orders were already known, so it looks conservative and the quarter is likely to beat it. "
-        "This assumes pre-orders are booked at release (Take-Two's July-September bookings fell 18%, which suggests "
-        "they were not booked earlier); the February 2027 results will confirm it.",
+        f"alone covers {k['coverage_low']:.0%}-{k['coverage_high']:.0%} of it.",
         "",
-        "## 2. How much did the streamers earn?",
+        "Adding six weeks of sales after launch (week one calibrated to an unconfirmed 53m-copies estimate, each "
+        "later week keeping a share of the one before, a Christmas lift in the last two weeks):",
+        "",
+        "| Scenario | Rest of Take-Two | GTA VI day one | GTA VI 20 Nov-31 Dec | Quarter | vs top of outlook |",
+        "|---|---:|---:|---:|---:|---:|",
+        *[
+            f"| {n.title()} | {bn(q.rest_of_take_two)} | {bn(q.day_one)} | {bn(q.tail)} | **{bn(q.total)}** | "
+            f"{q.vs_guide_high:+.0%} |"
+            for n, q in ((n, FC.quarter(n)) for n in ("low", "base", "high"))
+        ],
+        "",
+        f"Monte Carlo (20,000 draws): {bn(fc_p['p10'])} to {bn(fc_p['p90'])} (P10 to P90); every draw is above the "
+        "top of the outlook. **A gap this large is unusual for a company that already knew its pre-orders, so it is "
+        "reported as a reconciliation question, not a forecast to bet on.** The explanations to test, most likely "
+        "first:",
+        "",
+        "1. **What $3.79bn counts.** It is the company's estimate of consumer spending. Copies sold in console "
+        "bundles or at a discount may be valued at full retail, while Take-Two books a lower wholesale price.",
+        "2. **A conservative outlook,** set ten days before launch.",
+        "3. **Timing.** Pre-orders booked before October would shrink the quarter, but July-September bookings fell "
+        "18%, which argues against it.",
+        "",
+        "Take-Two's October-December results (early February 2027) will settle it; the model will be re-run "
+        "against them.",
+        "",
+        "## 3. How much did the streamers earn?",
         "",
         f"Launch week drew {v('hours_week1'):.0f}m hours watched across Twitch, YouTube and Kick (Streams Charts), "
         f"nearly 3x the previous launch-week record. Platform split from Streams Charts' pre-launch GTA VI data.",
@@ -154,11 +191,12 @@ def briefing() -> str:
         f"{v('channels_10x'):.0f} of them at 10x or more. The top streamer had only "
         f"{v('top_streamer_hours') / v('hours_week1'):.1%} of all hours, so the money was spread widely.",
         f"- **Range:** P10 to P90 of {m(k['mc_creators_p10'])} to {m(k['mc_creators_p90'])}. Income per hour "
-        "watched is the least certain input in the project; sponsorship deals are not included.",
+        "watched is the least certain input in the project; sponsorship deals are not included. The Twitch rate "
+        f"alone moves the total from {m(lead.at_low)} to {m(lead.at_high)}.",
         f"- **Who got the better deal?** Buying the same attention as video adverts would have cost about "
         f"{m(st.media_value)}, twice what creators earned. Take-Two paid nothing for it.",
         "",
-        "## 3. What did it do to the internet?",
+        "## 4. What did it do to the internet?",
         "",
         "**Attention (Wikipedia, measured):**",
         "",
@@ -185,7 +223,7 @@ def briefing() -> str:
         f"- PlayStation Network: more than {v('psn_reports'):,.0f} Downdetector reports at the midnight launch; "
         "Sony's status page showed services restored by 4am.",
         "",
-        "## 4. Did investors react?",
+        "## 5. Did investors react?",
         "",
         f"Event study of Take-Two shares against the Nasdaq-100 (market model fitted {model.start.date()} to "
         f"{model.end.date()}):",
@@ -212,8 +250,9 @@ def briefing() -> str:
         "",
         "## Recommendations",
         "",
-        "1. **Investor relations:** expect October-December Net Bookings above the top of the outlook; the risk to "
-        "watch is how fast sales slow after the launch peak, not the launch itself.",
+        "1. **Investor relations / finance:** reconcile the $3.79bn retail figure to Net Bookings before using it in "
+        "any forecast. If it holds, October-December lands well above the outlook; if bundles or discounts explain "
+        "the gap, the useful number is Take-Two's income per copy, not the retail headline.",
         "2. **Marketing:** creator coverage was worth more than twice what creators earned. A paid creator "
         "programme for the online mode would buy that attention cheaply.",
         "3. **Infrastructure partners:** a 210 GB launch is now a network event. Staggered pre-load windows by "

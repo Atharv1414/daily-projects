@@ -1,4 +1,4 @@
-"""gta6-launch: refresh the data, print the headline numbers, or build the charts, workbook and briefing."""
+"""gta6-launch: refresh the data, check it, run the SQL, print the headline numbers, or build every output."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="gta6-launch", description=__doc__)
-    ap.add_argument("command", choices=["fetch", "summary", "build"])
+    ap.add_argument("command", choices=["fetch", "check", "summary", "sql", "build"])
     ap.add_argument("--out", type=Path, default=ROOT)
     args = ap.parse_args(argv)
 
@@ -22,7 +22,20 @@ def main(argv: list[str] | None = None) -> int:
             print(f"data    {p.relative_to(args.out)}")
         return 0
 
-    from gta6_launch import charts, report, workbook
+    from gta6_launch import charts, dashboard, quality, report, workbook
+
+    checks = quality.run()
+    if args.command == "check" or not all(c.passed for c in checks):
+        for c in checks:
+            print(f"{'PASS' if c.passed else 'FAIL'}  {c.area}: {c.check} ({c.evidence})")
+        return 0 if all(c.passed for c in checks) else 1
+
+    if args.command == "sql":
+        from gta6_launch import warehouse
+
+        for name, df in warehouse.run_all().items():
+            print(f"\n-- sql/{name}.sql\n{df.to_string(index=False)}")
+        return 0
 
     if args.command == "summary":
         for k, val in report.key_numbers().items():
@@ -38,9 +51,12 @@ def main(argv: list[str] | None = None) -> int:
         ("BRIEFING.md", report.briefing()),
         ("SOURCES.md", report.sources()),
         ("ASSUMPTIONS.md", report.assumptions()),
+        ("DATA_QUALITY.md", quality.markdown(checks)),
     ):
         (docs / name).write_text(text, encoding="utf-8")
         print(f"doc     docs/{name}")
+    page = dashboard.build(args.out / "site" / "index.html")
+    print(f"site    {page.relative_to(args.out)}")
     return 0
 
 

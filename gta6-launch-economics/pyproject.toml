@@ -10,7 +10,7 @@ readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Atharv Patil" }]
 requires-python = ">=3.11"
-dependencies = ["pandas>=2.2", "numpy>=1.26", "matplotlib>=3.8", "openpyxl>=3.1", "certifi>=2024.2"]
+dependencies = ["pandas>=2.2", "numpy>=1.26", "matplotlib>=3.8", "openpyxl>=3.1", "certifi>=2024.2", "duckdb>=1.1"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.5", "formulas>=1.2"]
@@ -20,6 +20,9 @@ gta6-launch = "gta6_launch.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+gta6_launch = ["web/*.html", "web/*.js"]
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

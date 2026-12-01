@@ -10,11 +10,14 @@ matplotlib.use("Agg")
 import matplotlib.dates as mdates  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
-from matplotlib.ticker import FuncFormatter  # noqa: E402
+from matplotlib.ticker import FuncFormatter, MaxNLocator  # noqa: E402
 
 from gta6_launch import attention as A  # noqa: E402
+from gta6_launch import forecast as FC  # noqa: E402
 from gta6_launch import market as K  # noqa: E402
 from gta6_launch import money as M  # noqa: E402
+from gta6_launch import sensitivity  # noqa: E402
+from gta6_launch.facts import v  # noqa: E402
 
 # Validated categorical slots (light mode) and neutrals.
 BLUE, ORANGE, AQUA, YELLOW = "#2a78d6", "#eb6834", "#1baf7a", "#eda100"
@@ -284,6 +287,74 @@ def event_study(out: Path) -> Path:
     return _save(fig, out / "6_share_price.png")
 
 
+def reconciliation(out: Path) -> Path:
+    qs = {n: FC.quarter(n) for n in ("low", "base", "high")}
+    cats = ["Outlook\n(9 Nov)"] + [f"Forecast\n{n}" for n in qs]
+    fig, ax = plt.subplots(figsize=(8.4, 4.2))
+    ax.axhspan(v("q3_guide_low"), v("q3_guide_high"), color=MUTED, alpha=0.18, linewidth=0)
+    ax.bar(cats[0], v("q3_guide_high"), color=MUTED, width=0.55)
+    bottoms = [0.0] * 3
+    for label, key, color in (
+        ("Rest of Take-Two", "rest_of_take_two", NEUTRAL),
+        ("GTA VI day one", "day_one", BLUE),
+        ("GTA VI 20 Nov-31 Dec", "tail", AQUA),
+    ):
+        vals = [getattr(q, key) for q in qs.values()]
+        ax.bar(cats[1:], vals, bottom=bottoms, color=color, width=0.55, label=label, edgecolor=SURFACE, linewidth=1.5)
+        bottoms = [b + x for b, x in zip(bottoms, vals, strict=True)]
+    ax.text(0, v("q3_guide_high") + 120, "$3.35-3.50bn", ha="center", fontsize=9, color=INK)
+    for i, q in enumerate(qs.values(), start=1):
+        ax.text(
+            i, q.total + 120, f"${q.total / 1000:.2f}bn ({q.vs_guide_high:+.0%})", ha="center", fontsize=9, color=INK
+        )
+    ax.yaxis.set_major_formatter(FuncFormatter(lambda x, _: f"${x / 1000:.0f}bn"))
+    ax.set_ylim(0, max(q.total for q in qs.values()) * 1.15)
+    ax.legend(frameon=False, loc="upper left", fontsize=9)
+    _grid(ax)
+    _titles(
+        fig,
+        "Public figures imply a quarter far above Take-Two's own outlook",
+        "Net Bookings, Oct-Dec 2026. Shaded band: the outlook range. A gap this size is a question to test, "
+        "not a forecast to bet on",
+    )
+    return _save(fig, out / "7_reconciliation.png")
+
+
+def tornado(out: Path) -> Path:
+    labels = {
+        "tax_share": "Sales tax / VAT share",
+        "platform_fee": "Store fee",
+        "physical_keep": "Boxed-copy share",
+        "digital_share": "Digital share",
+        "rate_twitch": "Twitch $ per hour",
+        "rate_kick": "Kick $ per hour",
+        "rate_youtube": "YouTube $ per hour",
+    }
+    fig, axes = plt.subplots(1, 2, figsize=(9.6, 3.6))
+    for ax, key, unit, title in (
+        (axes[0], "take_two", 1000, "Take-Two's day one ($bn)"),
+        (axes[1], "creators", 1, "Streamers' launch week ($m)"),
+    ):
+        t = sensitivity.tornado(key).iloc[::-1]
+        base = t["base"].iloc[0]
+        y = [labels[a] for a in t["assumption"]]
+        ax.barh(y, (t["at_low"] - base) / unit, left=base / unit, color=NEUTRAL, height=0.5, label="At low")
+        ax.barh(y, (t["at_high"] - base) / unit, left=base / unit, color=BLUE, height=0.5, label="At high")
+        ax.axvline(base / unit, color=MUTED, linewidth=1)
+        ax.set_title(title, fontsize=10, loc="left", color=INK2, fontweight="normal")
+        _grid(ax, "x")
+    axes[0].xaxis.set_major_locator(MaxNLocator(4))
+    axes[0].xaxis.set_major_formatter(FuncFormatter(lambda x, _: f"${x:.2f}bn"))
+    axes[1].xaxis.set_major_formatter(FuncFormatter(lambda x, _: f"${x:.0f}m"))
+    axes[1].legend(frameon=False, fontsize=9, loc="lower right")
+    _titles(
+        fig,
+        "Take-Two's share is robust; streamer income hangs on one number",
+        "Each assumption moved to its low and high value, everything else at base",
+    )
+    return _save(fig, out / "8_sensitivity.png")
+
+
 def build_all(out: Path) -> list[Path]:
     out.mkdir(parents=True, exist_ok=True)
     return [
@@ -293,4 +364,6 @@ def build_all(out: Path) -> list[Path]:
         launch_comparison(out),
         languages(out),
         event_study(out),
+        reconciliation(out),
+        tornado(out),
     ]
