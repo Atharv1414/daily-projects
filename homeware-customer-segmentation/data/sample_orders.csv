@@ -1,0 +1,301 @@
+invoice_no,invoice_date,customer_id,stock_code,description,category,quantity,unit_price,region
+500156,2024-12-02 17:14:00,C10076,BTH002,Turkish Hand Towel,Bath,2,12.0,South West
+500043,2024-12-02 21:51:00,C10022,DEC005,Oak Picture Frame,Decor,1,18.43,North West
+500570,2024-12-03 20:36:00,C10264,BTH002,Turkish Hand Towel,Bath,1,12.0,North East
+500157,2024-12-04 13:02:00,C10076,BED001,Linen Duvet Cover Double,Bedding,1,89.0,South West
+500157,2024-12-04 13:02:00,C10076,BED002,Linen Pillowcase Pair,Bedding,1,29.0,South West
+500157,2024-12-04 13:02:00,C10076,BTH001,Turkish Bath Towel,Bath,1,22.0,South West
+500157,2024-12-04 13:02:00,C10076,LGT001,Ceramic Table Lamp,Lighting,1,75.0,South West
+500166,2024-12-04 17:53:00,C10079,LGT002,Rattan Lampshade,Lighting,1,43.65,Midlands
+500166,2024-12-04 17:53:00,C10079,POST,Standard Delivery,Non-product,1,4.95,Midlands
+500258,2024-12-05 20:15:00,C10123,BED004,Waffle Bed Throw,Bedding,1,65.0,London
+500258,2024-12-05 20:15:00,C10123,KIT001,Glass Cafetiere 8 Cup,Kitchen,1,32.0,London
+500258,2024-12-05 20:15:00,C10123,KIT003,Oak Chopping Board,Kitchen,1,28.0,London
+500366,2024-12-06 09:49:00,,BED001,Linen Duvet Cover Double,Bedding,1,89.0,London
+500366,2024-12-06 09:49:00,,BED002,Linen Pillowcase Pair,Bedding,1,29.0,London
+500366,2024-12-06 09:49:00,,BED004,Waffle Bed Throw,Bedding,1,65.0,London
+500366,2024-12-06 09:49:00,,POST,Standard Delivery,Non-product,1,4.95,London
+500466,2024-12-14 18:59:00,C10208,DEC005,Oak Picture Frame,Decor,1,18.43,South East
+500223,2024-12-17 11:12:00,C10107,BTH003,Cotton Bath Mat,Bath,1,17.46,Scotland
+500223,2024-12-17 11:12:00,C10107,POST,Standard Delivery,Non-product,1,4.95,Scotland
+500543,2024-12-18 17:00:00,C10247,DIN003,Stoneware Pasta Bowl,Dining,4,10.67,South East
+500365,2024-12-20 18:25:00,C10170,KIT003,Oak Chopping Board,Kitchen,1,26.6,South East
+500542,2024-12-23 18:01:00,C10246,KIT005,Enamel Utensil Pot,Kitchen,1,15.2,North West
+500152,2024-12-28 16:10:00,C10074,BED003,Cotton Fitted Sheet,Bedding,1,35.0,London
+500173,2025-01-04 17:32:00,C10083,BED001,Linen Duvet Cover Double,Bedding,1,89.0,Midlands
+500173,2025-01-04 17:32:00,C10083,BED002,Linen Pillowcase Pair,Bedding,1,29.0,Midlands
+500173,2025-01-04 17:32:00,C10083,CAN001,Fig Scented Candle,Candles,1,26.0,Midlands
+500173,2025-01-04 17:32:00,C10083,KIT002,Stoneware Mug,Kitchen,5,8.0,Midlands
+500627,2025-01-04 21:23:00,C10289,BED003,Cotton Fitted Sheet,Bedding,1,33.95,London
+500627,2025-01-04 21:23:00,C10289,BTH001,Turkish Bath Towel,Bath,1,21.34,London
+500627,2025-01-04 21:23:00,C10289,BTH002,Turkish Hand Towel,Bath,1,11.64,London
+500298,2025-01-07 22:57:00,C10136,BED001,Linen Duvet Cover Double,Bedding,1,89.0,North East
+500298,2025-01-07 22:57:00,C10136,BED002,Linen Pillowcase Pair,Bedding,1,29.0,North East
+500298,2025-01-07 22:57:00,C10136,CAN005,Long Safety Matches,Candles,1,4.0,North East
+500298,2025-01-07 22:57:00,C10136,KIT002,Stoneware Mug,Kitchen,4,8.0,North East
+500436,2025-01-10 11:16:00,C10203,KIT002,Stoneware Mug,Kitchen,6,7.76,South East
+500315,2025-01-13 15:59:00,C10141,KIT002,Stoneware Mug,Kitchen,2,7.76,South West
+500315,2025-01-13 15:59:00,C10141,TEST,Test Order - Do Not Ship,Non-product,1,0.0,South West
+500635,2025-01-14 16:22:00,C10292,KIT003,Oak Chopping Board,Kitchen,1,28.0,Scotland
+500635,2025-01-14 16:22:00,C10292,LGT001,Ceramic Table Lamp,Lighting,1,75.0,Scotland
+500635,2025-01-14 16:22:00,C10292,LGT003,LED Filament Bulb,Lighting,1,6.0,Scotland
+500165,2025-01-15 11:38:00,C10078,KIT002,Stoneware Mug,Kitchen,5,7.76,South East
+R500298,2025-01-16 22:57:00,C10136,BED002,Linen Pillowcase Pair,Bedding,-1,29.0,North East
+500636,2025-01-18 13:07:00,C10292,DEC005,Oak Picture Frame,Decor,1,19.0,Scotland
+500636,2025-01-18 13:07:00,C10292,KIT001,Glass Cafetiere 8 Cup,Kitchen,1,32.0,Scotland
+500636,2025-01-18 13:07:00,C10292,KIT004,Linen Tea Towel Set,Kitchen,1,14.0,Scotland
+500636,2025-01-18 13:07:00,C10292,KIT005,Enamel Utensil Pot,Kitchen,1,16.0,Scotland
+500492,2025-01-21 16:24:00,C10224,DIN002,Stoneware Side Plate,Dining,6,8.55,London
+R500627,2025-01-21 21:23:00,C10289,BTH002,Turkish Hand Towel,Bath,-1,11.64,London
+500408,2025-01-22 13:09:00,C10186,LGT003,LED Filament Bulb,Lighting,1,5.82,London
+500371,2025-01-22 14:04:00,C10175,DIN001,Stoneware Dinner Plate,Dining,5,12.0,Midlands
+500127,2025-01-28 09:09:00,C10061,DIN002,Stoneware Side Plate,Dining,4,8.73,Midlands
+500129,2025-01-28 19:19:00,C10063,BTH002,Turkish Hand Towel,Bath,1,11.64,North East
+500495,2025-01-29 15:27:00,C10227,BTH003,Cotton Bath Mat,Bath,1,18.0,South East
+500495,2025-01-29 15:27:00,C10227,DIN003,Stoneware Pasta Bowl,Dining,4,11.0,South East
+500640,2025-01-30 08:31:00,C10293,CAN003,Brass Candle Snuffer,Candles,1,14.25,Midlands
+500640,2025-01-30 08:31:00,C10293,POST,Standard Delivery,Non-product,1,4.95,Midlands
+500457,2025-02-01 18:20:00,C10207,DIN003,Stoneware Pasta Bowl,Dining,6,11.0,Midlands
+500457,2025-02-01 18:20:00,C10207,DIN004,Linen Napkin Set,Dining,1,18.0,Midlands
+500016,2025-02-03 16:35:00,C10010,BED001,Linen Duvet Cover Double,Bedding,1,86.33,North East
+500016,2025-02-03 16:35:00,C10010,BED002,Linen Pillowcase Pair,Bedding,1,28.13,North East
+500297,2025-02-04 15:08:00,C10135,BED001,Linen Duvet Cover Double,Bedding,1,86.33,South East
+500297,2025-02-04 15:08:00,C10135,BED003,Cotton Fitted Sheet,Bedding,1,33.95,South East
+500297,2025-02-04 15:08:00,C10135,KIT005,Enamel Utensil Pot,Kitchen,1,15.52,South East
+500108,2025-02-08 21:45:00,C10053,DEC005,Oak Picture Frame,Decor,1,19.0,Midlands
+500085,2025-02-09 21:23:00,C10044,KIT002,Stoneware Mug,Kitchen,6,8.0,Midlands
+500085,2025-02-09 21:23:00,C10044,KIT004,Linen Tea Towel Set,Kitchen,1,14.0,Midlands
+500177,2025-02-13 09:28:00,C10085,DIN003,Stoneware Pasta Bowl,Dining,3,11.0,South West
+500177,2025-02-13 09:28:00,C10085,POST,Standard Delivery,Non-product,1,4.95,South West
+500235,2025-02-14 13:27:00,C10110,BTH002,Turkish Hand Towel,Bath,1,11.4,Wales
+500407,2025-02-18 15:49:00,C10185,LGT003,LED Filament Bulb,Lighting,1,6.0,London
+500407,2025-02-18 15:49:00,C10185,POST,Standard Delivery,Non-product,1,4.95,London
+500533,2025-02-21 15:00:00,C10241,BTH003,Cotton Bath Mat,Bath,1,18.0,South West
+500533,2025-02-21 15:00:00,C10241,DEC003,Recycled Glass Vase,Decor,2,28.0,South West
+500533,2025-02-21 15:00:00,C10241,LGT001,Ceramic Table Lamp,Lighting,1,75.0,South West
+500151,2025-02-21 21:37:00,C10073,KIT001,Glass Cafetiere 8 Cup,Kitchen,1,30.4,London
+500151,2025-02-21 21:37:00,C10073,KIT002,Stoneware Mug,Kitchen,2,7.6,London
+500372,2025-02-22 14:58:00,C10175,BTH001,Turkish Bath Towel,Bath,3,22.0,Midlands
+500564,2025-02-24 18:16:00,C10260,CAN001,Fig Scented Candle,Candles,1,25.22,London
+500259,2025-02-24 21:54:00,C10123,DIN001,Stoneware Dinner Plate,Dining,3,12.0,London
+500259,2025-02-24 21:54:00,C10123,DIN001,Stoneware Dinner Plate,Dining,3,12.0,London
+500259,2025-02-24 21:54:00,C10123,DIN002,Stoneware Side Plate,Dining,2,9.0,London
+500260,2025-02-26 09:17:00,C10123,BTH001,Turkish Bath Towel,Bath,1,22.0,London
+500260,2025-02-26 09:17:00,C10123,BTH002,Turkish Hand Towel,Bath,1,12.0,London
+500260,2025-02-26 09:17:00,C10123,DIN002,Stoneware Side Plate,Dining,6,9.0,London
+500345,2025-02-28 19:58:00,C10158,BED003,Cotton Fitted Sheet,Bedding,1,33.95,South East
+500544,2025-03-03 20:29:00,C10248,BTH004,Stoneware Soap Dish,Bath,1,8.73,Wales
+500544,2025-03-03 20:29:00,C10248,POST,Standard Delivery,Non-product,1,4.95,Wales
+500437,2025-03-06 13:09:00,C10203,DEC003,Recycled Glass Vase,Decor,1,27.16,South East
+500494,2025-03-12 15:51:00,C10226,BTH003,Cotton Bath Mat,Bath,1,17.1,South East
+500327,2025-03-12 21:50:00,C10147,DEC001,Wool Cushion Cover,Decor,1,24.0,South East
+500327,2025-03-12 21:50:00,C10147,DEC002,Feather Cushion Pad,Decor,1,12.0,South East
+500327,2025-03-12 21:50:00,C10147,LGT003,LED Filament Bulb,Lighting,1,6.0,South East
+500327,2025-03-12 21:50:00,C10147,POST,Standard Delivery,Non-product,1,4.95,South East
+500221,2025-03-16 09:21:00,C10106,DIN003,Stoneware Pasta Bowl,Dining,6,11.0,London
+500394,2025-03-16 16:41:00,C10183,BED001,Linen Duvet Cover Double,Bedding,1,86.33,North West
+500394,2025-03-16 16:41:00,C10183,BTH004,Stoneware Soap Dish,Bath,1,8.73,North West
+500394,2025-03-16 16:41:00,C10183,POST,Standard Delivery,Non-product,1,4.95,North West
+500354,2025-03-18 11:08:00,C10163,BED004,Waffle Bed Throw,Bedding,1,65.0,North West
+500354,2025-03-18 11:08:00,C10163,POST,Standard Delivery,Non-product,1,4.95,North West
+500328,2025-03-18 20:36:00,C10147,KIT001,Glass Cafetiere 8 Cup,Kitchen,1,32.0,South East
+500328,2025-03-18 20:36:00,C10147,KIT002,Stoneware Mug,Kitchen,2,8.0,South East
+500328,2025-03-18 20:36:00,C10147,LGT002,Rattan Lampshade,Lighting,1,45.0,South East
+500133,2025-03-20 16:46:00,C10065,KIT004,Linen Tea Towel Set,Kitchen,1,13.58,South West
+500070,2025-03-21 08:34:00,C10039,BTH003,Cotton Bath Mat,Bath,1,18.0,Midlands
+500070,2025-03-21 08:34:00,C10039,KIT004,Linen Tea Towel Set,Kitchen,1,14.0,Midlands
+500261,2025-03-23 17:26:00,C10123,BTH002,Turkish Hand Towel,Bath,1,12.0,London
+500261,2025-03-23 17:26:00,C10123,DIN003,Stoneware Pasta Bowl,Dining,2,11.0,London
+500261,2025-03-23 17:26:00,C10123,KIT004,Linen Tea Towel Set,Kitchen,1,14.0,London
+500014,2025-03-24 17:29:00,C10008,DEC005,Oak Picture Frame,Decor,1,19.0,South East
+500299,2025-03-25 09:52:00,C10136,BED001,Linen Duvet Cover Double,Bedding,1,89.0,North East
+500299,2025-03-25 09:52:00,C10136,BTH003,Cotton Bath Mat,Bath,1,18.0,North East
+500299,2025-03-25 09:52:00,C10136,DEC004,Jute Rug 120x170,Decor,1,95.0,North East
+500299,2025-03-25 09:52:00,C10136,DIN005,Glass Tumbler Set,Dining,1,24.0,North East
+500299,2025-03-25 09:52:00,C10136,POST,Standard Delivery,Non-product,1,4.95,North East
+R500354,2025-03-25 11:08:00,C10163,BED004,Waffle Bed Throw,Bedding,-1,65.0,North West
+500013,2025-03-29 10:01:00,C10007,KIT001,Glass Cafetiere 8 Cup,Kitchen,1,32.0,North West
+500013,2025-03-29 10:01:00,C10007,KIT002,Stoneware Mug,Kitchen,3,8.0,North West
+500013,2025-03-29 10:01:00,C10007,POST,Standard Delivery,Non-product,1,4.95,North West
+500272,2025-04-01 13:57:00,C10126,KIT004,Linen Tea Towel Set,Kitchen,1,13.58,Midlands
+500641,2025-04-02 20:23:00,C10294,BED003,Cotton Fitted Sheet,Bedding,1,35.0,London
+500535,2025-04-03 09:35:00,C10242,DEC001,Wool Cushion Cover,Decor,1,24.0,Midlands
+500535,2025-04-03 09:35:00,C10242,DEC002,Feather Cushion Pad,Decor,1,12.0,Midlands
+500071,2025-04-04 21:10:00,C10039,DIN002,Stoneware Side Plate,Dining,3,9.0,Midlands
+500062,2025-04-06 09:29:00,C10034,KIT004,Linen Tea Towel Set,Kitchen,1,13.58,South West
+500062,2025-04-06 09:29:00,C10034,POST,Standard Delivery,Non-product,1,4.95,South West
+500496,2025-04-06 13:18:00,C10227,BED001,Linen Duvet Cover Double,Bedding,1,89.0,South East
+500496,2025-04-06 13:18:00,C10227,BED002,Linen Pillowcase Pair,Bedding,1,29.0,South East
+500496,2025-04-06 13:18:00,C10227,BED005,Feather Pillow,Bedding,1,25.0,South East
+500496,2025-04-06 13:18:00,C10227,BTH003,Cotton Bath Mat,Bath,1,18.0,South East
+500496,2025-04-06 13:18:00,C10227,DEC004,Jute Rug 120x170,Decor,1,95.0,South East
+500496,2025-04-06 13:18:00,C10227,POST,Standard Delivery,Non-product,1,4.95,South East
+500395,2025-04-06 20:14:00,C10183,BED005,Feather Pillow,Bedding,1,24.25,North West
+500514,2025-04-10 13:07:00,C10238,BTH001,Turkish Bath Towel,Bath,1,22.0,South East
+500597,2025-04-13 12:35:00,C10275,DEC001,Wool Cushion Cover,Decor,1,23.28,North West
+R500133,2025-04-13 16:46:00,C10065,KIT004,Linen Tea Towel Set,Kitchen,-1,13.58,South West
+500072,2025-04-14 14:23:00,C10039,KIT001,Glass Cafetiere 8 Cup,Kitchen,1,32.0,Midlands
+500072,2025-04-14 14:23:00,C10039,KIT002,Stoneware Mug,Kitchen,6,8.0,Midlands
+500549,2025-04-21 07:17:00,C10253,DIN002,Stoneware Side Plate,Dining,5,8.73,North West
+500578,2025-04-21 16:30:00,C10268,LGT001,Ceramic Table Lamp,Lighting,1,75.0,Wales
+500578,2025-04-21 16:30:00,C10268,LGT002,Rattan Lampshade,Lighting,1,45.0,Wales
+500578,2025-04-21 16:30:00,C10268,LGT003,LED Filament Bulb,Lighting,1,6.0,Wales
+500083,2025-04-21 17:37:00,C10042,DIN003,Stoneware Pasta Bowl,Dining,4,11.0,North East
+500083,2025-04-21 17:37:00,C10042,DIN004,Linen Napkin Set,Dining,1,18.0,North East
+500201,2025-04-22 20:00:00,C10096,BED001,Linen Duvet Cover Double,Bedding,1,86.33,Midlands
+500571,2025-04-22 20:49:00,C10264,CAN005,Long Safety Matches,Candles,1,4.0,North East
+500571,2025-04-22 20:49:00,C10264,DEC003,Recycled Glass Vase,Decor,1,28.0,North East
+500571,2025-04-22 20:49:00,C10264,TEST,Test Order - Do Not Ship,Non-product,1,0.0,North East
+500200,2025-04-24 14:02:00,C10095,BED001,Linen Duvet Cover Double,Bedding,1,89.0,London
+500200,2025-04-24 14:02:00,C10095,BED002,Linen Pillowcase Pair,Bedding,1,29.0,London
+500200,2025-04-24 14:02:00,C10095,BTH001,Turkish Bath Towel,Bath,1,22.0,London
+500200,2025-04-24 14:02:00,C10095,BTH002,Turkish Hand Towel,Bath,1,12.0,London
+500200,2025-04-24 14:02:00,C10095,POST,Standard Delivery,Non-product,1,4.95,London
+500204,2025-04-28 19:01:00,C10098,BTH001,Turkish Bath Towel,Bath,3,22.0,South East
+500204,2025-04-28 19:01:00,C10098,DEC002,Feather Cushion Pad,Decor,2,12.0,South East
+500204,2025-04-28 19:01:00,C10098,LGT003,LED Filament Bulb,Lighting,1,6.0,South East
+500547,2025-04-29 15:37:00,C10251,BTH001,Turkish Bath Towel,Bath,3,21.34,Midlands
+500547,2025-04-29 15:37:00,C10251,BTH002,Turkish Hand Towel,Bath,1,11.64,Midlands
+500281,2025-05-03 12:16:00,C10129,DIN003,Stoneware Pasta Bowl,Dining,4,11.0,South East
+500281,2025-05-03 12:16:00,C10129,DIN004,Linen Napkin Set,Dining,1,18.0,South East
+500022,2025-05-03 15:48:00,C10013,BED005,Feather Pillow,Bedding,1,24.25,South West
+500458,2025-05-04 13:57:00,C10207,CAN001,Fig Scented Candle,Candles,1,26.0,Midlands
+500458,2025-05-04 13:57:00,C10207,POST,Standard Delivery,Non-product,1,4.95,Midlands
+500021,2025-05-06 10:03:00,C10012,BED003,Cotton Fitted Sheet,Bedding,1,33.25,Midlands
+500021,2025-05-06 10:03:00,C10012,POST,Standard Delivery,Non-product,1,4.95,Midlands
+500202,2025-05-06 15:56:00,C10097,BTH004,Stoneware Soap Dish,Bath,1,8.73,Wales
+500628,2025-05-07 13:06:00,C10289,DIN001,Stoneware Dinner Plate,Dining,3,11.64,London
+500628,2025-05-07 13:06:00,C10289,DIN002,Stoneware Side Plate,Dining,3,8.73,London
+500611,2025-05-08 10:21:00,C10282,CAN005,Long Safety Matches,Candles,1,4.0,London
+500611,2025-05-08 10:21:00,C10282,DEC002,Feather Cushion Pad,Decor,1,12.0,London
+500611,2025-05-08 10:21:00,C10282,KIT002,Stoneware Mug,Kitchen,3,8.0,London
+500611,2025-05-08 10:21:00,C10282,POST,Standard Delivery,Non-product,1,4.95,London
+500604,2025-05-08 19:43:00,C10278,BTH001,Turkish Bath Towel,Bath,1,21.34,London
+500604,2025-05-08 19:43:00,C10278,BTH002,Turkish Hand Towel,Bath,1,11.64,London
+500086,2025-05-08 20:23:00,C10044,BED002,Linen Pillowcase Pair,Bedding,1,29.0,Midlands
+500086,2025-05-08 20:23:00,C10044,KIT002,Stoneware Mug,Kitchen,6,8.0,Midlands
+500262,2025-05-09 10:29:00,,KIT005,Enamel Utensil Pot,Kitchen,1,16.0,London
+500510,2025-05-09 13:46:00,C10235,BTH001,Turkish Bath Towel,Bath,1,20.9,South East
+500390,2025-05-09 22:28:00,C10180,DIN003,Stoneware Pasta Bowl,Dining,2,11.0,South East
+500390,2025-05-09 22:28:00,C10180,DIN004,Linen Napkin Set,Dining,1,18.0,South East
+500390,2025-05-09 22:28:00,C10180,KIT004,Linen Tea Towel Set,Kitchen,1,14.0,South East
+500120,2025-05-11 21:29:00,C10060,DIN002,Stoneware Side Plate,Dining,6,9.0,London
+500120,2025-05-11 21:29:00,C10060,LGT002,Rattan Lampshade,Lighting,1,45.0,London
+500252,2025-05-11 21:51:00,C10120,DIN002,Stoneware Side Plate,Dining,2,8.73,North West
+500178,2025-05-12 19:49:00,C10085,BED001,Linen Duvet Cover Double,Bedding,1,89.0,South West
+500178,2025-05-12 19:49:00,C10085,BED003,Cotton Fitted Sheet,Bedding,1,35.0,South West
+500178,2025-05-12 19:49:00,C10085,BTH003,Cotton Bath Mat,Bath,1,18.0,South West
+500178,2025-05-12 19:49:00,C10085,DEC003,Recycled Glass Vase,Decor,1,28.0,South West
+500178,2025-05-12 19:49:00,C10085,DIN001,Stoneware Dinner Plate,Dining,2,12.0,South West
+500178,2025-05-12 19:49:00,C10085,DIN002,Stoneware Side Plate,Dining,2,9.0,South West
+500178,2025-05-12 19:49:00,C10085,DIN003,Stoneware Pasta Bowl,Dining,2,11.0,South West
+500178,2025-05-12 19:49:00,C10085,POST,Standard Delivery,Non-product,1,4.95,South West
+500497,2025-05-13 15:30:00,C10227,KIT004,Linen Tea Towel Set,Kitchen,1,14.0,South East
+500497,2025-05-13 15:30:00,C10227,KIT005,Enamel Utensil Pot,Kitchen,1,16.0,South East
+500497,2025-05-13 15:30:00,C10227,POST,Standard Delivery,Non-product,1,4.95,South East
+500179,2025-05-13 18:08:00,C10085,DIN001,Stoneware Dinner Plate,Dining,4,12.0,South West
+500179,2025-05-13 18:08:00,C10085,DIN002,Stoneware Side Plate,Dining,2,9.0,South West
+500179,2025-05-13 18:08:00,C10085,DIN003,Stoneware Pasta Bowl,Dining,6,11.0,South West
+500121,2025-05-17 16:48:00,C10060,BED002,Linen Pillowcase Pair,Bedding,1,29.0,London
+500121,2025-05-17 16:48:00,C10060,BED002,Linen Pillowcase Pair,Bedding,1,29.0,London
+500501,2025-05-17 17:55:00,C10230,DIN003,Stoneware Pasta Bowl,Dining,2,11.0,Scotland
+500501,2025-05-17 17:55:00,C10230,KIT002,Stoneware Mug,Kitchen,6,8.0,Scotland
+500501,2025-05-17 17:55:00,C10230,POST,Standard Delivery,Non-product,1,4.95,Scotland
+R500178,2025-05-17 19:49:00,C10085,DIN003,Stoneware Pasta Bowl,Dining,-2,11.0,South West
+500263,2025-05-18 08:08:00,C10123,BED001,Linen Duvet Cover Double,Bedding,1,89.0,London
+500263,2025-05-18 08:08:00,C10123,BED002,Linen Pillowcase Pair,Bedding,1,29.0,London
+500263,2025-05-18 08:08:00,C10123,BED003,Cotton Fitted Sheet,Bedding,1,35.0,London
+500263,2025-05-18 08:08:00,C10123,BTH002,Turkish Hand Towel,Bath,1,12.0,London
+500263,2025-05-18 08:08:00,C10123,KIT001,Glass Cafetiere 8 Cup,Kitchen,1,32.0,London
+500263,2025-05-18 08:08:00,C10123,KIT001,Glass Cafetiere 8 Cup,Kitchen,1,32.0,London
+500263,2025-05-18 08:08:00,C10123,KIT002,Stoneware Mug,Kitchen,3,8.0,London
+500263,2025-05-18 08:08:00,C10123,KIT004,Linen Tea Towel Set,Kitchen,1,14.0,London
+500057,2025-05-18 10:00:00,C10030,DIN005,Glass Tumbler Set,Dining,1,23.28,Scotland
+500057,2025-05-18 10:00:00,C10030,POST,Standard Delivery,Non-product,1,4.95,Scotland
+500355,2025-05-19 16:25:00,C10163,DEC003,Recycled Glass Vase,Decor,1,28.0,North West
+500565,2025-05-22 22:07:00,C10261,BED003,Cotton Fitted Sheet,Bedding,1,35.0,North West
+500565,2025-05-22 22:07:00,C10261,DEC005,Oak Picture Frame,Decor,1,19.0,North West
+500565,2025-05-22 22:07:00,C10261,POST,Standard Delivery,Non-product,1,4.95,North West
+500092,2025-05-23 19:55:00,C10048,CAN001,Fig Scented Candle,Candles,1,26.0,Scotland
+500092,2025-05-23 19:55:00,C10048,CAN002,Cedar Scented Candle,Candles,1,26.0,Scotland
+500092,2025-05-23 19:55:00,C10048,DEC005,Oak Picture Frame,Decor,1,19.0,Scotland
+500180,2025-05-24 19:12:00,C10085,CAN004,Reed Diffuser,Candles,1,32.0,South West
+500180,2025-05-24 19:12:00,C10085,DIN004,Linen Napkin Set,Dining,1,18.0,South West
+500288,2025-05-25 18:11:00,C10131,BTH004,Stoneware Soap Dish,Bath,1,9.0,London
+500288,2025-05-25 18:11:00,C10131,DIN002,Stoneware Side Plate,Dining,6,9.0,London
+500612,2025-05-26 16:38:00,C10282,CAN001,Fig Scented Candle,Candles,1,26.0,London
+500612,2025-05-26 16:38:00,C10282,DEC002,Feather Cushion Pad,Decor,1,12.0,London
+500566,2025-05-27 11:28:00,C10261,KIT002,Stoneware Mug,Kitchen,4,8.0,North West
+500566,2025-05-27 11:28:00,C10261,TEST,Test Order - Do Not Ship,Non-product,1,0.0,North West
+500642,2025-05-27 12:44:00,C10294,BED002,Linen Pillowcase Pair,Bedding,1,29.0,London
+500642,2025-05-27 12:44:00,C10294,KIT002,Stoneware Mug,Kitchen,2,8.0,London
+500642,2025-05-27 12:44:00,C10294,KIT004,Linen Tea Towel Set,Kitchen,1,14.0,London
+500642,2025-05-27 12:44:00,C10294,LGT003,LED Filament Bulb,Lighting,1,6.0,London
+500642,2025-05-27 12:44:00,C10294,POST,Standard Delivery,Non-product,1,4.95,London
+500264,2025-05-29 12:42:00,C10123,BTH001,Turkish Bath Towel,Bath,1,22.0,London
+500264,2025-05-29 12:42:00,C10123,BTH003,Cotton Bath Mat,Bath,1,18.0,London
+500264,2025-05-29 12:42:00,C10123,DIN002,Stoneware Side Plate,Dining,4,9.0,London
+500459,2025-05-31 10:01:00,C10207,BTH001,Turkish Bath Towel,Bath,2,22.0,Midlands
+500557,2025-05-31 21:32:00,C10256,BED001,Linen Duvet Cover Double,Bedding,1,89.0,South East
+500557,2025-05-31 21:32:00,C10256,BED003,Cotton Fitted Sheet,Bedding,1,35.0,South East
+500222,2025-06-01 10:19:00,C10106,BTH001,Turkish Bath Towel,Bath,3,22.0,London
+500222,2025-06-01 10:19:00,C10106,BTH002,Turkish Hand Towel,Bath,1,12.0,London
+R500628,2025-06-02 13:06:00,C10289,DIN001,Stoneware Dinner Plate,Dining,-3,11.64,London
+500652,2025-06-03 15:33:00,C10300,CAN001,Fig Scented Candle,Candles,1,25.22,Scotland
+500402,2025-06-03 16:00:00,C10184,KIT001,Glass Cafetiere 8 Cup,Kitchen,1,32.0,South East
+500579,2025-06-06 10:17:00,C10268,CAN002,Cedar Scented Candle,Candles,1,26.0,Wales
+500579,2025-06-06 10:17:00,C10268,POST,Standard Delivery,Non-product,1,4.95,Wales
+500128,2025-06-08 21:57:00,C10062,DIN005,Glass Tumbler Set,Dining,1,23.28,South East
+500128,2025-06-08 21:57:00,C10062,KIT002,Stoneware Mug,Kitchen,5,7.76,South East
+500128,2025-06-08 21:57:00,C10062,LGT003,LED Filament Bulb,Lighting,1,5.82,South East
+500128,2025-06-08 21:57:00,C10062,POST,Standard Delivery,Non-product,1,4.95,South East
+500130,2025-06-09 15:20:00,C10064,KIT004,Linen Tea Towel Set,Kitchen,1,14.0,South East
+500003,2025-06-12 12:25:00,C10003,DIN005,Glass Tumbler Set,Dining,1,22.8,Wales
+500003,2025-06-12 12:25:00,C10003,TEST,Test Order - Do Not Ship,Non-product,1,0.0,Wales
+500215,2025-06-12 21:13:00,C10102,KIT002,Stoneware Mug,Kitchen,4,7.76,South East
+500215,2025-06-12 21:13:00,C10102,POST,Standard Delivery,Non-product,1,4.95,South East
+500380,2025-06-13 18:35:00,C10176,BED001,Linen Duvet Cover Double,Bedding,1,89.0,Scotland
+500380,2025-06-13 18:35:00,C10176,BED002,Linen Pillowcase Pair,Bedding,1,29.0,Scotland
+500039,2025-06-15 09:05:00,C10019,BED005,Feather Pillow,Bedding,1,25.0,South West
+500039,2025-06-15 09:05:00,C10019,DIN002,Stoneware Side Plate,Dining,5,9.0,South West
+500024,2025-06-20 14:33:00,C10015,CAN003,Brass Candle Snuffer,Candles,1,14.55,Midlands
+500045,2025-06-21 11:56:00,C10024,BED001,Linen Duvet Cover Double,Bedding,1,84.55,North East
+500615,2025-06-22 18:18:00,C10284,LGT001,Ceramic Table Lamp,Lighting,1,75.0,Wales
+500615,2025-06-22 18:18:00,C10284,POST,Standard Delivery,Non-product,1,4.95,Wales
+500196,2025-06-25 12:54:00,C10092,BED003,Cotton Fitted Sheet,Bedding,1,33.95,Wales
+500430,2025-06-26 21:09:00,C10200,BTH002,Turkish Hand Towel,Bath,1,12.0,South East
+500430,2025-06-26 21:09:00,C10200,DEC003,Recycled Glass Vase,Decor,1,28.0,South East
+500430,2025-06-26 21:09:00,C10200,POST,Standard Delivery,Non-product,1,4.95,South East
+500073,2025-06-27 12:50:00,C10039,CAN001,Fig Scented Candle,Candles,1,26.0,Midlands
+500419,2025-06-27 13:17:00,C10195,BTH002,Turkish Hand Towel,Bath,1,12.0,South East
+500419,2025-06-27 13:17:00,C10195,CAN005,Long Safety Matches,Candles,1,4.0,South East
+500439,2025-06-28 16:36:00,C10205,KIT002,Stoneware Mug,Kitchen,6,8.0,Midlands
+500089,2025-06-30 22:06:00,C10045,DIN005,Glass Tumbler Set,Dining,1,24.0,London
+500050,2025-07-03 07:11:00,C10027,BTH003,Cotton Bath Mat,Bath,1,17.46,South East
+500050,2025-07-03 07:11:00,C10027,POST,Standard Delivery,Non-product,1,4.95,South East
+500392,2025-07-05 18:35:00,C10181,KIT001,Glass Cafetiere 8 Cup,Kitchen,1,30.4,Scotland
+500392,2025-07-05 18:35:00,C10181,KIT002,Stoneware Mug,Kitchen,2,7.6,Scotland
+500277,2025-07-05 21:28:00,C10128,BTH003,Cotton Bath Mat,Bath,1,18.0,South East
+500277,2025-07-05 21:28:00,C10128,DEC002,Feather Cushion Pad,Decor,1,12.0,South East
+500189,2025-07-07 09:11:00,C10087,BED001,Linen Duvet Cover Double,Bedding,1,89.0,London
+500189,2025-07-07 09:11:00,C10087,BED002,Linen Pillowcase Pair,Bedding,1,29.0,London
+500189,2025-07-07 09:11:00,C10087,BED003,Cotton Fitted Sheet,Bedding,1,35.0,London
+500189,2025-07-07 09:11:00,C10087,POST,Standard Delivery,Non-product,1,4.95,London
+500625,2025-07-07 13:06:00,C10288,DIN005,Glass Tumbler Set,Dining,1,23.28,North East
+500625,2025-07-07 13:06:00,C10288,POST,Standard Delivery,Non-product,1,4.95,North East
+500238,2025-07-09 17:18:00,C10113,BED001,Linen Duvet Cover Double,Bedding,1,89.0,South East
+500238,2025-07-09 17:18:00,C10113,BED002,Linen Pillowcase Pair,Bedding,1,29.0,South East
+500023,2025-07-11 15:22:00,C10014,KIT001,Glass Cafetiere 8 Cup,Kitchen,1,32.0,Midlands
+500249,2025-07-13 15:22:00,C10119,KIT005,Enamel Utensil Pot,Kitchen,1,15.52,North West
+500413,2025-07-14 10:17:00,C10190,DEC001,Wool Cushion Cover,Decor,1,24.0,London
+500093,2025-07-16 12:53:00,C10048,CAN004,Reed Diffuser,Candles,1,32.0,Scotland
+500093,2025-07-16 12:53:00,C10048,DIN004,Linen Napkin Set,Dining,1,18.0,Scotland
+500289,2025-07-19 08:52:00,C10131,BED003,Cotton Fitted Sheet,Bedding,1,35.0,London
+500289,2025-07-19 08:52:00,C10131,BTH001,Turkish Bath Towel,Bath,1,22.0,London
+500289,2025-07-19 08:52:00,C10131,BTH003,Cotton Bath Mat,Bath,1,18.0,London
+500060,2025-07-20 19:48:00,C10032,BED003,Cotton Fitted Sheet,Bedding,1,33.25,London
+500396,2025-07-20 20:09:00,C10183,DEC005,Oak Picture Frame,Decor,1,18.43,North West
+500245,2025-07-23 17:12:00,C10116,BTH002,Turkish Hand Towel,Bath,1,11.4,Midlands
+500440,2025-07-25 12:51:00,C10205,DEC002,Feather Cushion Pad,Decor,1,12.0,Midlands
+500440,2025-07-25 12:51:00,C10205,KIT001,Glass Cafetiere 8 Cup,Kitchen,1,32.0,Midlands
+500440,2025-07-25 12:51:00,C10205,KIT002,Stoneware Mug,Kitchen,4,8.0,Midlands

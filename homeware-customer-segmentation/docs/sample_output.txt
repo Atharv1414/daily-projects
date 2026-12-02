@@ -1,0 +1,47 @@
+Homeware customer segmentation  (as of 2026-12-01)
+================================================================
+Raw lines 20,269: removed 168 duplicates, 2,656 postage/test, 510 guest-checkout lines (£15,590 unattributable)
+Returns: 627 lines, £20,385 netted off customer revenue  | reconciles: True
+Customers 3,940 | orders 8,506 | net revenue £490,106
+Top 20% of customers = 62.7% of revenue (Gini 0.59)
+
+Segment                Customers  Cust %   Rev %    Avg £
+Champions                    609   15.5%   40.9%      329
+Loyal Customers              662   16.8%   27.1%      201
+Potential Loyalists          428   10.9%    5.0%       58
+New Customers                 46    1.2%    0.5%       52
+Promising                    147    3.7%    1.3%       43
+Need Attention               171    4.3%    2.0%       59
+About to Sleep               301    7.6%    2.7%       45
+Can't Lose Them               73    1.9%    3.6%      239
+At Risk                      613   15.6%    9.3%       74
+Hibernating                  890   22.6%    7.6%       42
+
+Hold-out: segments built at 2026-09-02, next 90 days (base repurchase 15.9%)
+  Champions               42.7%  lift 2.68x
+  Loyal Customers         24.5%  lift 1.53x
+  Potential Loyalists     19.3%  lift 1.21x
+  New Customers           24.0%  lift 1.50x
+  Promising               12.2%  lift 0.77x
+  Need Attention          10.1%  lift 0.63x
+  About to Sleep          11.2%  lift 0.71x
+  Can't Lose Them          7.2%  lift 0.45x
+  At Risk                  4.4%  lift 0.28x
+  Hibernating              3.5%  lift 0.22x
+
+K-means: k=3 (silhouette k3=0.37, k4=0.36, k5=0.32, k6=0.32), adjusted Rand vs RFM = 0.23
+  Cluster 1: 571 customers, 47% of revenue, avg £405, 5.6 orders, last order 49 days ago (mostly Champions)
+  Cluster 2: 1,232 customers, 37% of revenue, avg £145, 2.5 orders, last order 272 days ago (mostly Loyal Customers)
+  Cluster 3: 2,137 customers, 16% of revenue, avg £37, 1.1 orders, last order 397 days ago (mostly Hibernating)
+
+Basket rules: 120 tested, 49 significant after BH correction, 43 actionable (beat their simpler sub-rules)
+  Stoneware Pasta Bowl + Stoneware Side Plate -> Stoneware Dinner Plate: lift 12.7x, confidence 89%
+  Cotton Fitted Sheet + Linen Pillowcase Pair -> Linen Duvet Cover Double: lift 12.0x, confidence 82%
+  Cotton Bath Mat + Turkish Hand Towel -> Turkish Bath Towel: lift 9.9x, confidence 79%
+  Ceramic Table Lamp -> LED Filament Bulb: lift 6.9x, confidence 50%
+  LED Filament Bulb -> Ceramic Table Lamp: lift 6.9x, confidence 30%
+  Linen Duvet Cover Double -> Linen Pillowcase Pair: lift 6.4x, confidence 57%
+  Linen Pillowcase Pair -> Linen Duvet Cover Double: lift 6.4x, confidence 44%
+  Rattan Lampshade -> LED Filament Bulb: lift 5.7x, confidence 41%
+
+Wrote 11 files to output and docs/figures

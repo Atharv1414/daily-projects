@@ -1,0 +1,173 @@
+{
+  "as_of": "2026-12-01",
+  "customers": 3940,
+  "orders": 8506,
+  "net_revenue": 490106.11,
+  "cleaning": {
+    "raw_lines": 20269,
+    "duplicate_lines": 168,
+    "non_product_lines": 2656,
+    "non_positive_price_lines": 0,
+    "guest_lines": 510,
+    "guest_revenue": 15589.68,
+    "return_lines": 627,
+    "return_value": 20384.73,
+    "sales_lines": 16308
+  },
+  "concentration": {
+    "top_10_share": 0.457,
+    "top_20_share": 0.627,
+    "gini": 0.589
+  },
+  "segments": {
+    "Champions": {
+      "customers": 609,
+      "customer_share": 0.155,
+      "revenue_share": 0.409,
+      "avg_monetary": 329.25
+    },
+    "Loyal Customers": {
+      "customers": 662,
+      "customer_share": 0.168,
+      "revenue_share": 0.271,
+      "avg_monetary": 200.74
+    },
+    "Potential Loyalists": {
+      "customers": 428,
+      "customer_share": 0.109,
+      "revenue_share": 0.05,
+      "avg_monetary": 57.81
+    },
+    "New Customers": {
+      "customers": 46,
+      "customer_share": 0.012,
+      "revenue_share": 0.005,
+      "avg_monetary": 52.33
+    },
+    "Promising": {
+      "customers": 147,
+      "customer_share": 0.037,
+      "revenue_share": 0.013,
+      "avg_monetary": 42.83
+    },
+    "Need Attention": {
+      "customers": 171,
+      "customer_share": 0.043,
+      "revenue_share": 0.02,
+      "avg_monetary": 58.74
+    },
+    "About to Sleep": {
+      "customers": 301,
+      "customer_share": 0.076,
+      "revenue_share": 0.027,
+      "avg_monetary": 44.52
+    },
+    "Can't Lose Them": {
+      "customers": 73,
+      "customer_share": 0.019,
+      "revenue_share": 0.036,
+      "avg_monetary": 238.54
+    },
+    "At Risk": {
+      "customers": 613,
+      "customer_share": 0.156,
+      "revenue_share": 0.093,
+      "avg_monetary": 74.05
+    },
+    "Hibernating": {
+      "customers": 890,
+      "customer_share": 0.226,
+      "revenue_share": 0.076,
+      "avg_monetary": 41.58
+    }
+  },
+  "holdout": {
+    "cutoff": "2026-09-02",
+    "horizon_days": 90,
+    "base_repurchase_rate": 0.159,
+    "by_segment": {
+      "Champions": {
+        "repurchase_rate": 0.427,
+        "lift": 2.68
+      },
+      "Loyal Customers": {
+        "repurchase_rate": 0.245,
+        "lift": 1.53
+      },
+      "Potential Loyalists": {
+        "repurchase_rate": 0.193,
+        "lift": 1.21
+      },
+      "New Customers": {
+        "repurchase_rate": 0.24,
+        "lift": 1.5
+      },
+      "Promising": {
+        "repurchase_rate": 0.122,
+        "lift": 0.77
+      },
+      "Need Attention": {
+        "repurchase_rate": 0.101,
+        "lift": 0.63
+      },
+      "About to Sleep": {
+        "repurchase_rate": 0.112,
+        "lift": 0.71
+      },
+      "Can't Lose Them": {
+        "repurchase_rate": 0.072,
+        "lift": 0.45
+      },
+      "At Risk": {
+        "repurchase_rate": 0.044,
+        "lift": 0.28
+      },
+      "Hibernating": {
+        "repurchase_rate": 0.035,
+        "lift": 0.22
+      }
+    }
+  },
+  "clusters": {
+    "k": 3,
+    "silhouette_by_k": {
+      "3": 0.373,
+      "4": 0.361,
+      "5": 0.316,
+      "6": 0.324
+    },
+    "adjusted_rand_vs_rfm": 0.226
+  },
+  "rules": {
+    "tested": 120,
+    "significant": 49,
+    "actionable": 43,
+    "top": [
+      {
+        "rule": "Stoneware Pasta Bowl + Stoneware Side Plate -> Stoneware Dinner Plate",
+        "lift": 12.72,
+        "confidence": 0.888
+      },
+      {
+        "rule": "Cotton Fitted Sheet + Linen Pillowcase Pair -> Linen Duvet Cover Double",
+        "lift": 12.01,
+        "confidence": 0.816
+      },
+      {
+        "rule": "Cotton Bath Mat + Turkish Hand Towel -> Turkish Bath Towel",
+        "lift": 9.93,
+        "confidence": 0.788
+      },
+      {
+        "rule": "Ceramic Table Lamp -> LED Filament Bulb",
+        "lift": 6.95,
+        "confidence": 0.504
+      },
+      {
+        "rule": "LED Filament Bulb -> Ceramic Table Lamp",
+        "lift": 6.95,
+        "confidence": 0.303
+      }
+    ]
+  }
+}
