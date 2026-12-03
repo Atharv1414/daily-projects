@@ -1,0 +1,74 @@
+// Palette from the subject: a stock-room's painted steel shelving (sage), shelf-edge
+// tickets (mustard), and the deep green of the food bank's tabards.
+:root {
+  --ground: #e9efea;
+  --surface: #fff;
+  --surface-2: #f4f7f4;
+  --ink: #15231d;
+  --muted: #4a5a52;
+  --line: #c3cfc7;
+  --primary: #0b5a48;
+  --primary-ink: #fff;
+  --ticket: #f2c94c;
+  --ticket-ink: #2b2206;
+  --shelf-back: #d7e1da;
+  --board: #8a6a3f;
+  --tin: #6d8a7d;
+  --tin-label: #f6f7f2;
+  --urgent: #a4261d;
+  --urgent-bg: #fbe3df;
+  --low: #8a4b00;
+  --low-bg: #fcecd2;
+  --ok: #1f5f7e;
+  --ok-bg: #dcecf4;
+  --plenty: #2a6b2e;
+  --plenty-bg: #ddf0dd;
+  --focus: #1a57c9;
+  --radius: 6px;
+  --shadow: 0 1px 0 rgb(21 35 29 / 8%), 0 6px 18px -10px rgb(21 35 29 / 25%);
+  --font-head: 'Bricolage Grotesque', 'Arial Narrow', system-ui, sans-serif;
+  --font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --step-minus-1: clamp(0.85rem, 0.82rem + 0.15vw, 0.92rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+  --step-1: clamp(1.2rem, 1.1rem + 0.5vw, 1.45rem);
+  --step-2: clamp(1.45rem, 1.25rem + 1vw, 2rem);
+  --step-3: clamp(1.9rem, 1.5rem + 2.2vw, 3.2rem);
+  --gutter: clamp(1rem, 0.6rem + 2vw, 2.5rem);
+
+  color-scheme: light;
+}
+
+@mixin dark {
+  --ground: #0e1613;
+  --surface: #16211c;
+  --surface-2: #1b2822;
+  --ink: #e4ede7;
+  --muted: #a7b8ae;
+  --line: #2f4038;
+  --primary: #6fd1b0;
+  --primary-ink: #0b1d16;
+  --ticket: #e9c14a;
+  --ticket-ink: #231b03;
+  --shelf-back: #1f2d27;
+  --board: #a07c4b;
+  --tin: #7fa292;
+  --tin-label: #26352e;
+  --urgent: #ff9d92;
+  --urgent-bg: #3b1714;
+  --low: #f3bd6a;
+  --low-bg: #36260b;
+  --ok: #8ccbeb;
+  --ok-bg: #12293a;
+  --plenty: #9ad99d;
+  --plenty-bg: #16301a;
+  --focus: #8fb4ff;
+  --shadow: 0 1px 0 rgb(0 0 0 / 40%);
+
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    @include dark;
+  }
+}

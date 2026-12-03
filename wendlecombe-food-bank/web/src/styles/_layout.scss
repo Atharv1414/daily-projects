@@ -1,0 +1,143 @@
+.masthead {
+  background: var(--primary);
+  color: var(--primary-ink);
+
+  &__inner {
+    max-width: 76rem;
+    margin: 0 auto;
+    padding: 0.75rem var(--gutter);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: inherit;
+  text-decoration: none;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 1.2rem;
+  line-height: 1;
+
+  &__name span {
+    font-weight: 600;
+    opacity: 0.85;
+  }
+}
+
+.mark {
+  width: 2.2rem;
+  height: 2.2rem;
+
+  &__ticket {
+    fill: var(--ticket);
+  }
+
+  &__tin {
+    fill: var(--primary-ink);
+  }
+
+  &__label {
+    fill: var(--ticket);
+  }
+
+  &__line {
+    stroke: var(--ticket-ink);
+    stroke-width: 1.5;
+  }
+}
+
+.nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+
+  &__link {
+    display: block;
+    padding: 0.45rem 0.7rem;
+    color: inherit;
+    text-decoration: none;
+    border-radius: var(--radius);
+    font-weight: 700;
+
+    &:hover {
+      background: rgb(255 255 255 / 12%);
+    }
+
+    &[aria-current='page'] {
+      background: var(--ticket);
+      color: var(--ticket-ink);
+    }
+  }
+}
+
+.page {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 1rem + 3vw, 3.5rem) var(--gutter) 4rem;
+
+  &__head {
+    margin-bottom: 2rem;
+  }
+
+  section {
+    margin-bottom: 2.5rem;
+  }
+}
+
+.kicker {
+  font-family: var(--font-head);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: var(--step-minus-1);
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+
+.lede {
+  font-size: var(--step-1);
+  color: var(--muted);
+  max-width: 60ch;
+}
+
+.columns {
+  display: grid;
+  gap: 2rem var(--gutter);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+
+  &--wide-left {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  }
+}
+
+.footer {
+  background: var(--surface);
+  border-top: 4px solid var(--ticket);
+
+  &__inner {
+    max-width: 76rem;
+    margin: 0 auto;
+    padding: 2rem var(--gutter) 3rem;
+    color: var(--muted);
+  }
+
+  &__title {
+    font-family: var(--font-head);
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  &__note {
+    font-size: var(--step-minus-1);
+  }
+}

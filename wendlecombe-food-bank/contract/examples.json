@@ -1,0 +1,1608 @@
+{
+ "donation": {
+  "request": {
+   "donor": "Drop-in donation",
+   "lines": [
+    {
+     "best_before": "2027-02-14",
+     "quantity": 6,
+     "sku": "uht-milk"
+    },
+    {
+     "best_before": "2028-06-30",
+     "quantity": 4,
+     "sku": "toothpaste"
+    },
+    {
+     "best_before": "2026-06-01",
+     "quantity": 2,
+     "sku": "custard"
+    }
+   ],
+   "source": "public"
+  },
+  "response": {
+   "donor": "Drop-in donation",
+   "id": "D00408",
+   "items": 10,
+   "kilograms": 6.58,
+   "received_on": "2026-12-03",
+   "rejected": [
+    "2 x Custard 400g: best before 01 Jun 2026 is beyond the 90-day limit for tinned fruit & custard"
+   ],
+   "replayed": false,
+   "source": "public"
+  },
+  "status": 201
+ },
+ "examples": {
+  "/catalogue": {
+   "categories": [
+    {
+     "category": "tinned_protein",
+     "grace_days": 90,
+     "label": "Tinned meat & fish"
+    },
+    {
+     "category": "tinned_veg",
+     "grace_days": 90,
+     "label": "Tinned veg & beans"
+    },
+    {
+     "category": "tinned_fruit",
+     "grace_days": 90,
+     "label": "Tinned fruit & custard"
+    },
+    {
+     "category": "pasta_rice",
+     "grace_days": 60,
+     "label": "Pasta & rice"
+    },
+    {
+     "category": "cereal",
+     "grace_days": 30,
+     "label": "Breakfast cereal"
+    },
+    {
+     "category": "soup",
+     "grace_days": 60,
+     "label": "Soup"
+    },
+    {
+     "category": "sauces",
+     "grace_days": 30,
+     "label": "Sauces"
+    },
+    {
+     "category": "tea_coffee",
+     "grace_days": 60,
+     "label": "Tea & coffee"
+    },
+    {
+     "category": "uht_milk",
+     "grace_days": 0,
+     "label": "UHT milk"
+    },
+    {
+     "category": "toiletries",
+     "grace_days": 0,
+     "label": "Toiletries"
+    }
+   ],
+   "items": [
+    {
+     "category": "tinned_protein",
+     "grams": 145,
+     "name": "Tuna chunks 145g",
+     "sku": "tuna"
+    },
+    {
+     "category": "tinned_protein",
+     "grams": 340,
+     "name": "Corned beef 340g",
+     "sku": "corned-beef"
+    },
+    {
+     "category": "tinned_protein",
+     "grams": 392,
+     "name": "Chicken in white sauce 392g",
+     "sku": "chicken-sauce"
+    },
+    {
+     "category": "tinned_protein",
+     "grams": 400,
+     "name": "Hot dog sausages 400g",
+     "sku": "hot-dogs"
+    },
+    {
+     "category": "tinned_protein",
+     "grams": 125,
+     "name": "Mackerel in tomato 125g",
+     "sku": "mackerel"
+    },
+    {
+     "category": "tinned_veg",
+     "grams": 415,
+     "name": "Baked beans 415g",
+     "sku": "baked-beans"
+    },
+    {
+     "category": "tinned_veg",
+     "grams": 400,
+     "name": "Chopped tomatoes 400g",
+     "sku": "chopped-tomatoes"
+    },
+    {
+     "category": "tinned_veg",
+     "grams": 400,
+     "name": "Chickpeas 400g",
+     "sku": "chickpeas"
+    },
+    {
+     "category": "tinned_veg",
+     "grams": 300,
+     "name": "Sliced carrots 300g",
+     "sku": "carrots"
+    },
+    {
+     "category": "tinned_fruit",
+     "grams": 410,
+     "name": "Peach slices 410g",
+     "sku": "peaches"
+    },
+    {
+     "category": "tinned_fruit",
+     "grams": 400,
+     "name": "Rice pudding 400g",
+     "sku": "rice-pudding"
+    },
+    {
+     "category": "tinned_fruit",
+     "grams": 400,
+     "name": "Custard 400g",
+     "sku": "custard"
+    },
+    {
+     "category": "pasta_rice",
+     "grams": 500,
+     "name": "Fusilli 500g",
+     "sku": "pasta"
+    },
+    {
+     "category": "pasta_rice",
+     "grams": 1000,
+     "name": "Long grain rice 1kg",
+     "sku": "rice"
+    },
+    {
+     "category": "pasta_rice",
+     "grams": 85,
+     "name": "Instant noodles 85g",
+     "sku": "noodles"
+    },
+    {
+     "category": "cereal",
+     "grams": 1000,
+     "name": "Porridge oats 1kg",
+     "sku": "porridge"
+    },
+    {
+     "category": "cereal",
+     "grams": 500,
+     "name": "Cornflakes 500g",
+     "sku": "cornflakes"
+    },
+    {
+     "category": "cereal",
+     "grams": 300,
+     "name": "Gluten-free rice pops 300g",
+     "sku": "gf-cereal"
+    },
+    {
+     "category": "soup",
+     "grams": 400,
+     "name": "Tomato soup 400g",
+     "sku": "tomato-soup"
+    },
+    {
+     "category": "soup",
+     "grams": 400,
+     "name": "Vegetable soup 400g",
+     "sku": "veg-soup"
+    },
+    {
+     "category": "soup",
+     "grams": 100,
+     "name": "Cup soup sachets",
+     "sku": "cup-soup"
+    },
+    {
+     "category": "sauces",
+     "grams": 500,
+     "name": "Tomato pasta sauce 500g",
+     "sku": "pasta-sauce"
+    },
+    {
+     "category": "sauces",
+     "grams": 500,
+     "name": "Curry sauce 500g",
+     "sku": "curry-sauce"
+    },
+    {
+     "category": "tea_coffee",
+     "grams": 250,
+     "name": "Tea bags x80",
+     "sku": "tea"
+    },
+    {
+     "category": "tea_coffee",
+     "grams": 100,
+     "name": "Instant coffee 100g",
+     "sku": "coffee"
+    },
+    {
+     "category": "uht_milk",
+     "grams": 1030,
+     "name": "UHT semi-skimmed 1L",
+     "sku": "uht-milk"
+    },
+    {
+     "category": "uht_milk",
+     "grams": 1030,
+     "name": "Oat drink 1L",
+     "sku": "oat-milk"
+    },
+    {
+     "category": "toiletries",
+     "grams": 100,
+     "name": "Toothpaste 75ml",
+     "sku": "toothpaste"
+    },
+    {
+     "category": "toiletries",
+     "grams": 100,
+     "name": "Bar soap",
+     "sku": "soap"
+    },
+    {
+     "category": "toiletries",
+     "grams": 150,
+     "name": "Period pads x10",
+     "sku": "period-pads"
+    }
+   ]
+  },
+  "/shelf": {
+   "as_of": "2026-12-03",
+   "categories": [
+    {
+     "category": "tinned_protein",
+     "daily_use": 28.6,
+     "days_of_cover": 12.4,
+     "hint": "tuna, corned beef, chicken",
+     "label": "Tinned meat & fish",
+     "status": "ok",
+     "units": 356
+    },
+    {
+     "category": "tinned_veg",
+     "daily_use": 54.1,
+     "days_of_cover": 29.4,
+     "hint": "beans, tomatoes, carrots",
+     "label": "Tinned veg & beans",
+     "status": "plenty",
+     "units": 1589
+    },
+    {
+     "category": "tinned_fruit",
+     "daily_use": 19.4,
+     "days_of_cover": 1.4,
+     "hint": "peaches, rice pudding",
+     "label": "Tinned fruit & custard",
+     "status": "urgent",
+     "units": 28
+    },
+    {
+     "category": "pasta_rice",
+     "daily_use": 17.2,
+     "days_of_cover": 109.2,
+     "hint": "dried pasta, rice, noodles",
+     "label": "Pasta & rice",
+     "status": "plenty",
+     "units": 1879
+    },
+    {
+     "category": "cereal",
+     "daily_use": 17.8,
+     "days_of_cover": 45.7,
+     "hint": "porridge oats, cornflakes",
+     "label": "Breakfast cereal",
+     "status": "plenty",
+     "units": 812
+    },
+    {
+     "category": "soup",
+     "daily_use": 28.8,
+     "days_of_cover": 33.0,
+     "hint": "tinned and packet soup",
+     "label": "Soup",
+     "status": "plenty",
+     "units": 949
+    },
+    {
+     "category": "sauces",
+     "daily_use": 16.3,
+     "days_of_cover": 100.8,
+     "hint": "pasta and curry sauces",
+     "label": "Sauces",
+     "status": "plenty",
+     "units": 1646
+    },
+    {
+     "category": "tea_coffee",
+     "daily_use": 6.0,
+     "days_of_cover": 1.5,
+     "hint": "tea bags, instant coffee",
+     "label": "Tea & coffee",
+     "status": "urgent",
+     "units": 9
+    },
+    {
+     "category": "uht_milk",
+     "daily_use": 6.7,
+     "days_of_cover": 0.1,
+     "hint": "long-life milk, plant milk",
+     "label": "UHT milk",
+     "status": "urgent",
+     "units": 1
+    },
+    {
+     "category": "toiletries",
+     "daily_use": 4.4,
+     "days_of_cover": 0.0,
+     "hint": "toothpaste, soap, period products",
+     "label": "Toiletries",
+     "status": "urgent",
+     "units": 0
+    }
+   ],
+   "needs": [
+    {
+     "category": "toiletries",
+     "daily_use": 4.4,
+     "days_of_cover": 0.0,
+     "hint": "toothpaste, soap, period products",
+     "label": "Toiletries",
+     "status": "urgent",
+     "units": 0
+    },
+    {
+     "category": "uht_milk",
+     "daily_use": 6.7,
+     "days_of_cover": 0.1,
+     "hint": "long-life milk, plant milk",
+     "label": "UHT milk",
+     "status": "urgent",
+     "units": 1
+    },
+    {
+     "category": "tinned_fruit",
+     "daily_use": 19.4,
+     "days_of_cover": 1.4,
+     "hint": "peaches, rice pudding",
+     "label": "Tinned fruit & custard",
+     "status": "urgent",
+     "units": 28
+    },
+    {
+     "category": "tea_coffee",
+     "daily_use": 6.0,
+     "days_of_cover": 1.5,
+     "hint": "tea bags, instant coffee",
+     "label": "Tea & coffee",
+     "status": "urgent",
+     "units": 9
+    }
+   ]
+  },
+  "/stats": {
+   "as_of": "2026-12-03",
+   "sources": [
+    {
+     "kilograms": 5013.9,
+     "share": 0.551,
+     "source": "supermarket"
+    },
+    {
+     "kilograms": 1904.7,
+     "share": 0.209,
+     "source": "business"
+    },
+    {
+     "kilograms": 924.3,
+     "share": 0.102,
+     "source": "church"
+    },
+    {
+     "kilograms": 677.1,
+     "share": 0.074,
+     "source": "school"
+    },
+    {
+     "kilograms": 585.7,
+     "share": 0.064,
+     "source": "public"
+    }
+   ],
+   "totals": {
+    "donated_kg": 9105.7,
+    "parcels": 807.0,
+    "people": 2012.0,
+    "waste_rate": 0.0559,
+    "written_off_kg": 509.0
+   },
+   "weeks": [
+    {
+     "donated_kg": 873.8,
+     "parcels": 62,
+     "people": 149,
+     "week_start": "2026-09-14",
+     "written_off_kg": 0.0
+    },
+    {
+     "donated_kg": 851.4,
+     "parcels": 63,
+     "people": 160,
+     "week_start": "2026-09-21",
+     "written_off_kg": 0.0
+    },
+    {
+     "donated_kg": 894.4,
+     "parcels": 69,
+     "people": 196,
+     "week_start": "2026-09-28",
+     "written_off_kg": 20.0
+    },
+    {
+     "donated_kg": 829.1,
+     "parcels": 73,
+     "people": 180,
+     "week_start": "2026-10-05",
+     "written_off_kg": 47.4
+    },
+    {
+     "donated_kg": 989.9,
+     "parcels": 51,
+     "people": 102,
+     "week_start": "2026-10-12",
+     "written_off_kg": 100.4
+    },
+    {
+     "donated_kg": 682.8,
+     "parcels": 75,
+     "people": 175,
+     "week_start": "2026-10-19",
+     "written_off_kg": 59.0
+    },
+    {
+     "donated_kg": 690.4,
+     "parcels": 60,
+     "people": 163,
+     "week_start": "2026-10-26",
+     "written_off_kg": 30.5
+    },
+    {
+     "donated_kg": 778.4,
+     "parcels": 72,
+     "people": 175,
+     "week_start": "2026-11-02",
+     "written_off_kg": 91.2
+    },
+    {
+     "donated_kg": 699.8,
+     "parcels": 75,
+     "people": 195,
+     "week_start": "2026-11-09",
+     "written_off_kg": 64.3
+    },
+    {
+     "donated_kg": 692.6,
+     "parcels": 85,
+     "people": 214,
+     "week_start": "2026-11-16",
+     "written_off_kg": 48.6
+    },
+    {
+     "donated_kg": 683.3,
+     "parcels": 80,
+     "people": 193,
+     "week_start": "2026-11-23",
+     "written_off_kg": 13.1
+    },
+    {
+     "donated_kg": 439.8,
+     "parcels": 42,
+     "people": 110,
+     "week_start": "2026-11-30",
+     "written_off_kg": 34.5
+    }
+   ]
+  },
+  "/stock?expiring_within_days=30&page=1&page_size=25": {
+   "items": [
+    {
+     "best_before": "2026-11-03",
+     "category": "sauces",
+     "days_left": 0,
+     "id": "B003109",
+     "name": "Tomato pasta sauce 500g",
+     "quantity": 9,
+     "sku": "pasta-sauce",
+     "usable_until": "2026-12-03"
+    },
+    {
+     "best_before": "2026-11-04",
+     "category": "sauces",
+     "days_left": 1,
+     "id": "B003096",
+     "name": "Curry sauce 500g",
+     "quantity": 10,
+     "sku": "curry-sauce",
+     "usable_until": "2026-12-04"
+    },
+    {
+     "best_before": "2026-11-04",
+     "category": "sauces",
+     "days_left": 1,
+     "id": "B003110",
+     "name": "Tomato pasta sauce 500g",
+     "quantity": 16,
+     "sku": "pasta-sauce",
+     "usable_until": "2026-12-04"
+    },
+    {
+     "best_before": "2026-11-05",
+     "category": "sauces",
+     "days_left": 2,
+     "id": "B003097",
+     "name": "Curry sauce 500g",
+     "quantity": 7,
+     "sku": "curry-sauce",
+     "usable_until": "2026-12-05"
+    },
+    {
+     "best_before": "2026-11-05",
+     "category": "sauces",
+     "days_left": 2,
+     "id": "B003111",
+     "name": "Tomato pasta sauce 500g",
+     "quantity": 16,
+     "sku": "pasta-sauce",
+     "usable_until": "2026-12-05"
+    },
+    {
+     "best_before": "2026-11-11",
+     "category": "cereal",
+     "days_left": 8,
+     "id": "B003368",
+     "name": "Porridge oats 1kg",
+     "quantity": 11,
+     "sku": "porridge",
+     "usable_until": "2026-12-11"
+    },
+    {
+     "best_before": "2026-11-12",
+     "category": "cereal",
+     "days_left": 9,
+     "id": "B003360",
+     "name": "Gluten-free rice pops 300g",
+     "quantity": 12,
+     "sku": "gf-cereal",
+     "usable_until": "2026-12-12"
+    },
+    {
+     "best_before": "2026-11-30",
+     "category": "sauces",
+     "days_left": 27,
+     "id": "B003312",
+     "name": "Tomato pasta sauce 500g",
+     "quantity": 4,
+     "sku": "pasta-sauce",
+     "usable_until": "2026-12-30"
+    },
+    {
+     "best_before": "2027-01-01",
+     "category": "uht_milk",
+     "days_left": 29,
+     "id": "B003736",
+     "name": "Oat drink 1L",
+     "quantity": 1,
+     "sku": "oat-milk",
+     "usable_until": "2027-01-01"
+    }
+   ],
+   "page": 1,
+   "page_size": 25,
+   "total": 9
+  },
+  "/stock?page=1&page_size=25": {
+   "items": [
+    {
+     "best_before": "2026-11-03",
+     "category": "sauces",
+     "days_left": 0,
+     "id": "B003109",
+     "name": "Tomato pasta sauce 500g",
+     "quantity": 9,
+     "sku": "pasta-sauce",
+     "usable_until": "2026-12-03"
+    },
+    {
+     "best_before": "2026-11-04",
+     "category": "sauces",
+     "days_left": 1,
+     "id": "B003096",
+     "name": "Curry sauce 500g",
+     "quantity": 10,
+     "sku": "curry-sauce",
+     "usable_until": "2026-12-04"
+    },
+    {
+     "best_before": "2026-11-04",
+     "category": "sauces",
+     "days_left": 1,
+     "id": "B003110",
+     "name": "Tomato pasta sauce 500g",
+     "quantity": 16,
+     "sku": "pasta-sauce",
+     "usable_until": "2026-12-04"
+    },
+    {
+     "best_before": "2026-11-05",
+     "category": "sauces",
+     "days_left": 2,
+     "id": "B003097",
+     "name": "Curry sauce 500g",
+     "quantity": 7,
+     "sku": "curry-sauce",
+     "usable_until": "2026-12-05"
+    },
+    {
+     "best_before": "2026-11-05",
+     "category": "sauces",
+     "days_left": 2,
+     "id": "B003111",
+     "name": "Tomato pasta sauce 500g",
+     "quantity": 16,
+     "sku": "pasta-sauce",
+     "usable_until": "2026-12-05"
+    },
+    {
+     "best_before": "2026-11-11",
+     "category": "cereal",
+     "days_left": 8,
+     "id": "B003368",
+     "name": "Porridge oats 1kg",
+     "quantity": 11,
+     "sku": "porridge",
+     "usable_until": "2026-12-11"
+    },
+    {
+     "best_before": "2026-11-12",
+     "category": "cereal",
+     "days_left": 9,
+     "id": "B003360",
+     "name": "Gluten-free rice pops 300g",
+     "quantity": 12,
+     "sku": "gf-cereal",
+     "usable_until": "2026-12-12"
+    },
+    {
+     "best_before": "2026-11-30",
+     "category": "sauces",
+     "days_left": 27,
+     "id": "B003312",
+     "name": "Tomato pasta sauce 500g",
+     "quantity": 4,
+     "sku": "pasta-sauce",
+     "usable_until": "2026-12-30"
+    },
+    {
+     "best_before": "2027-01-01",
+     "category": "uht_milk",
+     "days_left": 29,
+     "id": "B003736",
+     "name": "Oat drink 1L",
+     "quantity": 1,
+     "sku": "oat-milk",
+     "usable_until": "2027-01-01"
+    },
+    {
+     "best_before": "2026-11-06",
+     "category": "soup",
+     "days_left": 33,
+     "id": "B003656",
+     "name": "Tomato soup 400g",
+     "quantity": 2,
+     "sku": "tomato-soup",
+     "usable_until": "2027-01-05"
+    },
+    {
+     "best_before": "2026-11-09",
+     "category": "soup",
+     "days_left": 36,
+     "id": "B003657",
+     "name": "Tomato soup 400g",
+     "quantity": 17,
+     "sku": "tomato-soup",
+     "usable_until": "2027-01-08"
+    },
+    {
+     "best_before": "2026-11-09",
+     "category": "soup",
+     "days_left": 36,
+     "id": "B003667",
+     "name": "Vegetable soup 400g",
+     "quantity": 6,
+     "sku": "veg-soup",
+     "usable_until": "2027-01-08"
+    },
+    {
+     "best_before": "2026-11-10",
+     "category": "soup",
+     "days_left": 37,
+     "id": "B003646",
+     "name": "Cup soup sachets",
+     "quantity": 12,
+     "sku": "cup-soup",
+     "usable_until": "2027-01-09"
+    },
+    {
+     "best_before": "2026-11-10",
+     "category": "soup",
+     "days_left": 37,
+     "id": "B003658",
+     "name": "Tomato soup 400g",
+     "quantity": 7,
+     "sku": "tomato-soup",
+     "usable_until": "2027-01-09"
+    },
+    {
+     "best_before": "2026-11-10",
+     "category": "soup",
+     "days_left": 37,
+     "id": "B003668",
+     "name": "Vegetable soup 400g",
+     "quantity": 17,
+     "sku": "veg-soup",
+     "usable_until": "2027-01-09"
+    },
+    {
+     "best_before": "2026-11-12",
+     "category": "soup",
+     "days_left": 39,
+     "id": "B003647",
+     "name": "Cup soup sachets",
+     "quantity": 17,
+     "sku": "cup-soup",
+     "usable_until": "2027-01-11"
+    },
+    {
+     "best_before": "2026-11-12",
+     "category": "soup",
+     "days_left": 39,
+     "id": "B003669",
+     "name": "Vegetable soup 400g",
+     "quantity": 9,
+     "sku": "veg-soup",
+     "usable_until": "2027-01-11"
+    },
+    {
+     "best_before": "2026-11-13",
+     "category": "soup",
+     "days_left": 40,
+     "id": "B003648",
+     "name": "Cup soup sachets",
+     "quantity": 18,
+     "sku": "cup-soup",
+     "usable_until": "2027-01-12"
+    },
+    {
+     "best_before": "2026-11-13",
+     "category": "soup",
+     "days_left": 40,
+     "id": "B003659",
+     "name": "Tomato soup 400g",
+     "quantity": 8,
+     "sku": "tomato-soup",
+     "usable_until": "2027-01-12"
+    },
+    {
+     "best_before": "2026-11-13",
+     "category": "soup",
+     "days_left": 40,
+     "id": "B003670",
+     "name": "Vegetable soup 400g",
+     "quantity": 17,
+     "sku": "veg-soup",
+     "usable_until": "2027-01-12"
+    },
+    {
+     "best_before": "2026-11-14",
+     "category": "soup",
+     "days_left": 41,
+     "id": "B003649",
+     "name": "Cup soup sachets",
+     "quantity": 7,
+     "sku": "cup-soup",
+     "usable_until": "2027-01-13"
+    },
+    {
+     "best_before": "2026-11-14",
+     "category": "soup",
+     "days_left": 41,
+     "id": "B003660",
+     "name": "Tomato soup 400g",
+     "quantity": 7,
+     "sku": "tomato-soup",
+     "usable_until": "2027-01-13"
+    },
+    {
+     "best_before": "2026-11-14",
+     "category": "soup",
+     "days_left": 41,
+     "id": "B003671",
+     "name": "Vegetable soup 400g",
+     "quantity": 2,
+     "sku": "veg-soup",
+     "usable_until": "2027-01-13"
+    },
+    {
+     "best_before": "2026-11-15",
+     "category": "soup",
+     "days_left": 42,
+     "id": "B003650",
+     "name": "Cup soup sachets",
+     "quantity": 12,
+     "sku": "cup-soup",
+     "usable_until": "2027-01-14"
+    },
+    {
+     "best_before": "2026-11-15",
+     "category": "soup",
+     "days_left": 42,
+     "id": "B003661",
+     "name": "Tomato soup 400g",
+     "quantity": 3,
+     "sku": "tomato-soup",
+     "usable_until": "2027-01-14"
+    }
+   ],
+   "page": 1,
+   "page_size": 25,
+   "total": 1261
+  },
+  "/vouchers/awaiting": [
+   {
+    "adults": 2,
+    "agency": "Council Housing Options",
+    "children": 0,
+    "code": "WFB-5NJR-WCR5",
+    "diets": [],
+    "expires_on": "2026-12-17",
+    "issued_on": "2026-12-03",
+    "redemptions_in_window": 4,
+    "status": "issued"
+   },
+   {
+    "adults": 2,
+    "agency": "Citizens Advice Wendlecombe",
+    "children": 1,
+    "code": "WFB-8P44-X4LA",
+    "diets": [
+     "vegetarian"
+    ],
+    "expires_on": "2026-12-17",
+    "issued_on": "2026-12-03",
+    "redemptions_in_window": 1,
+    "status": "issued"
+   },
+   {
+    "adults": 1,
+    "agency": "Jobcentre Plus",
+    "children": 0,
+    "code": "WFB-B6DZ-XT4K",
+    "diets": [
+     "no_cooker"
+    ],
+    "expires_on": "2026-12-17",
+    "issued_on": "2026-12-03",
+    "redemptions_in_window": 0,
+    "status": "issued"
+   },
+   {
+    "adults": 1,
+    "agency": "Citizens Advice Wendlecombe",
+    "children": 0,
+    "code": "WFB-N2EH-SAXN",
+    "diets": [],
+    "expires_on": "2026-12-17",
+    "issued_on": "2026-12-03",
+    "redemptions_in_window": 4,
+    "status": "issued"
+   },
+   {
+    "adults": 2,
+    "agency": "Council Housing Options",
+    "children": 0,
+    "code": "WFB-YHUR-T97J",
+    "diets": [],
+    "expires_on": "2026-12-17",
+    "issued_on": "2026-12-03",
+    "redemptions_in_window": 1,
+    "status": "issued"
+   },
+   {
+    "adults": 1,
+    "agency": "Jobcentre Plus",
+    "children": 0,
+    "code": "WFB-ZRKU-FYML",
+    "diets": [],
+    "expires_on": "2026-12-17",
+    "issued_on": "2026-12-03",
+    "redemptions_in_window": 4,
+    "status": "issued"
+   },
+   {
+    "adults": 1,
+    "agency": "Wendlecombe Health Centre",
+    "children": 1,
+    "code": "WFB-GA5A-UNK4",
+    "diets": [],
+    "expires_on": "2026-12-16",
+    "issued_on": "2026-12-02",
+    "redemptions_in_window": 0,
+    "status": "issued"
+   },
+   {
+    "adults": 2,
+    "agency": "Citizens Advice Wendlecombe",
+    "children": 0,
+    "code": "WFB-NSHB-B6GR",
+    "diets": [
+     "no_pork"
+    ],
+    "expires_on": "2026-12-16",
+    "issued_on": "2026-12-02",
+    "redemptions_in_window": 0,
+    "status": "issued"
+   },
+   {
+    "adults": 1,
+    "agency": "Wendlecombe Health Centre",
+    "children": 0,
+    "code": "WFB-2V3Z-UEXS",
+    "diets": [
+     "no_pork",
+     "no_cooker"
+    ],
+    "expires_on": "2026-12-15",
+    "issued_on": "2026-12-01",
+    "redemptions_in_window": 1,
+    "status": "issued"
+   },
+   {
+    "adults": 2,
+    "agency": "Jobcentre Plus",
+    "children": 0,
+    "code": "WFB-BM6E-4HTG",
+    "diets": [
+     "vegetarian"
+    ],
+    "expires_on": "2026-12-15",
+    "issued_on": "2026-12-01",
+    "redemptions_in_window": 1,
+    "status": "issued"
+   },
+   {
+    "adults": 1,
+    "agency": "St Aldhelm's Primary School",
+    "children": 0,
+    "code": "WFB-J7RW-JY7M",
+    "diets": [],
+    "expires_on": "2026-12-15",
+    "issued_on": "2026-12-01",
+    "redemptions_in_window": 2,
+    "status": "issued"
+   },
+   {
+    "adults": 1,
+    "agency": "Wendle Valley Young Carers",
+    "children": 1,
+    "code": "WFB-XL4H-4YKW",
+    "diets": [],
+    "expires_on": "2026-12-15",
+    "issued_on": "2026-12-01",
+    "redemptions_in_window": 1,
+    "status": "issued"
+   },
+   {
+    "adults": 1,
+    "agency": "St Aldhelm's Primary School",
+    "children": 0,
+    "code": "WFB-BS3N-2A8H",
+    "diets": [
+     "vegetarian"
+    ],
+    "expires_on": "2026-12-14",
+    "issued_on": "2026-11-30",
+    "redemptions_in_window": 1,
+    "status": "issued"
+   },
+   {
+    "adults": 1,
+    "agency": "Council Housing Options",
+    "children": 1,
+    "code": "WFB-MLQU-4B78",
+    "diets": [
+     "no_pork",
+     "gluten_free"
+    ],
+    "expires_on": "2026-12-14",
+    "issued_on": "2026-11-30",
+    "redemptions_in_window": 0,
+    "status": "issued"
+   },
+   {
+    "adults": 2,
+    "agency": "Wendlecombe Health Centre",
+    "children": 4,
+    "code": "WFB-P57E-CM3D",
+    "diets": [
+     "no_pork"
+    ],
+    "expires_on": "2026-12-14",
+    "issued_on": "2026-11-30",
+    "redemptions_in_window": 1,
+    "status": "issued"
+   },
+   {
+    "adults": 2,
+    "agency": "Citizens Advice Wendlecombe",
+    "children": 2,
+    "code": "WFB-QAZP-GLPM",
+    "diets": [],
+    "expires_on": "2026-12-14",
+    "issued_on": "2026-11-30",
+    "redemptions_in_window": 2,
+    "status": "issued"
+   },
+   {
+    "adults": 2,
+    "agency": "Wendle Valley Young Carers",
+    "children": 1,
+    "code": "WFB-S42A-YQHJ",
+    "diets": [],
+    "expires_on": "2026-12-14",
+    "issued_on": "2026-11-30",
+    "redemptions_in_window": 0,
+    "status": "issued"
+   }
+  ]
+ },
+ "needs_review": {
+  "request": {
+   "voucher": "WFB-5NJR-WCR5"
+  },
+  "response": {
+   "error": {
+    "code": "needs_review",
+    "details": [
+     {
+      "limit": 3,
+      "redemptions_in_window": 4
+     }
+    ],
+    "message": "this household has had 4 parcels in the last 182 days; a coordinator should talk to them and the referrer about longer-term support"
+   }
+  },
+  "status": 409
+ },
+ "pack": {
+  "request": {
+   "voucher": "WFB-8P44-X4LA"
+  },
+  "response": {
+   "adults": 2,
+   "children": 1,
+   "diets": [
+    "vegetarian"
+   ],
+   "id": "P00841",
+   "items_packed": 20,
+   "items_wanted": 22,
+   "kilograms": 8.52,
+   "lines": [
+    {
+     "allocations": [],
+     "category": "tinned_protein",
+     "label": "Tinned meat & fish",
+     "packed": 0,
+     "substituted_from": null,
+     "wanted": 3
+    },
+    {
+     "allocations": [
+      {
+       "batch_id": "B003751",
+       "best_before": "2026-11-28",
+       "name": "Chopped tomatoes 400g",
+       "past_best_before": true,
+       "quantity": 3,
+       "sku": "chopped-tomatoes"
+      }
+     ],
+     "category": "tinned_veg",
+     "label": "Tinned veg & beans",
+     "packed": 3,
+     "substituted_from": "tinned_protein",
+     "wanted": 3
+    },
+    {
+     "allocations": [
+      {
+       "batch_id": "B003751",
+       "best_before": "2026-11-28",
+       "name": "Chopped tomatoes 400g",
+       "past_best_before": true,
+       "quantity": 4,
+       "sku": "chopped-tomatoes"
+      },
+      {
+       "batch_id": "B003744",
+       "best_before": "2026-12-12",
+       "name": "Baked beans 415g",
+       "past_best_before": false,
+       "quantity": 1,
+       "sku": "baked-beans"
+      }
+     ],
+     "category": "tinned_veg",
+     "label": "Tinned veg & beans",
+     "packed": 5,
+     "substituted_from": null,
+     "wanted": 5
+    },
+    {
+     "allocations": [
+      {
+       "batch_id": "B003725",
+       "best_before": "2026-11-25",
+       "name": "Custard 400g",
+       "past_best_before": true,
+       "quantity": 2,
+       "sku": "custard"
+      }
+     ],
+     "category": "tinned_fruit",
+     "label": "Tinned fruit & custard",
+     "packed": 2,
+     "substituted_from": null,
+     "wanted": 2
+    },
+    {
+     "allocations": [
+      {
+       "batch_id": "B003726",
+       "best_before": "2026-11-18",
+       "name": "Instant noodles 85g",
+       "past_best_before": true,
+       "quantity": 2,
+       "sku": "noodles"
+      }
+     ],
+     "category": "pasta_rice",
+     "label": "Pasta & rice",
+     "packed": 2,
+     "substituted_from": null,
+     "wanted": 2
+    },
+    {
+     "allocations": [
+      {
+       "batch_id": "B003368",
+       "best_before": "2026-11-11",
+       "name": "Porridge oats 1kg",
+       "past_best_before": true,
+       "quantity": 1,
+       "sku": "porridge"
+      }
+     ],
+     "category": "cereal",
+     "label": "Breakfast cereal",
+     "packed": 1,
+     "substituted_from": null,
+     "wanted": 1
+    },
+    {
+     "allocations": [
+      {
+       "batch_id": "B003656",
+       "best_before": "2026-11-06",
+       "name": "Tomato soup 400g",
+       "past_best_before": true,
+       "quantity": 2,
+       "sku": "tomato-soup"
+      },
+      {
+       "batch_id": "B003657",
+       "best_before": "2026-11-09",
+       "name": "Tomato soup 400g",
+       "past_best_before": true,
+       "quantity": 1,
+       "sku": "tomato-soup"
+      }
+     ],
+     "category": "soup",
+     "label": "Soup",
+     "packed": 3,
+     "substituted_from": null,
+     "wanted": 3
+    },
+    {
+     "allocations": [
+      {
+       "batch_id": "B003109",
+       "best_before": "2026-11-03",
+       "name": "Tomato pasta sauce 500g",
+       "past_best_before": true,
+       "quantity": 2,
+       "sku": "pasta-sauce"
+      }
+     ],
+     "category": "sauces",
+     "label": "Sauces",
+     "packed": 2,
+     "substituted_from": null,
+     "wanted": 2
+    },
+    {
+     "allocations": [
+      {
+       "batch_id": "B003723",
+       "best_before": "2028-01-28",
+       "name": "Instant coffee 100g",
+       "past_best_before": false,
+       "quantity": 1,
+       "sku": "coffee"
+      }
+     ],
+     "category": "tea_coffee",
+     "label": "Tea & coffee",
+     "packed": 1,
+     "substituted_from": null,
+     "wanted": 1
+    },
+    {
+     "allocations": [
+      {
+       "batch_id": "B003736",
+       "best_before": "2027-01-01",
+       "name": "Oat drink 1L",
+       "past_best_before": false,
+       "quantity": 1,
+       "sku": "oat-milk"
+      }
+     ],
+     "category": "uht_milk",
+     "label": "UHT milk",
+     "packed": 1,
+     "substituted_from": null,
+     "wanted": 2
+    },
+    {
+     "allocations": [],
+     "category": "toiletries",
+     "label": "Toiletries",
+     "packed": 0,
+     "substituted_from": null,
+     "wanted": 1
+    }
+   ],
+   "packed_on": "2026-12-03",
+   "reviewed_by_coordinator": false,
+   "short": [
+    "UHT milk: 1 short",
+    "Toiletries: 1 short"
+   ],
+   "status": "packed",
+   "voucher": "WFB-8P44-X4LA"
+  },
+  "status": 201
+ },
+ "plan": {
+  "request": {
+   "voucher": "WFB-8P44-X4LA"
+  },
+  "response": {
+   "adults": 2,
+   "children": 1,
+   "diets": [
+    "vegetarian"
+   ],
+   "items_packed": 20,
+   "items_wanted": 22,
+   "kilograms": 8.52,
+   "lines": [
+    {
+     "allocations": [],
+     "category": "tinned_protein",
+     "label": "Tinned meat & fish",
+     "packed": 0,
+     "substituted_from": null,
+     "wanted": 3
+    },
+    {
+     "allocations": [
+      {
+       "batch_id": "B003751",
+       "best_before": "2026-11-28",
+       "name": "Chopped tomatoes 400g",
+       "past_best_before": true,
+       "quantity": 3,
+       "sku": "chopped-tomatoes"
+      }
+     ],
+     "category": "tinned_veg",
+     "label": "Tinned veg & beans",
+     "packed": 3,
+     "substituted_from": "tinned_protein",
+     "wanted": 3
+    },
+    {
+     "allocations": [
+      {
+       "batch_id": "B003751",
+       "best_before": "2026-11-28",
+       "name": "Chopped tomatoes 400g",
+       "past_best_before": true,
+       "quantity": 4,
+       "sku": "chopped-tomatoes"
+      },
+      {
+       "batch_id": "B003744",
+       "best_before": "2026-12-12",
+       "name": "Baked beans 415g",
+       "past_best_before": false,
+       "quantity": 1,
+       "sku": "baked-beans"
+      }
+     ],
+     "category": "tinned_veg",
+     "label": "Tinned veg & beans",
+     "packed": 5,
+     "substituted_from": null,
+     "wanted": 5
+    },
+    {
+     "allocations": [
+      {
+       "batch_id": "B003725",
+       "best_before": "2026-11-25",
+       "name": "Custard 400g",
+       "past_best_before": true,
+       "quantity": 2,
+       "sku": "custard"
+      }
+     ],
+     "category": "tinned_fruit",
+     "label": "Tinned fruit & custard",
+     "packed": 2,
+     "substituted_from": null,
+     "wanted": 2
+    },
+    {
+     "allocations": [
+      {
+       "batch_id": "B003726",
+       "best_before": "2026-11-18",
+       "name": "Instant noodles 85g",
+       "past_best_before": true,
+       "quantity": 2,
+       "sku": "noodles"
+      }
+     ],
+     "category": "pasta_rice",
+     "label": "Pasta & rice",
+     "packed": 2,
+     "substituted_from": null,
+     "wanted": 2
+    },
+    {
+     "allocations": [
+      {
+       "batch_id": "B003368",
+       "best_before": "2026-11-11",
+       "name": "Porridge oats 1kg",
+       "past_best_before": true,
+       "quantity": 1,
+       "sku": "porridge"
+      }
+     ],
+     "category": "cereal",
+     "label": "Breakfast cereal",
+     "packed": 1,
+     "substituted_from": null,
+     "wanted": 1
+    },
+    {
+     "allocations": [
+      {
+       "batch_id": "B003656",
+       "best_before": "2026-11-06",
+       "name": "Tomato soup 400g",
+       "past_best_before": true,
+       "quantity": 2,
+       "sku": "tomato-soup"
+      },
+      {
+       "batch_id": "B003657",
+       "best_before": "2026-11-09",
+       "name": "Tomato soup 400g",
+       "past_best_before": true,
+       "quantity": 1,
+       "sku": "tomato-soup"
+      }
+     ],
+     "category": "soup",
+     "label": "Soup",
+     "packed": 3,
+     "substituted_from": null,
+     "wanted": 3
+    },
+    {
+     "allocations": [
+      {
+       "batch_id": "B003109",
+       "best_before": "2026-11-03",
+       "name": "Tomato pasta sauce 500g",
+       "past_best_before": true,
+       "quantity": 2,
+       "sku": "pasta-sauce"
+      }
+     ],
+     "category": "sauces",
+     "label": "Sauces",
+     "packed": 2,
+     "substituted_from": null,
+     "wanted": 2
+    },
+    {
+     "allocations": [
+      {
+       "batch_id": "B003723",
+       "best_before": "2028-01-28",
+       "name": "Instant coffee 100g",
+       "past_best_before": false,
+       "quantity": 1,
+       "sku": "coffee"
+      }
+     ],
+     "category": "tea_coffee",
+     "label": "Tea & coffee",
+     "packed": 1,
+     "substituted_from": null,
+     "wanted": 1
+    },
+    {
+     "allocations": [
+      {
+       "batch_id": "B003736",
+       "best_before": "2027-01-01",
+       "name": "Oat drink 1L",
+       "past_best_before": false,
+       "quantity": 1,
+       "sku": "oat-milk"
+      }
+     ],
+     "category": "uht_milk",
+     "label": "UHT milk",
+     "packed": 1,
+     "substituted_from": null,
+     "wanted": 2
+    },
+    {
+     "allocations": [],
+     "category": "toiletries",
+     "label": "Toiletries",
+     "packed": 0,
+     "substituted_from": null,
+     "wanted": 1
+    }
+   ],
+   "short": [
+    "UHT milk: 1 short",
+    "Toiletries: 1 short"
+   ],
+   "voucher": "WFB-8P44-X4LA"
+  }
+ },
+ "templates": {
+  "1-0": {
+   "cereal": 1,
+   "pasta_rice": 1,
+   "sauces": 1,
+   "soup": 1,
+   "tea_coffee": 1,
+   "tinned_fruit": 1,
+   "tinned_protein": 2,
+   "tinned_veg": 3,
+   "toiletries": 1,
+   "uht_milk": 1
+  },
+  "1-2": {
+   "cereal": 1,
+   "pasta_rice": 2,
+   "sauces": 2,
+   "soup": 3,
+   "tea_coffee": 1,
+   "tinned_fruit": 3,
+   "tinned_protein": 3,
+   "tinned_veg": 5,
+   "toiletries": 1,
+   "uht_milk": 3
+  },
+  "2-0": {
+   "cereal": 1,
+   "pasta_rice": 1,
+   "sauces": 1,
+   "soup": 2,
+   "tea_coffee": 1,
+   "tinned_fruit": 1,
+   "tinned_protein": 2,
+   "tinned_veg": 4,
+   "toiletries": 1,
+   "uht_milk": 1
+  },
+  "2-3": {
+   "cereal": 2,
+   "pasta_rice": 3,
+   "sauces": 2,
+   "soup": 5,
+   "tea_coffee": 1,
+   "tinned_fruit": 4,
+   "tinned_protein": 5,
+   "tinned_veg": 7,
+   "toiletries": 2,
+   "uht_milk": 3
+  },
+  "2-6": {
+   "cereal": 2,
+   "pasta_rice": 4,
+   "sauces": 2,
+   "soup": 8,
+   "tea_coffee": 1,
+   "tinned_fruit": 7,
+   "tinned_protein": 8,
+   "tinned_veg": 10,
+   "toiletries": 2,
+   "uht_milk": 5
+  },
+  "4-4": {
+   "cereal": 2,
+   "pasta_rice": 4,
+   "sauces": 2,
+   "soup": 8,
+   "tea_coffee": 1,
+   "tinned_fruit": 5,
+   "tinned_protein": 8,
+   "tinned_veg": 10,
+   "toiletries": 2,
+   "uht_milk": 4
+  }
+ },
+ "tokens": {
+  "coordinator": "wendlecombe-demo-coordinator",
+  "volunteer": "wendlecombe-demo-volunteer"
+ }
+}
