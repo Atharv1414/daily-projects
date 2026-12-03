@@ -1,0 +1,26 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metric definitions | Calderbrook People Analytics</title>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script><style>
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;margin:0;color:#1d2420;
+background:#f5f6f3}
+header{background:#1f3b33;color:#fff;padding:14px 24px}
+header h1{margin:0;font-size:20px} header p{margin:4px 0 0;opacity:.85;font-size:14px}
+nav{display:flex;gap:4px;flex-wrap:wrap;padding:8px 24px;background:#fff;
+border-bottom:1px solid #d9ddd6}
+nav a{padding:6px 12px;border-radius:4px;color:#1f3b33;text-decoration:none;font-weight:600}
+nav a[aria-current=page]{background:#1f3b33;color:#fff}
+main{padding:16px 24px;max-width:1200px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.tile{background:#fff;border-radius:6px;padding:12px 14px;border-left:5px solid #2a7f62}
+.tile b{display:block;font-size:26px} .tile span{color:#555;font-size:13px}
+.card{background:#fff;border-radius:6px;padding:8px;margin:14px 0}
+table{border-collapse:collapse;background:#fff;font-size:14px;width:100%}
+th,td{padding:6px 10px;border-bottom:1px solid #e2e5df;text-align:left}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.note{color:#555;font-size:13px;max-width:80ch}
+</style></head>
+<body><header><h1>Calderbrook Group: People Analytics</h1>
+<p>Viewing as Group Chief Executive &middot; scope: Calderbrook Group
+&middot; synthetic data, invented employer</p></header><nav><a href="index.html">Workforce</a><a href="pay-gap.html">Gender pay gap</a><a href="attrition.html">Attrition</a><a href="recruitment.html">Recruitment</a><a href="definitions.html" aria-current=page>Definitions</a></nav>
+<main><h2>Metric definitions</h2><table><thead><tr><th>metric</th><th>label</th><th>unit</th><th>source</th><th>definition</th><th>pay data</th></tr></thead><tbody><tr><td>headcount</td><td>Headcount</td><td>count</td><td>fact_headcount_monthly</td><td>People employed at month end, including those on leave.</td><td></td></tr><tr><td>fte</td><td>Full-time equivalent</td><td>fte</td><td>fact_headcount_monthly</td><td>Sum of contracted hours / 37.5 at month end.</td><td></td></tr><tr><td>pct_female</td><td>Women (%)</td><td>percent</td><td>fact_headcount_monthly</td><td>Share of headcount recorded as female.</td><td></td></tr><tr><td>pct_part_time</td><td>Part-time (%)</td><td>percent</td><td>fact_headcount_monthly</td><td>Share of headcount on under 37.5 hours.</td><td></td></tr><tr><td>median_salary_fte</td><td>Median FTE salary (£)</td><td>gbp</td><td>fact_headcount_monthly</td><td>Median full-time-equivalent salary at month end.</td><td>yes</td></tr><tr><td>hires</td><td>Hires</td><td>count</td><td>fact_movements</td><td>People who started in the month.</td><td></td></tr><tr><td>leavers</td><td>Leavers</td><td>count</td><td>fact_movements</td><td>People whose employment ended in the month.</td><td></td></tr><tr><td>voluntary_leavers</td><td>Voluntary leavers</td><td>count</td><td>fact_movements</td><td>Resignations and retirements.</td><td></td></tr><tr><td>promotions</td><td>Promotions</td><td>count</td><td>fact_movements</td><td>Moves up at least one grade.</td><td></td></tr><tr><td>applications</td><td>Applications</td><td>count</td><td>fact_recruitment</td><td>Applications received.</td><td></td></tr><tr><td>offers</td><td>Offers</td><td>count</td><td>fact_recruitment</td><td>Applications that reached an offer.</td><td></td></tr><tr><td>offer_acceptance_pct</td><td>Offer acceptance (%)</td><td>percent</td><td>fact_recruitment</td><td>Accepted offers / offers made.</td><td></td></tr><tr><td>median_days_to_accept</td><td>Median days to hire</td><td>days</td><td>fact_recruitment</td><td>Days from opening a requisition to a candidate accepting.</td><td></td></tr><tr><td>median_hourly_pay</td><td>Median hourly pay (£)</td><td>gbp</td><td>fact_pay</td><td>Median ordinary hourly pay, excluding anyone on reduced pay for leave.</td><td>yes</td></tr></tbody></table></main></body></html>

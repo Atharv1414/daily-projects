@@ -56,6 +56,7 @@ Every project solves a realistic business problem, ships with tests and its own 
 | 044 | 2026-12-02 | [🛋 Homeware Customer Segmentation & Basket Analysis](homeware-customer-segmentation/) | Data Analyst | Python, pandas, scikit-learn (k-means, silhouette, ARI), SciPy: RFM segments with a forward 90-day hold-out test, Apriori from scratch, hypergeometric rule tests with Benjamini-Hochberg, Lorenz/Gini, matplotlib |
 | 045 | 2026-12-03 | [📡 CDR Columnar Query Engine](cdr-columnar-engine/) | Data Engineer | C++20, CMake, GoogleTest: dictionary-encoded columns, zone-map pruning, SQL parser + binder (NOT push-down for NULL logic), selection-vector kernels, dense/hash aggregation, morsel-parallel `std::jthread`s, differential fuzzing vs a reference interpreter |
 | 046 | 2026-12-03 | [🥫 Wendlecombe Food Bank: Shelf, Referrals and Parcels](wendlecombe-food-bank/) | Front-End Engineer | React 19, JavaScript, SCSS, SVG shelf, URL state, Vitest, Playwright + axe · FastAPI + MongoDB 8 (FEFO with conditional updates, idempotent intake, compensating rollback, validators, partial indexes), shared JSON contract |
+| 047 | 2026-12-03 | [👥 Workforce & Gender Pay Gap BI](workforce-pay-gap-bi/) | BI Developer | Python, DuckDB SQL (SCD2 from an HR event log, recursive org paths, snapshot/transaction/accumulating facts, NTILE quartiles, ROLLUP), UK statutory gender pay gap reconciled to an independent pandas calculation, semantic layer, org-subtree row-level security, Plotly |
 
 ## Portfolio projects
 
