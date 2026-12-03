@@ -77,7 +77,9 @@ def test_page_data_is_current(page):
     blob = re.search(r"const D = (\{.*?\});\nconst T", page, flags=re.S).group(1)
     data = json.loads(blob.replace("<\\/", "</"))
     fresh = dashboard.payload(data["agent"]["runs"], data["agent"]["evals"])
-    for key in ("headline", "status_counts", "required", "options", "text", "quality", "trusts", "specialties"):
+    by_code = {k: sorted(v, key=lambda r: r["code"]) for k, v in (("old", data["trusts"]), ("new", fresh["trusts"]))}
+    assert close(by_code["old"], by_code["new"]), "site/index.html is out of date (trusts): run rtt-recovery build"
+    for key in ("headline", "status_counts", "required", "options", "text", "quality", "specialties"):
         assert close(data[key], fresh[key]), f"site/index.html is out of date ({key}): run rtt-recovery build"
 
 

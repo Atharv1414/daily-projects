@@ -83,7 +83,7 @@ def trust_targets(rule: str = "points", month: str | None = None) -> pd.DataFram
         ["Met", "On track", "Behind"],
         "Going backwards",
     )
-    return t.sort_values("gap_pathways", ascending=False)
+    return t.sort_index().sort_values("gap_pathways", ascending=False, kind="stable")
 
 
 def status_counts(t: pd.DataFrame | None = None) -> dict[str, int]:
