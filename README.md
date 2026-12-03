@@ -54,6 +54,7 @@ Every project solves a realistic business problem, ships with tests and its own 
 | 042 | 2026-12-01 | [🚲 Cycle Hire Table Format](cycle-hire-table-format/) | Data Engineer | Python, PyArrow/Parquet, DuckDB: Iceberg-style snapshots + manifests, optimistic-concurrency commits (atomic `os.link`, per-operation conflict checks), time travel, field-id schema evolution, partition + min/max pruning, compaction, GDPR delete + snapshot expiry |
 | 043 | 2026-12-01 | [🎮 GTA VI Launch Economics](gta6-launch-economics/) | Business / Data Analyst | Python, SQL (DuckDB), Excel model with live formulas, interactive Plotly dashboard: $3.79bn revenue split, reconciliation to company guidance, creator-income model, Monte Carlo + tornado, launch benchmarks, event study, 16 data-quality checks; real data |
 | 044 | 2026-12-02 | [🛋 Homeware Customer Segmentation & Basket Analysis](homeware-customer-segmentation/) | Data Analyst | Python, pandas, scikit-learn (k-means, silhouette, ARI), SciPy: RFM segments with a forward 90-day hold-out test, Apriori from scratch, hypergeometric rule tests with Benjamini-Hochberg, Lorenz/Gini, matplotlib |
+| 045 | 2026-12-03 | [📡 CDR Columnar Query Engine](cdr-columnar-engine/) | Data Engineer | C++20, CMake, GoogleTest: dictionary-encoded columns, zone-map pruning, SQL parser + binder (NOT push-down for NULL logic), selection-vector kernels, dense/hash aggregation, morsel-parallel `std::jthread`s, differential fuzzing vs a reference interpreter |
 
 ## Portfolio projects
 
