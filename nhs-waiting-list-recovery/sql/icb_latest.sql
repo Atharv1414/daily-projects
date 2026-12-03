@@ -6,4 +6,4 @@ SELECT pr.icb, COUNT(DISTINCT p.provider) AS providers, SUM(p.waiting) AS waitin
 FROM provider_month p JOIN providers pr USING (provider)
 WHERE p.specialty = 'C_999' AND p.month = (SELECT m FROM latest) AND p.waiting > 0
 GROUP BY pr.icb
-ORDER BY pct_18
+ORDER BY pct_18, icb

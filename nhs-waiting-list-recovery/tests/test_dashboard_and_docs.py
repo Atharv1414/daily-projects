@@ -77,10 +77,25 @@ def test_page_data_is_current(page):
     blob = re.search(r"const D = (\{.*?\});\nconst T", page, flags=re.S).group(1)
     data = json.loads(blob.replace("<\\/", "</"))
     fresh = dashboard.payload(data["agent"]["runs"], data["agent"]["evals"])
-    by_code = {k: sorted(v, key=lambda r: r["code"]) for k, v in (("old", data["trusts"]), ("new", fresh["trusts"]))}
-    assert close(by_code["old"], by_code["new"]), "site/index.html is out of date (trusts): run rtt-recovery build"
-    for key in ("headline", "status_counts", "required", "options", "text", "quality", "specialties"):
-        assert close(data[key], fresh[key]), f"site/index.html is out of date ({key}): run rtt-recovery build"
+    keyed = {"trusts": "code", "specialties": "specialty"}
+    for key in ("headline", "status_counts", "required", "options", "text", "quality", "trusts", "specialties"):
+        old, new = data[key], fresh[key]
+        if key in keyed:  # order of tied rows is not part of the contract
+            old, new = (sorted(x, key=lambda r, k=keyed[key]: r[k]) for x in (old, new))
+        diff = differences(old, new)
+        assert not diff, f"site/index.html is out of date ({key}): run rtt-recovery build. {diff[:3]}"
+
+
+def differences(a, b, path="") -> list[str]:
+    if isinstance(a, dict) and isinstance(b, dict):
+        if a.keys() != b.keys():
+            return [f"{path}: keys differ"]
+        return [d for k in a for d in differences(a[k], b[k], f"{path}.{k}")]
+    if isinstance(a, list) and isinstance(b, list):
+        if len(a) != len(b):
+            return [f"{path}: length {len(a)} != {len(b)}"]
+        return [d for i, (x, y) in enumerate(zip(a, b, strict=True)) for d in differences(x, y, f"{path}[{i}]")]
+    return [] if close(a, b) else [f"{path}: {a!r} != {b!r}"]
 
 
 def close(a, b, rel=1e-4) -> bool:

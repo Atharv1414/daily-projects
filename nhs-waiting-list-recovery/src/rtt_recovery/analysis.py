@@ -95,7 +95,7 @@ def status_counts(t: pd.DataFrame | None = None) -> dict[str, int]:
 def pareto(t: pd.DataFrame | None = None, share: float = 0.5) -> dict:
     """How few trusts hold half of the total gap."""
     t = trust_targets() if t is None else t
-    g = t["gap_pathways"].sort_values(ascending=False)
+    g = t["gap_pathways"].sort_index().sort_values(ascending=False, kind="stable")
     cum = g.cumsum() / g.sum()
     k = int((cum < share).sum() + 1)
     return {
@@ -116,7 +116,7 @@ def specialties(month: str | None = None) -> pd.DataFrame:
     out["gap_to_70"] = (NATIONAL_TARGET * out["waiting"] - out["under_18"]).clip(lower=0).apply(np.ceil).astype(int)
     out["share_of_gap"] = out["gap_to_70"] / out["gap_to_70"].sum()
     out["waiting_change"] = out["waiting"] / base["waiting"] - 1
-    return out.sort_values("gap_to_70", ascending=False)
+    return out.sort_index().sort_values("gap_to_70", ascending=False, kind="stable")
 
 
 def specialty_trend(code: str) -> pd.DataFrame:
@@ -132,7 +132,7 @@ def icbs(month: str | None = None) -> pd.DataFrame:
     now["pct_18_baseline"] = base["pct_18"]
     now["change_pp"] = now["pct_18"] - now["pct_18_baseline"]
     now["gap_to_70"] = (NATIONAL_TARGET * now["waiting"] - now["under_18"]).clip(lower=0).apply(np.ceil).astype(int)
-    return now.sort_values("pct_18")
+    return now.sort_index().sort_values("pct_18", kind="stable")
 
 
 def funnel(t: pd.DataFrame | None = None) -> dict:

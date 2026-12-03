@@ -19,4 +19,4 @@ SELECT w.specialty, sp.name, w.waiting, w.under_18 / w.waiting AS pct_18, w.pct_
        CEIL(GREATEST(0.70 * w.waiting - w.under_18, 0)) AS gap_to_70,
        GREATEST(0.70 * w.waiting - w.under_18, 0) / SUM(GREATEST(0.70 * w.waiting - w.under_18, 0)) OVER () AS share_of_gap
 FROM wide w JOIN specialties sp USING (specialty)
-ORDER BY gap_to_70 DESC
+ORDER BY gap_to_70 DESC, specialty
