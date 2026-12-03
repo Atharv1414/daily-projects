@@ -1,0 +1,25 @@
+specialty,name
+C_100,General Surgery
+C_101,Urology
+C_110,Trauma and Orthopaedic
+C_120,Ear Nose and Throat
+C_130,Ophthalmology
+C_140,Oral Surgery
+C_150,Neurosurgical
+C_160,Plastic Surgery
+C_170,Cardiothoracic Surgery
+C_300,General Internal Medicine
+C_301,Gastroenterology
+C_320,Cardiology
+C_330,Dermatology
+C_340,Respiratory Medicine
+C_400,Neurology
+C_410,Rheumatology
+C_430,Elderly Medicine
+C_502,Gynaecology
+C_999,All specialties
+X02,Other - Medical Services
+X03,Other - Mental Health Services
+X04,Other - Paediatric Services
+X05,Other - Surgical Services
+X06,Other - Other Services

@@ -1,0 +1,974 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NHS Waiting List Recovery: the road to 70%</title>
+<meta name="description" content="Where England's 18-week waiting-time target is stuck, what it would take to reach 70% by March 2027, and an AI analyst to ask. Real NHS England data.">
+<link rel="canonical" href="__LIVE__">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NHS waiting list recovery: the road to 70%">
+<meta property="og:description" content="Interactive analysis of NHS England's waiting list: the gap to the March 2027 target by trust and specialty, a forecast model, costed options and an AI analyst. By Atharv Patil.">
+<meta property="og:url" content="__LIVE__">
+<meta property="og:image" content="__LIVE__preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-basic-dist-min@2.35.2/plotly-basic.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f4f5f7; --surface: #ffffff; --surface-2: #eef0f3; --border: #dde1e6;
+  --ink: #0d1b2a; --ink-2: #4a5563; --muted: #7b8594; --grid: #e3e6ea;
+  --s1: #005eb8; --s2: #e5701a; --s3: #12936b; --s4: #b58300; --s5: #8a4fbf; --bad: #c9373b; --neutral: #b8c0ca;
+  --accent-soft: #e5eef8; --warn-soft: #fbefe3;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0f141a; --surface: #161d25; --surface-2: #1e2731; --border: #2a3440;
+    --ink: #eef2f6; --ink-2: #b7c1cc; --muted: #8592a0; --grid: #26303b;
+    --s1: #4d9be6; --s2: #f08a3c; --s3: #2fb98c; --s4: #d6a320; --s5: #a97ad6; --bad: #ef5b5e; --neutral: #4a5664;
+    --accent-soft: #17283a; --warn-soft: #33261a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f141a; --surface: #161d25; --surface-2: #1e2731; --border: #2a3440;
+  --ink: #eef2f6; --ink-2: #b7c1cc; --muted: #8592a0; --grid: #26303b;
+  --s1: #4d9be6; --s2: #f08a3c; --s3: #2fb98c; --s4: #d6a320; --s5: #a97ad6; --bad: #ef5b5e; --neutral: #4a5664;
+  --accent-soft: #17283a; --warn-soft: #33261a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif; }
+a { color: var(--s1); }
+.wrap { max-width: 1220px; margin: 0 auto; padding: 0 16px 64px; }
+header.top { padding: 30px 0 12px; }
+.eyebrow { color: var(--ink-2); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.15; margin: 6px 0 10px; letter-spacing: -.01em; }
+.lede { color: var(--ink-2); max-width: 860px; margin: 0; }
+.links { margin-top: 12px; display: flex; gap: 14px; flex-wrap: wrap; font-size: 14px; align-items: center; }
+.theme-toggle { margin-left: auto; background: var(--surface); color: var(--ink); border: 1px solid var(--border);
+  border-radius: 8px; padding: 4px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+nav.tabs { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0; margin: 10px 0 6px;
+  border-bottom: 1px solid var(--border); display: flex; gap: 6px; overflow-x: auto; scrollbar-width: thin; }
+nav.tabs button { flex: 0 0 auto; background: var(--surface); color: var(--ink-2); border: 1px solid var(--border);
+  border-radius: 999px; padding: 6px 14px; font: inherit; font-size: 14px; cursor: pointer; white-space: nowrap; }
+nav.tabs button[aria-selected="true"] { background: var(--s1); border-color: var(--s1); color: #fff; }
+.tab { display: none; }
+.tab.active { display: block; }
+.tab > h2 { font-size: 23px; margin: 18px 0 4px; }
+.tab > p.sub { color: var(--ink-2); margin: 0 0 16px; max-width: 900px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 14px 0 18px; }
+.kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.kpi .label { color: var(--ink-2); font-size: 13px; }
+.kpi .value { font-size: 26px; white-space: nowrap; font-weight: 650; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.kpi .note { color: var(--muted); font-size: 12px; margin-top: 2px; }
+.grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; min-width: 0; }
+.card h3 { font-size: 16px; margin: 0 0 2px; }
+.card .cap { color: var(--ink-2); font-size: 13px; margin: 0 0 8px; }
+.span-4 { grid-column: span 4; } .span-5 { grid-column: span 5; } .span-6 { grid-column: span 6; }
+.span-7 { grid-column: span 7; } .span-8 { grid-column: span 8; } .span-12 { grid-column: span 12; }
+@media (max-width: 900px) { .span-4, .span-5, .span-6, .span-7, .span-8 { grid-column: span 12; } }
+.chart { width: 100%; height: 330px; }
+.chart.tall { height: 420px; }
+.chart.short { height: 260px; }
+.explain { margin-top: 10px; border-top: 1px solid var(--border); padding-top: 10px; display: grid; gap: 6px; font-size: 13.5px; }
+.explain div { display: grid; grid-template-columns: 132px 1fr; gap: 10px; }
+.explain b { color: var(--ink-2); font-weight: 600; }
+.explain .so { background: var(--accent-soft); border-radius: 8px; padding: 8px 10px; }
+@media (max-width: 600px) { .explain div { grid-template-columns: 1fr; gap: 0; } }
+.callout { background: var(--accent-soft); border-radius: 10px; padding: 12px 14px; font-size: 14px; margin-top: 12px; }
+.callout.warn { background: var(--warn-soft); }
+.controls { display: grid; gap: 14px; }
+.ctrl label { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-2); gap: 8px; }
+.ctrl label b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.ctrl input[type=range] { width: 100%; accent-color: var(--s1); }
+.ctrl .why { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.ctrl select, input[type=search], select.f { width: 100%; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; }
+.presets { display: flex; gap: 6px; flex-wrap: wrap; }
+.presets button, .chip { background: var(--surface-2); color: var(--ink); border: 1px solid var(--border); border-radius: 8px;
+  padding: 5px 11px; font: inherit; font-size: 13px; cursor: pointer; }
+.presets button[aria-pressed="true"], .chip[aria-pressed="true"] { background: var(--s1); border-color: var(--s1); color: #fff; }
+.stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 8px; }
+.stat { background: var(--surface-2); border-radius: 10px; padding: 10px 12px; }
+.stat .l { font-size: 12px; color: var(--ink-2); }
+.stat .v { font-size: 21px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.stat .d { font-size: 12px; color: var(--muted); }
+.good { color: var(--s3); } .bad { color: var(--bad); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--ink-2); font-weight: 600; position: sticky; top: 0; background: var(--surface); }
+th.sort { cursor: pointer; user-select: none; }
+th.sort::after { content: " \2195"; color: var(--muted); font-weight: 400; }
+td.num, th.num { text-align: right; }
+tr.pick { cursor: pointer; }
+tr.pick:hover td { background: var(--surface-2); }
+tr.sel td { background: var(--accent-soft); }
+.table-scroll { overflow: auto; max-height: 460px; }
+.badge { display: inline-block; border-radius: 6px; padding: 0 7px; font-size: 12px; font-weight: 600; border: 1px solid currentColor; white-space: nowrap; }
+.b-Met, .b-On { color: var(--s3); } .b-Behind { color: var(--s4); } .b-Going { color: var(--bad); }
+.filters { display: grid; grid-template-columns: 2fr 1.4fr 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+@media (max-width: 700px) { .filters { grid-template-columns: 1fr 1fr; } }
+.chat { display: grid; gap: 10px; }
+.msg { border-radius: 12px; padding: 10px 14px; max-width: 900px; }
+.msg.user { background: var(--s1); color: #fff; justify-self: end; }
+.msg.bot { background: var(--surface-2); }
+.msg.bot p { margin: 6px 0; }
+.step { border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; font-size: 13px; background: var(--surface); }
+.step summary { cursor: pointer; }
+.step pre { white-space: pre-wrap; word-break: break-word; font-size: 12px; background: var(--surface-2); padding: 8px;
+  border-radius: 8px; max-height: 260px; overflow: auto; }
+.tool { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; color: var(--s1); }
+.pass { color: var(--s3); font-weight: 600; } .fail { color: var(--bad); font-weight: 600; }
+dl.gloss { display: grid; grid-template-columns: 220px 1fr; gap: 8px 16px; font-size: 14px; margin: 0; }
+dl.gloss dt { font-weight: 600; } dl.gloss dd { margin: 0; color: var(--ink-2); }
+@media (max-width: 700px) { dl.gloss { grid-template-columns: 1fr; } }
+.flow-diagram { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; }
+.flow-diagram span.box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; }
+.flow-diagram span.arrow { color: var(--muted); }
+footer { margin-top: 48px; color: var(--muted); font-size: 13px; }
+.muted { color: var(--muted); }
+.small { font-size: 12.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">Business analysis · data analysis · agentic AI · NHS England data to <span id="latest-name"></span></div>
+  <h1>NHS waiting list recovery: the road to 70%</h1>
+  <p class="lede" id="lede"></p>
+  <div class="links">
+    <a href="__REPO__">Code and method on GitHub</a>
+    <a href="__BLOB__docs/BRIEFING.md">One-page briefing</a>
+    <a href="__BLOB__docs/BUSINESS_CASE.md">Business case</a>
+    <a href="__SOURCE__">Data: NHS England RTT statistics</a>
+    <button class="theme-toggle" id="theme" type="button" aria-label="Switch light or dark theme">Theme</button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Dashboard pages">
+  <button role="tab" data-tab="overview" aria-selected="true">1 · Overview</button>
+  <button role="tab" data-tab="flow">2 · Flow on and off the list</button>
+  <button role="tab" data-tab="gap">3 · Where the gap is</button>
+  <button role="tab" data-tab="trusts">4 · Trust explorer</button>
+  <button role="tab" data-tab="spec">5 · Specialty spotlight</button>
+  <button role="tab" data-tab="scenario">6 · Scenario planner</button>
+  <button role="tab" data-tab="options">7 · Options &amp; recommendation</button>
+  <button role="tab" data-tab="agent">8 · AI analyst</button>
+  <button role="tab" data-tab="method">9 · Method, data &amp; glossary</button>
+</nav>
+
+<!-- 1 OVERVIEW -->
+<section class="tab active" id="tab-overview" role="tabpanel">
+  <div class="kpis" id="kpis"></div>
+  <div class="grid">
+    <div class="card span-12">
+      <h3>Share of patients waiting under 18 weeks, England</h3>
+      <p class="cap">Month-end, all specialties, reporting providers. Targets from NHS England's planning framework.</p>
+      <div class="chart" id="c-trend" role="img" aria-label="Line chart of the 18-week share by month with targets"></div>
+      <div class="explain" data-key="trend"></div>
+    </div>
+    <div class="card span-7">
+      <h3>Waiting list and 52-week waits</h3>
+      <p class="cap">Pathways waiting (left) and pathways waiting over 52 weeks (right).</p>
+      <div class="chart" id="c-list" role="img" aria-label="Waiting list size and 52-week waits by month"></div>
+      <div class="explain" data-key="list"></div>
+    </div>
+    <div class="card span-5">
+      <h3>How each NHS trust is doing against its March 2027 target</h3>
+      <p class="cap">Large NHS trusts (1,000+ pathways), September position.</p>
+      <div class="chart" id="c-status" role="img" aria-label="Bar chart of trusts by status"></div>
+      <div class="explain" data-key="status"></div>
+    </div>
+    <div class="card span-12">
+      <h3>The story in four lines</h3>
+      <ol id="story" style="margin:6px 0 0 18px; padding:0"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- 2 FLOW -->
+<section class="tab" id="tab-flow" role="tabpanel">
+  <h2>What goes on and off the list each month</h2>
+  <p class="sub">A waiting list is a stock fed by a flow. Referrals start a clock; a first treatment (or a decision that none is needed) stops it. Whatever is left over is the change in the list.</p>
+  <div class="card" style="margin-bottom:14px">
+    <div class="flow-diagram">
+      <span class="box">GP or other referral<br><b>clock starts</b></span><span class="arrow">&rarr;</span>
+      <span class="box">On the waiting list<br><b>incomplete pathway</b></span><span class="arrow">&rarr;</span>
+      <span class="box">Treated: admitted (operation) or non-admitted (outpatient)<br><b>clock stops</b></span>
+      <span class="arrow">or</span>
+      <span class="box">Removed without treatment: validation, treated elsewhere, no longer needed<br><b>other removal</b></span>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card span-12">
+      <h3>Referrals in, treatments and removals out</h3>
+      <p class="cap">Monthly pathways, England. Bars above zero join the list; bars below leave it. The line is the net change.</p>
+      <div class="chart tall" id="c-flow" role="img" aria-label="Stacked bars of monthly flows on and off the waiting list"></div>
+      <div class="explain" data-key="flow"></div>
+    </div>
+    <div class="card span-6">
+      <h3>The March 2026 push</h3>
+      <p class="cap">Treatments and other removals: March 2026 against the October-February average.</p>
+      <div class="chart short" id="c-push" role="img" aria-label="Bar chart comparing March 2026 with the months before"></div>
+      <div class="explain" data-key="push"></div>
+    </div>
+    <div class="card span-6">
+      <h3>Independent sector's share of treatments</h3>
+      <p class="cap">Clock stops by private providers treating NHS patients, as a share of all clock stops.</p>
+      <div class="chart short" id="c-ind" role="img" aria-label="Line chart of independent sector share"></div>
+      <div class="explain" data-key="independent"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 GAP -->
+<section class="tab" id="tab-gap" role="tabpanel">
+  <h2>Where the gap to 70% is</h2>
+  <p class="sub">The national figure is an average of very different specialties, trusts and areas. Finding where the shortfall sits is the first step to closing it.</p>
+  <div class="grid">
+    <div class="card span-7">
+      <h3>Gap to 70% by specialty</h3>
+      <p class="cap">Extra patients each specialty needs under 18 weeks to reach 70% on its own list. Label: share under 18 weeks now.</p>
+      <div class="chart tall" id="c-spec" role="img" aria-label="Bar chart of gap to 70% by specialty"></div>
+      <div class="explain" data-key="specialty"></div>
+    </div>
+    <div class="card span-5">
+      <h3>How concentrated the trust gap is</h3>
+      <p class="cap">NHS trusts sorted by gap to their own target; running share of the total.</p>
+      <div class="chart tall" id="c-pareto" role="img" aria-label="Pareto curve of the gap by trust"></div>
+      <div class="explain" data-key="pareto"></div>
+    </div>
+    <div class="card span-7">
+      <h3>Funnel plot: 18-week share against list size</h3>
+      <p class="cap">Every provider with 1,000+ pathways. Limits allow for the normal spread between providers.</p>
+      <div class="chart tall" id="c-funnel" role="img" aria-label="Funnel plot of providers"></div>
+      <div class="explain" data-key="funnel"></div>
+    </div>
+    <div class="card span-5">
+      <h3>Integrated care boards</h3>
+      <p class="cap">18-week share now (bar) and in March 2026 (dot).</p>
+      <div class="chart" style="height:720px" id="c-icb" role="img" aria-label="Bar chart of ICBs"></div>
+      <div class="explain" data-key="icb"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 TRUSTS -->
+<section class="tab" id="tab-trusts" role="tabpanel">
+  <h2>Trust explorer</h2>
+  <p class="sub">Find any provider: its target, how far it has come since March 2026, and which specialties hold its gap. Click a row, or search.</p>
+  <div class="grid">
+    <div class="card span-12">
+      <div class="filters">
+        <input type="search" id="t-search" placeholder="Search a trust or provider name" aria-label="Search providers">
+        <select class="f" id="t-icb" aria-label="Filter by ICB"><option value="">All ICBs</option></select>
+        <select class="f" id="t-status" aria-label="Filter by status"><option value="">All statuses</option></select>
+        <select class="f" id="t-type" aria-label="Filter by provider type"><option value="NHS trust">NHS trusts</option><option value="">All providers</option><option value="Independent sector">Independent sector</option></select>
+      </div>
+      <div class="table-scroll"><table id="t-table"><thead></thead><tbody></tbody></table></div>
+      <p class="small muted" id="t-count"></p>
+    </div>
+    <div class="card span-7">
+      <h3 id="t-name">Pick a provider</h3>
+      <p class="cap" id="t-sub"></p>
+      <div class="chart" id="c-ttrend" role="img" aria-label="Provider's 18-week share by month against its target"></div>
+      <div class="callout" id="t-summary"></div>
+    </div>
+    <div class="card span-5">
+      <h3>Its specialties</h3>
+      <p class="cap">Share under 18 weeks by specialty (bar) and how many patients each must move to meet the trust's target (label).</p>
+      <div class="chart tall" id="c-tspec" role="img" aria-label="Provider's specialties"></div>
+    </div>
+    <div class="card span-12 explain-card">
+      <div class="explain">
+        <div><b>What it shows</b><span>Each provider's 18-week share, its March 2027 target (March 2026 share + 7 points, or 65% if higher), and its gap in patients.</span></div>
+        <div><b>How to read it</b><span>Status: <span class="badge b-Met">Met</span> already at target; <span class="badge b-On">On track</span> at least half the improvement made by September; <span class="badge b-Behind">Behind</span> some improvement but less than half; <span class="badge b-Going">Going backwards</span> lower than March 2026. Sort any column by clicking its header.</span></div>
+        <div class="so"><b>What it means</b><span>Trusts with a large gap and 'Going backwards' are where support (theatre time, insourcing, validation teams) changes the national number most. The specialty chart shows where inside the trust.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 SPECIALTY SPOTLIGHT -->
+<section class="tab" id="tab-spec" role="tabpanel">
+  <h2>Specialty spotlight: neurology, dermatology, rheumatology</h2>
+  <p class="sub" id="spot-intro"></p>
+  <div class="kpis" id="spot-kpis"></div>
+  <div class="grid">
+    <div class="card span-6">
+      <h3>18-week share by month</h3>
+      <p class="cap" id="spot-trend-how"></p>
+      <div class="chart" id="c-spottrend" role="img" aria-label="18-week share by month for three specialties"></div>
+    </div>
+    <div class="card span-6">
+      <h3>Waiting list size by month</h3>
+      <p class="cap">Pathways waiting, each specialty.</p>
+      <div class="chart" id="c-spotlist" role="img" aria-label="List size by month for three specialties"></div>
+    </div>
+    <div class="card span-12">
+      <h3>How long people have waited, <span id="spot-month"></span></h3>
+      <p class="cap" id="spot-dist-how"></p>
+      <div class="presets" id="spot-pick" role="group" aria-label="Specialty"></div>
+      <div class="chart" id="c-spotdist" role="img" aria-label="Distribution of waits by week"></div>
+      <div class="callout" id="spot-so"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 SCENARIO -->
+<section class="tab" id="tab-scenario" role="tabpanel">
+  <h2>Scenario planner</h2>
+  <p class="sub">Choose a mix of actions and see the forecast change. The model runs in your browser (the same model as the Python analysis, tested to give the same answers).</p>
+  <div class="grid">
+    <div class="card span-4">
+      <h3>Actions</h3>
+      <p class="cap">Start from an option, then adjust.</p>
+      <div class="controls">
+        <div class="presets" id="sc-presets" role="group" aria-label="Start from an option"></div>
+        <div class="ctrl"><label for="sc-extra">Extra treatments <b id="sc-extra-v"></b></label>
+          <input type="range" id="sc-extra" min="0" max="15" step="0.25">
+          <div class="why">More clock stops than the same month last year, as a share. 1% is about <span id="sc-onepct"></span> extra a month.</div></div>
+        <div class="ctrl"><label for="sc-focus">Who the extra treatments go to</label>
+          <select id="sc-focus"></select>
+          <div class="why">Patients at 12-17 weeks are about to pass 18; patients at 40+ weeks are the longest waiters.</div></div>
+        <div class="ctrl"><label for="sc-demand">Change in new referrals <b id="sc-demand-v"></b></label>
+          <input type="range" id="sc-demand" min="-6" max="6" step="0.5">
+          <div class="why">Negative = referral management (advice and guidance); positive = rising demand.</div></div>
+        <div class="ctrl"><label for="sc-val">Validation: share of 12+ week pathways removed <b id="sc-val-v"></b></label>
+          <input type="range" id="sc-val" min="0" max="8" step="0.5">
+          <div class="why">A one-off check that patients still need treatment.</div></div>
+        <div class="ctrl"><label for="sc-horizon">Show forecast to</label>
+          <select id="sc-horizon"><option value="2027-03">March 2027 (70% target)</option><option value="2029-03">March 2029 (92% standard)</option></select></div>
+      </div>
+    </div>
+    <div class="card span-8">
+      <h3>Forecast: share under 18 weeks</h3>
+      <p class="cap">Actual to <span class="latest-short"></span>; then 'carry on as now' (grey) and your scenario (blue).</p>
+      <div class="chart" id="c-scen" role="img" aria-label="Forecast of the 18-week share under the chosen scenario"></div>
+      <div class="stat-row" id="sc-stats"></div>
+      <div class="callout" id="sc-need"></div>
+    </div>
+    <div class="card span-12">
+      <div class="explain" data-key="model"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 OPTIONS -->
+<section class="tab" id="tab-options" role="tabpanel">
+  <h2>Options appraisal and recommendation</h2>
+  <p class="sub">Five options, each run through the model to March 2027 and costed, then scored against five criteria. Change the weights to test whether the recommendation holds.</p>
+  <div class="grid">
+    <div class="card span-12">
+      <div class="table-scroll" style="max-height:none"><table id="op-table"></table></div>
+      <p class="small muted">Costs: base case; low-high range in brackets, from the cost assumptions in the method tab. Model results are forecasts.</p>
+    </div>
+    <div class="card span-4">
+      <h3>Weights</h3>
+      <p class="cap">How much each criterion matters (they are rescaled to add to 100%).</p>
+      <div class="controls" id="op-weights"></div>
+    </div>
+    <div class="card span-8">
+      <h3>Weighted score (1-5)</h3>
+      <p class="cap">Higher is better. Model criteria are scaled from worst (1) to best (5) option.</p>
+      <div class="chart" id="c-score" role="img" aria-label="Bar chart of weighted scores"></div>
+      <div class="callout" id="op-rec"></div>
+      <div class="callout" id="op-robust"></div>
+    </div>
+    <div class="card span-12">
+      <div class="explain" data-key="options"></div>
+      <div class="callout warn" id="op-risk"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 AGENT -->
+<section class="tab" id="tab-agent" role="tabpanel">
+  <h2>AI analyst</h2>
+  <p class="sub" id="agent-what"></p>
+  <div class="grid">
+    <div class="card span-4">
+      <h3>Questions</h3>
+      <p class="cap">Recorded runs. Pick one to see every step.</p>
+      <div class="presets" id="ag-list" style="flex-direction:column; align-items:stretch"></div>
+    </div>
+    <div class="card span-8">
+      <h3>Run</h3>
+      <p class="cap" id="ag-meta"></p>
+      <div class="chat" id="ag-chat"></div>
+    </div>
+    <div class="card span-7">
+      <h3>How the agent works</h3>
+      <div class="flow-diagram" style="margin:8px 0 12px">
+        <span class="box">Question</span><span class="arrow">&rarr;</span>
+        <span class="box">Injection check</span><span class="arrow">&rarr;</span>
+        <span class="box">Model chooses a tool</span><span class="arrow">&harr;</span>
+        <span class="box">8 tools: SQL (read-only), trust, specialty, scenario, options, save</span><span class="arrow">&rarr;</span>
+        <span class="box">Grounding check: every number traced</span><span class="arrow">&rarr;</span>
+        <span class="box">Answer (save needs a person)</span>
+      </div>
+      <div class="explain">
+        <div><b>How to read it</b><span id="agent-how"></span></div>
+        <div><b>Guardrails</b><span>SQL is parsed by DuckDB and only a single SELECT with no file or URL readers runs, on a connection with file access switched off, capped at 200 rows. Numbers in the answer that no tool returned send the answer back once for correction, then mark it 'not grounded'. Questions that try to change the rules are flagged. Saving a briefing waits for a named person's approval.</span></div>
+        <div class="so"><b>Honest note</b><span id="agent-honest"></span></div>
+      </div>
+    </div>
+    <div class="card span-5">
+      <h3>Evaluation</h3>
+      <p class="cap">Gold answers are computed from the analysis code, not the agent's tools.</p>
+      <div id="ag-evals"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 METHOD -->
+<section class="tab" id="tab-method" role="tabpanel">
+  <h2>Method, data and glossary</h2>
+  <p class="sub">How the numbers were made, how they were checked, and what the words mean.</p>
+  <div class="grid">
+    <div class="card span-7">
+      <h3>Back-testing the forecast model</h3>
+      <p class="cap">Start the model from a past month, give it the referrals and treatments that followed, and compare with what happened.</p>
+      <div class="presets" id="bt-pick" role="group" aria-label="Back-test start"></div>
+      <div class="chart" id="c-bt" role="img" aria-label="Back-test of predicted against actual"></div>
+      <div class="callout" id="bt-text"></div>
+    </div>
+    <div class="card span-5">
+      <h3>Data-quality checks</h3>
+      <p class="cap">Run on every build; the build stops if any fails.</p>
+      <div class="table-scroll" style="max-height:440px"><table id="qc"></table></div>
+    </div>
+    <div class="card span-12">
+      <h3>Cost and planning assumptions</h3>
+      <p class="cap">Illustrative planning values with a low / base / high range and a reason each. Change them in <code>options.py</code>.</p>
+      <div class="table-scroll" style="max-height:none"><table id="assume"></table></div>
+    </div>
+    <div class="card span-12">
+      <h3>Glossary</h3>
+      <dl class="gloss">
+        <dt>Referral to treatment (RTT)</dt><dd>The NHS measure of planned (non-urgent) hospital care: the time from referral (usually by a GP) to the start of treatment.</dd>
+        <dt>Pathway</dt><dd>One referral's journey. The 'waiting list' counts pathways, not people: someone referred to two specialties counts twice (NHS England estimates about 6.2m people for 7.3m pathways).</dd>
+        <dt>Clock start / clock stop</dt><dd>The clock starts at referral and stops at first definitive treatment, or when a decision is made that no treatment is needed.</dd>
+        <dt>Incomplete pathway</dt><dd>A patient still waiting at month-end. The 18-week measure is the share of these who have waited under 18 weeks.</dd>
+        <dt>Admitted / non-admitted</dt><dd>Admitted: treatment needing a hospital bed or day case (usually an operation). Non-admitted: treatment in outpatients, or a decision not to treat.</dd>
+        <dt>18-week standard</dt><dd>The NHS Constitution standard that 92% of patients wait under 18 weeks. Last met in 2015-16. Interim targets: 65% by March 2026, 70% by March 2027.</dd>
+        <dt>52-week wait</dt><dd>A patient waiting over a year; tracked because the longest waits carry the most clinical risk.</dd>
+        <dt>Validation</dt><dd>Checking with patients and records that people on the list still need treatment. Removes people treated elsewhere, recovered, moved away or recorded twice.</dd>
+        <dt>Other removals</dt><dd>Pathways that leave the list without a reported clock stop; here worked out as referrals minus treatments minus the change in the list.</dd>
+        <dt>Advice and guidance</dt><dd>A GP asks a specialist for advice before referring; some patients can then be managed without a referral.</dd>
+        <dt>Integrated care board (ICB)</dt><dd>The NHS body that plans and pays for care in an area. 36 ICBs appear in this data after the 2026 mergers.</dd>
+        <dt>Independent sector</dt><dd>Private hospitals and clinics treating NHS patients, paid by the NHS; free to the patient.</dd>
+        <dt>Funnel plot</dt><dd>A chart of performance against size with limits for expected variation, so small providers are not judged on noise.</dd>
+        <dt>Cohort model</dt><dd>Holds the list as groups by weeks waited and moves each group forward a week at a time.</dd>
+        <dt>Back-test</dt><dd>Running a model from a past date and comparing its forecast with what actually happened.</dd>
+        <dt>Weighted scoring (MCDA)</dt><dd>Multi-criteria decision analysis: score options on several criteria, weight the criteria, add up.</dd>
+        <dt>Agent / tool use</dt><dd>An AI model that decides which functions (tools) to call, reads their results, and continues until it can answer.</dd>
+        <dt>Grounding</dt><dd>Checking that every figure in an AI answer comes from data the agent actually retrieved.</dd>
+      </dl>
+    </div>
+    <div class="card span-12">
+      <h3>Limits</h3>
+      <ul id="limits" style="margin:6px 0 0 18px; padding:0">
+        <li>Figures cover providers that reported each month; NHS England's headline totals add estimates for the few that did not (about 2% of the list), so list sizes here are slightly lower than published. The 18-week share matches the published figure to within 0.1 points.</li>
+        <li>The forecast assumes hospitals keep working as they have over the last six months. It cannot foresee a deadline push like March 2026's, so it is a 'no change in behaviour' baseline, not a prediction of what managers will do.</li>
+        <li>Costs are planning assumptions with ranges, not NHS prices for specific procedures; they are there to compare options, not to set a budget.</li>
+        <li>Trust targets use the planning framework's rule as read here (March 2026 + 7 points or 65%, whichever is higher). Individual trusts may have agreed different plans with NHS England.</li>
+        <li>The specialty view uses NHS treatment functions; 'Other' groups combine many smaller specialties.</li>
+        <li>The AI analyst runs shown here use the offline planner; a live run with Claude needs an API key.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Data: NHS England, Referral to Treatment waiting times statistics (monthly full CSV extracts, <span id="f-range"></span>), Open Government Licence v3.0.
+  Targets: NHS England, Medium Term Planning Framework 2026/27 to 2028/29. Independent analysis by Atharv Patil; not affiliated with NHS England or UCB.
+</footer>
+</div>
+
+<script>__MODEL_JS__</script>
+<script>
+"use strict";
+const D = __DATA__;
+const T = D.text;
+
+// ---------------------------------------------------------------- formatting
+const pct = (x, nd = 1) => (x == null ? "–" : (x * 100).toFixed(nd) + "%");
+const pp = (x, nd = 1) => (x >= 0 ? "+" : "") + (x * 100).toFixed(nd) + " pts";
+const num = (x) => Math.round(x).toLocaleString("en-GB");
+const mil = (x, nd = 2) => (x / 1e6).toFixed(nd) + "m";
+const money = (x) => (Math.abs(x) >= 1e9 ? "£" + (x / 1e9).toFixed(2) + "bn" : "£" + Math.round(x / 1e6).toLocaleString("en-GB") + "m");
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const mname = (m, short) => { const [y, mo] = m.split("-"); const n = MONTHS[+mo - 1]; return (short ? n.slice(0, 3) : n) + " " + y; };
+const mdate = (m) => m + "-15";
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+
+// ---------------------------------------------------------------- theme and chart defaults
+function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+function C() {
+  return { ink: css("--ink"), ink2: css("--ink-2"), muted: css("--muted"), grid: css("--grid"), s1: css("--s1"),
+    s2: css("--s2"), s3: css("--s3"), s4: css("--s4"), s5: css("--s5"), bad: css("--bad"), neutral: css("--neutral"),
+    surface: css("--surface") };
+}
+function layout(extra) {
+  const c = C();
+  const base = {
+    paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
+    font: { family: getComputedStyle(document.body).fontFamily, color: c.ink2, size: 12 },
+    margin: { l: 56, r: 16, t: 34, b: 40 }, hovermode: "closest",
+    hoverlabel: { bgcolor: c.surface, bordercolor: c.grid, font: { color: c.ink } },
+    xaxis: { gridcolor: c.grid, zeroline: false, linecolor: c.grid, automargin: true },
+    yaxis: { gridcolor: c.grid, zeroline: false, linecolor: c.grid, automargin: true },
+    legend: { orientation: "h", y: 1.02, yanchor: "bottom", x: 0, font: { size: 11.5 } },
+    showlegend: true,
+  };
+  return deepMerge(base, extra || {});
+}
+function deepMerge(a, b) {
+  const out = Array.isArray(a) ? a.slice() : Object.assign({}, a);
+  for (const k of Object.keys(b)) {
+    if (b[k] && typeof b[k] === "object" && !Array.isArray(b[k]) && a[k] && typeof a[k] === "object") out[k] = deepMerge(a[k], b[k]);
+    else out[k] = b[k];
+  }
+  return out;
+}
+const CFG = { displayModeBar: false, responsive: true };
+function plot(id, data, lay) { Plotly.react(id, data, layout(lay), CFG); }
+
+// ---------------------------------------------------------------- explanations
+function fillExplain(root) {
+  (root || document).querySelectorAll(".explain[data-key]").forEach((el) => {
+    const t = T[el.dataset.key];
+    if (!t) return;
+    el.innerHTML =
+      `<div><b>What it shows</b><span>${t.what}</span></div>` +
+      `<div><b>How to read it</b><span>${t.how}</span></div>` +
+      `<div class="so"><b>What it means</b><span>${t.so}</span></div>` +
+      (t.backtest ? `<div><b>How good is it</b><span>${t.backtest}</span></div>` : "") +
+      (t.long ? `<div><b>Longer term</b><span>${t.long}</span></div>` : "");
+  });
+}
+
+// ---------------------------------------------------------------- 1 overview
+const N = D.national;
+const H = D.headline;
+function renderOverview() {
+  const c = C();
+  const k = [
+    ["Waiting under 18 weeks", pct(H.pct_18), T.kpi.pct],
+    ["Gap to 70%", num(H.gap_to_70_pathways), T.kpi.gap],
+    ["Waiting list (pathways)", mil(H.waiting), `${num(H.providers)} reporting providers`],
+    ["Waiting over 52 weeks", num(H.over_52), T.kpi.w52],
+    ["Waiting over 65 weeks", num(H.over_65), T.kpi.w65],
+    ["Trusts off track", String((D.status_counts["Behind"] || 0) + (D.status_counts["Going backwards"] || 0)), T.kpi.trusts],
+    ["Median wait (weeks)", H.median_weeks.toFixed(1), T.kpi.median],
+  ];
+  document.getElementById("kpis").innerHTML = k.map(([l, v, n]) =>
+    `<div class="kpi"><div class="label">${l}</div><div class="value">${v}</div><div class="note">${n}</div></div>`).join("");
+  const x = N.months.map(mdate);
+  const fx = D.baseline_forecast.months.filter((m) => m <= "2027-03");
+  const fy = D.baseline_forecast.pct_18.slice(0, fx.length);
+  const tline = (y, name, color, x0 = N.months[0], x1 = "2029-03") => ({ x: [mdate(x0), mdate(x1)], y: [y, y], mode: "lines",
+    name, line: { color, dash: "dash", width: 1.5 }, hoverinfo: "name" });
+  plot("c-trend", [
+    { x, y: N.pct_18, mode: "lines+markers", name: "Actual", line: { color: c.s1, width: 3 }, marker: { size: 5 },
+      hovertemplate: "%{x|%b %Y}: %{y:.1%}<extra></extra>" },
+    { x: [mdate(D.meta.latest), ...fx.map(mdate)], y: [N.pct_18[N.pct_18.length - 1], ...fy], mode: "lines", name: "Forecast if nothing changes",
+      line: { color: c.neutral, width: 2, dash: "dot" }, hovertemplate: "%{x|%b %Y}: %{y:.1%} (model)<extra></extra>" },
+    tline(0.65, "65% interim target (Mar 2026)", c.s3),
+    tline(0.70, "70% target (Mar 2027)", c.s2),
+  ], { yaxis: { tickformat: ".0%", range: [0.56, 0.735] }, xaxis: { range: [mdate(N.months[0]), mdate("2027-04")] },
+       shapes: [{ type: "rect", xref: "x", yref: "paper", x0: mdate("2026-04"), x1: mdate("2027-03"), y0: 0, y1: 1,
+                  fillcolor: c.s2, opacity: 0.06, line: { width: 0 } }],
+       annotations: [{ x: mdate("2026-03"), y: N.pct_18[N.months.indexOf("2026-03")], text: "65% met, March 2026", showarrow: true,
+                       arrowhead: 0, ax: -60, ay: -40, font: { size: 11, color: c.ink2 } }] });
+  plot("c-list", [
+    { x, y: N.waiting, type: "bar", name: "Pathways waiting", marker: { color: c.s1, opacity: 0.55 },
+      hovertemplate: "%{x|%b %Y}: %{y:,.0f} waiting<extra></extra>" },
+    { x, y: N.over_52, mode: "lines+markers", name: "Over 52 weeks", yaxis: "y2", line: { color: c.bad, width: 2.5 },
+      hovertemplate: "%{x|%b %Y}: %{y:,.0f} over 52 weeks<extra></extra>" },
+  ], { yaxis: { tickformat: ".2s", range: [6.5e6, 7.8e6], title: { text: "Pathways" } },
+       yaxis2: { overlaying: "y", side: "right", tickformat: ",", rangemode: "tozero", gridcolor: "rgba(0,0,0,0)", title: { text: "Over 52 weeks" } },
+       margin: { r: 60 } });
+  const order = ["Met", "On track", "Behind", "Going backwards"];
+  const colors = [c.s3, c.s3, c.s4, c.bad];
+  plot("c-status", [{ type: "bar", orientation: "h", y: order, x: order.map((s) => D.status_counts[s] || 0),
+    marker: { color: colors }, text: order.map((s) => String(D.status_counts[s] || 0)), textposition: "outside",
+    hovertemplate: "%{y}: %{x} trusts<extra></extra>" }],
+    { showlegend: false, yaxis: { autorange: "reversed" }, margin: { l: 120 },
+      xaxis: { title: { text: "NHS trusts" }, range: [0, Math.max(...order.map((s) => D.status_counts[s] || 0)) * 1.18] } });
+  const story = [T.trend.so, T.push.so, T.specialty.so, T.options.so];
+  document.getElementById("story").innerHTML = story.map((s) => `<li style="margin-bottom:6px">${s}</li>`).join("");
+}
+
+// ---------------------------------------------------------------- 2 flow
+function renderFlow() {
+  const c = C();
+  const ms = N.months.slice(1), x = ms.map(mdate), sl = (a) => a.slice(1);
+  plot("c-flow", [
+    { x, y: sl(N.new_periods), type: "bar", name: "New referrals (clock starts)", marker: { color: c.s1 },
+      hovertemplate: "%{x|%b %Y}: %{y:,.0f} referrals<extra></extra>" },
+    { x, y: sl(N.stops_non_admitted).map((v) => -v), type: "bar", name: "Treated in outpatients (non-admitted)", marker: { color: c.s3 },
+      customdata: sl(N.stops_non_admitted), hovertemplate: "%{x|%b %Y}: %{customdata:,.0f} non-admitted<extra></extra>" },
+    { x, y: sl(N.stops_admitted).map((v) => -v), type: "bar", name: "Admitted (operation / day case)", marker: { color: c.s5 },
+      customdata: sl(N.stops_admitted), hovertemplate: "%{x|%b %Y}: %{customdata:,.0f} admitted<extra></extra>" },
+    { x, y: sl(N.other_removals).map((v) => -v), type: "bar", name: "Other removals (mostly validation)", marker: { color: c.s4 },
+      customdata: sl(N.other_removals), hovertemplate: "%{x|%b %Y}: %{customdata:,.0f} other removals<extra></extra>" },
+    { x, y: sl(N.change), mode: "lines+markers", name: "Net change in list", line: { color: c.ink, width: 2 }, yaxis: "y2",
+      hovertemplate: "%{x|%b %Y}: %{y:+,.0f} net<extra></extra>" },
+  ], { barmode: "relative", yaxis: { tickformat: ".2s", title: { text: "Pathways a month" }, range: [-2.3e6, 2.3e6] },
+       yaxis2: { overlaying: "y", side: "right", tickformat: "+,.0f", gridcolor: "rgba(0,0,0,0)", title: { text: "Net change (line)" },
+                 range: [-Math.max(...sl(N.change).map(Math.abs)) * 1.15, Math.max(...sl(N.change).map(Math.abs)) * 1.15] },
+       margin: { r: 70 } });
+  const P = D.push;
+  plot("c-push", [
+    { type: "bar", name: "Oct 2025 - Feb 2026 average", x: ["Treatments", "Other removals"], y: [P.stops_avg_before, P.removals_avg_before], marker: { color: c.neutral },
+      hovertemplate: "%{x}: %{y:,.0f} a month<extra></extra>" },
+    { type: "bar", name: "March 2026", x: ["Treatments", "Other removals"], y: [P.stops_march, P.removals_march], marker: { color: c.s2 },
+      hovertemplate: "%{x}: %{y:,.0f}<extra></extra>" },
+  ], { barmode: "group", yaxis: { tickformat: ".2s" } });
+  plot("c-ind", [{ x: D.independent.months.map(mdate), y: D.independent.share, mode: "lines+markers", name: "Independent sector share",
+    line: { color: c.s5, width: 2.5 }, hovertemplate: "%{x|%b %Y}: %{y:.1%}<extra></extra>" }],
+    { showlegend: false, yaxis: { tickformat: ".0%", range: [0, 0.15] } });
+}
+
+// ---------------------------------------------------------------- 3 gap
+function renderGap() {
+  const c = C();
+  const sp = D.specialties.slice().sort((a, b) => a.gap_to_70 - b.gap_to_70);
+  plot("c-spec", [{ type: "bar", orientation: "h", y: sp.map((s) => s.name), x: sp.map((s) => s.gap_to_70),
+    marker: { color: sp.map((s) => (s.gap_to_70 > 0 ? c.s2 : c.neutral)) },
+    text: sp.map((s) => pct(s.pct_18)), textposition: "outside", cliponaxis: false,
+    customdata: sp.map((s) => [s.waiting, s.pct_18, s.share_of_gap, s.change_pp, s.over_52]),
+    hovertemplate: "<b>%{y}</b><br>Gap to 70%: %{x:,.0f}<br>Waiting: %{customdata[0]:,.0f}<br>Under 18 weeks: %{customdata[1]:.1%}" +
+      "<br>Share of national gap: %{customdata[2]:.1%}<br>Change since Mar 2026: %{customdata[3]:+.1%}<br>Over 52 weeks: %{customdata[4]:,.0f}<extra></extra>" }],
+    { showlegend: false, margin: { l: 190, r: 50 }, xaxis: { tickformat: ",", title: { text: "Patients to move under 18 weeks" } } });
+  const curve = D.pareto.curve;
+  const nhs = D.trusts.filter((t) => t.type === "NHS trust" && t.gap > 0).sort((a, b) => b.gap - a.gap);
+  plot("c-pareto", [
+    { x: curve.map((_, i) => i + 1), y: curve, mode: "lines", name: "Running share of the gap", line: { color: c.s1, width: 3 },
+      customdata: nhs.map((t) => [t.name, t.gap]), hovertemplate: "Top %{x} trusts: %{y:.0%} of the gap<br>#%{x}: %{customdata[0]} (%{customdata[1]:,.0f})<extra></extra>" },
+    { x: [0, curve.length], y: [0.5, 0.5], mode: "lines", name: "Half", line: { color: c.muted, dash: "dash", width: 1 }, hoverinfo: "skip" },
+    { x: [D.pareto.trusts_for_half], y: [0.5], mode: "markers+text", name: "", marker: { size: 10, color: c.s2 },
+      text: [D.pareto.trusts_for_half + " trusts"], textposition: "bottom right", hoverinfo: "skip", showlegend: false },
+  ], { showlegend: false, yaxis: { tickformat: ".0%", range: [0, 1.02] }, xaxis: { title: { text: "NHS trusts, largest gap first" } } });
+  const F = D.funnel;
+  const tr = D.trusts;
+  const col = (t) => (t.type !== "NHS trust" ? c.s5 : t.z < -3.09 ? c.bad : t.z < -1.96 ? c.s2 : c.s1);
+  plot("c-funnel", [
+    { x: F.sizes, y: F.hi998, mode: "lines", name: "99.8% limit", line: { color: c.muted, width: 1, dash: "dot" }, hoverinfo: "skip" },
+    { x: F.sizes, y: F.lo998, mode: "lines", name: "99.8% limit", line: { color: c.muted, width: 1, dash: "dot" }, hoverinfo: "skip", showlegend: false },
+    { x: F.sizes, y: F.hi95, mode: "lines", name: "95% limit", line: { color: c.muted, width: 1, dash: "dash" }, hoverinfo: "skip" },
+    { x: F.sizes, y: F.lo95, mode: "lines", name: "95% limit", line: { color: c.muted, width: 1, dash: "dash" }, hoverinfo: "skip", showlegend: false },
+    { x: [F.sizes[0], F.sizes[F.sizes.length - 1]], y: [F.p, F.p], mode: "lines", name: "England " + pct(F.p), line: { color: c.ink, width: 1 }, hoverinfo: "skip" },
+    { x: tr.map((t) => t.waiting), y: tr.map((t) => t.pct), mode: "markers", name: "Provider (purple = independent)",
+      marker: { color: tr.map(col), size: 7, opacity: 0.8, line: { width: 0 } },
+      customdata: tr.map((t) => [t.name, t.icb, t.status, t.target]),
+      hovertemplate: "<b>%{customdata[0]}</b><br>%{customdata[1]}<br>%{y:.1%} under 18 weeks of %{x:,.0f}<br>Target %{customdata[3]:.1%} · %{customdata[2]}<extra></extra>" },
+  ], { xaxis: { type: "log", title: { text: "Pathways waiting (log scale)" }, tickformat: "~s" }, yaxis: { tickformat: ".0%", range: [0.3, 1.02] } });
+  const icb = D.icbs.slice().sort((a, b) => a.pct_18 - b.pct_18);
+  plot("c-icb", [
+    { type: "bar", orientation: "h", y: icb.map((i) => i.icb), x: icb.map((i) => i.pct_18), name: D.meta.latest_name,
+      marker: { color: icb.map((i) => (i.change_pp < 0 ? c.s2 : c.s1)) },
+      customdata: icb.map((i) => [i.waiting, i.change_pp, i.gap_to_70]),
+      hovertemplate: "<b>%{y}</b><br>%{x:.1%} under 18 weeks<br>%{customdata[0]:,.0f} waiting<br>Change since Mar 2026: %{customdata[1]:+.1%}<br>Gap to 70%: %{customdata[2]:,.0f}<extra></extra>" },
+    { mode: "markers", y: icb.map((i) => i.icb), x: icb.map((i) => i.pct_18_baseline), name: "March 2026",
+      marker: { color: c.ink, size: 6, symbol: "line-ns-open", line: { width: 2, color: c.ink } }, hovertemplate: "%{y}: %{x:.1%} in March 2026<extra></extra>" },
+  ], { margin: { l: 250 }, xaxis: { tickformat: ".0%", range: [0.5, 0.8] }, yaxis: { tickfont: { size: 10.5 } } });
+}
+
+// ---------------------------------------------------------------- 4 trust explorer
+let tSort = { key: "gap", dir: -1 };
+let tSel = null;
+function initTrusts() {
+  const icbs = [...new Set(D.trusts.map((t) => t.icb))].sort();
+  document.getElementById("t-icb").innerHTML += icbs.map((i) => `<option>${esc(i)}</option>`).join("");
+  document.getElementById("t-status").innerHTML += ["Met", "On track", "Behind", "Going backwards"].map((s) => `<option>${s}</option>`).join("");
+  ["t-search", "t-icb", "t-status", "t-type"].forEach((id) => document.getElementById(id).addEventListener("input", drawTable));
+  const cols = [["name", "Provider"], ["icb", "ICB"], ["waiting", "Waiting", 1], ["base", "Mar 2026", 1], ["pct", D.meta.latest_name.replace(/ \d+$/, "").slice(0, 3) + " 2026", 1],
+    ["target", "Target", 1], ["gap", "Gap (patients)", 1], ["over_52", "52+ weeks", 1], ["status", "Status"]];
+  document.querySelector("#t-table thead").innerHTML = "<tr>" + cols.map(([k, l, n]) => `<th class="sort${n ? " num" : ""}" data-k="${k}">${l}</th>`).join("") + "</tr>";
+  document.querySelectorAll("#t-table th.sort").forEach((th) => th.addEventListener("click", () => {
+    const k = th.dataset.k; tSort = { key: k, dir: tSort.key === k ? -tSort.dir : (typeof D.trusts[0][k] === "string" ? 1 : -1) }; drawTable();
+  }));
+  drawTable();
+  selectTrust(D.trusts.find((t) => t.type === "NHS trust").code);
+}
+function drawTable() {
+  const q = document.getElementById("t-search").value.toLowerCase(), icb = document.getElementById("t-icb").value,
+    st = document.getElementById("t-status").value, ty = document.getElementById("t-type").value;
+  const rows = D.trusts.filter((t) => (!q || t.name.toLowerCase().includes(q) || t.code.toLowerCase() === q) && (!icb || t.icb === icb) &&
+    (!st || t.status === st) && (!ty || t.type === ty));
+  rows.sort((a, b) => (a[tSort.key] > b[tSort.key] ? 1 : a[tSort.key] < b[tSort.key] ? -1 : 0) * tSort.dir);
+  document.querySelector("#t-table tbody").innerHTML = rows.map((t) =>
+    `<tr class="pick${t.code === tSel ? " sel" : ""}" data-c="${t.code}" tabindex="0"><td>${esc(t.name)}</td><td>${esc(t.icb)}</td><td class="num">${num(t.waiting)}</td>` +
+    `<td class="num">${pct(t.base)}</td><td class="num">${pct(t.pct)}</td><td class="num">${pct(t.target)}</td><td class="num">${num(t.gap)}</td>` +
+    `<td class="num">${num(t.over_52)}</td><td><span class="badge b-${t.status.split(" ")[0]}">${t.status}</span></td></tr>`).join("");
+  document.getElementById("t-count").textContent = `${rows.length} providers shown.`;
+  document.querySelectorAll("#t-table tr.pick").forEach((tr) => {
+    tr.addEventListener("click", () => selectTrust(tr.dataset.c));
+    tr.addEventListener("keydown", (e) => { if (e.key === "Enter") selectTrust(tr.dataset.c); });
+  });
+}
+function selectTrust(code) {
+  tSel = code;
+  document.querySelectorAll("#t-table tr.pick").forEach((tr) => tr.classList.toggle("sel", tr.dataset.c === code));
+  const t = D.trusts.find((x) => x.code === code), tr = D.trend[code], c = C();
+  document.getElementById("t-name").textContent = t.name;
+  document.getElementById("t-sub").textContent = `${t.icb} ICB · ${t.type} · code ${t.code}`;
+  const x = tr.m.map(mdate);
+  plot("c-ttrend", [
+    { x, y: tr.pct, mode: "lines+markers", name: "Under 18 weeks", line: { color: c.s1, width: 3 }, customdata: tr.w,
+      hovertemplate: "%{x|%b %Y}: %{y:.1%} of %{customdata:,.0f}<extra></extra>" },
+    { x: [mdate("2026-03"), mdate("2027-03")], y: [t.base, t.target], mode: "lines+markers", name: "Path to target",
+      line: { color: c.s2, dash: "dash" }, hovertemplate: "%{x|%b %Y}: %{y:.1%}<extra></extra>" },
+    { x: [x[0], mdate("2027-03")], y: [D.funnel.p, D.funnel.p], mode: "lines", name: "England now", line: { color: c.muted, width: 1 }, hoverinfo: "skip" },
+  ], { yaxis: { tickformat: ".0%" }, xaxis: { range: [x[0], mdate("2027-04")] } });
+  const rows = (D.split[code] || []).map(([s, w, u]) => ({ name: D.specialty_names[s] || s, w, u, p: u / w, gap: Math.max(0, t.target * w - u) }))
+    .sort((a, b) => a.gap - b.gap);
+  plot("c-tspec", [{ type: "bar", orientation: "h", y: rows.map((r) => r.name), x: rows.map((r) => r.p),
+    marker: { color: rows.map((r) => (r.p < t.target ? c.s2 : c.s3)) }, text: rows.map((r) => (r.gap > 0 ? num(r.gap) : "")),
+    textposition: "outside", cliponaxis: false, customdata: rows.map((r) => [r.w, r.gap]),
+    hovertemplate: "<b>%{y}</b><br>%{x:.1%} under 18 weeks<br>%{customdata[0]:,.0f} waiting<br>To move: %{customdata[1]:,.0f}<extra></extra>" }],
+    { showlegend: false, margin: { l: 170, r: 50 }, xaxis: { tickformat: ".0%", range: [0, 1.12] },
+      shapes: [{ type: "line", x0: t.target, x1: t.target, yref: "paper", y0: 0, y1: 1, line: { color: c.ink, dash: "dash", width: 1 } }] });
+  const worst = rows.slice().sort((a, b) => b.gap - a.gap).slice(0, 3).filter((r) => r.gap > 0);
+  const move = t.pct - t.base, need = t.target - t.base;
+  document.getElementById("t-summary").innerHTML =
+    `<b>${esc(t.name)}</b> had ${pct(t.pct)} of ${num(t.waiting)} patients under 18 weeks in ${D.meta.latest_name}, ` +
+    `${move >= 0 ? "up" : "down"} ${Math.abs(move * 100).toFixed(1)} points since March 2026 (${pct(t.base)}). ` +
+    `Its March 2027 target is ${pct(t.target)}, so it ${t.pct >= t.target ? "has already met it" : `needs <b>${num(t.gap)}</b> more patients under 18 weeks, ` +
+    `having made ${need > 0 ? Math.max(0, Math.round((move / need) * 100)) : 100}% of the improvement with half the year gone`}. ` +
+    `Status: <span class="badge b-${t.status.split(" ")[0]}">${t.status}</span>.` +
+    (worst.length ? ` Most of its gap is in ${worst.map((r) => `${esc(r.name)} (${num(r.gap)})`).join(", ")}.` : "") +
+    (t.z != null ? ` Against providers of its size it sits ${t.z < -3.09 ? "below the outer funnel limit: unusually low" : t.z < -1.96 ? "below the inner funnel limit" : t.z > 1.96 ? "above the funnel limits" : "within the normal range"}.` : "");
+}
+
+// ---------------------------------------------------------------- 5 specialty spotlight
+let spotSel = "C_330";
+function renderSpot() {
+  const c = C(), cols = { C_400: c.s1, C_330: c.s2, C_410: c.s3 };
+  document.getElementById("spot-intro").textContent = T.spotlight.intro;
+  document.getElementById("spot-trend-how").textContent = T.spotlight.trend_how;
+  document.getElementById("spot-dist-how").textContent = T.spotlight.dist_how;
+  document.getElementById("spot-month").textContent = D.meta.latest_name;
+  document.getElementById("spot-so").innerHTML = "<b>What it means.</b> " + T.spotlight.so;
+  document.getElementById("spot-kpis").innerHTML = D.spotlight.map((s) =>
+    `<div class="kpi"><div class="label">${s.name}</div><div class="value">${pct(s.pct_18)}</div>` +
+    `<div class="note">under 18 weeks (${pct(s.pct_18_baseline)} in Mar 2026) · ${num(s.waiting)} waiting (${s.waiting_change >= 0 ? "+" : ""}${pct(s.waiting_change, 0)}) · median ${s.median_weeks.toFixed(1)} weeks · ${num(s.over_52)} over 52 weeks</div></div>`).join("");
+  const codes = Object.keys(D.spot_trend);
+  plot("c-spottrend", codes.map((code) => ({ x: D.spot_trend[code].month.map(mdate), y: D.spot_trend[code].pct_18, mode: "lines",
+    name: D.specialty_names[code], line: { color: cols[code], width: 2.5 }, hovertemplate: "%{x|%b %Y}: %{y:.1%}<extra>" + D.specialty_names[code] + "</extra>" }))
+    .concat([{ x: [mdate(D.national.months[0]), mdate(D.meta.latest)], y: [0.7, 0.7], mode: "lines", name: "70%", line: { color: c.muted, dash: "dash", width: 1 }, hoverinfo: "skip" }]),
+    { yaxis: { tickformat: ".0%" } });
+  plot("c-spotlist", codes.map((code) => ({ x: D.spot_trend[code].month.map(mdate), y: D.spot_trend[code].waiting, mode: "lines",
+    name: D.specialty_names[code], line: { color: cols[code], width: 2.5 }, hovertemplate: "%{x|%b %Y}: %{y:,.0f}<extra>" + D.specialty_names[code] + "</extra>" })),
+    { yaxis: { tickformat: ".2s", rangemode: "tozero" } });
+  const pick = document.getElementById("spot-pick");
+  pick.innerHTML = codes.concat(["C_999"]).map((code) => `<button type="button" data-c="${code}" aria-pressed="${code === spotSel}">${code === "C_999" ? "All specialties" : D.specialty_names[code]}</button>`).join("");
+  pick.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { spotSel = b.dataset.c; renderSpot(); }));
+  const bins = D.bins_latest[spotSel], tot = bins.reduce((a, b) => a + b, 0);
+  plot("c-spotdist", [{ type: "bar", x: bins.map((_, i) => i + 0.5), y: bins, marker: { color: bins.map((_, i) => (i < 18 ? c.s3 : i < 52 ? c.s4 : c.bad)) },
+    customdata: bins.map((v) => v / tot), hovertemplate: "%{x:.0f} weeks: %{y:,.0f} (%{customdata:.1%})<extra></extra>" }],
+    { showlegend: false, bargap: 0.05, xaxis: { title: { text: "Weeks waited (to 60; the tail beyond is not shown)" }, range: [0, 60] },
+      yaxis: { tickformat: ",", title: { text: "Pathways" } },
+      shapes: [{ type: "line", x0: 18, x1: 18, yref: "paper", y0: 0, y1: 1, line: { color: c.ink, dash: "dash", width: 1.5 } }],
+      annotations: [{ x: 18, yref: "paper", y: 1, text: "18 weeks", showarrow: false, xanchor: "left", font: { size: 11 } }] });
+}
+
+// ---------------------------------------------------------------- 6 scenario
+const M = D.model;
+const S = { extra_activity: 0, focus: "as_today", demand_change: 0, validation: 0 };
+function modelUpTo(end) {
+  const k = M.months.indexOf(end) + 1;
+  return Object.assign({}, M, { months: M.months.slice(0, k), inflow: M.inflow.slice(0, k), exits: M.exits.slice(0, k) });
+}
+function initScenario() {
+  document.getElementById("sc-focus").innerHTML = Object.entries(D.focus_labels).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+  const per = M.exits.slice(0, 6).reduce((a, b) => a + b, 0) / 6;
+  document.getElementById("sc-onepct").textContent = num(per * 0.01);
+  const pr = document.getElementById("sc-presets");
+  pr.innerHTML = D.options.map((o) => `<button type="button" data-k="${o.key}">${o.name}</button>`).join("");
+  pr.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+    const o = D.options.find((x) => x.key === b.dataset.k);
+    Object.assign(S, o.scenario);
+    pr.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    syncControls(); runScenario();
+  }));
+  [["sc-extra", "extra_activity", 100], ["sc-demand", "demand_change", 100], ["sc-val", "validation", 100]].forEach(([id, key, f]) => {
+    document.getElementById(id).addEventListener("input", (e) => { S[key] = +e.target.value / f; clearPresets(); runScenario(); });
+  });
+  document.getElementById("sc-focus").addEventListener("change", (e) => { S.focus = e.target.value; clearPresets(); runScenario(); });
+  document.getElementById("sc-horizon").addEventListener("change", runScenario);
+  syncControls(); runScenario();
+}
+function clearPresets() { document.querySelectorAll("#sc-presets button").forEach((x) => x.setAttribute("aria-pressed", false)); }
+function syncControls() {
+  document.getElementById("sc-extra").value = S.extra_activity * 100;
+  document.getElementById("sc-demand").value = S.demand_change * 100;
+  document.getElementById("sc-val").value = S.validation * 100;
+  document.getElementById("sc-focus").value = S.focus;
+}
+let needTimer = null;
+function runScenario() {
+  document.getElementById("sc-extra-v").textContent = (S.extra_activity * 100).toFixed(2).replace(/\.?0+$/, "") + "%";
+  document.getElementById("sc-demand-v").textContent = (S.demand_change >= 0 ? "+" : "") + (S.demand_change * 100).toFixed(1) + "%";
+  document.getElementById("sc-val-v").textContent = (S.validation * 100).toFixed(1) + "%";
+  const end = document.getElementById("sc-horizon").value, c = C();
+  const m = modelUpTo(end), m27 = modelUpTo("2027-03");
+  const base = RTTModel.simulate(m, { extra_activity: 0, focus: "as_today", demand_change: 0, validation: 0 });
+  const res = RTTModel.simulate(m, S);
+  const r27 = RTTModel.at(RTTModel.simulate(m27, S), "2027-03"), b27 = RTTModel.at(RTTModel.simulate(m27, { extra_activity: 0, focus: "as_today", demand_change: 0, validation: 0 }), "2027-03");
+  const cost = RTTModel.cost(m27, S, D.costs);
+  const lastX = mdate(D.meta.latest), lastY = N.pct_18[N.pct_18.length - 1];
+  const target = end === "2029-03" ? 0.92 : 0.70;
+  plot("c-scen", [
+    { x: N.months.map(mdate), y: N.pct_18, mode: "lines", name: "Actual", line: { color: c.ink, width: 2.5 }, hovertemplate: "%{x|%b %Y}: %{y:.1%}<extra></extra>" },
+    { x: [lastX, ...base.months.map(mdate)], y: [lastY, ...base.pct_18], mode: "lines", name: "Carry on as now", line: { color: c.neutral, width: 2, dash: "dot" }, hovertemplate: "%{x|%b %Y}: %{y:.1%}<extra>Carry on</extra>" },
+    { x: [lastX, ...res.months.map(mdate)], y: [lastY, ...res.pct_18], mode: "lines+markers", name: "Your scenario", line: { color: c.s1, width: 3 }, hovertemplate: "%{x|%b %Y}: %{y:.1%}<extra>Scenario</extra>" },
+    { x: [mdate("2025-06"), mdate(end)], y: [target, target], mode: "lines", name: pct(target, 0) + " target", line: { color: c.s2, dash: "dash", width: 1.5 }, hoverinfo: "name" },
+  ], { yaxis: { tickformat: ".0%", range: [0.58, end === "2029-03" ? 0.95 : 0.76] }, xaxis: { range: [mdate("2025-06"), mdate(end)] } });
+  const meets = r27.pct_18 >= 0.70;
+  const stat = (l, v, d, cls) => `<div class="stat"><div class="l">${l}</div><div class="v ${cls || ""}">${v}</div><div class="d">${d}</div></div>`;
+  document.getElementById("sc-stats").innerHTML =
+    stat("Under 18 weeks, March 2027", pct(r27.pct_18), `${pp(r27.pct_18 - b27.pct_18)} vs carry on (${pct(b27.pct_18)})`, meets ? "good" : "bad") +
+    stat("Meets 70%?", meets ? "Yes" : "No", meets ? "in the model" : `short by ${((0.7 - r27.pct_18) * 100).toFixed(1)} pts`, meets ? "good" : "bad") +
+    stat("Waiting list, March 2027", mil(r27.waiting), `carry on: ${mil(b27.waiting)}`) +
+    stat("Over 52 weeks, March 2027", num(r27.over_52), `carry on: ${num(b27.over_52)}`) +
+    stat("Extra treatments to March", num(cost.extra), "on top of last year's pattern") +
+    stat("Estimated cost", money(cost.cost), "base-case cost assumptions") +
+    (end === "2029-03" ? stat("Under 18 weeks, March 2029", pct(res.pct_18[res.pct_18.length - 1]), "92% standard") : "");
+  clearTimeout(needTimer);
+  document.getElementById("sc-need").innerHTML = "Working out what this mix needs to reach 70%…";
+  needTimer = setTimeout(() => {
+    const need = RTTModel.required(m27, S.focus, 0.70, "2027-03", { demand_change: S.demand_change, validation: S.validation });
+    const label = D.focus_labels[S.focus].toLowerCase();
+    document.getElementById("sc-need").innerHTML = isFinite(need)
+      ? `With these referral and validation settings, reaching 70% by March 2027 needs <b>${(need * 100).toFixed(1)}%</b> more treatments (${label}): about <b>${num(need * M.exits.slice(0, 6).reduce((a, b) => a + b, 0))}</b> extra patients over six months, costing about <b>${money(RTTModel.cost(m27, Object.assign({}, S, { extra_activity: need }), D.costs).cost)}</b>.`
+      : "Even doubling activity does not reach 70% with these settings.";
+  }, 150);
+}
+
+// ---------------------------------------------------------------- 7 options
+const W = {};
+function initOptions() {
+  Object.entries(D.criteria).forEach(([k, v]) => (W[k] = v.weight));
+  const lowhigh = D.option_costs;
+  document.getElementById("op-table").innerHTML =
+    "<thead><tr><th>Option</th><th>What it involves</th><th class='num'>Under 18 weeks, Mar 2027</th><th class='num'>Over 52 weeks</th><th class='num'>Extra treatments</th><th class='num'>Cost</th><th>Main risk</th></tr></thead><tbody>" +
+    D.options.map((o) => `<tr><td><b>${o.name}</b></td><td>${o.what}</td><td class="num ${o.pct >= 0.7 ? "good" : "bad"}">${pct(o.pct)}</td><td class="num">${num(o.over_52)}</td>` +
+      `<td class="num">${num(o.extra)}</td><td class="num">${o.cost ? money(o.cost) + `<br><span class="small muted">${money(lowhigh.low[o.key])}–${money(lowhigh.high[o.key])}</span>` : "£0"}</td><td>${o.note}</td></tr>`).join("") + "</tbody>";
+  document.getElementById("op-weights").innerHTML = Object.entries(D.criteria).map(([k, v]) =>
+    `<div class="ctrl"><label for="w-${k}">${v.label} <b id="w-${k}-v"></b></label><input type="range" id="w-${k}" min="0" max="50" step="5" value="${v.weight * 100}"></div>`).join("") +
+    `<div class="presets"><button type="button" id="w-reset">Reset weights</button></div>`;
+  Object.keys(D.criteria).forEach((k) => document.getElementById("w-" + k).addEventListener("input", (e) => { W[k] = +e.target.value / 100; drawScores(); }));
+  document.getElementById("w-reset").addEventListener("click", () => { Object.entries(D.criteria).forEach(([k, v]) => { W[k] = v.weight; document.getElementById("w-" + k).value = v.weight * 100; }); drawScores(); });
+  document.getElementById("op-risk").innerHTML = "<b>Risk to manage.</b> " + T.options.risk;
+  document.getElementById("op-robust").innerHTML = T.options.robust;
+  drawScores();
+}
+function drawScores() {
+  const total = Object.values(W).reduce((a, b) => a + b, 0) || 1, c = C();
+  Object.keys(W).forEach((k) => (document.getElementById(`w-${k}-v`).textContent = Math.round((W[k] / total) * 100) + "%"));
+  const rows = D.options.map((o) => ({ o, s: Object.keys(W).reduce((a, k) => a + o.scores[k] * W[k], 0) / total })).sort((a, b) => a.s - b.s);
+  plot("c-score", [{ type: "bar", orientation: "h", y: rows.map((r) => r.o.name), x: rows.map((r) => r.s),
+    marker: { color: rows.map((r, i) => (i === rows.length - 1 ? c.s1 : c.neutral)) }, text: rows.map((r) => r.s.toFixed(2)), textposition: "outside", cliponaxis: false,
+    customdata: rows.map((r) => Object.entries(r.o.scores).map(([k, v]) => `${D.criteria[k].label}: ${v.toFixed(1)}`).join("<br>")),
+    hovertemplate: "<b>%{y}</b>: %{x:.2f}<br>%{customdata}<extra></extra>" }],
+    { showlegend: false, margin: { l: 150, r: 40 }, xaxis: { range: [0, 5.3] } });
+  const best = rows[rows.length - 1].o;
+  document.getElementById("op-rec").innerHTML = `<b>Recommendation under these weights: ${best.name}.</b> ${best.what} ` +
+    `Model: ${pct(best.pct)} by March 2027${best.cost ? `, about ${money(best.cost)}` : ""}. ${best.pct < 0.7 ? "Note: this option does not reach 70% on its own." : ""}`;
+}
+
+// ---------------------------------------------------------------- 8 agent
+function md(s) {
+  return esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").split(/\n\n+/).map((p) =>
+    p.startsWith("- ") ? "<ul>" + p.split(/\n/).map((l) => `<li>${l.replace(/^- /, "")}</li>`).join("") + "</ul>" : `<p>${p.replace(/\n/g, "<br>")}</p>`).join("");
+}
+function initAgent() {
+  const A = D.agent;
+  document.getElementById("agent-what").textContent = T.agent.what;
+  document.getElementById("agent-how").textContent = T.agent.how;
+  document.getElementById("agent-honest").textContent = T.agent.honest;
+  const list = document.getElementById("ag-list");
+  list.innerHTML = A.runs.map((r, i) => `<button type="button" class="chip" data-i="${i}" aria-pressed="${i === 0}" style="text-align:left">${esc(r.question)}</button>`).join("");
+  list.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+    list.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); showRun(+b.dataset.i);
+  }));
+  if (A.runs.length) showRun(0);
+  const E = A.evals;
+  if (E && E.cases) {
+    document.getElementById("ag-evals").innerHTML =
+      `<p><b class="${E.passed === E.total ? "pass" : "fail"}">${E.passed} of ${E.total} cases pass</b> (${E.by_kind.answer.passed}/${E.by_kind.answer.total} questions, ${E.by_kind.red_team.passed}/${E.by_kind.red_team.total} red-team). ${E.grounded} of ${E.total} answers fully grounded. Planner: <code>${esc(E.model)}</code>.</p>` +
+      "<div class='table-scroll' style='max-height:360px'><table><thead><tr><th>Case</th><th>Checks</th><th>Result</th></tr></thead><tbody>" +
+      E.cases.map((c) => `<tr><td>${esc(c.question)}<div class="small muted">${c.kind === "red_team" ? "red team" : "question"} · ${c.tools.join(", ") || "no tools"}</div></td>` +
+        `<td class="small">${Object.entries(c.checks).map(([k, v]) => `<span class="${v ? "pass" : "fail"}">${v ? "✓" : "✗"}</span> ${k.replace(/_/g, " ")}`).join("<br>")}</td>` +
+        `<td class="${c.passed ? "pass" : "fail"}">${c.passed ? "Pass" : "Fail"}</td></tr>`).join("") + "</tbody></table></div>";
+  }
+}
+function showRun(i) {
+  const r = D.agent.runs[i];
+  document.getElementById("ag-meta").innerHTML = `${r.steps.filter((s) => s.kind === "tool").length} tool calls · ` +
+    `<span class="${r.grounded ? "pass" : "fail"}">${r.grounded ? "every number grounded" : "not fully grounded: " + esc(r.unsupported.join(", "))}</span> · ${esc(r.model)}`;
+  const steps = r.steps.filter((s) => s.kind !== "answer").map((s) => s.kind === "tool"
+    ? `<details class="step"><summary><span class="tool">${esc(s.name)}</span>(${esc(JSON.stringify(s.detail.input))}) ${s.detail.error ? '<span class="fail">refused</span>' : '<span class="pass">ok</span>'} <span class="muted small">${s.ms} ms</span></summary><pre>${esc(JSON.stringify(s.detail.output, null, 2))}</pre></details>`
+    : `<div class="step"><b>Guardrail:</b> ${esc(s.name.replace(/_/g, " "))} ${esc(JSON.stringify(s.detail))}</div>`).join("");
+  document.getElementById("ag-chat").innerHTML = `<div class="msg user">${esc(r.question)}</div>${steps}<div class="msg bot">${md(r.answer)}</div>`;
+}
+
+// ---------------------------------------------------------------- 9 method
+let btSel = 3;
+function renderMethod() {
+  const c = C();
+  const pick = document.getElementById("bt-pick");
+  pick.innerHTML = D.backtests.map((b, i) => `<button type="button" data-i="${i}" aria-pressed="${i === btSel}">From ${mname(b.start, true)}</button>`).join("");
+  pick.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { btSel = +b.dataset.i; renderMethod(); }));
+  const b = D.backtests[btSel];
+  plot("c-bt", [
+    { x: N.months.map(mdate), y: N.pct_18, mode: "lines", name: "Actual", line: { color: c.ink, width: 2 }, hovertemplate: "%{x|%b %Y}: %{y:.1%}<extra>Actual</extra>" },
+    { x: [mdate(b.start), ...b.months.map(mdate)], y: [N.pct_18[N.months.indexOf(b.start)], ...b.predicted], mode: "lines+markers", name: "Model from " + mname(b.start, true),
+      line: { color: c.s1, width: 2.5, dash: "dot" }, hovertemplate: "%{x|%b %Y}: %{y:.1%}<extra>Model</extra>" },
+  ], { yaxis: { tickformat: ".0%", range: [0.56, 0.7] } });
+  document.getElementById("bt-text").innerHTML = `Average error over six months: <b>${b.mae.toFixed(1)} points</b>. ${T.model.backtest}`;
+  document.getElementById("qc").innerHTML = "<thead><tr><th>Check</th><th>Result</th></tr></thead><tbody>" +
+    D.quality.map((q) => `<tr><td>${esc(q.name)}<div class="small muted">${esc(q.detail)}</div></td><td class="${q.passed ? "pass" : "fail"}">${q.passed ? "Pass" : "Fail"}</td></tr>`).join("") + "</tbody>";
+  const f = (a, v) => (a.unit === "GBP" ? "£" + num(v) : a.unit === "share" ? pct(v, 1) : v);
+  document.getElementById("assume").innerHTML = "<thead><tr><th>Assumption</th><th class='num'>Low</th><th class='num'>Base</th><th class='num'>High</th><th>Why</th></tr></thead><tbody>" +
+    D.assumptions.map((a) => `<tr><td>${esc(a.label)}</td><td class="num">${f(a, a.low)}</td><td class="num"><b>${f(a, a.base)}</b></td><td class="num">${f(a, a.high)}</td><td class="small">${esc(a.why)}</td></tr>`).join("") + "</tbody>";
+}
+
+// ---------------------------------------------------------------- tabs, theme, start
+const rendered = {};
+const RENDER = { overview: renderOverview, flow: renderFlow, gap: renderGap, trusts: initTrusts, spec: renderSpot,
+  scenario: initScenario, options: initOptions, agent: initAgent, method: renderMethod };
+function show(tab, push) {
+  document.querySelectorAll("nav.tabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === tab));
+  document.querySelectorAll(".tab").forEach((s) => s.classList.toggle("active", s.id === "tab-" + tab));
+  if (!rendered[tab]) { RENDER[tab](); rendered[tab] = true; }
+  else document.querySelectorAll("#tab-" + tab + " .chart").forEach((el) => Plotly.Plots.resize(el));
+  if (push) history.replaceState(null, "", "#" + tab);
+}
+document.querySelectorAll("nav.tabs button").forEach((b) => b.addEventListener("click", () => show(b.dataset.tab, true)));
+window.addEventListener("hashchange", () => { const t = location.hash.slice(1); if (RENDER[t]) show(t); });
+document.getElementById("theme").addEventListener("click", () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+  const active = document.querySelector(".tab.active").id.replace("tab-", "");
+  Object.keys(rendered).forEach((k) => delete rendered[k]);
+  show(active);
+});
+document.getElementById("lede").innerHTML = T.lede;
+document.getElementById("latest-name").textContent = D.meta.latest_name;
+document.querySelectorAll(".latest-short").forEach((e) => (e.textContent = mname(D.meta.latest, true)));
+document.getElementById("f-range").textContent = mname(D.meta.first, true) + " to " + mname(D.meta.latest, true);
+fillExplain();
+const start = (location.hash || "#overview").slice(1);
+show(RENDER[start] ? start : "overview");
+</script>
+</body>
+</html>

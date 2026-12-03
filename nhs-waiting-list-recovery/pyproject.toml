@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nhs-waiting-list-recovery"
+version = "1.0.0"
+description = "Where England's 18-week waiting-time target is stuck, what it would take to reach 70% by March 2027, and an AI analyst to ask: real NHS England RTT data, a back-tested cohort model, costed options and an interactive dashboard"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Atharv Patil" }]
+requires-python = ">=3.11"
+dependencies = ["pandas>=2.2", "numpy>=1.26", "duckdb>=1.1", "matplotlib>=3.8"]
+
+[project.optional-dependencies]
+agent = ["anthropic>=0.40"]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6", "anthropic>=0.40"]
+
+[project.scripts]
+rtt-recovery = "rtt_recovery.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+rtt_recovery = ["web/*.html", "web/*.js"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "--cov=rtt_recovery --cov-report=term-missing:skip-covered"
+filterwarnings = ["ignore:This figure includes Axes:UserWarning"]
+
+[tool.coverage.run]
+omit = ["src/rtt_recovery/__main__.py"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+# Report and explanation text is long prose; the formatter keeps code within the line length.
+ignore = ["E501"]
