@@ -1,0 +1,64 @@
+// Design tokens. Light is a drawing sheet on lichen-green paper; dark is the same sheet at dusk.
+:root {
+  --ground: #eef0ea;
+  --paper: #f9faf6;
+  --ink: #1b2733;
+  --muted: #4b5763;
+  --rule: #aab3a6;
+  --rule-strong: #1b2733;
+  --sun: #e3a500;
+  --sun-soft: #f6dc8a;
+  --sun-ink: #855900;
+  --lit: #f3cf5a;
+  --shade-cell: #8e9a90;
+  --shadow: rgb(27 39 51 / 34%);
+  --available: #2d6a3e;
+  --available-fill: #cfe3cf;
+  --reserved: #6e4a00;
+  --reserved-fill: #f1e2bd;
+  --sold: #4b5763;
+  --sold-fill: #d9ddd6;
+  --lane: #cdd1c8;
+  --field: #e3e8dc;
+  --water: #b9d3dc;
+  --error: #a3261b;
+  --focus: #0b5cad;
+  --font-body: 'Familjen Grotesk Variable', 'Helvetica Neue', arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', menlo, monospace;
+  --gutter: max(16px, 4vw);
+  --measure: 66ch;
+
+  color-scheme: light;
+}
+
+@mixin dark {
+  --ground: #10161c;
+  --paper: #171f27;
+  --ink: #e6ebe3;
+  --muted: #a9b4ad;
+  --rule: #3a4752;
+  --rule-strong: #c9d1c6;
+  --sun: #ffc533;
+  --sun-soft: #5c4a12;
+  --sun-ink: #ffc533;
+  --lit: #e0b43a;
+  --shade-cell: #33404a;
+  --shadow: rgb(0 0 0 / 45%);
+  --available: #8fd19e;
+  --available-fill: #1f3a28;
+  --reserved: #f1c46b;
+  --reserved-fill: #3d3018;
+  --sold: #b5beb8;
+  --sold-fill: #2a333b;
+  --lane: #26313a;
+  --field: #141c22;
+  --water: #1f3b47;
+  --error: #ff8f84;
+  --focus: #7cc0ff;
+
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root { @include dark; }
+}

@@ -1,0 +1,124 @@
+// Page frame: a drawing-sheet border with a title block for the header.
+#root {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+
+  &:focus {
+    left: var(--gutter);
+    top: 8px;
+    background: var(--paper);
+    padding: 0.5rem 0.75rem;
+    z-index: 10;
+  }
+}
+
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 0.75rem 1.5rem;
+  border-bottom: 2px solid var(--rule-strong);
+  padding: 1rem 0 0;
+
+  &__brand {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    text-decoration: none;
+    padding-bottom: 0.9rem;
+  }
+
+  &__mark { width: 40px; height: 40px; flex: none; }
+
+  &__sun { fill: var(--sun); }
+
+  &__name {
+    display: block;
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: -0.01em;
+  }
+
+  &__sub {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+}
+
+.sheets {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  align-self: flex-end;
+
+  a {
+    display: block;
+    padding: 0.55rem 0.8rem;
+    text-decoration: none;
+    border: 1px solid transparent;
+    border-bottom: 0;
+    margin-bottom: -2px;
+    font-weight: 550;
+
+    &:hover { background: var(--paper); }
+
+    &[aria-current='page'] {
+      background: var(--ground);
+      border-color: var(--rule-strong);
+      border-bottom: 2px solid var(--ground);
+    }
+  }
+
+  &__no {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+}
+
+main {
+  display: block;
+  padding: clamp(1.5rem, 4vw, 3rem) 0 4rem;
+  min-height: 60vh;
+}
+
+.page__head { margin-bottom: 1.5rem; }
+
+.narrow { max-width: 760px; }
+
+.footer {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  border-top: 2px solid var(--rule-strong);
+  padding: 1.25rem 0 2.5rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+
+  &__facts {
+    margin: 0;
+    border-left: 1px solid var(--rule);
+    padding-left: 1rem;
+
+    div { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--rule); padding: 0.3rem 0; }
+    dt { text-transform: uppercase; }
+    dd { margin: 0; text-align: right; color: var(--ink); }
+  }
+
+  @media (width <= 720px) {
+    grid-template-columns: minmax(0, 1fr);
+
+    &__facts { border-left: 0; padding-left: 0; }
+  }
+}
