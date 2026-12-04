@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "policy-wording-rag"
+version = "1.0.0"
+description = "Point-in-time retrieval over versioned home insurance policy wordings: answers from the wording in force on the date of loss, with checked citations and measured refusals."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5", "hypothesis>=6.100"]
+
+[project.scripts]
+policy-rag = "policy_wording_rag.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+# Policy wording and question templates are prose data; wrapping them would make them harder to proofread.
+"src/policy_wording_rag/corpus.py" = ["E501"]
+"src/policy_wording_rag/questions.py" = ["E501"]
