@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Pure domain logic: no I/O, no framework references. Settings come from Directory.Build.props. -->
+
+</Project>
