@@ -1,0 +1,514 @@
+@use 'tokens' as *;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.9rem;
+  padding: 0.6rem 1.3rem;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--paper);
+  font: 600 1.05rem/1 $font-head;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--blue);
+  transition: transform 0.12s, box-shadow 0.12s;
+
+  &:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 var(--blue);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  &--ghost {
+    background: transparent;
+    color: var(--ink);
+    box-shadow: none;
+  }
+}
+
+.link-button {
+  background: none;
+  border: 0;
+  padding: 0.25rem 0;
+  color: var(--blue);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.link-arrow {
+  font-family: $font-head;
+  font-weight: 600;
+
+  &::after {
+    content: ' →';
+  }
+}
+
+.field {
+  display: grid;
+  gap: 0.3rem;
+  margin-bottom: 0.9rem;
+
+  label {
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  input,
+  select {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.65rem;
+    border: 2px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--sheet);
+    color: var(--ink);
+    font: inherit;
+  }
+
+  &--error input,
+  &--error select {
+    border-color: var(--warn);
+  }
+
+  &__unit {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+
+    span {
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+    }
+  }
+
+  &__error {
+    color: var(--warn);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin: 0;
+  }
+}
+
+.hint {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.check {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  font-weight: 600;
+
+  input {
+    width: 1.3rem;
+    height: 1.3rem;
+    accent-color: var(--blue);
+  }
+}
+
+.choices {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+
+  &--shape {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  &--timber {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  &--inline {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}
+
+.choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.7rem;
+  border: 2px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--sheet);
+  cursor: pointer;
+  font-size: 0.95rem;
+
+  input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+
+  &:has(input:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  &.is-checked {
+    border-color: var(--blue);
+    background: var(--blue-soft);
+    font-weight: 600;
+  }
+
+  .choices--shape & {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+.shape-icon,
+.edge-icon {
+  width: 2.6rem;
+  fill: #c99b63;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.edge-icon {
+  width: 2rem;
+}
+
+.swatch {
+  border-radius: 3px;
+  flex: none;
+}
+
+.notice {
+  padding: 0.8rem 1rem;
+  border-left: 5px solid;
+  border-radius: var(--radius);
+
+  ul {
+    margin: 0.25rem 0 0;
+    padding-left: 1.2rem;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+
+  &--ok {
+    border-color: var(--ok);
+    background: var(--ok-soft);
+  }
+
+  &--error {
+    border-color: var(--warn);
+    background: var(--warn-soft);
+  }
+}
+
+.status--loading {
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid currentcolor;
+  letter-spacing: 0.06em;
+
+  &--booked {
+    color: var(--ok);
+  }
+}
+
+// Drawings
+.board__sheet {
+  background: var(--sheet);
+  border: 2px solid var(--ink);
+  padding: 0.5rem;
+}
+
+.plan {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 34rem;
+
+  .piece rect {
+    stroke: var(--ink);
+    stroke-width: 12;
+  }
+
+  .piece--problem rect {
+    stroke: var(--warn);
+    stroke-width: 28;
+    stroke-dasharray: 60 40;
+  }
+
+  .piece__label {
+    font: 600 calc(var(--dim-font) * 1.6) $font-head;
+    fill: #fff;
+    paint-order: stroke;
+    stroke: #2a1a0e;
+    stroke-width: 14;
+  }
+
+  .front {
+    stroke: var(--ink);
+    stroke-width: 34;
+  }
+
+  .cutout {
+    fill: var(--sheet);
+    stroke: var(--ink);
+    stroke-width: 12;
+  }
+
+  .dim {
+    stroke: var(--blue);
+    stroke-width: 8;
+
+    text {
+      stroke: none;
+      fill: var(--blue);
+      font: 500 var(--dim-font) $font-head;
+    }
+  }
+}
+
+.nesting {
+  margin: 1.25rem 0;
+
+  figcaption {
+    margin-bottom: 0.5rem;
+  }
+
+  &__boards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  &__board {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 0.75rem;
+    align-items: center;
+
+    @media (width <= $narrow) {
+      grid-template-columns: 1fr;
+      gap: 0.2rem;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  &__size {
+    font: 500 0.9rem $font-head;
+    color: var(--ink-soft);
+  }
+
+  &__blank {
+    fill: var(--sheet);
+    stroke: var(--ink);
+    stroke-width: 10;
+  }
+
+  .hatch {
+    stroke: var(--ink-soft);
+    stroke-width: 8;
+  }
+
+  &__piece {
+    animation: saw 0.5s ease-out both;
+    animation-delay: var(--delay);
+
+    rect {
+      stroke: var(--ink);
+      stroke-width: 8;
+    }
+
+    text {
+      font: 600 150px $font-head;
+      fill: #fff;
+      paint-order: stroke;
+      stroke: #2a1a0e;
+      stroke-width: 18;
+    }
+  }
+}
+
+@keyframes saw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+.ticket {
+  background: var(--sheet);
+  border: 2px solid var(--ink);
+  padding: 1rem 1.1rem;
+  margin: 1.25rem 0;
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  caption {
+    text-align: left;
+    font: 600 1.25rem $font-head;
+    padding-bottom: 0.5rem;
+  }
+
+  th,
+  td {
+    text-align: left;
+    padding: 0.4rem 0;
+    border-bottom: 1px dashed var(--rule);
+    vertical-align: top;
+  }
+
+  thead th {
+    font: 600 0.75rem $font-head;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  tfoot th {
+    font-weight: 400;
+  }
+
+  .num {
+    text-align: right;
+    white-space: nowrap;
+    padding-left: 1rem;
+  }
+
+  &__total th,
+  &__total td {
+    font: 600 1.3rem $font-head;
+    border-bottom: 3px double var(--ink);
+  }
+
+  &__note {
+    margin: 0.75rem 0 0;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+}
+
+.capacity {
+  border: 0;
+  margin: 0 0 1rem;
+  padding: 0;
+  min-width: 0;
+
+  legend {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+
+  &__weeks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(4.6rem, 1fr));
+    gap: 0.5rem;
+  }
+
+  &__week > label,
+  &__week {
+    display: grid;
+    justify-items: center;
+    gap: 0.3rem;
+  }
+
+  &__week > label {
+    padding: 0.4rem 0.2rem;
+    border: 2px solid transparent;
+    border-radius: var(--radius);
+    cursor: pointer;
+
+    input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+
+    &:has(input:checked) {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    &:has(input:focus-visible) {
+      outline: 3px solid var(--focus);
+    }
+  }
+
+  &__week.is-disabled > label {
+    cursor: not-allowed;
+  }
+
+  &__bar {
+    position: relative;
+    width: 2.2rem;
+    height: 7rem;
+    border: 2px solid var(--ink);
+    background: var(--sheet);
+  }
+
+  &__booked,
+  &__need {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+  }
+
+  &__booked {
+    background: var(--booked);
+  }
+
+  &__need {
+    background: var(--need);
+  }
+
+  &__date {
+    font: 600 0.92rem $font-head;
+  }
+
+  &__status {
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+
+    &--open {
+      color: var(--ok);
+      font-weight: 600;
+    }
+  }
+}

@@ -1,0 +1,2442 @@
+{
+ "booking": {
+  "response": {
+   "booking": {
+    "hours_tenths": 137,
+    "week_start": "2027-01-04"
+   },
+   "customer": {
+    "name": "Sam Okafor"
+   },
+   "design": {
+    "cutouts": [
+     {
+      "kind": "sink-undermount",
+      "offset": 1300,
+      "piece": 0
+     },
+     {
+      "kind": "tap",
+      "offset": 1800,
+      "piece": 0
+     },
+     {
+      "kind": "hob",
+      "offset": 800,
+      "piece": 1
+     }
+    ],
+    "edge": "pencil",
+    "finish": "hardwax",
+    "fitting": true,
+    "postcode": "S11 8YA",
+    "runs": [
+     {
+      "depth": 620,
+      "length": 3200
+     },
+     {
+      "depth": 620,
+      "length": 2100
+     }
+    ],
+    "shape": "l",
+    "thickness": 40,
+    "timber": "oak"
+   },
+   "history": [
+    {
+     "created_at": "2026-12-07T09:30:00",
+     "note": "First drawing",
+     "revision": 1,
+     "total_pence": 109800
+    },
+    {
+     "created_at": "2026-12-07T09:30:00",
+     "note": "Undermount sink, hob moved to the return, fitted",
+     "revision": 2,
+     "total_pence": 172237
+    }
+   ],
+   "price": {
+    "area_mm2": 2901600,
+    "delivery_zone": "A",
+    "deposit_pence": 51671,
+    "lines": [
+     {
+      "code": "blank",
+      "label": "European oak blank 4000 x 620 x 40 mm",
+      "pence": 42000,
+      "quantity": 1
+     },
+     {
+      "code": "blank",
+      "label": "European oak blank 3000 x 620 x 40 mm",
+      "pence": 31500,
+      "quantity": 1
+     },
+     {
+      "code": "joint",
+      "label": "Corner joint, bolted and aligned",
+      "pence": 9500,
+      "quantity": 1
+     },
+     {
+      "code": "cutout:hob",
+      "label": "Hob",
+      "pence": 6500,
+      "quantity": 1
+     },
+     {
+      "code": "cutout:sink-undermount",
+      "label": "Undermount sink + drainer grooves",
+      "pence": 14500,
+      "quantity": 1
+     },
+     {
+      "code": "cutout:tap",
+      "label": "Tap hole",
+      "pence": 1500,
+      "quantity": 1
+     },
+     {
+      "code": "edge",
+      "label": "Pencil round edge, 4680 mm",
+      "pence": 2808,
+      "quantity": 4680
+     },
+     {
+      "code": "finish",
+      "label": "Hardwax oil, satin",
+      "pence": 5223,
+      "quantity": 2901600
+     },
+     {
+      "code": "delivery",
+      "label": "Our van (South Yorkshire, Derbyshire and around)",
+      "pence": 0,
+      "quantity": 1
+     },
+     {
+      "code": "fitting",
+      "label": "Templating visit and fitting",
+      "pence": 30000,
+      "quantity": 2
+     }
+    ],
+    "nesting": {
+     "blanks": [
+      {
+       "length": 4000,
+       "offcut": 780,
+       "pieces": [
+        {
+         "depth": 620,
+         "length": 3200,
+         "name": "A",
+         "start": 10
+        }
+       ],
+       "used": 3220,
+       "width": 620
+      },
+      {
+       "length": 3000,
+       "offcut": 1500,
+       "pieces": [
+        {
+         "depth": 620,
+         "length": 1480,
+         "name": "B",
+         "start": 10
+        }
+       ],
+       "used": 1500,
+       "width": 620
+      }
+     ],
+     "waste_permille": 332
+    },
+    "pieces": [
+     {
+      "depth": 620,
+      "length": 3200,
+      "name": "A"
+     },
+     {
+      "depth": 620,
+      "length": 1480,
+      "name": "B"
+     }
+    ],
+    "subtotal_pence": 143531,
+    "total_pence": 172237,
+    "vat_pence": 28706,
+    "workshop_hours_tenths": 137
+   },
+   "ref": "AJ-K7TCH3",
+   "replayed": false,
+   "revision": 2,
+   "status": "booked"
+  },
+  "status": 201,
+  "week_start": "2027-01-04"
+ },
+ "catalogue": {
+  "blank_hours_tenths": 25,
+  "blanks": {
+   "620": {
+    "3000": 31500,
+    "4000": 42000
+   },
+   "900": {
+    "3000": 45500,
+    "4000": 61000
+   }
+  },
+  "cutout_gap_mm": 100,
+  "cutout_min_depth_mm": 560,
+  "cutouts": {
+   "hob": {
+    "hours_tenths": 10,
+    "name": "Hob",
+    "pence": 6500,
+    "width": 560
+   },
+   "sink-inset": {
+    "hours_tenths": 15,
+    "name": "Inset sink",
+    "pence": 8500,
+    "width": 860
+   },
+   "sink-undermount": {
+    "hours_tenths": 25,
+    "name": "Undermount sink + drainer grooves",
+    "pence": 14500,
+    "width": 760
+   },
+   "tap": {
+    "hours_tenths": 2,
+    "name": "Tap hole",
+    "pence": 1500,
+    "width": 40
+   }
+  },
+  "delivery": {
+   "A": {
+    "name": "Our van (South Yorkshire, Derbyshire and around)",
+    "pence": 0
+   },
+   "B": {
+    "name": "Pallet courier, mainland England and Wales",
+    "pence": 9500
+   },
+   "C": {
+    "name": "Pallet courier, mainland Scotland",
+    "pence": 18500
+   }
+  },
+  "deposit_percent": 30,
+  "edges": {
+   "bullnose": {
+    "name": "Full bullnose",
+    "pence_per_m": 1200
+   },
+   "pencil": {
+    "name": "Pencil round",
+    "pence_per_m": 600
+   },
+   "square": {
+    "name": "Square, lightly eased",
+    "pence_per_m": 0
+   }
+  },
+  "end_margin_mm": 150,
+  "finishes": {
+   "hardwax": {
+    "hours_per_piece_tenths": 10,
+    "name": "Hardwax oil, satin",
+    "pence_per_m2": 1800
+   },
+   "oil": {
+    "hours_per_piece_tenths": 0,
+    "name": "Danish oil, three coats",
+    "pence_per_m2": 0
+   }
+  },
+  "fitting_base_pence": 18000,
+  "fitting_per_piece_pence": 6000,
+  "joint_hours_tenths": 20,
+  "joint_pence": 9500,
+  "kerf_mm": 4,
+  "max_depth_mm": 900,
+  "max_piece_mm": 3980,
+  "min_depth_mm": 400,
+  "min_piece_mm": 300,
+  "not_served": [
+   "BT",
+   "GY",
+   "HS",
+   "IM",
+   "JE",
+   "KW",
+   "ZE"
+  ],
+  "piece_hours_tenths": 5,
+  "thickness_percent": {
+   "30": 82,
+   "40": 100
+  },
+  "timbers": {
+   "beech": {
+    "janka": 1300,
+    "name": "Steamed beech",
+    "origin": "Germany, PEFC",
+    "percent": 80
+   },
+   "iroko": {
+    "janka": 1260,
+    "name": "Iroko",
+    "origin": "West Africa, FSC",
+    "percent": 115
+   },
+   "oak": {
+    "janka": 1360,
+    "name": "European oak",
+    "origin": "France, FSC",
+    "percent": 100
+   },
+   "walnut": {
+    "janka": 1010,
+    "name": "American black walnut",
+    "origin": "USA, FSC",
+    "percent": 185
+   }
+  },
+  "trim_mm": 10,
+  "vat_percent": 20,
+  "zone_a": [
+   "BD",
+   "CW",
+   "DE",
+   "DN",
+   "HD",
+   "HX",
+   "LS",
+   "M",
+   "NG",
+   "OL",
+   "S",
+   "SK",
+   "ST",
+   "WF"
+  ],
+  "zone_c": [
+   "AB",
+   "DD",
+   "DG",
+   "EH",
+   "FK",
+   "G",
+   "IV",
+   "KA",
+   "KY",
+   "ML",
+   "PA",
+   "PH",
+   "TD"
+  ]
+ },
+ "create": {
+  "response": {
+   "booking": null,
+   "customer": {
+    "name": "Priya Shah"
+   },
+   "design": {
+    "cutouts": [
+     {
+      "kind": "sink-inset",
+      "offset": 1300,
+      "piece": 0
+     }
+    ],
+    "edge": "square",
+    "finish": "oil",
+    "fitting": false,
+    "postcode": "S1 2HE",
+    "runs": [
+     {
+      "depth": 620,
+      "length": 3200
+     },
+     {
+      "depth": 620,
+      "length": 2100
+     }
+    ],
+    "shape": "l",
+    "thickness": 40,
+    "timber": "oak"
+   },
+   "history": [
+    {
+     "created_at": "2026-12-07T09:30:00",
+     "note": "First drawing",
+     "revision": 1,
+     "total_pence": 109800
+    }
+   ],
+   "price": {
+    "area_mm2": 2901600,
+    "delivery_zone": "A",
+    "deposit_pence": 32940,
+    "lines": [
+     {
+      "code": "blank",
+      "label": "European oak blank 4000 x 620 x 40 mm",
+      "pence": 42000,
+      "quantity": 1
+     },
+     {
+      "code": "blank",
+      "label": "European oak blank 3000 x 620 x 40 mm",
+      "pence": 31500,
+      "quantity": 1
+     },
+     {
+      "code": "joint",
+      "label": "Corner joint, bolted and aligned",
+      "pence": 9500,
+      "quantity": 1
+     },
+     {
+      "code": "cutout:sink-inset",
+      "label": "Inset sink",
+      "pence": 8500,
+      "quantity": 1
+     },
+     {
+      "code": "delivery",
+      "label": "Our van (South Yorkshire, Derbyshire and around)",
+      "pence": 0,
+      "quantity": 1
+     }
+    ],
+    "nesting": {
+     "blanks": [
+      {
+       "length": 4000,
+       "offcut": 780,
+       "pieces": [
+        {
+         "depth": 620,
+         "length": 3200,
+         "name": "A",
+         "start": 10
+        }
+       ],
+       "used": 3220,
+       "width": 620
+      },
+      {
+       "length": 3000,
+       "offcut": 1500,
+       "pieces": [
+        {
+         "depth": 620,
+         "length": 1480,
+         "name": "B",
+         "start": 10
+        }
+       ],
+       "used": 1500,
+       "width": 620
+      }
+     ],
+     "waste_permille": 332
+    },
+    "pieces": [
+     {
+      "depth": 620,
+      "length": 3200,
+      "name": "A"
+     },
+     {
+      "depth": 620,
+      "length": 1480,
+      "name": "B"
+     }
+    ],
+    "subtotal_pence": 91500,
+    "total_pence": 109800,
+    "vat_pence": 18300,
+    "workshop_hours_tenths": 95
+   },
+   "ref": "AJ-N3WQ7E",
+   "revision": 1,
+   "status": "draft"
+  },
+  "status": 201
+ },
+ "examples": {
+  "/catalogue": {
+   "blank_hours_tenths": 25,
+   "blanks": {
+    "620": {
+     "3000": 31500,
+     "4000": 42000
+    },
+    "900": {
+     "3000": 45500,
+     "4000": 61000
+    }
+   },
+   "cutout_gap_mm": 100,
+   "cutout_min_depth_mm": 560,
+   "cutouts": {
+    "hob": {
+     "hours_tenths": 10,
+     "name": "Hob",
+     "pence": 6500,
+     "width": 560
+    },
+    "sink-inset": {
+     "hours_tenths": 15,
+     "name": "Inset sink",
+     "pence": 8500,
+     "width": 860
+    },
+    "sink-undermount": {
+     "hours_tenths": 25,
+     "name": "Undermount sink + drainer grooves",
+     "pence": 14500,
+     "width": 760
+    },
+    "tap": {
+     "hours_tenths": 2,
+     "name": "Tap hole",
+     "pence": 1500,
+     "width": 40
+    }
+   },
+   "delivery": {
+    "A": {
+     "name": "Our van (South Yorkshire, Derbyshire and around)",
+     "pence": 0
+    },
+    "B": {
+     "name": "Pallet courier, mainland England and Wales",
+     "pence": 9500
+    },
+    "C": {
+     "name": "Pallet courier, mainland Scotland",
+     "pence": 18500
+    }
+   },
+   "deposit_percent": 30,
+   "edges": {
+    "bullnose": {
+     "name": "Full bullnose",
+     "pence_per_m": 1200
+    },
+    "pencil": {
+     "name": "Pencil round",
+     "pence_per_m": 600
+    },
+    "square": {
+     "name": "Square, lightly eased",
+     "pence_per_m": 0
+    }
+   },
+   "end_margin_mm": 150,
+   "finishes": {
+    "hardwax": {
+     "hours_per_piece_tenths": 10,
+     "name": "Hardwax oil, satin",
+     "pence_per_m2": 1800
+    },
+    "oil": {
+     "hours_per_piece_tenths": 0,
+     "name": "Danish oil, three coats",
+     "pence_per_m2": 0
+    }
+   },
+   "fitting_base_pence": 18000,
+   "fitting_per_piece_pence": 6000,
+   "joint_hours_tenths": 20,
+   "joint_pence": 9500,
+   "kerf_mm": 4,
+   "max_depth_mm": 900,
+   "max_piece_mm": 3980,
+   "min_depth_mm": 400,
+   "min_piece_mm": 300,
+   "not_served": [
+    "BT",
+    "GY",
+    "HS",
+    "IM",
+    "JE",
+    "KW",
+    "ZE"
+   ],
+   "piece_hours_tenths": 5,
+   "thickness_percent": {
+    "30": 82,
+    "40": 100
+   },
+   "timbers": {
+    "beech": {
+     "janka": 1300,
+     "name": "Steamed beech",
+     "origin": "Germany, PEFC",
+     "percent": 80
+    },
+    "iroko": {
+     "janka": 1260,
+     "name": "Iroko",
+     "origin": "West Africa, FSC",
+     "percent": 115
+    },
+    "oak": {
+     "janka": 1360,
+     "name": "European oak",
+     "origin": "France, FSC",
+     "percent": 100
+    },
+    "walnut": {
+     "janka": 1010,
+     "name": "American black walnut",
+     "origin": "USA, FSC",
+     "percent": 185
+    }
+   },
+   "trim_mm": 10,
+   "vat_percent": 20,
+   "zone_a": [
+    "BD",
+    "CW",
+    "DE",
+    "DN",
+    "HD",
+    "HX",
+    "LS",
+    "M",
+    "NG",
+    "OL",
+    "S",
+    "SK",
+    "ST",
+    "WF"
+   ],
+   "zone_c": [
+    "AB",
+    "DD",
+    "DG",
+    "EH",
+    "FK",
+    "G",
+    "IV",
+    "KA",
+    "KY",
+    "ML",
+    "PA",
+    "PH",
+    "TD"
+   ]
+  },
+  "/quotes/AJ-K7TCH3": {
+   "booking": null,
+   "customer": {
+    "name": "Sam Okafor"
+   },
+   "design": {
+    "cutouts": [
+     {
+      "kind": "sink-undermount",
+      "offset": 1300,
+      "piece": 0
+     },
+     {
+      "kind": "tap",
+      "offset": 1800,
+      "piece": 0
+     },
+     {
+      "kind": "hob",
+      "offset": 800,
+      "piece": 1
+     }
+    ],
+    "edge": "pencil",
+    "finish": "hardwax",
+    "fitting": true,
+    "postcode": "S11 8YA",
+    "runs": [
+     {
+      "depth": 620,
+      "length": 3200
+     },
+     {
+      "depth": 620,
+      "length": 2100
+     }
+    ],
+    "shape": "l",
+    "thickness": 40,
+    "timber": "oak"
+   },
+   "history": [
+    {
+     "created_at": "2026-12-07T09:30:00",
+     "note": "First drawing",
+     "revision": 1,
+     "total_pence": 109800
+    },
+    {
+     "created_at": "2026-12-07T09:30:00",
+     "note": "Undermount sink, hob moved to the return, fitted",
+     "revision": 2,
+     "total_pence": 172237
+    }
+   ],
+   "price": {
+    "area_mm2": 2901600,
+    "delivery_zone": "A",
+    "deposit_pence": 51671,
+    "lines": [
+     {
+      "code": "blank",
+      "label": "European oak blank 4000 x 620 x 40 mm",
+      "pence": 42000,
+      "quantity": 1
+     },
+     {
+      "code": "blank",
+      "label": "European oak blank 3000 x 620 x 40 mm",
+      "pence": 31500,
+      "quantity": 1
+     },
+     {
+      "code": "joint",
+      "label": "Corner joint, bolted and aligned",
+      "pence": 9500,
+      "quantity": 1
+     },
+     {
+      "code": "cutout:hob",
+      "label": "Hob",
+      "pence": 6500,
+      "quantity": 1
+     },
+     {
+      "code": "cutout:sink-undermount",
+      "label": "Undermount sink + drainer grooves",
+      "pence": 14500,
+      "quantity": 1
+     },
+     {
+      "code": "cutout:tap",
+      "label": "Tap hole",
+      "pence": 1500,
+      "quantity": 1
+     },
+     {
+      "code": "edge",
+      "label": "Pencil round edge, 4680 mm",
+      "pence": 2808,
+      "quantity": 4680
+     },
+     {
+      "code": "finish",
+      "label": "Hardwax oil, satin",
+      "pence": 5223,
+      "quantity": 2901600
+     },
+     {
+      "code": "delivery",
+      "label": "Our van (South Yorkshire, Derbyshire and around)",
+      "pence": 0,
+      "quantity": 1
+     },
+     {
+      "code": "fitting",
+      "label": "Templating visit and fitting",
+      "pence": 30000,
+      "quantity": 2
+     }
+    ],
+    "nesting": {
+     "blanks": [
+      {
+       "length": 4000,
+       "offcut": 780,
+       "pieces": [
+        {
+         "depth": 620,
+         "length": 3200,
+         "name": "A",
+         "start": 10
+        }
+       ],
+       "used": 3220,
+       "width": 620
+      },
+      {
+       "length": 3000,
+       "offcut": 1500,
+       "pieces": [
+        {
+         "depth": 620,
+         "length": 1480,
+         "name": "B",
+         "start": 10
+        }
+       ],
+       "used": 1500,
+       "width": 620
+      }
+     ],
+     "waste_permille": 332
+    },
+    "pieces": [
+     {
+      "depth": 620,
+      "length": 3200,
+      "name": "A"
+     },
+     {
+      "depth": 620,
+      "length": 1480,
+      "name": "B"
+     }
+    ],
+    "subtotal_pence": 143531,
+    "total_pence": 172237,
+    "vat_pence": 28706,
+    "workshop_hours_tenths": 137
+   },
+   "ref": "AJ-K7TCH3",
+   "revision": 2,
+   "status": "draft"
+  },
+  "/workshop/weeks?count=12": {
+   "earliest_offered": "2026-12-28",
+   "first_fit": "2026-12-28",
+   "hours_tenths": 0,
+   "today": "2026-12-07",
+   "weeks": [
+    {
+     "booked_tenths": 1100,
+     "capacity_tenths": 1100,
+     "cumulative_booked_tenths": 1100,
+     "fits": false,
+     "free_tenths": 0,
+     "offered": false,
+     "rolling_avg_booked_tenths": 1100,
+     "utilisation_permille": 1000,
+     "week_start": "2026-12-07"
+    },
+    {
+     "booked_tenths": 1067,
+     "capacity_tenths": 1100,
+     "cumulative_booked_tenths": 2167,
+     "fits": false,
+     "free_tenths": 33,
+     "offered": false,
+     "rolling_avg_booked_tenths": 1084,
+     "utilisation_permille": 970,
+     "week_start": "2026-12-14"
+    },
+    {
+     "booked_tenths": 1023,
+     "capacity_tenths": 1100,
+     "cumulative_booked_tenths": 3190,
+     "fits": false,
+     "free_tenths": 77,
+     "offered": false,
+     "rolling_avg_booked_tenths": 1063,
+     "utilisation_permille": 930,
+     "week_start": "2026-12-21"
+    },
+    {
+     "booked_tenths": 968,
+     "capacity_tenths": 1100,
+     "cumulative_booked_tenths": 4158,
+     "fits": true,
+     "free_tenths": 132,
+     "offered": true,
+     "rolling_avg_booked_tenths": 1040,
+     "utilisation_permille": 880,
+     "week_start": "2026-12-28"
+    },
+    {
+     "booked_tenths": 869,
+     "capacity_tenths": 1100,
+     "cumulative_booked_tenths": 5027,
+     "fits": true,
+     "free_tenths": 231,
+     "offered": true,
+     "rolling_avg_booked_tenths": 982,
+     "utilisation_permille": 790,
+     "week_start": "2027-01-04"
+    },
+    {
+     "booked_tenths": 704,
+     "capacity_tenths": 1100,
+     "cumulative_booked_tenths": 5731,
+     "fits": true,
+     "free_tenths": 396,
+     "offered": true,
+     "rolling_avg_booked_tenths": 891,
+     "utilisation_permille": 640,
+     "week_start": "2027-01-11"
+    },
+    {
+     "booked_tenths": 572,
+     "capacity_tenths": 1100,
+     "cumulative_booked_tenths": 6303,
+     "fits": true,
+     "free_tenths": 528,
+     "offered": true,
+     "rolling_avg_booked_tenths": 778,
+     "utilisation_permille": 520,
+     "week_start": "2027-01-18"
+    },
+    {
+     "booked_tenths": 418,
+     "capacity_tenths": 1100,
+     "cumulative_booked_tenths": 6721,
+     "fits": true,
+     "free_tenths": 682,
+     "offered": true,
+     "rolling_avg_booked_tenths": 641,
+     "utilisation_permille": 380,
+     "week_start": "2027-01-25"
+    },
+    {
+     "booked_tenths": 297,
+     "capacity_tenths": 1100,
+     "cumulative_booked_tenths": 7018,
+     "fits": true,
+     "free_tenths": 803,
+     "offered": true,
+     "rolling_avg_booked_tenths": 498,
+     "utilisation_permille": 270,
+     "week_start": "2027-02-01"
+    },
+    {
+     "booked_tenths": 165,
+     "capacity_tenths": 1100,
+     "cumulative_booked_tenths": 7183,
+     "fits": true,
+     "free_tenths": 935,
+     "offered": true,
+     "rolling_avg_booked_tenths": 363,
+     "utilisation_permille": 150,
+     "week_start": "2027-02-08"
+    },
+    {
+     "booked_tenths": 99,
+     "capacity_tenths": 1100,
+     "cumulative_booked_tenths": 7282,
+     "fits": true,
+     "free_tenths": 1001,
+     "offered": true,
+     "rolling_avg_booked_tenths": 245,
+     "utilisation_permille": 90,
+     "week_start": "2027-02-15"
+    },
+    {
+     "booked_tenths": 44,
+     "capacity_tenths": 1100,
+     "cumulative_booked_tenths": 7326,
+     "fits": true,
+     "free_tenths": 1056,
+     "offered": true,
+     "rolling_avg_booked_tenths": 151,
+     "utilisation_permille": 40,
+     "week_start": "2027-02-22"
+    }
+   ]
+  },
+  "/workshop/weeks?count=12&hours_tenths=137": {
+   "earliest_offered": "2026-12-28",
+   "first_fit": "2027-01-04",
+   "hours_tenths": 137,
+   "today": "2026-12-07",
+   "weeks": [
+    {
+     "booked_tenths": 1100,
+     "capacity_tenths": 1100,
+     "cumulative_booked_tenths": 1100,
+     "fits": false,
+     "free_tenths": 0,
+     "offered": false,
+     "rolling_avg_booked_tenths": 1100,
+     "utilisation_permille": 1000,
+     "week_start": "2026-12-07"
+    },
+    {
+     "booked_tenths": 1067,
+     "capacity_tenths": 1100,
+     "cumulative_booked_tenths": 2167,
+     "fits": false,
+     "free_tenths": 33,
+     "offered": false,
+     "rolling_avg_booked_tenths": 1084,
+     "utilisation_permille": 970,
+     "week_start": "2026-12-14"
+    },
+    {
+     "booked_tenths": 1023,
+     "capacity_tenths": 1100,
+     "cumulative_booked_tenths": 3190,
+     "fits": false,
+     "free_tenths": 77,
+     "offered": false,
+     "rolling_avg_booked_tenths": 1063,
+     "utilisation_permille": 930,
+     "week_start": "2026-12-21"
+    },
+    {
+     "booked_tenths": 968,
+     "capacity_tenths": 1100,
+     "cumulative_booked_tenths": 4158,
+     "fits": false,
+     "free_tenths": 132,
+     "offered": true,
+     "rolling_avg_booked_tenths": 1040,
+     "utilisation_permille": 880,
+     "week_start": "2026-12-28"
+    },
+    {
+     "booked_tenths": 869,
+     "capacity_tenths": 1100,
+     "cumulative_booked_tenths": 5027,
+     "fits": true,
+     "free_tenths": 231,
+     "offered": true,
+     "rolling_avg_booked_tenths": 982,
+     "utilisation_permille": 790,
+     "week_start": "2027-01-04"
+    },
+    {
+     "booked_tenths": 704,
+     "capacity_tenths": 1100,
+     "cumulative_booked_tenths": 5731,
+     "fits": true,
+     "free_tenths": 396,
+     "offered": true,
+     "rolling_avg_booked_tenths": 891,
+     "utilisation_permille": 640,
+     "week_start": "2027-01-11"
+    },
+    {
+     "booked_tenths": 572,
+     "capacity_tenths": 1100,
+     "cumulative_booked_tenths": 6303,
+     "fits": true,
+     "free_tenths": 528,
+     "offered": true,
+     "rolling_avg_booked_tenths": 778,
+     "utilisation_permille": 520,
+     "week_start": "2027-01-18"
+    },
+    {
+     "booked_tenths": 418,
+     "capacity_tenths": 1100,
+     "cumulative_booked_tenths": 6721,
+     "fits": true,
+     "free_tenths": 682,
+     "offered": true,
+     "rolling_avg_booked_tenths": 641,
+     "utilisation_permille": 380,
+     "week_start": "2027-01-25"
+    },
+    {
+     "booked_tenths": 297,
+     "capacity_tenths": 1100,
+     "cumulative_booked_tenths": 7018,
+     "fits": true,
+     "free_tenths": 803,
+     "offered": true,
+     "rolling_avg_booked_tenths": 498,
+     "utilisation_permille": 270,
+     "week_start": "2027-02-01"
+    },
+    {
+     "booked_tenths": 165,
+     "capacity_tenths": 1100,
+     "cumulative_booked_tenths": 7183,
+     "fits": true,
+     "free_tenths": 935,
+     "offered": true,
+     "rolling_avg_booked_tenths": 363,
+     "utilisation_permille": 150,
+     "week_start": "2027-02-08"
+    },
+    {
+     "booked_tenths": 99,
+     "capacity_tenths": 1100,
+     "cumulative_booked_tenths": 7282,
+     "fits": true,
+     "free_tenths": 1001,
+     "offered": true,
+     "rolling_avg_booked_tenths": 245,
+     "utilisation_permille": 90,
+     "week_start": "2027-02-15"
+    },
+    {
+     "booked_tenths": 44,
+     "capacity_tenths": 1100,
+     "cumulative_booked_tenths": 7326,
+     "fits": true,
+     "free_tenths": 1056,
+     "offered": true,
+     "rolling_avg_booked_tenths": 151,
+     "utilisation_permille": 40,
+     "week_start": "2027-02-22"
+    }
+   ]
+  },
+  "/workshop/weeks?count=12&hours_tenths=95": {
+   "earliest_offered": "2026-12-28",
+   "first_fit": "2026-12-28",
+   "hours_tenths": 95,
+   "today": "2026-12-07",
+   "weeks": [
+    {
+     "booked_tenths": 1100,
+     "capacity_tenths": 1100,
+     "cumulative_booked_tenths": 1100,
+     "fits": false,
+     "free_tenths": 0,
+     "offered": false,
+     "rolling_avg_booked_tenths": 1100,
+     "utilisation_permille": 1000,
+     "week_start": "2026-12-07"
+    },
+    {
+     "booked_tenths": 1067,
+     "capacity_tenths": 1100,
+     "cumulative_booked_tenths": 2167,
+     "fits": false,
+     "free_tenths": 33,
+     "offered": false,
+     "rolling_avg_booked_tenths": 1084,
+     "utilisation_permille": 970,
+     "week_start": "2026-12-14"
+    },
+    {
+     "booked_tenths": 1023,
+     "capacity_tenths": 1100,
+     "cumulative_booked_tenths": 3190,
+     "fits": false,
+     "free_tenths": 77,
+     "offered": false,
+     "rolling_avg_booked_tenths": 1063,
+     "utilisation_permille": 930,
+     "week_start": "2026-12-21"
+    },
+    {
+     "booked_tenths": 968,
+     "capacity_tenths": 1100,
+     "cumulative_booked_tenths": 4158,
+     "fits": true,
+     "free_tenths": 132,
+     "offered": true,
+     "rolling_avg_booked_tenths": 1040,
+     "utilisation_permille": 880,
+     "week_start": "2026-12-28"
+    },
+    {
+     "booked_tenths": 869,
+     "capacity_tenths": 1100,
+     "cumulative_booked_tenths": 5027,
+     "fits": true,
+     "free_tenths": 231,
+     "offered": true,
+     "rolling_avg_booked_tenths": 982,
+     "utilisation_permille": 790,
+     "week_start": "2027-01-04"
+    },
+    {
+     "booked_tenths": 704,
+     "capacity_tenths": 1100,
+     "cumulative_booked_tenths": 5731,
+     "fits": true,
+     "free_tenths": 396,
+     "offered": true,
+     "rolling_avg_booked_tenths": 891,
+     "utilisation_permille": 640,
+     "week_start": "2027-01-11"
+    },
+    {
+     "booked_tenths": 572,
+     "capacity_tenths": 1100,
+     "cumulative_booked_tenths": 6303,
+     "fits": true,
+     "free_tenths": 528,
+     "offered": true,
+     "rolling_avg_booked_tenths": 778,
+     "utilisation_permille": 520,
+     "week_start": "2027-01-18"
+    },
+    {
+     "booked_tenths": 418,
+     "capacity_tenths": 1100,
+     "cumulative_booked_tenths": 6721,
+     "fits": true,
+     "free_tenths": 682,
+     "offered": true,
+     "rolling_avg_booked_tenths": 641,
+     "utilisation_permille": 380,
+     "week_start": "2027-01-25"
+    },
+    {
+     "booked_tenths": 297,
+     "capacity_tenths": 1100,
+     "cumulative_booked_tenths": 7018,
+     "fits": true,
+     "free_tenths": 803,
+     "offered": true,
+     "rolling_avg_booked_tenths": 498,
+     "utilisation_permille": 270,
+     "week_start": "2027-02-01"
+    },
+    {
+     "booked_tenths": 165,
+     "capacity_tenths": 1100,
+     "cumulative_booked_tenths": 7183,
+     "fits": true,
+     "free_tenths": 935,
+     "offered": true,
+     "rolling_avg_booked_tenths": 363,
+     "utilisation_permille": 150,
+     "week_start": "2027-02-08"
+    },
+    {
+     "booked_tenths": 99,
+     "capacity_tenths": 1100,
+     "cumulative_booked_tenths": 7282,
+     "fits": true,
+     "free_tenths": 1001,
+     "offered": true,
+     "rolling_avg_booked_tenths": 245,
+     "utilisation_permille": 90,
+     "week_start": "2027-02-15"
+    },
+    {
+     "booked_tenths": 44,
+     "capacity_tenths": 1100,
+     "cumulative_booked_tenths": 7326,
+     "fits": true,
+     "free_tenths": 1056,
+     "offered": true,
+     "rolling_avg_booked_tenths": 151,
+     "utilisation_permille": 40,
+     "week_start": "2027-02-22"
+    }
+   ]
+  }
+ },
+ "invalid_price": {
+  "response": {
+   "error": {
+    "code": "design_invalid",
+    "details": [
+     {
+      "code": "cutout_too_close_to_end",
+      "field": "cutouts.0",
+      "message": "Keep cut-outs 150 mm from the ends of piece A"
+     }
+    ],
+    "message": "The workshop cannot make this design as drawn"
+   }
+  },
+  "status": 422
+ },
+ "new_ref": "AJ-N3WQ7E",
+ "pricing_cases": [
+  {
+   "design": {
+    "cutouts": [],
+    "edge": "square",
+    "finish": "oil",
+    "fitting": false,
+    "postcode": "S1 2HE",
+    "runs": [
+     {
+      "depth": 620,
+      "length": 2400
+     }
+    ],
+    "shape": "straight",
+    "thickness": 40,
+    "timber": "oak"
+   },
+   "expected": {
+    "ok": true,
+    "price": {
+     "area_mm2": 1488000,
+     "delivery_zone": "A",
+     "deposit_pence": 11340,
+     "lines": [
+      {
+       "code": "blank",
+       "label": "European oak blank 3000 x 620 x 40 mm",
+       "pence": 31500,
+       "quantity": 1
+      },
+      {
+       "code": "delivery",
+       "label": "Our van (South Yorkshire, Derbyshire and around)",
+       "pence": 0,
+       "quantity": 1
+      }
+     ],
+     "nesting": {
+      "blanks": [
+       {
+        "length": 3000,
+        "offcut": 580,
+        "pieces": [
+         {
+          "depth": 620,
+          "length": 2400,
+          "name": "A",
+          "start": 10
+         }
+        ],
+        "used": 2420,
+        "width": 620
+       }
+      ],
+      "waste_permille": 200
+     },
+     "pieces": [
+      {
+       "depth": 620,
+       "length": 2400,
+       "name": "A"
+      }
+     ],
+     "subtotal_pence": 31500,
+     "total_pence": 37800,
+     "vat_pence": 6300,
+     "workshop_hours_tenths": 30
+    }
+   },
+   "name": "straight oak run"
+  },
+  {
+   "design": {
+    "cutouts": [
+     {
+      "kind": "hob",
+      "offset": 900,
+      "piece": 0
+     },
+     {
+      "kind": "tap",
+      "offset": 1900,
+      "piece": 0
+     }
+    ],
+    "edge": "square",
+    "finish": "oil",
+    "fitting": false,
+    "postcode": "S1 2HE",
+    "runs": [
+     {
+      "depth": 620,
+      "length": 2400
+     }
+    ],
+    "shape": "straight",
+    "thickness": 40,
+    "timber": "oak"
+   },
+   "expected": {
+    "ok": true,
+    "price": {
+     "area_mm2": 1488000,
+     "delivery_zone": "A",
+     "deposit_pence": 14220,
+     "lines": [
+      {
+       "code": "blank",
+       "label": "European oak blank 3000 x 620 x 40 mm",
+       "pence": 31500,
+       "quantity": 1
+      },
+      {
+       "code": "cutout:hob",
+       "label": "Hob",
+       "pence": 6500,
+       "quantity": 1
+      },
+      {
+       "code": "cutout:tap",
+       "label": "Tap hole",
+       "pence": 1500,
+       "quantity": 1
+      },
+      {
+       "code": "delivery",
+       "label": "Our van (South Yorkshire, Derbyshire and around)",
+       "pence": 0,
+       "quantity": 1
+      }
+     ],
+     "nesting": {
+      "blanks": [
+       {
+        "length": 3000,
+        "offcut": 580,
+        "pieces": [
+         {
+          "depth": 620,
+          "length": 2400,
+          "name": "A",
+          "start": 10
+         }
+        ],
+        "used": 2420,
+        "width": 620
+       }
+      ],
+      "waste_permille": 200
+     },
+     "pieces": [
+      {
+       "depth": 620,
+       "length": 2400,
+       "name": "A"
+      }
+     ],
+     "subtotal_pence": 39500,
+     "total_pence": 47400,
+     "vat_pence": 7900,
+     "workshop_hours_tenths": 42
+    }
+   },
+   "name": "straight run with hob and tap"
+  },
+  {
+   "design": {
+    "cutouts": [
+     {
+      "kind": "sink-inset",
+      "offset": 1300,
+      "piece": 0
+     }
+    ],
+    "edge": "square",
+    "finish": "oil",
+    "fitting": false,
+    "postcode": "S1 2HE",
+    "runs": [
+     {
+      "depth": 620,
+      "length": 3200
+     },
+     {
+      "depth": 620,
+      "length": 2100
+     }
+    ],
+    "shape": "l",
+    "thickness": 40,
+    "timber": "oak"
+   },
+   "expected": {
+    "ok": true,
+    "price": {
+     "area_mm2": 2901600,
+     "delivery_zone": "A",
+     "deposit_pence": 32940,
+     "lines": [
+      {
+       "code": "blank",
+       "label": "European oak blank 4000 x 620 x 40 mm",
+       "pence": 42000,
+       "quantity": 1
+      },
+      {
+       "code": "blank",
+       "label": "European oak blank 3000 x 620 x 40 mm",
+       "pence": 31500,
+       "quantity": 1
+      },
+      {
+       "code": "joint",
+       "label": "Corner joint, bolted and aligned",
+       "pence": 9500,
+       "quantity": 1
+      },
+      {
+       "code": "cutout:sink-inset",
+       "label": "Inset sink",
+       "pence": 8500,
+       "quantity": 1
+      },
+      {
+       "code": "delivery",
+       "label": "Our van (South Yorkshire, Derbyshire and around)",
+       "pence": 0,
+       "quantity": 1
+      }
+     ],
+     "nesting": {
+      "blanks": [
+       {
+        "length": 4000,
+        "offcut": 780,
+        "pieces": [
+         {
+          "depth": 620,
+          "length": 3200,
+          "name": "A",
+          "start": 10
+         }
+        ],
+        "used": 3220,
+        "width": 620
+       },
+       {
+        "length": 3000,
+        "offcut": 1500,
+        "pieces": [
+         {
+          "depth": 620,
+          "length": 1480,
+          "name": "B",
+          "start": 10
+         }
+        ],
+        "used": 1500,
+        "width": 620
+       }
+      ],
+      "waste_permille": 332
+     },
+     "pieces": [
+      {
+       "depth": 620,
+       "length": 3200,
+       "name": "A"
+      },
+      {
+       "depth": 620,
+       "length": 1480,
+       "name": "B"
+      }
+     ],
+     "subtotal_pence": 91500,
+     "total_pence": 109800,
+     "vat_pence": 18300,
+     "workshop_hours_tenths": 95
+    }
+   },
+   "name": "L-shape with inset sink"
+  },
+  {
+   "design": {
+    "cutouts": [
+     {
+      "kind": "sink-undermount",
+      "offset": 1500,
+      "piece": 0
+     },
+     {
+      "kind": "hob",
+      "offset": 700,
+      "piece": 2
+     }
+    ],
+    "edge": "bullnose",
+    "finish": "hardwax",
+    "fitting": false,
+    "postcode": "OX4 1AA",
+    "runs": [
+     {
+      "depth": 620,
+      "length": 3000
+     },
+     {
+      "depth": 620,
+      "length": 1800
+     },
+     {
+      "depth": 620,
+      "length": 1900
+     }
+    ],
+    "shape": "u",
+    "thickness": 40,
+    "timber": "walnut"
+   },
+   "expected": {
+    "ok": true,
+    "price": {
+     "area_mm2": 3385200,
+     "delivery_zone": "B",
+     "deposit_pence": 71323,
+     "lines": [
+      {
+       "code": "blank",
+       "label": "American black walnut blank 4000 x 620 x 40 mm",
+       "pence": 77700,
+       "quantity": 1
+      },
+      {
+       "code": "blank",
+       "label": "American black walnut blank 3000 x 620 x 40 mm",
+       "pence": 58275,
+       "quantity": 1
+      },
+      {
+       "code": "joint",
+       "label": "Corner joint, bolted and aligned",
+       "pence": 19000,
+       "quantity": 2
+      },
+      {
+       "code": "cutout:hob",
+       "label": "Hob",
+       "pence": 6500,
+       "quantity": 1
+      },
+      {
+       "code": "cutout:sink-undermount",
+       "label": "Undermount sink + drainer grooves",
+       "pence": 14500,
+       "quantity": 1
+      },
+      {
+       "code": "edge",
+       "label": "Full bullnose edge, 5460 mm",
+       "pence": 6552,
+       "quantity": 5460
+      },
+      {
+       "code": "finish",
+       "label": "Hardwax oil, satin",
+       "pence": 6093,
+       "quantity": 3385200
+      },
+      {
+       "code": "delivery",
+       "label": "Pallet courier, mainland England and Wales",
+       "pence": 9500,
+       "quantity": 1
+      }
+     ],
+     "nesting": {
+      "blanks": [
+       {
+        "length": 4000,
+        "offcut": 980,
+        "pieces": [
+         {
+          "depth": 620,
+          "length": 3000,
+          "name": "A",
+          "start": 10
+         }
+        ],
+        "used": 3020,
+        "width": 620
+       },
+       {
+        "length": 3000,
+        "offcut": 496,
+        "pieces": [
+         {
+          "depth": 620,
+          "length": 1280,
+          "name": "C",
+          "start": 10
+         },
+         {
+          "depth": 620,
+          "length": 1180,
+          "name": "B",
+          "start": 1314
+         }
+        ],
+        "used": 2504,
+        "width": 620
+       }
+      ],
+      "waste_permille": 220
+     },
+     "pieces": [
+      {
+       "depth": 620,
+       "length": 3000,
+       "name": "A"
+      },
+      {
+       "depth": 620,
+       "length": 1180,
+       "name": "B"
+      },
+      {
+       "depth": 620,
+       "length": 1280,
+       "name": "C"
+      }
+     ],
+     "subtotal_pence": 198120,
+     "total_pence": 237744,
+     "vat_pence": 39624,
+     "workshop_hours_tenths": 170
+    }
+   },
+   "name": "U-shape walnut, bullnose, hardwax, courier"
+  },
+  {
+   "design": {
+    "cutouts": [],
+    "edge": "square",
+    "finish": "oil",
+    "fitting": false,
+    "postcode": "S1 2HE",
+    "runs": [
+     {
+      "depth": 600,
+      "length": 1900
+     },
+     {
+      "depth": 600,
+      "length": 2500
+     }
+    ],
+    "shape": "l",
+    "thickness": 40,
+    "timber": "oak"
+   },
+   "expected": {
+    "ok": true,
+    "price": {
+     "area_mm2": 2280000,
+     "delivery_zone": "A",
+     "deposit_pence": 18540,
+     "lines": [
+      {
+       "code": "blank",
+       "label": "European oak blank 4000 x 620 x 40 mm",
+       "pence": 42000,
+       "quantity": 1
+      },
+      {
+       "code": "joint",
+       "label": "Corner joint, bolted and aligned",
+       "pence": 9500,
+       "quantity": 1
+      },
+      {
+       "code": "delivery",
+       "label": "Our van (South Yorkshire, Derbyshire and around)",
+       "pence": 0,
+       "quantity": 1
+      }
+     ],
+     "nesting": {
+      "blanks": [
+       {
+        "length": 4000,
+        "offcut": 156,
+        "pieces": [
+         {
+          "depth": 600,
+          "length": 1900,
+          "name": "A",
+          "start": 10
+         },
+         {
+          "depth": 600,
+          "length": 1900,
+          "name": "B",
+          "start": 1934
+         }
+        ],
+        "used": 3844,
+        "width": 620
+       }
+      ],
+      "waste_permille": 81
+     },
+     "pieces": [
+      {
+       "depth": 600,
+       "length": 1900,
+       "name": "A"
+      },
+      {
+       "depth": 600,
+       "length": 1900,
+       "name": "B"
+      }
+     ],
+     "subtotal_pence": 51500,
+     "total_pence": 61800,
+     "vat_pence": 10300,
+     "workshop_hours_tenths": 55
+    }
+   },
+   "name": "two short runs share one blank"
+  },
+  {
+   "design": {
+    "cutouts": [
+     {
+      "kind": "hob",
+      "offset": 1100,
+      "piece": 0
+     }
+    ],
+    "edge": "pencil",
+    "finish": "oil",
+    "fitting": false,
+    "postcode": "S1 2HE",
+    "runs": [
+     {
+      "depth": 900,
+      "length": 2200
+     }
+    ],
+    "shape": "straight",
+    "thickness": 30,
+    "timber": "iroko"
+   },
+   "expected": {
+    "ok": true,
+    "price": {
+     "area_mm2": 1980000,
+     "delivery_zone": "A",
+     "deposit_pence": 18262,
+     "lines": [
+      {
+       "code": "blank",
+       "label": "Iroko blank 3000 x 900 x 30 mm",
+       "pence": 42907,
+       "quantity": 1
+      },
+      {
+       "code": "cutout:hob",
+       "label": "Hob",
+       "pence": 6500,
+       "quantity": 1
+      },
+      {
+       "code": "edge",
+       "label": "Pencil round edge, 2200 mm",
+       "pence": 1320,
+       "quantity": 2200
+      },
+      {
+       "code": "delivery",
+       "label": "Our van (South Yorkshire, Derbyshire and around)",
+       "pence": 0,
+       "quantity": 1
+      }
+     ],
+     "nesting": {
+      "blanks": [
+       {
+        "length": 3000,
+        "offcut": 780,
+        "pieces": [
+         {
+          "depth": 900,
+          "length": 2200,
+          "name": "A",
+          "start": 10
+         }
+        ],
+        "used": 2220,
+        "width": 900
+       }
+      ],
+      "waste_permille": 267
+     },
+     "pieces": [
+      {
+       "depth": 900,
+       "length": 2200,
+       "name": "A"
+      }
+     ],
+     "subtotal_pence": 50727,
+     "total_pence": 60872,
+     "vat_pence": 10145,
+     "workshop_hours_tenths": 40
+    }
+   },
+   "name": "deep island needs a 900 blank"
+  },
+  {
+   "design": {
+    "cutouts": [],
+    "edge": "square",
+    "finish": "oil",
+    "fitting": false,
+    "postcode": "EH1 1YZ",
+    "runs": [
+     {
+      "depth": 600,
+      "length": 3600
+     }
+    ],
+    "shape": "straight",
+    "thickness": 40,
+    "timber": "beech"
+   },
+   "expected": {
+    "ok": true,
+    "price": {
+     "area_mm2": 2160000,
+     "delivery_zone": "C",
+     "deposit_pence": 18756,
+     "lines": [
+      {
+       "code": "blank",
+       "label": "Steamed beech blank 4000 x 620 x 40 mm",
+       "pence": 33600,
+       "quantity": 1
+      },
+      {
+       "code": "delivery",
+       "label": "Pallet courier, mainland Scotland",
+       "pence": 18500,
+       "quantity": 1
+      }
+     ],
+     "nesting": {
+      "blanks": [
+       {
+        "length": 4000,
+        "offcut": 380,
+        "pieces": [
+         {
+          "depth": 600,
+          "length": 3600,
+          "name": "A",
+          "start": 10
+         }
+        ],
+        "used": 3620,
+        "width": 620
+       }
+      ],
+      "waste_permille": 130
+     },
+     "pieces": [
+      {
+       "depth": 600,
+       "length": 3600,
+       "name": "A"
+      }
+     ],
+     "subtotal_pence": 52100,
+     "total_pence": 62520,
+     "vat_pence": 10420,
+     "workshop_hours_tenths": 30
+    }
+   },
+   "name": "beech to Scotland"
+  },
+  {
+   "design": {
+    "cutouts": [],
+    "edge": "square",
+    "finish": "oil",
+    "fitting": true,
+    "postcode": "DE4 3AG",
+    "runs": [
+     {
+      "depth": 620,
+      "length": 3200
+     },
+     {
+      "depth": 620,
+      "length": 2100
+     }
+    ],
+    "shape": "l",
+    "thickness": 40,
+    "timber": "oak"
+   },
+   "expected": {
+    "ok": true,
+    "price": {
+     "area_mm2": 2901600,
+     "delivery_zone": "A",
+     "deposit_pence": 40680,
+     "lines": [
+      {
+       "code": "blank",
+       "label": "European oak blank 4000 x 620 x 40 mm",
+       "pence": 42000,
+       "quantity": 1
+      },
+      {
+       "code": "blank",
+       "label": "European oak blank 3000 x 620 x 40 mm",
+       "pence": 31500,
+       "quantity": 1
+      },
+      {
+       "code": "joint",
+       "label": "Corner joint, bolted and aligned",
+       "pence": 9500,
+       "quantity": 1
+      },
+      {
+       "code": "delivery",
+       "label": "Our van (South Yorkshire, Derbyshire and around)",
+       "pence": 0,
+       "quantity": 1
+      },
+      {
+       "code": "fitting",
+       "label": "Templating visit and fitting",
+       "pence": 30000,
+       "quantity": 2
+      }
+     ],
+     "nesting": {
+      "blanks": [
+       {
+        "length": 4000,
+        "offcut": 780,
+        "pieces": [
+         {
+          "depth": 620,
+          "length": 3200,
+          "name": "A",
+          "start": 10
+         }
+        ],
+        "used": 3220,
+        "width": 620
+       },
+       {
+        "length": 3000,
+        "offcut": 1500,
+        "pieces": [
+         {
+          "depth": 620,
+          "length": 1480,
+          "name": "B",
+          "start": 10
+         }
+        ],
+        "used": 1500,
+        "width": 620
+       }
+      ],
+      "waste_permille": 332
+     },
+     "pieces": [
+      {
+       "depth": 620,
+       "length": 3200,
+       "name": "A"
+      },
+      {
+       "depth": 620,
+       "length": 1480,
+       "name": "B"
+      }
+     ],
+     "subtotal_pence": 113000,
+     "total_pence": 135600,
+     "vat_pence": 22600,
+     "workshop_hours_tenths": 80
+    }
+   },
+   "name": "fitted locally"
+  },
+  {
+   "design": {
+    "cutouts": [
+     {
+      "kind": "sink-inset",
+      "offset": 500,
+      "piece": 0
+     }
+    ],
+    "edge": "square",
+    "finish": "oil",
+    "fitting": false,
+    "postcode": "S1 2HE",
+    "runs": [
+     {
+      "depth": 620,
+      "length": 2400
+     }
+    ],
+    "shape": "straight",
+    "thickness": 40,
+    "timber": "oak"
+   },
+   "expected": {
+    "ok": false,
+    "problems": [
+     {
+      "code": "cutout_too_close_to_end",
+      "field": "cutouts.0",
+      "message": "Keep cut-outs 150 mm from the ends of piece A"
+     }
+    ]
+   },
+   "name": "cut-out too close to the end"
+  },
+  {
+   "design": {
+    "cutouts": [],
+    "edge": "square",
+    "finish": "oil",
+    "fitting": false,
+    "postcode": "S1 2HE",
+    "runs": [
+     {
+      "depth": 1000,
+      "length": 2400
+     }
+    ],
+    "shape": "straight",
+    "thickness": 40,
+    "timber": "oak"
+   },
+   "expected": {
+    "ok": false,
+    "problems": [
+     {
+      "code": "depth_out_of_range",
+      "field": "runs.0.depth",
+      "message": "Depth must be 400 to 900 mm"
+     }
+    ]
+   },
+   "name": "too deep"
+  },
+  {
+   "design": {
+    "cutouts": [],
+    "edge": "square",
+    "finish": "oil",
+    "fitting": false,
+    "postcode": "S1 2HE",
+    "runs": [
+     {
+      "depth": 620,
+      "length": 4100
+     }
+    ],
+    "shape": "straight",
+    "thickness": 40,
+    "timber": "oak"
+   },
+   "expected": {
+    "ok": false,
+    "problems": [
+     {
+      "code": "piece_too_long",
+      "field": "runs.0.length",
+      "message": "Piece A is 4100 mm; the longest we can make in one piece is 3980 mm"
+     }
+    ]
+   },
+   "name": "too long for one piece"
+  },
+  {
+   "design": {
+    "cutouts": [
+     {
+      "kind": "hob",
+      "offset": 800,
+      "piece": 0
+     },
+     {
+      "kind": "sink-inset",
+      "offset": 1400,
+      "piece": 0
+     }
+    ],
+    "edge": "square",
+    "finish": "oil",
+    "fitting": false,
+    "postcode": "S1 2HE",
+    "runs": [
+     {
+      "depth": 620,
+      "length": 2400
+     }
+    ],
+    "shape": "straight",
+    "thickness": 40,
+    "timber": "oak"
+   },
+   "expected": {
+    "ok": false,
+    "problems": [
+     {
+      "code": "cutouts_overlap",
+      "field": "cutouts.1",
+      "message": "Leave 100 mm between cut-outs"
+     }
+    ]
+   },
+   "name": "overlapping cut-outs"
+  },
+  {
+   "design": {
+    "cutouts": [
+     {
+      "kind": "sink-inset",
+      "offset": 1200,
+      "piece": 0
+     }
+    ],
+    "edge": "square",
+    "finish": "oil",
+    "fitting": false,
+    "postcode": "S1 2HE",
+    "runs": [
+     {
+      "depth": 500,
+      "length": 2400
+     }
+    ],
+    "shape": "straight",
+    "thickness": 40,
+    "timber": "oak"
+   },
+   "expected": {
+    "ok": false,
+    "problems": [
+     {
+      "code": "cutout_needs_depth",
+      "field": "cutouts.0",
+      "message": "A sink-inset needs a worktop at least 560 mm deep"
+     }
+    ]
+   },
+   "name": "sink in a shallow worktop"
+  },
+  {
+   "design": {
+    "cutouts": [],
+    "edge": "square",
+    "finish": "oil",
+    "fitting": true,
+    "postcode": "OX4 1AA",
+    "runs": [
+     {
+      "depth": 620,
+      "length": 2400
+     }
+    ],
+    "shape": "straight",
+    "thickness": 40,
+    "timber": "oak"
+   },
+   "expected": {
+    "ok": false,
+    "problems": [
+     {
+      "code": "fitting_not_available",
+      "field": "fitting",
+      "message": "Our fitters only cover delivery zone A; choose delivery only"
+     }
+    ]
+   },
+   "name": "fitting outside our area"
+  },
+  {
+   "design": {
+    "cutouts": [],
+    "edge": "square",
+    "finish": "oil",
+    "fitting": false,
+    "postcode": "BT1 1AA",
+    "runs": [
+     {
+      "depth": 620,
+      "length": 2400
+     }
+    ],
+    "shape": "straight",
+    "thickness": 40,
+    "timber": "oak"
+   },
+   "expected": {
+    "ok": false,
+    "problems": [
+     {
+      "code": "postcode_not_served",
+      "field": "postcode",
+      "message": "We cannot deliver to that postcode"
+     }
+    ]
+   },
+   "name": "postcode we cannot reach"
+  },
+  {
+   "design": {
+    "cutouts": [],
+    "edge": "square",
+    "finish": "oil",
+    "fitting": false,
+    "postcode": "HELLO",
+    "runs": [
+     {
+      "depth": 620,
+      "length": 2400
+     }
+    ],
+    "shape": "straight",
+    "thickness": 40,
+    "timber": "oak"
+   },
+   "expected": {
+    "ok": false,
+    "problems": [
+     {
+      "code": "postcode_invalid",
+      "field": "postcode",
+      "message": "That is not a UK postcode"
+     }
+    ]
+   },
+   "name": "not a postcode"
+  },
+  {
+   "design": {
+    "cutouts": [],
+    "edge": "square",
+    "finish": "oil",
+    "fitting": false,
+    "postcode": "S1 2HE",
+    "runs": [
+     {
+      "depth": 620,
+      "length": 2400
+     }
+    ],
+    "shape": "l",
+    "thickness": 40,
+    "timber": "oak"
+   },
+   "expected": {
+    "ok": false,
+    "problems": [
+     {
+      "code": "wrong_run_count",
+      "field": "runs",
+      "message": "A l worktop has 2 run(s)"
+     }
+    ]
+   },
+   "name": "L-shape needs two runs"
+  },
+  {
+   "design": {
+    "cutouts": [],
+    "edge": "square",
+    "finish": "oil",
+    "fitting": false,
+    "postcode": "S1 2HE",
+    "runs": [
+     {
+      "depth": 620,
+      "length": 2400
+     },
+     {
+      "depth": 620,
+      "length": 800
+     }
+    ],
+    "shape": "l",
+    "thickness": 40,
+    "timber": "oak"
+   },
+   "expected": {
+    "ok": false,
+    "problems": [
+     {
+      "code": "piece_too_short",
+      "field": "runs.1.length",
+      "message": "Piece B would be 180 mm; the minimum is 300 mm"
+     }
+    ]
+   },
+   "name": "return shorter than the minimum"
+  },
+  {
+   "design": {
+    "cutouts": [
+     {
+      "kind": "tap",
+      "offset": 500,
+      "piece": 1
+     }
+    ],
+    "edge": "square",
+    "finish": "oil",
+    "fitting": false,
+    "postcode": "S1 2HE",
+    "runs": [
+     {
+      "depth": 620,
+      "length": 2400
+     }
+    ],
+    "shape": "straight",
+    "thickness": 40,
+    "timber": "oak"
+   },
+   "expected": {
+    "ok": false,
+    "problems": [
+     {
+      "code": "cutout_piece_missing",
+      "field": "cutouts.0",
+      "message": "No such piece"
+     }
+    ]
+   },
+   "name": "cut-out on a missing piece"
+  }
+ ],
+ "sample_ref": "AJ-K7TCH3",
+ "stale": {
+  "response": {
+   "error": {
+    "code": "stale_revision",
+    "details": {
+     "current_revision": 1
+    },
+    "message": "AJ-N3WQ7E is at revision 1, not 7"
+   }
+  },
+  "status": 409
+ },
+ "today": "2026-12-07",
+ "week_full": {
+  "response": {
+   "error": {
+    "code": "week_full",
+    "message": "the week of 2026-12-28 does not have 13.7 hours left"
+   }
+  },
+  "status": 409,
+  "week_start": "2026-12-28"
+ }
+}

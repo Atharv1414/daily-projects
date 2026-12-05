@@ -1,0 +1,46 @@
+// Drawing-office palette: cool paper, spruce ink, pencil-blue dimension lines.
+$font-head: 'IBM Plex Sans Condensed', 'Arial Narrow', sans-serif;
+$font-body: 'Public Sans', system-ui, sans-serif;
+$wide: 960px;
+$narrow: 600px;
+
+:root {
+  --paper: #f2f5f0;
+  --sheet: #fff;
+  --ink: #17231d;
+  --ink-soft: #46564d;
+  --rule: #c3cdc5;
+  --grid: #e3e9e3;
+  --blue: #1d4bb0;
+  --blue-soft: #e1e8f8;
+  --warn: #9e2216;
+  --warn-soft: #fbe9e6;
+  --ok: #17603a;
+  --ok-soft: #e3f2e8;
+  --need: #d48a1f;
+  --booked: #33463b;
+  --focus: #1d4bb0;
+  --radius: 4px;
+
+  color-scheme: light;
+
+  @media (prefers-color-scheme: dark) {
+    --paper: #111814;
+    --sheet: #18211c;
+    --ink: #e4ebe5;
+    --ink-soft: #a8b6ad;
+    --rule: #3a4a40;
+    --grid: #1f2a24;
+    --blue: #93b2ff;
+    --blue-soft: #1d2a48;
+    --warn: #ff9d8f;
+    --warn-soft: #3a1c18;
+    --ok: #86d9a3;
+    --ok-soft: #173325;
+    --need: #f0b357;
+    --booked: #8ea596;
+    --focus: #93b2ff;
+
+    color-scheme: dark;
+  }
+}

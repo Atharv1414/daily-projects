@@ -1,0 +1,137 @@
+@use 'tokens' as *;
+
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding: 1rem clamp(1rem, 4vw, 3rem);
+  border-bottom: 2px solid var(--ink);
+  background: var(--paper);
+
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  nav a {
+    font-family: $font-head;
+    font-weight: 500;
+    font-size: 1.05rem;
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.25rem 0;
+    border-bottom: 2px solid transparent;
+
+    &:hover,
+    &[aria-current='page'] {
+      border-bottom-color: var(--blue);
+    }
+  }
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--ink);
+  text-decoration: none;
+  font: 600 1.45rem/1 $font-head;
+  letter-spacing: 0.01em;
+
+  em {
+    font-style: normal;
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
+}
+
+.mark {
+  width: 2.2rem;
+  height: 2.2rem;
+
+  &__board {
+    fill: #c99b63;
+    stroke: var(--ink);
+    stroke-width: 3;
+  }
+
+  &__grain {
+    stroke: #8d6431;
+    stroke-width: 1.5;
+    fill: none;
+  }
+
+  &__kerf {
+    stroke: var(--blue);
+    stroke-width: 3;
+  }
+}
+
+main {
+  padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 4vw, 3rem) 4rem;
+  max-width: 1320px;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.page-head {
+  max-width: 60rem;
+  margin-bottom: 2rem;
+}
+
+.eyebrow {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 0.5rem;
+}
+
+.lede {
+  font-size: 1.15rem;
+  max-width: 44rem;
+  color: var(--ink-soft);
+}
+
+// The footer is an engineering drawing's title block.
+.titleblock {
+  margin: 0 clamp(1rem, 4vw, 3rem) 2rem;
+  border: 2px solid var(--ink);
+  background: var(--sheet);
+
+  dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    margin: 0;
+  }
+
+  div {
+    padding: 0.6rem 0.9rem;
+    border: 1px solid var(--rule);
+  }
+
+  dt {
+    font: 600 0.72rem/1.2 $font-head;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  dd {
+    margin: 0.2rem 0 0;
+    font-size: 0.92rem;
+  }
+
+  &__note {
+    grid-column: 1 / -1;
+  }
+}
