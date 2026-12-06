@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MobileRating.Domain/MobileRating.Domain.csproj" />
+    <Project Path="src/MobileRating.Application/MobileRating.Application.csproj" />
+    <Project Path="src/MobileRating.Api/MobileRating.Api.csproj" />
+    <Project Path="src/MobileRating.Cli/MobileRating.Cli.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MobileRating.Tests/MobileRating.Tests.csproj" />
+  </Folder>
+</Solution>
