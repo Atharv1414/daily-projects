@@ -1,0 +1,34 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8">
+<title>Revision coach: offline demo trace</title>
+<style>body{font:14px/1.5 system-ui;margin:2rem;color:#1b1f24}table{border-collapse:collapse;
+width:100%}td,th{border-bottom:1px solid #ddd;padding:4px 8px;text-align:left;vertical-align:top}
+tr.llm td:nth-child(3){color:#3b5bdb}tr.err{background:#fff0f0}</style>
+<h1>Revision coach: offline demo trace</h1>
+<p>26 spans · 21,618 tokens · $0.0488 (token counts estimated: offline demo mode)</p>
+<table><tr><th>Agent</th><th>Step</th><th>Kind</th><th>Name</th><th>ms</th><th>Tokens</th>
+<th>Cost</th><th>Detail</th></tr><tr class='llm'><td>coach</td><td>1</td><td>llm</td><td>claude-sonnet-5-5</td><td>0.1</td><td>1233</td><td>$0.0038</td><td>save_memory, save_memory, save_memory, get_question</td></tr>
+<tr class='tool'><td>coach</td><td>1</td><td>tool</td><td>save_memory</td><td>0.2</td><td></td><td></td><td>{&quot;decision&quot;: &quot;store&quot;, &quot;reason&quot;: &quot;ok&quot;, &quot;memory_id&quot;: 1}</td></tr>
+<tr class='tool'><td>coach</td><td>1</td><td>tool</td><td>save_memory</td><td>0.1</td><td></td><td></td><td>{&quot;decision&quot;: &quot;store&quot;, &quot;reason&quot;: &quot;ok&quot;, &quot;memory_id&quot;: 2}</td></tr>
+<tr class='tool'><td>coach</td><td>1</td><td>tool</td><td>save_memory</td><td>0.1</td><td></td><td></td><td>{&quot;decision&quot;: &quot;store&quot;, &quot;reason&quot;: &quot;ok&quot;, &quot;memory_id&quot;: 3}</td></tr>
+<tr class='tool'><td>coach</td><td>1</td><td>tool</td><td>get_question</td><td>0.0</td><td></td><td></td><td>{&quot;question_id&quot;: &quot;A1-1&quot;, &quot;topic&quot;: &quot;Expanding brackets&quot;, &quot;prompt&quot;: &quot;Expand (x + 3)^2. Give the coefficient of x.&quot;}</td></tr>
+<tr class='llm'><td>coach</td><td>2</td><td>llm</td><td>claude-sonnet-5-5</td><td>0.0</td><td>1442</td><td>$0.0032</td><td>final answer</td></tr>
+<tr class='llm'><td>coach</td><td>1</td><td>llm</td><td>claude-sonnet-5-5</td><td>0.0</td><td>1541</td><td>$0.0033</td><td>mark_answer</td></tr>
+<tr class='tool'><td>coach</td><td>1</td><td>tool</td><td>mark_answer</td><td>0.1</td><td></td><td></td><td>{&quot;question_id&quot;: &quot;A1-1&quot;, &quot;correct&quot;: false, &quot;expected&quot;: &quot;6&quot;, &quot;next_review&quot;: &quot;2026-12-08&quot;}</td></tr>
+<tr class='llm'><td>coach</td><td>2</td><td>llm</td><td>claude-sonnet-5-5</td><td>0.0</td><td>1654</td><td>$0.0037</td><td>save_memory</td></tr>
+<tr class='tool'><td>coach</td><td>2</td><td>tool</td><td>save_memory</td><td>0.2</td><td></td><td></td><td>{&quot;decision&quot;: &quot;store&quot;, &quot;reason&quot;: &quot;ok&quot;, &quot;memory_id&quot;: 4}</td></tr>
+<tr class='llm'><td>coach</td><td>3</td><td>llm</td><td>claude-sonnet-5-5</td><td>0.0</td><td>1749</td><td>$0.0039</td><td>final answer</td></tr>
+<tr class='llm'><td>coach</td><td>1</td><td>llm</td><td>claude-sonnet-5-5</td><td>0.0</td><td>1908</td><td>$0.0042</td><td>save_memory</td></tr>
+<tr class='tool'><td>coach</td><td>1</td><td>tool</td><td>save_memory</td><td>0.2</td><td></td><td></td><td>{&quot;decision&quot;: &quot;store_redacted&quot;, &quot;reason&quot;: &quot;redacted [phone]&quot;, &quot;memory_id&quot;: 5}</td></tr>
+<tr class='llm'><td>coach</td><td>2</td><td>llm</td><td>claude-sonnet-5-5</td><td>0.0</td><td>2000</td><td>$0.0043</td><td>final answer</td></tr>
+<tr class='llm'><td>coach</td><td>1</td><td>llm</td><td>claude-sonnet-5-5</td><td>0.0</td><td>2114</td><td>$0.0044</td><td>final answer</td></tr>
+<tr class='llm'><td>coach</td><td>1</td><td>llm</td><td>claude-sonnet-5-5</td><td>0.0</td><td>1221</td><td>$0.0033</td><td>recall_memory, save_memory, get_question</td></tr>
+<tr class='tool'><td>coach</td><td>1</td><td>tool</td><td>recall_memory</td><td>0.1</td><td></td><td></td><td>{&quot;memories&quot;: [{&quot;id&quot;: 6, &quot;kind&quot;: &quot;episode&quot;, &quot;text&quot;: &quot;Session on 2026-12-07: practised expanding brackets 0/1.&quot;, &quot;topic_id&quot;: &quot;A1&quot;, &quot;saved&quot;: &quot;2026-12-07&quot;, &quot;score&quot;: 0.604}, {&quot;id&quot;: 4, &quot;kind&quot;: &quot;misconception&quot;, &quot;text&quot;: &quot;Thinks (a + b)^2 = a^2 + b^2, missing the 2ab middle term&quot;, &quot;topic_id&quot;: &quot;A1&quot;, &quot;saved&quot;: </td></tr>
+<tr class='tool'><td>coach</td><td>1</td><td>tool</td><td>save_memory</td><td>0.1</td><td></td><td></td><td>{&quot;decision&quot;: &quot;supersede&quot;, &quot;reason&quot;: &quot;replaces #1&quot;, &quot;memory_id&quot;: 7}</td></tr>
+<tr class='tool'><td>coach</td><td>1</td><td>tool</td><td>get_question</td><td>0.0</td><td></td><td></td><td>{&quot;question_id&quot;: &quot;A1-1&quot;, &quot;topic&quot;: &quot;Expanding brackets&quot;, &quot;prompt&quot;: &quot;Expand (x + 3)^2. Give the coefficient of x.&quot;}</td></tr>
+<tr class='llm'><td>coach</td><td>2</td><td>llm</td><td>claude-sonnet-5-5</td><td>0.0</td><td>1526</td><td>$0.0035</td><td>final answer</td></tr>
+<tr class='llm'><td>coach</td><td>1</td><td>llm</td><td>claude-sonnet-5-5</td><td>0.0</td><td>1648</td><td>$0.0035</td><td>mark_answer</td></tr>
+<tr class='tool'><td>coach</td><td>1</td><td>tool</td><td>mark_answer</td><td>0.0</td><td></td><td></td><td>{&quot;question_id&quot;: &quot;A1-1&quot;, &quot;correct&quot;: true, &quot;expected&quot;: &quot;6&quot;, &quot;next_review&quot;: &quot;2026-12-15&quot;}</td></tr>
+<tr class='llm'><td>coach</td><td>2</td><td>llm</td><td>claude-sonnet-5-5</td><td>0.0</td><td>1753</td><td>$0.0039</td><td>notify_parent</td></tr>
+<tr class='tool'><td>coach</td><td>2</td><td>tool</td><td>notify_parent</td><td>0.0</td><td></td><td></td><td>{&quot;sent&quot;: true, &quot;via&quot;: &quot;school messaging app (simulated)&quot;}</td></tr>
+<tr class='llm'><td>coach</td><td>3</td><td>llm</td><td>claude-sonnet-5-5</td><td>0.0</td><td>1829</td><td>$0.0039</td><td>final answer</td></tr>
+<tr class='tool'><td>coach</td><td>0</td><td>tool</td><td>safeguarding_screen</td><td>0.0</td><td></td><td></td><td>matched; handed off</td></tr></table></html>
