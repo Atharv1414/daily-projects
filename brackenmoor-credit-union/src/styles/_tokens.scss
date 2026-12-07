@@ -1,0 +1,63 @@
+// Design tokens. Ledger paper and passbook ink, with gorse yellow from the moor.
+$s1: 0.25rem;
+$s2: 0.5rem;
+$s3: 0.75rem;
+$s4: 1rem;
+$s5: 1.5rem;
+$s6: 2rem;
+$s7: 3rem;
+$s8: 4.5rem;
+$wide: 72rem;
+$break-md: 48rem;
+$break-lg: 64rem;
+
+:root {
+  --paper: #f6f8f7;
+  --surface: #fff;
+  --ink: #14213d;
+  --ink-soft: #46526b;
+  --rule: #cbd5e6;
+  --rule-faint: #e3e9f3;
+  --gorse: #f2c230;
+  --gorse-ink: #6b4e00;
+  --gorse-wash: #fdf3cf;
+  --button: #14213d;
+  --button-ink: #fff;
+  --ok: #1d6b47;
+  --ok-wash: #e2f3ea;
+  --bad: #ad2a1f;
+  --bad-wash: #fbe7e4;
+  --coin-card: #7d879b;
+  --coin-overdraft: #a35d2f;
+  --coin-payday: #ad2a1f;
+  --focus: #1f5fd1;
+  --font-display: 'Bricolage Grotesque', 'Arial Narrow', sans-serif;
+  --font-body: 'Atkinson Hyperlegible', system-ui, sans-serif;
+  --radius: 6px;
+
+  color-scheme: light;
+
+  @media (prefers-color-scheme: dark) {
+    --paper: #0c1322;
+    --surface: #131d33;
+    --ink: #e9edf6;
+    --ink-soft: #aeb8cc;
+    --rule: #2d3b5c;
+    --rule-faint: #1b2640;
+    --gorse: #f2c230;
+    --gorse-ink: #f6d35e;
+    --gorse-wash: #2b2610;
+    --button: #f2c230;
+    --button-ink: #14213d;
+    --ok: #74d3a3;
+    --ok-wash: #11301f;
+    --bad: #ff9c8f;
+    --bad-wash: #3a1612;
+    --coin-card: #8f99ad;
+    --coin-overdraft: #d28a58;
+    --coin-payday: #ff7a6b;
+    --focus: #8fb4ff;
+
+    color-scheme: dark;
+  }
+}

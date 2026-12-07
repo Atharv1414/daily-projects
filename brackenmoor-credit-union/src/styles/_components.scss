@@ -1,0 +1,213 @@
+@use 'tokens' as *;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.9rem;
+  padding: $s2 $s5;
+  border: 2px solid var(--button);
+  border-radius: var(--radius);
+  background: var(--button);
+  color: var(--button-ink);
+  font: 700 1rem/1.2 var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--gorse);
+
+  &:hover { text-decoration: none; transform: translateY(1px); box-shadow: 0 2px 0 var(--gorse); }
+
+  &--quiet {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--ink);
+    box-shadow: none;
+
+    &:hover { background: var(--gorse-wash); box-shadow: none; }
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: $s1;
+  min-width: 0;
+
+  label { font-weight: 700; }
+
+  input:not([type='range'], [type='radio'], [type='checkbox']),
+  select {
+    width: 100%;
+    min-height: 2.9rem;
+    padding: $s2 $s3;
+    border: 2px solid var(--ink-soft);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+  }
+
+  input[aria-invalid='true'] { border-color: var(--bad); border-width: 3px; }
+
+  &__money {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    span { position: absolute; left: $s3; font-weight: 700; color: var(--ink-soft); }
+
+    input { padding-left: 1.75rem !important; }
+  }
+
+  &__hint { margin: 0; font-size: 0.9rem; color: var(--ink-soft); }
+
+  &__error { margin: 0; font-weight: 700; color: var(--bad); }
+
+  &.has-error { border-left: 4px solid var(--bad); padding-left: $s3; }
+}
+
+input[type='range'] {
+  width: 100%;
+  accent-color: var(--ink);
+  min-height: 2rem;
+}
+
+input[type='radio'],
+input[type='checkbox'] {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--ink);
+  flex: none;
+  margin: 0.2rem 0 0;
+}
+
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+
+  legend { font-weight: 700; margin-bottom: $s2; padding: 0; }
+
+  > label { display: flex; gap: $s2; align-items: flex-start; padding: $s1 0; }
+}
+
+.check {
+  display: flex;
+  gap: $s3;
+  align-items: flex-start;
+
+  &.has-error { border-left: 4px solid var(--bad); padding-left: $s3; }
+}
+
+.notice {
+  padding: $s4;
+  border: 2px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+
+  &--error {
+    border-color: var(--bad);
+    background: var(--bad-wash);
+
+    h3 { color: var(--bad); }
+
+    ul { margin: 0; padding-left: $s5; }
+
+    a { color: var(--bad); font-weight: 700; }
+  }
+}
+
+.chip {
+  padding: $s1 $s4;
+  min-height: 2.5rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: 700 0.95rem var(--font-body);
+  cursor: pointer;
+
+  &[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+}
+
+.table-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  background: var(--surface);
+
+  th,
+  td { padding: $s2 $s3; border-bottom: 1px solid var(--rule); text-align: left; }
+
+  td { text-align: right; }
+
+  thead th { font-family: var(--font-display); font-weight: 600; border-bottom: 2px solid var(--ink); }
+}
+
+details {
+  border-top: 1px solid var(--rule);
+
+  summary {
+    cursor: pointer;
+    padding: $s3 0;
+    font-weight: 700;
+    list-style-position: outside;
+    margin-left: $s4;
+  }
+
+  > p { padding: 0 0 $s4 $s4; }
+}
+
+/* The cost ladder: coins stacked per lender. */
+.ladder {
+  margin: $s7 0 $s5;
+  padding: $s5;
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+
+  &__caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: $s2; margin-bottom: $s4; }
+
+  &__title { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; }
+
+  &__key { display: inline-flex; align-items: center; gap: $s2; color: var(--ink-soft); }
+
+  &__keycoin { width: 1rem; height: 1rem; fill: var(--gorse); stroke: var(--ink); }
+
+  &__svg { width: 100%; max-width: 44rem; height: auto; display: block; }
+
+  &__name { font: 700 15px var(--font-body); fill: var(--ink); }
+
+  &__amount { font: 800 18px var(--font-display); fill: var(--ink); }
+
+  &__row.is-ours .ladder__name { fill: var(--gorse-ink); }
+
+  &__table { margin-top: $s5; font-size: 0.95rem; }
+
+  &__note { display: block; font-weight: 400; font-size: 0.85rem; color: var(--ink-soft); }
+
+  @media (width <= 40rem) {
+    &__table thead { display: none; }
+
+    &__table tr { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--rule); padding: $s2 0; }
+
+    &__table th { grid-column: 1 / -1; border: 0; }
+
+    &__table td { border: 0; text-align: left; padding-top: 0; }
+  }
+}
+
+.coin {
+  stroke: var(--ink);
+  stroke-width: 1;
+
+  &--union { fill: var(--gorse); }
+  &--card { fill: var(--coin-card); }
+  &--overdraft { fill: var(--coin-overdraft); }
+  &--payday { fill: var(--coin-payday); }
+}
