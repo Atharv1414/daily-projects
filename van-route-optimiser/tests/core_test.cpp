@@ -41,7 +41,9 @@ TEST(Result, HoldsValueOrError) {
 TEST(Rng, IsReproducibleAndBitExact) {
     Rng a(42);
     Rng b(42);
-    for (int i = 0; i < 100; ++i) EXPECT_EQ(a.next(), b.next());
+    for (int i = 0; i < 100; ++i) {
+        EXPECT_EQ(a.next(), b.next());
+    }
     // Fixed reference value: the stream must be identical on every compiler and platform.
     Rng c(1);
     EXPECT_EQ(c.next(), 0xB3F2AF6D0FC710C5ULL);

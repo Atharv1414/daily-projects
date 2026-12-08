@@ -51,7 +51,9 @@ TEST(Instance, MatricesAreConsistentOnTheGeneratedDay) {
         EXPECT_EQ(inst.arc(i, i), 0);
         for (int j = 0; j < inst.nodes(); ++j) {
             ASSERT_EQ(inst.metres(i, j), inst.metres(j, i));
-            if (i != j && j != 0) ASSERT_GE(inst.travel(i, j), 90);  // parking always applies
+            if (i != j && j != 0) {
+                ASSERT_GE(inst.travel(i, j), 90);  // parking always applies
+            }
         }
     }
     // Road distance follows the circuity factor (1.3 x straight line).
@@ -68,7 +70,9 @@ TEST(Instance, NeighbourListsAreTheNearestCustomersInOrder) {
         for (std::size_t k = 0; k < near.size(); ++k) {
             ASSERT_NE(near[k], i);
             ASSERT_NE(near[k], 0);
-            if (k > 0) ASSERT_LE(inst.metres(i, near[k - 1]), inst.metres(i, near[k]));
+            if (k > 0) {
+                ASSERT_LE(inst.metres(i, near[k - 1]), inst.metres(i, near[k]));
+            }
         }
         // Nothing outside the list is closer than the furthest neighbour.
         const auto furthest = inst.metres(i, near.back());
