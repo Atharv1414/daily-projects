@@ -1,0 +1,173 @@
+{
+  "split": [
+    {
+      "split": "train",
+      "years": "2021, 2022, 2023",
+      "policies": 119861,
+      "exposure_years": 114145.7,
+      "claims": 7023
+    },
+    {
+      "split": "validation",
+      "years": "2024",
+      "policies": 39953,
+      "exposure_years": 37991.8,
+      "claims": 2235
+    },
+    {
+      "split": "test",
+      "years": "2025",
+      "policies": 39962,
+      "exposure_years": 38085.1,
+      "claims": 2183
+    }
+  ],
+  "cleaning_log": [
+    {
+      "rule": "drop duplicated policy rows (migration)",
+      "rows_affected": 1000
+    },
+    {
+      "rule": "drop impossible exposure (<= 0 or > 1 year)",
+      "rows_affected": 224
+    },
+    {
+      "rule": "vehicle value keyed in pence, divided by 100",
+      "rows_affected": 397
+    },
+    {
+      "rule": "impute missing mileage (median by region and age band)",
+      "rows_affected": 9886
+    },
+    {
+      "rule": "drop duplicated claim rows",
+      "rows_affected": 36
+    },
+    {
+      "rule": "drop claims on unknown or removed policies",
+      "rows_affected": 14
+    },
+    {
+      "rule": "drop claims dated outside the policy year",
+      "rows_affected": 59
+    },
+    {
+      "rule": "exclude nil (withdrawn) claims from frequency and severity",
+      "rows_affected": 349
+    },
+    {
+      "rule": "cap large losses at \u00a3100,000",
+      "rows_affected": 26
+    }
+  ],
+  "large_loss_loading_per_exposure_year": 13.65,
+  "validation": [
+    {
+      "model": "book average",
+      "poisson_deviance": 0.34156,
+      "gini": -0.04078,
+      "actual_to_expected": 0.9707,
+      "mean_pure_premium": 290.77281
+    },
+    {
+      "model": "current tariff",
+      "poisson_deviance": 0.3363,
+      "gini": 0.17369,
+      "actual_to_expected": 1.03046,
+      "mean_pure_premium": 273.909
+    },
+    {
+      "model": "GLM",
+      "poisson_deviance": 0.33219,
+      "gini": 0.19736,
+      "actual_to_expected": 1.04221,
+      "mean_pure_premium": 270.82116
+    },
+    {
+      "model": "GBM",
+      "poisson_deviance": 0.33225,
+      "gini": 0.17432,
+      "actual_to_expected": 1.03967,
+      "mean_pure_premium": 271.48195
+    }
+  ],
+  "test": [
+    {
+      "model": "book average",
+      "poisson_deviance": 0.33665,
+      "gini": 0.00935,
+      "actual_to_expected": 0.94258,
+      "mean_pure_premium": 290.77281
+    },
+    {
+      "model": "current tariff",
+      "poisson_deviance": 0.33028,
+      "gini": 0.16141,
+      "actual_to_expected": 1.01361,
+      "mean_pure_premium": 270.39743
+    },
+    {
+      "model": "GLM",
+      "poisson_deviance": 0.32587,
+      "gini": 0.20823,
+      "actual_to_expected": 1.02623,
+      "mean_pure_premium": 267.07133
+    },
+    {
+      "model": "GBM",
+      "poisson_deviance": 0.32623,
+      "gini": 0.21411,
+      "actual_to_expected": 1.02331,
+      "mean_pure_premium": 267.83396
+    }
+  ],
+  "intervals_95pct": {
+    "gini GBM": {
+      "estimate": 0.21411,
+      "low": 0.16241,
+      "high": 0.26227
+    },
+    "gini GLM": {
+      "estimate": 0.20823,
+      "low": 0.15692,
+      "high": 0.26719
+    },
+    "gini current tariff": {
+      "estimate": 0.16141,
+      "low": 0.11394,
+      "high": 0.21913
+    },
+    "gini gain GBM - GLM": {
+      "estimate": 0.00588,
+      "low": -0.01121,
+      "high": 0.02146
+    },
+    "gini gain GLM - current tariff": {
+      "estimate": 0.04682,
+      "low": 0.0248,
+      "high": 0.07019
+    },
+    "deviance reduction GBM vs GLM": {
+      "estimate": -0.00036,
+      "low": -0.00113,
+      "high": 0.0004
+    }
+  },
+  "correlation_with_true_log_frequency": {
+    "current tariff": 0.7527,
+    "GLM": 0.9522,
+    "GBM": 0.9242
+  },
+  "random_split_policyholder_overlap": 0.7944,
+  "gbm_tuning_validation_deviance": {
+    "100": 0.33225,
+    "250": 0.33311,
+    "500": 0.33436
+  },
+  "timings_seconds": {
+    "generate": 0.26,
+    "clean_and_split": 0.18,
+    "fit": 8.64,
+    "evaluate": 20.56
+  }
+}
