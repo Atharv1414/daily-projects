@@ -1,0 +1,60 @@
+name: airline_delay_propagation
+version: "1.0.0"
+config-version: 2
+profile: airline_delay_propagation
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+analysis-paths: ["analyses"]
+target-path: target
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  # Size of the generated operation: a year of flying from 1 December 2025 by default.
+  start_date: "2025-12-01"
+  days: 365
+  # On-time means arriving or departing within this many minutes of schedule (OTP15).
+  otp_threshold_minutes: 15
+  # Turnaround buffers (extra scheduled minutes per turn) evaluated by the what-if model.
+  buffer_options: [0, 5, 10, 15, 20]
+  # Assumed cost of an hour of aircraft and crew time added to the schedule (ownership, crew
+  # duty, lost utilisation), used to price the turnaround buffers.
+  schedule_hour_cost_gbp: 600
+  # Incremental fct_flights re-processes this many days to pick up late corrections.
+  incremental_lookback_days: 3
+
+seeds:
+  airline_delay_propagation:
+    +schema: raw
+    airports:
+      +column_types:
+        iata: varchar
+        lat: double
+        lon: double
+        fog_prone: double
+        atc_constrained: double
+        wind_exposed: double
+    aircraft_base_moves:
+      +column_types:
+        effective_from: date
+    lines_of_flying:
+      +column_types:
+        flight_no: varchar
+        sched_dep_local: varchar
+
+models:
+  airline_delay_propagation:
+    generated:
+      +materialized: table
+      +schema: raw
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: table
+      +schema: intermediate
+    marts:
+      +materialized: table
+      +schema: marts

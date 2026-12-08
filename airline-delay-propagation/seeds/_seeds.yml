@@ -1,0 +1,36 @@
+version: 2
+
+seeds:
+  - name: airports
+    description: >
+      The 20 airports in the network with coordinates and three hidden 0-1 factors that drive
+      the data generator only (fog-prone, ATC-constrained, wind-exposed).
+    columns:
+      - name: iata
+        data_tests: [unique, not_null]
+  - name: aircraft
+    description: The fleet of 28 regional aircraft (ATR 72-600, Dash 8-400, E195) with seats and initial base.
+    columns:
+      - name: tail
+        data_tests: [unique, not_null]
+      - name: aircraft_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["ATR 72-600", "Dash 8-400", "E195"]
+  - name: aircraft_base_moves
+    description: Base reassignments, the history behind the dim_aircraft type 2 dimension.
+    columns:
+      - name: tail
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('aircraft')
+                field: tail
+  - name: lines_of_flying
+    description: >
+      The daily timetable: 18 lines of flying (one aircraft each), every one starting and ending
+      at its base. Built by scripts/build_seeds.py from great-circle distances.
+    columns:
+      - name: flight_no
+        data_tests: [unique, not_null]

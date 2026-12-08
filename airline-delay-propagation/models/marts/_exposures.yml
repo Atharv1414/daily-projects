@@ -1,0 +1,28 @@
+version: 2
+
+exposures:
+  - name: punctuality_review_pack
+    label: Monthly punctuality review pack
+    type: dashboard
+    maturity: medium
+    url: https://github.com/Atharv1414/daily-projects/tree/main/airline-delay-propagation#-key-insights
+    description: >
+      Charts in docs/ used by the operations director's monthly review: OTP by base, delay
+      build-up through the day, root causes and the turnaround buffer trade-off.
+    depends_on:
+      - ref('mart_otp_scorecard')
+      - ref('mart_delay_by_hour')
+      - ref('mart_propagation_multiplier')
+      - ref('mart_turnaround_buffer_whatif')
+      - ref('mart_delay_causes_monthly')
+    owner:
+      name: Network Operations Analytics
+  - name: uk261_provision
+    label: UK261 compensation provision
+    type: analysis
+    maturity: medium
+    description: Monthly estimate of compensation liability for the finance team.
+    depends_on:
+      - ref('mart_uk261_exposure')
+    owner:
+      name: Finance

@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: gen_calendar
+    description: Operating days; `days` var sets the volume.
+  - name: raw_weather
+    description: Hourly METAR-style reports in UTC with storms, fog and ~1% missing reports.
+    data_tests:
+      - unique_combination:
+          arguments:
+            combination: ["iata", "observed_at"]
+  - name: gen_aircraft_availability
+    description: Serviceability and base of each tail on each day (checks and AOG).
+  - name: gen_flight_plan
+    description: Generator truth for the plan (tail per line, cancellations). Not read by analysis models.
+  - name: gen_flight_actuals
+    description: >
+      Generator truth for every sector (primary delay by cause, reactionary delay, OOOI times),
+      built with a recursive CTE. Not read by analysis models; tests compare against it.
+  - name: raw_flight_schedule
+    description: Published schedule export with local HH:MM times.
+    columns:
+      - name: flight_id
+        data_tests: [unique, not_null]
+  - name: raw_oooi_events
+    description: ACARS messages with duplicates, BST-stamped errors and corrections, gaps and bad sequences.
+    columns:
+      - name: message_id
+        data_tests: [unique, not_null]
+  - name: raw_delay_codes
+    description: IATA-style delay codes entered by duty managers, with realistic coding errors.
+  - name: raw_bookings
+    description: Booking snapshots per flight; some flights have an older stale snapshot.

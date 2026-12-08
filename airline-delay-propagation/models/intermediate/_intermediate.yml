@@ -1,0 +1,109 @@
+version: 2
+
+models:
+  - name: int_flight_times
+    description: ACARS events pivoted to one row per flight with a time-quality verdict.
+    columns:
+      - name: flight_id
+        data_tests: [unique, not_null]
+      - name: time_quality
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["complete", "missing airborne times", "invalid sequence", "missing block times"]
+  - name: int_oooi_quarantine
+    description: Flights whose ACARS arrival times are excluded from analysis.
+  - name: int_flights
+    description: Schedule, actual times and passengers per scheduled sector.
+    columns:
+      - name: flight_id
+        data_tests: [unique, not_null]
+      - name: actual_block_min
+        data_tests: [non_negative]
+  - name: int_rotations
+    description: >
+      Operated sectors in aircraft order with departure delay split into reactionary (waiting
+      for the aircraft) and primary (new) minutes.
+    columns:
+      - name: flight_id
+        data_tests: [unique, not_null]
+      - name: reactionary_min
+        data_tests: [non_negative]
+      - name: primary_min
+        data_tests: [non_negative]
+      - name: decomposition_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["first sector", "decomposed", "inbound times unusable"]
+  - name: int_coded_delays
+    description: Delay codes rolled up per flight.
+    columns:
+      - name: flight_id
+        data_tests: [unique, not_null]
+  - name: int_delay_attribution
+    description: >
+      Recursive delay tree: minutes of delay on each sector attributed to the root event that
+      caused them. Sums back to each sector's departure delay.
+    columns:
+      - name: minutes
+        data_tests: [non_negative]
+      - name: hops
+        data_tests:
+          - within_range:
+              arguments:
+                min_value: 0
+                max_value: 12
+  - name: int_delay_chains
+    description: Runs of consecutive late departures per aircraft-day (gaps and islands).
+    columns:
+      - name: chain_length
+        data_tests:
+          - within_range:
+              arguments:
+                min_value: 1
+                max_value: 12
+  - name: int_weather_at_departure
+    description: Latest weather report at departure (ASOF join).
+    columns:
+      - name: flight_id
+        data_tests: [unique, not_null]
+      - name: report_age_min
+        data_tests:
+          - within_range:
+              arguments:
+                min_value: 0
+                max_value: 180
+
+unit_tests:
+  - name: rotation_splits_delay_into_knock_on_and_new
+    description: >
+      Sector 2 is scheduled out at 09:00 with a 20-minute minimum turn. The aircraft arrived at
+      08:55, so it could not leave before 09:15: 15 minutes are knock-on. It left at 09:25, so 10
+      minutes are new delay. Sector 3 had a long turn and absorbed the delay completely.
+    model: int_rotations
+    given:
+      - input: ref('int_flights')
+        rows:
+          - {flight_id: "S1", tail: "G-CLAA", flight_date: "2026-05-01", is_cancelled: false, min_turn_minutes: 20, sched_out_utc: "2026-05-01 07:00:00", sched_in_utc: "2026-05-01 08:15:00", actual_out_utc: "2026-05-01 07:30:00", actual_in_utc: "2026-05-01 08:55:00", dep_delay_min: 30, arr_delay_min: 40, time_quality: "complete"}
+          - {flight_id: "S2", tail: "G-CLAA", flight_date: "2026-05-01", is_cancelled: false, min_turn_minutes: 20, sched_out_utc: "2026-05-01 09:00:00", sched_in_utc: "2026-05-01 10:15:00", actual_out_utc: "2026-05-01 09:25:00", actual_in_utc: "2026-05-01 10:35:00", dep_delay_min: 25, arr_delay_min: 20, time_quality: "complete"}
+          - {flight_id: "S3", tail: "G-CLAA", flight_date: "2026-05-01", is_cancelled: false, min_turn_minutes: 20, sched_out_utc: "2026-05-01 11:30:00", sched_in_utc: "2026-05-01 12:45:00", actual_out_utc: "2026-05-01 11:30:00", actual_in_utc: "2026-05-01 12:40:00", dep_delay_min: 0, arr_delay_min: -5, time_quality: "complete"}
+    expect:
+      rows:
+        - {flight_id: "S1", sector_seq: 1, reactionary_min: 0, primary_min: 30, turn_buffer_min: null, decomposition_status: "first sector"}
+        - {flight_id: "S2", sector_seq: 2, reactionary_min: 15, primary_min: 10, turn_buffer_min: 25, decomposition_status: "decomposed"}
+        - {flight_id: "S3", sector_seq: 3, reactionary_min: 0, primary_min: 0, turn_buffer_min: 55, decomposition_status: "decomposed"}
+
+  - name: delay_chains_are_islands_of_consecutive_late_sectors
+    model: int_delay_chains
+    given:
+      - input: ref('int_rotations')
+        rows:
+          - {tail: "T", flight_date: "2026-05-01", base: "EDI", sector_seq: 1, flight_id: "A", dep_delay_pos_min: 40}
+          - {tail: "T", flight_date: "2026-05-01", base: "EDI", sector_seq: 2, flight_id: "B", dep_delay_pos_min: 25}
+          - {tail: "T", flight_date: "2026-05-01", base: "EDI", sector_seq: 3, flight_id: "C", dep_delay_pos_min: 5}
+          - {tail: "T", flight_date: "2026-05-01", base: "EDI", sector_seq: 4, flight_id: "D", dep_delay_pos_min: 20}
+    expect:
+      rows:
+        - {first_flight_id: "A", chain_length: 2, worst_delay_min: 40, recovered_same_day: true}
+        - {first_flight_id: "D", chain_length: 1, worst_delay_min: 20, recovered_same_day: false}

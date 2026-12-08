@@ -1,0 +1,21 @@
+iata,airport_name,region,lat,lon,fog_prone,atc_constrained,wind_exposed
+EDI,Edinburgh,Scotland,55.95,-3.373,0.5,0.4,0.4
+GLA,Glasgow,Scotland,55.872,-4.433,0.4,0.3,0.4
+ABZ,Aberdeen,Scotland,57.202,-2.198,0.7,0.2,0.5
+INV,Inverness,Scotland,57.542,-4.048,0.5,0.1,0.5
+KOI,Kirkwall,Scotland,58.958,-2.905,0.6,0.0,0.9
+LSI,Sumburgh,Scotland,59.879,-1.296,0.8,0.0,1.0
+SYY,Stornoway,Scotland,58.216,-6.331,0.5,0.0,0.9
+MAN,Manchester,England,53.354,-2.275,0.4,0.9,0.3
+BHX,Birmingham,England,52.454,-1.748,0.4,0.6,0.2
+SOU,Southampton,England,50.95,-1.357,0.3,0.3,0.3
+EXE,Exeter,England,50.734,-3.414,0.5,0.1,0.4
+NQY,Newquay,England,50.441,-4.995,0.8,0.0,0.7
+NCL,Newcastle,England,55.038,-1.692,0.4,0.3,0.4
+LCY,London City,England,51.505,0.055,0.3,1.0,0.2
+CWL,Cardiff,Wales,51.397,-3.343,0.5,0.1,0.5
+BHD,Belfast City,Northern Ireland,54.618,-5.873,0.4,0.2,0.5
+IOM,Isle of Man,Crown Dependencies,54.083,-4.624,0.7,0.0,0.8
+JER,Jersey,Crown Dependencies,49.208,-2.196,0.8,0.1,0.6
+GCI,Guernsey,Crown Dependencies,49.435,-2.602,0.9,0.0,0.6
+DUB,Dublin,Ireland,53.421,-6.27,0.3,0.7,0.4

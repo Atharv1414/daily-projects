@@ -1,0 +1,121 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: Calendar with season and BST flag.
+    columns:
+      - name: date_day
+        data_tests: [unique, not_null]
+  - name: dim_airport
+    description: Airports (conformed dimension).
+    columns:
+      - name: iata
+        data_tests: [unique, not_null]
+  - name: dim_aircraft
+    description: Aircraft with base history as a type 2 slowly changing dimension.
+    columns:
+      - name: aircraft_key
+        data_tests: [unique, not_null]
+      - name: base
+        data_tests: [not_null]
+  - name: fct_flights
+    description: >
+      One row per scheduled sector (incremental, re-processing a few days for late data):
+      schedule, actual times, delay split, causes, weather at departure and punctuality flags.
+    columns:
+      - name: flight_id
+        description: Flight number and date, e.g. CL101_20260115.
+        data_tests: [unique, not_null]
+      - name: base
+        data_tests: [not_null]
+      - name: aircraft_key
+        description: Points at the dim_aircraft version in force on the flight date.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_aircraft')
+                field: aircraft_key
+      - name: dep_delay_min
+        description: Minutes between scheduled and actual off-blocks (OUT).
+      - name: arr_delay_min
+        description: Minutes between scheduled and actual on-blocks (IN); null when IN is untrustworthy.
+      - name: reactionary_min
+        description: Departure delay caused by the late inbound aircraft (knock-on).
+        data_tests: [non_negative]
+      - name: primary_min
+        description: Departure delay that started on this sector.
+        data_tests: [non_negative]
+      - name: is_on_time_arrival
+        description: Arrived within the OTP threshold (15 minutes by default).
+  - name: mart_otp_scorecard
+    description: OTP15, cancellations and knock-on share by base x month, base, month and network.
+    data_tests:
+      - unique_combination:
+          arguments:
+            combination: ["grain", "base", "year_month"]
+    columns:
+      - name: otp15_arrival_pct
+        data_tests:
+          - within_range:
+              arguments:
+                min_value: 0
+                max_value: 100
+  - name: mart_route_performance
+    description: Route scorecard with schedule adequacy (block-time overruns).
+    columns:
+      - name: route
+        data_tests: [unique, not_null]
+  - name: mart_worst_routes
+    description: The ten least punctual routes with their worst month.
+  - name: mart_delay_causes_monthly
+    description: Delay minutes by root cause and month with ROLLUP subtotals.
+  - name: mart_propagation_multiplier
+    description: How many minutes of delay each minute of root delay causes, by cause and time of day.
+    columns:
+      - name: delay_multiplier
+        data_tests:
+          - within_range:
+              arguments:
+                min_value: 1
+                max_value: 10
+  - name: mart_delay_by_hour
+    description: Average departure delay split into new and knock-on minutes, by scheduled hour.
+  - name: mart_turnaround_buffer_whatif
+    description: Punctuality and cost of adding turnaround buffers (every turn or first turn only).
+    data_tests:
+      - unique_combination:
+          arguments:
+            combination: ["strategy", "buffer_min"]
+  - name: mart_delay_chains_summary
+    description: Length and recovery of runs of late departures.
+  - name: mart_weather_impact
+    description: Punctuality and cancellations by visibility and wind at departure.
+  - name: mart_uk261_exposure
+    description: UK261 compensation exposure split into payable and exempt (extraordinary).
+  - name: mart_delay_coding_quality
+    description: Delay codes compared with knock-on delay measured from ACARS.
+  - name: mart_aircraft_shortage
+    description: Cancellations for lack of a serviceable aircraft, by base and type.
+
+unit_tests:
+  - name: uk261_pays_for_controllable_causes_only
+    model: mart_uk261_exposure
+    given:
+      - input: ref('fct_flights')
+        rows:
+          - {flight_id: "TECH", flight_date: "2026-05-01", pax_booked: 60, distance_km: 400, is_cancelled: false, is_three_hours_late: true, dominant_root_cause: "technical"}
+          - {flight_id: "FOG", flight_date: "2026-05-01", pax_booked: 50, distance_km: 400, is_cancelled: false, is_three_hours_late: true, dominant_root_cause: "weather"}
+          - {flight_id: "AOG", flight_date: "2026-05-01", pax_booked: 10, distance_km: 1600, is_cancelled: true, cancel_reason: "aircraft on ground", cancel_notice_hours: 4, is_three_hours_late: false}
+          - {flight_id: "PLANNED", flight_date: "2026-05-01", pax_booked: 70, distance_km: 400, is_cancelled: true, cancel_reason: "maintenance check", cancel_notice_hours: 504, is_three_hours_late: false}
+          - {flight_id: "LATE2H", flight_date: "2026-05-01", pax_booked: 70, distance_km: 400, is_cancelled: false, is_three_hours_late: false, dominant_root_cause: "technical"}
+      - input: ref('dim_date')
+        rows:
+          - {date_day: "2026-05-01", year_month: "2026-05"}
+    expect:
+      rows:
+        - {claim_type: "ALL", cause: "ALL", flights: 3, passengers: 120, payable_gbp: 16700, exempt_gbp: 11000}
+        - {claim_type: "arrival 3h+ late", cause: "ALL", flights: 2, passengers: 110, payable_gbp: 13200, exempt_gbp: 11000}
+        - {claim_type: "arrival 3h+ late", cause: "technical", flights: 1, passengers: 60, payable_gbp: 13200, exempt_gbp: null}
+        - {claim_type: "arrival 3h+ late", cause: "weather", flights: 1, passengers: 50, payable_gbp: null, exempt_gbp: 11000}
+        - {claim_type: "cancellation", cause: "ALL", flights: 1, passengers: 10, payable_gbp: 3500, exempt_gbp: null}
+        - {claim_type: "cancellation", cause: "aircraft on ground", flights: 1, passengers: 10, payable_gbp: 3500, exempt_gbp: null}
