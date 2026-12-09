@@ -1,0 +1,240 @@
+{
+ "tokenizer_vocab": 512,
+ "corpus": {
+  "train": 6000,
+  "val": 500,
+  "test": 500
+ },
+ "models": {
+  "target_parameters": 1927296,
+  "draft_parameters": 99264,
+  "target_bytes_fp32": 7709184,
+  "draft_bytes_fp32": 397056
+ },
+ "training": {
+  "target": {
+   "parameters": 1927296,
+   "seconds": 199.2,
+   "final_val_loss": 0.2319
+  },
+  "draft": {
+   "parameters": 99264,
+   "seconds": 16.0,
+   "final_val_loss": 0.2758
+  }
+ },
+ "perplexity": {
+  "target": 1.239,
+  "draft": 1.285,
+  "ngram_4": 1.404
+ },
+ "typing": [
+  {
+   "model": "tiny GPT (target)",
+   "keystroke_savings": 0.777,
+   "next_word_accuracy": 0.5186,
+   "words_accepted": 4582,
+   "suggestions": 2441,
+   "characters": 26893,
+   "keystrokes": 5996
+  },
+  {
+   "model": "tiny GPT (draft)",
+   "keystroke_savings": 0.7694,
+   "next_word_accuracy": 0.5093,
+   "words_accepted": 4543,
+   "suggestions": 2474,
+   "characters": 26893,
+   "keystrokes": 6202
+  },
+  {
+   "model": "4-gram baseline",
+   "keystroke_savings": 0.7483,
+   "next_word_accuracy": 0.5076,
+   "words_accepted": 4555,
+   "suggestions": 2441,
+   "characters": 26893,
+   "keystrokes": 6770
+  }
+ ],
+ "speed": [
+  {
+   "method": "greedy, KV cache (reference)",
+   "replies": 40,
+   "new_tokens": 4585,
+   "target_calls": 4585,
+   "draft_calls": 0,
+   "acceptance": 0.0,
+   "tokens_per_target_call": 1.0,
+   "seconds": 3.447,
+   "tokens_per_second": 1330.3,
+   "identical_to_greedy": 1.0
+  },
+  {
+   "method": "greedy, no cache",
+   "replies": 10,
+   "new_tokens": 1178,
+   "target_calls": 1178,
+   "draft_calls": 0,
+   "acceptance": 0.0,
+   "tokens_per_target_call": 1.0,
+   "seconds": 8.363,
+   "tokens_per_second": 140.9,
+   "identical_to_greedy": 1.0
+  },
+  {
+   "method": "speculative, draft model (k=4)",
+   "replies": 40,
+   "new_tokens": 4585,
+   "target_calls": 1141,
+   "draft_calls": 4498,
+   "acceptance": 0.7723,
+   "tokens_per_target_call": 4.018,
+   "seconds": 1.867,
+   "tokens_per_second": 2455.6,
+   "identical_to_greedy": 1.0
+  },
+  {
+   "method": "speculative, draft model (adaptive k)",
+   "replies": 40,
+   "new_tokens": 4585,
+   "target_calls": 1043,
+   "draft_calls": 4396,
+   "acceptance": 0.8137,
+   "tokens_per_target_call": 4.396,
+   "seconds": 1.783,
+   "tokens_per_second": 2571.7,
+   "identical_to_greedy": 1.0
+  },
+  {
+   "method": "speculative, n-gram drafter (k=4)",
+   "replies": 40,
+   "new_tokens": 4585,
+   "target_calls": 1291,
+   "draft_calls": 0,
+   "acceptance": 0.6487,
+   "tokens_per_target_call": 3.552,
+   "seconds": 1.5,
+   "tokens_per_second": 3057.4,
+   "identical_to_greedy": 1.0
+  },
+  {
+   "method": "speculative, prompt lookup (k=4)",
+   "replies": 40,
+   "new_tokens": 4585,
+   "target_calls": 4364,
+   "draft_calls": 0,
+   "acceptance": 0.034,
+   "tokens_per_target_call": 1.051,
+   "seconds": 3.951,
+   "tokens_per_second": 1160.5,
+   "identical_to_greedy": 1.0
+  }
+ ],
+ "draft_length_sweep": {
+  "1": {
+   "method": "draft model k=1",
+   "replies": 40,
+   "new_tokens": 4585,
+   "target_calls": 2417,
+   "draft_calls": 2406,
+   "acceptance": 0.9023,
+   "tokens_per_target_call": 1.897,
+   "seconds": 2.554,
+   "tokens_per_second": 1795.0,
+   "identical_to_greedy": 1.0
+  },
+  "2": {
+   "method": "draft model k=2",
+   "replies": 40,
+   "new_tokens": 4585,
+   "target_calls": 1707,
+   "draft_calls": 3390,
+   "acceptance": 0.8507,
+   "tokens_per_target_call": 2.686,
+   "seconds": 2.154,
+   "tokens_per_second": 2129.0,
+   "identical_to_greedy": 1.0
+  },
+  "3": {
+   "method": "draft model k=3",
+   "replies": 40,
+   "new_tokens": 4585,
+   "target_calls": 1338,
+   "draft_calls": 3976,
+   "acceptance": 0.8194,
+   "tokens_per_target_call": 3.427,
+   "seconds": 1.941,
+   "tokens_per_second": 2361.7,
+   "identical_to_greedy": 1.0
+  },
+  "4": {
+   "method": "draft model k=4",
+   "replies": 40,
+   "new_tokens": 4585,
+   "target_calls": 1141,
+   "draft_calls": 4498,
+   "acceptance": 0.7723,
+   "tokens_per_target_call": 4.018,
+   "seconds": 1.938,
+   "tokens_per_second": 2366.4,
+   "identical_to_greedy": 1.0
+  },
+  "6": {
+   "method": "draft model k=6",
+   "replies": 40,
+   "new_tokens": 4585,
+   "target_calls": 888,
+   "draft_calls": 5247,
+   "acceptance": 0.7099,
+   "tokens_per_target_call": 5.163,
+   "seconds": 1.787,
+   "tokens_per_second": 2566.1,
+   "identical_to_greedy": 1.0
+  },
+  "8": {
+   "method": "draft model k=8",
+   "replies": 40,
+   "new_tokens": 4585,
+   "target_calls": 751,
+   "draft_calls": 5887,
+   "acceptance": 0.6603,
+   "tokens_per_target_call": 6.105,
+   "seconds": 1.843,
+   "tokens_per_second": 2487.3,
+   "identical_to_greedy": 1.0
+  }
+ },
+ "sampling": [
+  {
+   "method": "speculative sampling, draft model (T=0.8)",
+   "replies": 20,
+   "new_tokens": 2306,
+   "target_calls": 495,
+   "acceptance": 0.9352,
+   "tokens_per_target_call": 4.659,
+   "seconds": 0.867,
+   "tokens_per_second": 2660.6
+  },
+  {
+   "method": "speculative sampling, n-gram drafter (T=0.8)",
+   "replies": 20,
+   "new_tokens": 2319,
+   "target_calls": 584,
+   "acceptance": 0.7525,
+   "tokens_per_target_call": 3.971,
+   "seconds": 0.733,
+   "tokens_per_second": 3163.5
+  }
+ ],
+ "distribution_check": {
+  "prompt_tokens": 79,
+  "target_entropy_nats": 2.533,
+  "trials": 3000,
+  "total_variation_speculative": 0.0274,
+  "total_variation_direct_sampling": 0.0229,
+  "top_token_target_p": 0.1282,
+  "top_token_empirical": 0.122
+ },
+ "evaluation_seconds": 89.1
+}

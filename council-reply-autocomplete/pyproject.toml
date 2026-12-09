@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "council-reply-autocomplete"
+version = "1.0.0"
+description = "Reply autocomplete for a council contact centre: a tiny GPT trained from scratch, served by a NumPy engine with a KV cache and speculative decoding, against an n-gram baseline."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "matplotlib>=3.8"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5", "hypothesis>=6.100"]
+train = ["torch>=2.3"]
+
+[project.scripts]
+reply-autocomplete = "council_reply_autocomplete.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/council_reply_autocomplete/*.py" = ["E501"]
+"tests/*.py" = ["E501"]
