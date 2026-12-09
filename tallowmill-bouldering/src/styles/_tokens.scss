@@ -1,0 +1,48 @@
+// Tallowmill: chalk dust, birch plywood, painted steel and the hold colours themselves.
+:root {
+  --ground: #eef1ef;
+  --surface: #fff;
+  --surface-2: #e3e8e5;
+  --ink: #13232b;
+  --muted: #4a5a60;
+  --line: #c9d1cd;
+  --accent: #1d4ed8;
+  --accent-ink: #fff;
+  --accent-soft: #dbe5ff;
+  --ply: #dcb886;
+  --ply-edge: #b8915c;
+  --tnut: rgb(60 40 15 / 35%);
+  --mats: #2e3a40;
+  --danger: #b42318;
+  --ok: #1f7a3a;
+  --spot: rgb(29 78 216 / 14%);
+  --shadow: 0 1px 2px rgb(19 35 43 / 6%), 0 12px 28px -18px rgb(19 35 43 / 35%);
+  --display: 'Anybody Variable', 'Arial Narrow', sans-serif;
+  --body: karla, system-ui, sans-serif;
+  --radius: 10px;
+  --max: 1180px;
+
+  color-scheme: light;
+
+  @media (prefers-color-scheme: dark) {
+    --ground: #0e1a1f;
+    --surface: #15252c;
+    --surface-2: #1c3039;
+    --ink: #e4ece8;
+    --muted: #a9bbbf;
+    --line: #2c434d;
+    --accent: #93b4ff;
+    --accent-ink: #0b1630;
+    --accent-soft: #1c2c55;
+    --ply: #7a5f3d;
+    --ply-edge: #5b4529;
+    --tnut: rgb(0 0 0 / 45%);
+    --mats: #0a1114;
+    --danger: #ff8a80;
+    --ok: #7fd99a;
+    --spot: rgb(147 180 255 / 16%);
+    --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 16px 32px -20px rgb(0 0 0 / 70%);
+
+    color-scheme: dark;
+  }
+}

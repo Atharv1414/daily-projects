@@ -1,0 +1,15 @@
+// Adapted from React Bits SpotlightCard (MIT + Commons Clause, (c) David Haz).
+.spotlight-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.spotlight-card__light {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+}
