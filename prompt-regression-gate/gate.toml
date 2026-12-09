@@ -1,0 +1,9 @@
+# Gate policy. Every setting is explained in docs/ARCHITECTURE.md.
+[gate]
+alpha = 0.05
+score_tolerance = 0.04
+critical_case_regressions_allowed = 0
+critical_extra_failures = 3
+slice_min_cases = 5
+slice_tolerance = 0.10
+bootstrap_samples = 4000

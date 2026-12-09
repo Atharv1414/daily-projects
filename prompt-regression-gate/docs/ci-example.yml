@@ -1,0 +1,23 @@
+# Example: gate every pull request that touches a prompt.
+# Replays recorded answers when the cassette has them; calls Claude only for new prompt text.
+name: prompt-gate
+on:
+  pull_request:
+    paths: ["prompts/**"]
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - name: Gate the changed prompt against production
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          prompt-gate check v1-baseline "${{ vars.CANDIDATE_PROMPT }}" --live \
+            --cassette cassettes/live.jsonl --report gate-report.md
+      - if: always()
+        run: cat gate-report.md >> "$GITHUB_STEP_SUMMARY"
