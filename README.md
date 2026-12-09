@@ -73,6 +73,7 @@ Every project solves a realistic business problem, ships with tests and its own 
 | 061 | 2026-12-08 | [🚐 Parcel Van Route Optimiser](van-route-optimiser/) | Software Engineer | C++20, CMake, GoogleTest: VRP with time windows, Clarke-Wright savings, O(1) time-slack insertion checks, granular local search, adaptive large neighbourhood search on `std::jthread` workers, exact oracle, ASan/UBSan |
 | 062 | 2026-12-08 | [✈️ Airline Delay Propagation Analysis](airline-delay-propagation/) | Data Analyst | SQL (dbt + DuckDB): recursive delay tree and turnaround what-if replay, ACARS dedup/corrections/quarantine, BST-aware times, gaps-and-islands, ASOF weather joins, CUBE/ROLLUP, UK261 exposure, SCD2, incremental fact; 80 data + 6 unit tests |
 | 063 | 2026-12-08 | [🚗 Motor Insurance Pricing: GLM vs Gradient Boosting](motor-insurance-pricing/) | Machine Learning Engineer | Python, scikit-learn (Poisson/gamma GLMs, HistGradientBoosting with monotone constraints), pandas: frequency-severity pricing vs current tariff, temporal split, Gini, double lift, cluster-bootstrap CIs, dislocation; 40 tests |
+| 064 | 2026-12-09 | [🏭 MRP Planning Engine](mrp-planning-engine/) | Software Engineer | C# / .NET 10, ASP.NET Core minimal APIs, SQLite (migrations, change-log triggers): BOM low-level codes + cycle detection, netting with forecast consumption, reschedule in/out/cancel, L4L/FOQ/POQ/EOQ, working-day calendar, FIFO pegging, net-change MRP, rough-cut capacity; 61 tests |
 
 ## Portfolio projects
 

@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Mrp.Domain/Mrp.Domain.csproj" />
+    <Project Path="src/Mrp.Application/Mrp.Application.csproj" />
+    <Project Path="src/Mrp.Api/Mrp.Api.csproj" />
+    <Project Path="src/Mrp.Cli/Mrp.Cli.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Mrp.Tests/Mrp.Tests.csproj" />
+  </Folder>
+</Solution>

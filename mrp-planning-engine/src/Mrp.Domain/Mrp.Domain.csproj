@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Pure planning domain: no I/O, no packages. Framework and analyzers come from Directory.Build.props. -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="Mrp.Tests" />
+  </ItemGroup>
+
+</Project>

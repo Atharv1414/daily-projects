@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "Mrp.Api": {
+      "commandName": "Project",
+      "applicationUrl": "http://localhost:5090",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}
