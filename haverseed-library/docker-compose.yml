@@ -1,0 +1,11 @@
+# The API on a real MongoDB 8. The website runs with `npm run dev` in web/ and proxies /api.
+services:
+  mongo:
+    image: mongo:8
+    ports: ["27017:27017"]
+  api:
+    build: ./api
+    environment:
+      MONGO_URL: mongodb://mongo:27017
+    ports: ["8000:8000"]
+    depends_on: [mongo]

@@ -1,0 +1,70 @@
+// Colours come from the seeds themselves: runner bean scarlet, the violet of a mottled bean,
+// pea-pod green and squash yellow, on the pale green of a bean leaf's underside.
+:root {
+  color-scheme: light dark;
+
+  --paper: #e8f0e1;
+  --sheet: #f8fbf4;
+  --ink: #18251b;
+  --soft: #45564a;
+  --rule: #b4c5ab;
+  --scarlet: #b3261b;
+  --on-scarlet: #fff6ef;
+  --violet: #3d2052;
+  --on-violet: #f4eafa;
+  --link: #8f1d14;
+  --warn: #f6d36f;
+  --on-warn: #33240a;
+  --good: #cfe3b4;
+  --on-good: #1c3010;
+  --error: #a3160b;
+  --focus: #3d2052;
+  --line-living: #4e7a2a;
+
+  // Packet colours, one per crop. Text on them is always --on-crop.
+  --on-crop: #16130f;
+  --climbing: #f2b632;
+  --runner: #ef7f6d;
+  --broad: #a9c98a;
+  --pea: #c5dd6b;
+  --tomato: #f29a52;
+  --lettuce: #9fd6bd;
+  --kale: #bda7dd;
+  --beetroot: #e79ab8;
+  --squash: #f5d05b;
+  --leek: #a8c8e6;
+  --display: "Caprasimo", "Cooper Black", georgia, serif;
+  --body: "Hanken Grotesk Variable", "Helvetica Neue", arial, sans-serif;
+  --gap: clamp(1rem, 3vw, 2.5rem);
+  --wide: 78rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #121a14;
+    --sheet: #1b261e;
+    --ink: #e9f1e3;
+    --soft: #b3c3b2;
+    --rule: #3c4d3f;
+    --scarlet: #a3261c;
+    --violet: #2d183d;
+    --link: #ffab9b;
+    --warn: #5a430d;
+    --on-warn: #ffeab4;
+    --good: #2b4418;
+    --on-good: #e0f2cb;
+    --error: #ffa497;
+    --focus: #f5d05b;
+    --line-living: #9cc970;
+    --climbing: #d99f22;
+    --runner: #d96b5a;
+    --broad: #8fb070;
+    --pea: #a9c24f;
+    --tomato: #d9833c;
+    --lettuce: #82bda2;
+    --kale: #a68fc9;
+    --beetroot: #cf80a0;
+    --squash: #dcb742;
+    --leek: #8db0d1;
+  }
+}

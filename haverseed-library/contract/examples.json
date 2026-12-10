@@ -1,0 +1,7149 @@
+{
+ "cards": {
+  "member": "HAV-FERN-2041",
+  "new": "HAV-MOSS-2077",
+  "librarian": "HAV-DESK-0001"
+ },
+ "examples": {
+  "/stats": {
+   "today": "2027-03-13",
+   "varieties": 24,
+   "packets": 425,
+   "at_risk": 10,
+   "gardens": 31,
+   "batches": 329,
+   "longest_line": 16,
+   "seasons": [
+    {
+     "season": 2024,
+     "lent": 79,
+     "returned": 20
+    },
+    {
+     "season": 2025,
+     "lent": 86,
+     "returned": 28
+    },
+    {
+     "season": 2026,
+     "lent": 80,
+     "returned": 18
+    },
+    {
+     "season": 2027,
+     "lent": 63,
+     "returned": 0
+    }
+   ]
+  },
+  "/varieties": [
+   {
+    "slug": "dyers-fist",
+    "name": "Dyer's Fist",
+    "crop": "Beetroot",
+    "blurb": "Deep red and keeps until April in sand.",
+    "level": "hard",
+    "pollination": "wind",
+    "sow": {
+     "indoors": [
+      2,
+      3
+     ],
+     "outdoors": [
+      4,
+      7
+     ]
+    },
+    "harvest": [
+     7,
+     10
+    ],
+    "look": {
+     "shape": "cluster",
+     "base": "#9a7357",
+     "mark": "#633f30",
+     "pattern": "knob"
+    },
+    "packets": 34,
+    "keepers": 3,
+    "germination": 0.918,
+    "at_risk": false,
+    "risks": []
+   },
+   {
+    "slug": "lanthorn",
+    "name": "Lanthorn",
+    "crop": "Beetroot",
+    "blurb": "Orange flesh with pale rings. Does not stain your hands.",
+    "level": "hard",
+    "pollination": "wind",
+    "sow": {
+     "indoors": [
+      2,
+      3
+     ],
+     "outdoors": [
+      4,
+      7
+     ]
+    },
+    "harvest": [
+     7,
+     10
+    ],
+    "look": {
+     "shape": "cluster",
+     "base": "#b08d6a",
+     "mark": "#7c5d41",
+     "pattern": "knob"
+    },
+    "packets": 13,
+    "keepers": 3,
+    "germination": 0.897,
+    "at_risk": false,
+    "risks": []
+   },
+   {
+    "slug": "coalface",
+    "name": "Coalface",
+    "crop": "Broad bean",
+    "blurb": "Short plants, dark beans, no staking on a windy plot.",
+    "level": "hard",
+    "pollination": "insect",
+    "sow": {
+     "indoors": [
+      2,
+      3
+     ],
+     "outdoors": [
+      3,
+      4
+     ]
+    },
+    "harvest": [
+     6,
+     8
+    ],
+    "look": {
+     "shape": "broad",
+     "base": "#3a2a2f",
+     "mark": "#1a1114",
+     "pattern": "eye"
+    },
+    "packets": 43,
+    "keepers": 3,
+    "germination": 0.801,
+    "at_risk": false,
+    "risks": []
+   },
+   {
+    "slug": "parish-long",
+    "name": "Parish Long",
+    "crop": "Broad bean",
+    "blurb": "Eight beans to a pod. Tall, so give it string.",
+    "level": "hard",
+    "pollination": "insect",
+    "sow": {
+     "indoors": [
+      2,
+      3
+     ],
+     "outdoors": [
+      3,
+      4
+     ]
+    },
+    "harvest": [
+     6,
+     8
+    ],
+    "look": {
+     "shape": "broad",
+     "base": "#b7a36a",
+     "mark": "#4a3b1c",
+     "pattern": "eye"
+    },
+    "packets": 9,
+    "keepers": 1,
+    "germination": 0.952,
+    "at_risk": true,
+    "risks": [
+     "Only 1 garden has returned seed in three years",
+     "9 packets left"
+    ]
+   },
+   {
+    "slug": "lamplighter",
+    "name": "Lamplighter",
+    "crop": "Climbing bean",
+    "blurb": "Yellow pods you can find at dusk. Crisp, and never stringy.",
+    "level": "easy",
+    "pollination": "self",
+    "sow": {
+     "indoors": [
+      4,
+      5
+     ],
+     "outdoors": [
+      5,
+      6
+     ]
+    },
+    "harvest": [
+     7,
+     10
+    ],
+    "look": {
+     "shape": "bean",
+     "base": "#e9b949",
+     "mark": "#7a3b12",
+     "pattern": "eye"
+    },
+    "packets": 46,
+    "keepers": 3,
+    "germination": 0.875,
+    "at_risk": false,
+    "risks": []
+   },
+   {
+    "slug": "magpie-nell",
+    "name": "Magpie Nell",
+    "crop": "Climbing bean",
+    "blurb": "Half black, half white. A drying bean that stays firm in a stew.",
+    "level": "easy",
+    "pollination": "self",
+    "sow": {
+     "indoors": [
+      4,
+      5
+     ],
+     "outdoors": [
+      5,
+      6
+     ]
+    },
+    "harvest": [
+     7,
+     10
+    ],
+    "look": {
+     "shape": "bean",
+     "base": "#f3ede2",
+     "mark": "#1d1b22",
+     "pattern": "half"
+    },
+    "packets": 28,
+    "keepers": 6,
+    "germination": 0.978,
+    "at_risk": false,
+    "risks": []
+   },
+   {
+    "slug": "rooks-egg",
+    "name": "Rook's Egg",
+    "crop": "Climbing bean",
+    "blurb": "Pale green beans, flecked like an egg. Good fresh or dried.",
+    "level": "easy",
+    "pollination": "self",
+    "sow": {
+     "indoors": [
+      4,
+      5
+     ],
+     "outdoors": [
+      5,
+      6
+     ]
+    },
+    "harvest": [
+     7,
+     10
+    ],
+    "look": {
+     "shape": "bean",
+     "base": "#b9cbb7",
+     "mark": "#4a5a3a",
+     "pattern": "mottle"
+    },
+    "packets": 29,
+    "keepers": 3,
+    "germination": 0.937,
+    "at_risk": false,
+    "risks": []
+   },
+   {
+    "slug": "widow-tansy",
+    "name": "Widow Tansy",
+    "crop": "Climbing bean",
+    "blurb": "Dark red with cream splashes. Late, heavy and worth the wait.",
+    "level": "easy",
+    "pollination": "self",
+    "sow": {
+     "indoors": [
+      4,
+      5
+     ],
+     "outdoors": [
+      5,
+      6
+     ]
+    },
+    "harvest": [
+     7,
+     10
+    ],
+    "look": {
+     "shape": "bean",
+     "base": "#8c2f39",
+     "mark": "#f0d9cf",
+     "pattern": "splash"
+    },
+    "packets": 3,
+    "keepers": 1,
+    "germination": 0.958,
+    "at_risk": true,
+    "risks": [
+     "Only 1 garden has returned seed in three years",
+     "3 packets left"
+    ]
+   },
+   {
+    "slug": "seven-sisters",
+    "name": "Seven Sisters",
+    "crop": "Kale",
+    "blurb": "A perennial kale that also sets seed. Cut it and it comes again.",
+    "level": "hard",
+    "pollination": "insect",
+    "sow": {
+     "indoors": [
+      3,
+      5
+     ],
+     "outdoors": [
+      4,
+      6
+     ]
+    },
+    "harvest": [
+     9,
+     12
+    ],
+    "look": {
+     "shape": "round",
+     "base": "#70504a",
+     "mark": "#422d2a",
+     "pattern": "plain"
+    },
+    "packets": 3,
+    "keepers": 1,
+    "germination": 0.782,
+    "at_risk": true,
+    "risks": [
+     "Only 1 garden has returned seed in three years",
+     "3 packets left"
+    ]
+   },
+   {
+    "slug": "storm-collar",
+    "name": "Storm Collar",
+    "crop": "Kale",
+    "blurb": "Ruffled, purple-black and sweeter after frost.",
+    "level": "hard",
+    "pollination": "insect",
+    "sow": {
+     "indoors": [
+      3,
+      5
+     ],
+     "outdoors": [
+      4,
+      6
+     ]
+    },
+    "harvest": [
+     9,
+     12
+    ],
+    "look": {
+     "shape": "round",
+     "base": "#5a3a3c",
+     "mark": "#341f22",
+     "pattern": "plain"
+    },
+    "packets": 0,
+    "keepers": 0,
+    "germination": 0.0,
+    "at_risk": true,
+    "risks": [
+     "No gardens have returned seed in three years",
+     "No packets left"
+    ]
+   },
+   {
+    "slug": "little-hob",
+    "name": "Little Hob",
+    "crop": "Leek",
+    "blurb": "Short and fat. Fits the pan, hard to lift.",
+    "level": "medium",
+    "pollination": "insect",
+    "sow": {
+     "indoors": [
+      2,
+      3
+     ],
+     "outdoors": [
+      3,
+      4
+     ]
+    },
+    "harvest": [
+     10,
+     12
+    ],
+    "look": {
+     "shape": "chip",
+     "base": "#302d35",
+     "mark": "#17151a",
+     "pattern": "wrinkle"
+    },
+    "packets": 6,
+    "keepers": 2,
+    "germination": 0.868,
+    "at_risk": true,
+    "risks": [
+     "Only 2 gardens have returned seed in three years",
+     "6 packets left"
+    ]
+   },
+   {
+    "slug": "winter-mast",
+    "name": "Winter Mast",
+    "crop": "Leek",
+    "blurb": "Long white shanks and blue flags. Stands until April.",
+    "level": "medium",
+    "pollination": "insect",
+    "sow": {
+     "indoors": [
+      2,
+      3
+     ],
+     "outdoors": [
+      3,
+      4
+     ]
+    },
+    "harvest": [
+     10,
+     12
+    ],
+    "look": {
+     "shape": "chip",
+     "base": "#26242b",
+     "mark": "#0f0e12",
+     "pattern": "wrinkle"
+    },
+    "packets": 17,
+    "keepers": 2,
+    "germination": 0.831,
+    "at_risk": false,
+    "risks": [
+     "Only 2 gardens have returned seed in three years"
+    ]
+   },
+   {
+    "slug": "bronze-ferry",
+    "name": "Bronze Ferry",
+    "crop": "Lettuce",
+    "blurb": "Crisp, red-edged leaves. Stands through a hot week.",
+    "level": "easy",
+    "pollination": "self",
+    "sow": {
+     "indoors": [
+      2,
+      4
+     ],
+     "outdoors": [
+      3,
+      8
+     ]
+    },
+    "harvest": [
+     5,
+     10
+    ],
+    "look": {
+     "shape": "sliver",
+     "base": "#d8cdb8",
+     "mark": "#a8997c",
+     "pattern": "ridge"
+    },
+    "packets": 25,
+    "keepers": 2,
+    "germination": 0.729,
+    "at_risk": false,
+    "risks": [
+     "Only 2 gardens have returned seed in three years"
+    ]
+   },
+   {
+    "slug": "quakers-rest",
+    "name": "Quaker's Rest",
+    "crop": "Lettuce",
+    "blurb": "A soft, grey-green butterhead. Slow to bolt.",
+    "level": "easy",
+    "pollination": "self",
+    "sow": {
+     "indoors": [
+      2,
+      4
+     ],
+     "outdoors": [
+      3,
+      8
+     ]
+    },
+    "harvest": [
+     5,
+     10
+    ],
+    "look": {
+     "shape": "sliver",
+     "base": "#4a4038",
+     "mark": "#2c2621",
+     "pattern": "ridge"
+    },
+    "packets": 32,
+    "keepers": 2,
+    "germination": 0.953,
+    "at_risk": false,
+    "risks": [
+     "Only 2 gardens have returned seed in three years"
+    ]
+   },
+   {
+    "slug": "captain-teal",
+    "name": "Captain Teal",
+    "crop": "Pea",
+    "blurb": "Purple pods, two metres tall. Eat them young or dry them for soup.",
+    "level": "easy",
+    "pollination": "self",
+    "sow": {
+     "indoors": [
+      2,
+      4
+     ],
+     "outdoors": [
+      3,
+      6
+     ]
+    },
+    "harvest": [
+     6,
+     9
+    ],
+    "look": {
+     "shape": "pea",
+     "base": "#8fa876",
+     "mark": "#56703f",
+     "pattern": "plain"
+    },
+    "packets": 27,
+    "keepers": 4,
+    "germination": 0.93,
+    "at_risk": false,
+    "risks": []
+   },
+   {
+    "slug": "first-bell",
+    "name": "First Bell",
+    "crop": "Pea",
+    "blurb": "The earliest pea we have. Knee high and sweet by early June.",
+    "level": "easy",
+    "pollination": "self",
+    "sow": {
+     "indoors": [
+      2,
+      4
+     ],
+     "outdoors": [
+      3,
+      6
+     ]
+    },
+    "harvest": [
+     6,
+     9
+    ],
+    "look": {
+     "shape": "pea",
+     "base": "#d6d79a",
+     "mark": "#a9ab63",
+     "pattern": "wrinkle"
+    },
+    "packets": 22,
+    "keepers": 3,
+    "germination": 0.915,
+    "at_risk": false,
+    "risks": []
+   },
+   {
+    "slug": "maple-parson",
+    "name": "Maple Parson",
+    "crop": "Pea",
+    "blurb": "A brown, nutty soup pea with two-coloured flowers.",
+    "level": "easy",
+    "pollination": "self",
+    "sow": {
+     "indoors": [
+      2,
+      4
+     ],
+     "outdoors": [
+      3,
+      6
+     ]
+    },
+    "harvest": [
+     6,
+     9
+    ],
+    "look": {
+     "shape": "pea",
+     "base": "#9c6b3f",
+     "mark": "#4d2c14",
+     "pattern": "mottle"
+    },
+    "packets": 0,
+    "keepers": 2,
+    "germination": 0.0,
+    "at_risk": true,
+    "risks": [
+     "Only 2 gardens have returned seed in three years",
+     "No packets left"
+    ]
+   },
+   {
+    "slug": "painted-drum",
+    "name": "Painted Drum",
+    "crop": "Runner bean",
+    "blurb": "Lilac and black beans from scarlet flowers. Bees love it.",
+    "level": "hard",
+    "pollination": "insect",
+    "sow": {
+     "indoors": [
+      4,
+      5
+     ],
+     "outdoors": [
+      5,
+      6
+     ]
+    },
+    "harvest": [
+     7,
+     10
+    ],
+    "look": {
+     "shape": "bean",
+     "base": "#c9a2c4",
+     "mark": "#2b1638",
+     "pattern": "mottle"
+    },
+    "packets": 27,
+    "keepers": 4,
+    "germination": 0.886,
+    "at_risk": false,
+    "risks": []
+   },
+   {
+    "slug": "white-admiral",
+    "name": "White Admiral",
+    "crop": "Runner bean",
+    "blurb": "White flowers and white beans. Sets pods in a cold, wet July.",
+    "level": "hard",
+    "pollination": "insect",
+    "sow": {
+     "indoors": [
+      4,
+      5
+     ],
+     "outdoors": [
+      5,
+      6
+     ]
+    },
+    "harvest": [
+     7,
+     10
+    ],
+    "look": {
+     "shape": "bean",
+     "base": "#f7f3ea",
+     "mark": "#d9cfbb",
+     "pattern": "plain"
+    },
+    "packets": 0,
+    "keepers": 1,
+    "germination": 0.0,
+    "at_risk": true,
+    "risks": [
+     "Only 1 garden has returned seed in three years",
+     "No packets left"
+    ]
+   },
+   {
+    "slug": "bishops-lantern",
+    "name": "Bishop's Lantern",
+    "crop": "Squash",
+    "blurb": "Flat, ribbed and orange. Sweet enough for cake.",
+    "level": "medium",
+    "pollination": "insect",
+    "sow": {
+     "indoors": [
+      4,
+      5
+     ],
+     "outdoors": [
+      5,
+      6
+     ]
+    },
+    "harvest": [
+     9,
+     10
+    ],
+    "look": {
+     "shape": "squash",
+     "base": "#efe2c4",
+     "mark": "#c9ae76",
+     "pattern": "rim"
+    },
+    "packets": 34,
+    "keepers": 6,
+    "germination": 0.898,
+    "at_risk": false,
+    "risks": []
+   },
+   {
+    "slug": "blue-ewe",
+    "name": "Blue Ewe",
+    "crop": "Squash",
+    "blurb": "Slate blue skin, dry chestnut flesh. Two fruit to a plant.",
+    "level": "medium",
+    "pollination": "insect",
+    "sow": {
+     "indoors": [
+      4,
+      5
+     ],
+     "outdoors": [
+      5,
+      6
+     ]
+    },
+    "harvest": [
+     9,
+     10
+    ],
+    "look": {
+     "shape": "squash",
+     "base": "#f4ecd9",
+     "mark": "#d8c49a",
+     "pattern": "rim"
+    },
+    "packets": 4,
+    "keepers": 1,
+    "germination": 0.81,
+    "at_risk": true,
+    "risks": [
+     "Only 1 garden has returned seed in three years",
+     "4 packets left"
+    ]
+   },
+   {
+    "slug": "glasshouse-nine",
+    "name": "Glasshouse Nine",
+    "crop": "Tomato",
+    "blurb": "Small plum fruit on long trusses. Needs glass.",
+    "level": "easy",
+    "pollination": "self",
+    "sow": {
+     "indoors": [
+      2,
+      4
+     ],
+     "outdoors": null
+    },
+    "harvest": [
+     7,
+     10
+    ],
+    "look": {
+     "shape": "flat",
+     "base": "#dcbf8c",
+     "mark": "#a98750",
+     "pattern": "fuzz"
+    },
+    "packets": 3,
+    "keepers": 2,
+    "germination": 0.938,
+    "at_risk": true,
+    "risks": [
+     "Only 2 gardens have returned seed in three years",
+     "3 packets left"
+    ]
+   },
+   {
+    "slug": "harbour-red",
+    "name": "Harbour Red",
+    "crop": "Tomato",
+    "blurb": "Ripens outdoors in the north. Sharp, thin-skinned and generous.",
+    "level": "easy",
+    "pollination": "self",
+    "sow": {
+     "indoors": [
+      2,
+      4
+     ],
+     "outdoors": null
+    },
+    "harvest": [
+     7,
+     10
+    ],
+    "look": {
+     "shape": "flat",
+     "base": "#e3c99a",
+     "mark": "#b9975e",
+     "pattern": "fuzz"
+    },
+    "packets": 16,
+    "keepers": 4,
+    "germination": 0.964,
+    "at_risk": false,
+    "risks": []
+   },
+   {
+    "slug": "old-gold-tansley",
+    "name": "Old Gold Tansley",
+    "crop": "Tomato",
+    "blurb": "Yellow fruit the size of a fist. Mild, and good in a jar.",
+    "level": "easy",
+    "pollination": "self",
+    "sow": {
+     "indoors": [
+      2,
+      4
+     ],
+     "outdoors": null
+    },
+    "harvest": [
+     7,
+     10
+    ],
+    "look": {
+     "shape": "flat",
+     "base": "#ecd9a6",
+     "mark": "#c4a35c",
+     "pattern": "fuzz"
+    },
+    "packets": 4,
+    "keepers": 2,
+    "germination": 0.868,
+    "at_risk": true,
+    "risks": [
+     "Only 2 gardens have returned seed in three years",
+     "4 packets left"
+    ]
+   }
+  ],
+  "/varieties/dyers-fist": {
+   "slug": "dyers-fist",
+   "name": "Dyer's Fist",
+   "crop": "Beetroot",
+   "blurb": "Deep red and keeps until April in sand.",
+   "level": "hard",
+   "pollination": "wind",
+   "sow": {
+    "indoors": [
+     2,
+     3
+    ],
+    "outdoors": [
+     4,
+     7
+    ]
+   },
+   "harvest": [
+    7,
+    10
+   ],
+   "look": {
+    "shape": "cluster",
+    "base": "#9a7357",
+    "mark": "#633f30",
+    "pattern": "knob"
+   },
+   "packets": 34,
+   "keepers": 3,
+   "germination": 0.918,
+   "at_risk": false,
+   "risks": [],
+   "latin": "Beta vulgaris",
+   "story": "The dye works grew it for the colour and the dyers took it home for tea.",
+   "isolation_m": 1000,
+   "min_plants": 16,
+   "saving": "Store the best roots in sand over winter and replant them in March. The pollen travels on the wind, so check that nobody nearby has chard in flower.",
+   "shelf": [
+    {
+     "id": "DYE26-15",
+     "garden": "Plot 32, The Brickyard",
+     "harvested": "2026-10-25",
+     "packets": 8,
+     "generation": 6,
+     "germination": {
+      "now": 0.918,
+      "low": 0.749,
+      "high": 0.976,
+      "tested_on": "2026-12-04",
+      "sown": 25,
+      "sprouted": 23
+     }
+    },
+    {
+     "id": "DYE25-14",
+     "garden": "Plot 24, The Brickyard",
+     "harvested": "2025-09-13",
+     "packets": 18,
+     "generation": 5,
+     "germination": {
+      "now": 0.91,
+      "low": 0.821,
+      "high": 0.938,
+      "tested_on": "2025-10-23",
+      "sown": 50,
+      "sprouted": 48
+     }
+    },
+    {
+     "id": "DYE24-13",
+     "garden": "Plot 7, Nettle Row",
+     "harvested": "2024-09-08",
+     "packets": 8,
+     "generation": 5,
+     "germination": {
+      "now": 0.75,
+      "low": 0.597,
+      "high": 0.817,
+      "tested_on": "2024-10-18",
+      "sown": 25,
+      "sprouted": 22
+     }
+    }
+   ],
+   "tree": {
+    "variety": "dyers-fist",
+    "batches": [
+     {
+      "id": "DYE10-01",
+      "parent": null,
+      "generation": 0,
+      "harvested": "2010-10-04",
+      "garden": "The donor's garden",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown up the shed.",
+      "living": true
+     },
+     {
+      "id": "DYE12-02",
+      "parent": "DYE10-01",
+      "generation": 1,
+      "harvested": "2012-09-13",
+      "garden": "Plot 10, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Best crop in years.",
+      "living": true
+     },
+     {
+      "id": "DYE13-03",
+      "parent": "DYE10-01",
+      "generation": 1,
+      "harvested": "2013-10-24",
+      "garden": "Plot 21, Chapel Field",
+      "packets": 0,
+      "status": "rejected",
+      "note": "Came up mixed the next year.",
+      "living": false
+     },
+     {
+      "id": "DYE14-04",
+      "parent": "DYE12-02",
+      "generation": 2,
+      "harvested": "2014-10-26",
+      "garden": "Plot 31, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "DYE15-06",
+      "parent": "DYE12-02",
+      "generation": 2,
+      "harvested": "2015-10-15",
+      "garden": "Plot 7, Nettle Row",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Slugs took half, the rest did well.",
+      "living": true
+     },
+     {
+      "id": "DYE15-05",
+      "parent": "DYE12-02",
+      "generation": 2,
+      "harvested": "2015-10-18",
+      "garden": "Plot 26, The Brickyard",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "DYE16-07",
+      "parent": "DYE15-05",
+      "generation": 3,
+      "harvested": "2016-10-25",
+      "garden": "Plot 40, Mill Hams",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown up the shed.",
+      "living": false
+     },
+     {
+      "id": "DYE17-08",
+      "parent": "DYE15-06",
+      "generation": 3,
+      "harvested": "2017-10-27",
+      "garden": "Plot 35, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "DYE19-10",
+      "parent": "DYE15-06",
+      "generation": 3,
+      "harvested": "2019-09-14",
+      "garden": "Plot 38, Mill Hams",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "DYE18-09",
+      "parent": "DYE16-07",
+      "generation": 4,
+      "harvested": "2018-10-02",
+      "garden": "Plot 4, Mill Hams",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Slugs took half, the rest did well.",
+      "living": false
+     },
+     {
+      "id": "DYE22-11",
+      "parent": "DYE19-10",
+      "generation": 4,
+      "harvested": "2022-09-28",
+      "garden": "Plot 37, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Slugs took half, the rest did well.",
+      "living": false
+     },
+     {
+      "id": "DYE23-12",
+      "parent": "DYE19-10",
+      "generation": 4,
+      "harvested": "2023-10-24",
+      "garden": "Plot 24, The Brickyard",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown up the shed.",
+      "living": true
+     },
+     {
+      "id": "DYE24-13",
+      "parent": "DYE23-12",
+      "generation": 5,
+      "harvested": "2024-09-08",
+      "garden": "Plot 7, Nettle Row",
+      "packets": 8,
+      "status": "shelf",
+      "note": "Grown up the shed.",
+      "living": true
+     },
+     {
+      "id": "DYE25-14",
+      "parent": "DYE23-12",
+      "generation": 5,
+      "harvested": "2025-09-13",
+      "garden": "Plot 24, The Brickyard",
+      "packets": 18,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "DYE26-15",
+      "parent": "DYE25-14",
+      "generation": 6,
+      "harvested": "2026-10-25",
+      "garden": "Plot 32, The Brickyard",
+      "packets": 8,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     }
+    ],
+    "generations": 6,
+    "gardens": 13
+   }
+  },
+  "/varieties/lanthorn": {
+   "slug": "lanthorn",
+   "name": "Lanthorn",
+   "crop": "Beetroot",
+   "blurb": "Orange flesh with pale rings. Does not stain your hands.",
+   "level": "hard",
+   "pollination": "wind",
+   "sow": {
+    "indoors": [
+     2,
+     3
+    ],
+    "outdoors": [
+     4,
+     7
+    ]
+   },
+   "harvest": [
+    7,
+    10
+   ],
+   "look": {
+    "shape": "cluster",
+    "base": "#b08d6a",
+    "mark": "#7c5d41",
+    "pattern": "knob"
+   },
+   "packets": 13,
+   "keepers": 3,
+   "germination": 0.897,
+   "at_risk": false,
+   "risks": [],
+   "latin": "Beta vulgaris",
+   "story": "Children hollowed them out for lights before pumpkins arrived.",
+   "isolation_m": 1000,
+   "min_plants": 16,
+   "saving": "Store the best roots in sand over winter and replant them in March. The pollen travels on the wind, so check that nobody nearby has chard in flower.",
+   "shelf": [
+    {
+     "id": "LAN26-14",
+     "garden": "Plot 40, Mill Hams",
+     "harvested": "2026-09-23",
+     "packets": 13,
+     "generation": 6,
+     "germination": {
+      "now": 0.897,
+      "low": 0.784,
+      "high": 0.953,
+      "tested_on": "2026-11-02",
+      "sown": 50,
+      "sprouted": 45
+     }
+    }
+   ],
+   "tree": {
+    "variety": "lanthorn",
+    "batches": [
+     {
+      "id": "LAN11-01",
+      "parent": null,
+      "generation": 0,
+      "harvested": "2011-10-04",
+      "garden": "The donor's garden",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Slugs took half, the rest did well.",
+      "living": true
+     },
+     {
+      "id": "LAN12-02",
+      "parent": "LAN11-01",
+      "generation": 1,
+      "harvested": "2012-10-23",
+      "garden": "Plot 18, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Short row but very true.",
+      "living": false
+     },
+     {
+      "id": "LAN13-03",
+      "parent": "LAN11-01",
+      "generation": 1,
+      "harvested": "2013-10-09",
+      "garden": "Plot 24, The Brickyard",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Best crop in years.",
+      "living": true
+     },
+     {
+      "id": "LAN14-04",
+      "parent": "LAN12-02",
+      "generation": 2,
+      "harvested": "2014-10-28",
+      "garden": "Plot 21, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "LAN15-05",
+      "parent": "LAN13-03",
+      "generation": 2,
+      "harvested": "2015-09-16",
+      "garden": "Plot 37, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Wet August. Dried them on the boiler.",
+      "living": true
+     },
+     {
+      "id": "LAN17-07",
+      "parent": "LAN13-03",
+      "generation": 2,
+      "harvested": "2017-09-17",
+      "garden": "Plot 42, Mill Hams",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Wet August. Dried them on the boiler.",
+      "living": false
+     },
+     {
+      "id": "LAN16-06",
+      "parent": "LAN14-04",
+      "generation": 3,
+      "harvested": "2016-09-20",
+      "garden": "Plot 32, The Brickyard",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown with Year 4.",
+      "living": false
+     },
+     {
+      "id": "LAN18-08",
+      "parent": "LAN17-07",
+      "generation": 3,
+      "harvested": "2018-09-05",
+      "garden": "Plot 4, Mill Hams",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "LAN19-09",
+      "parent": "LAN15-05",
+      "generation": 3,
+      "harvested": "2019-09-23",
+      "garden": "Plot 23, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Short row but very true.",
+      "living": true
+     },
+     {
+      "id": "LAN22-10",
+      "parent": "LAN19-09",
+      "generation": 4,
+      "harvested": "2022-09-11",
+      "garden": "Plot 24, The Brickyard",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "LAN23-11",
+      "parent": "LAN22-10",
+      "generation": 5,
+      "harvested": "2023-09-15",
+      "garden": "Plot 26, The Brickyard",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "LAN23-12",
+      "parent": "LAN22-10",
+      "generation": 5,
+      "harvested": "2023-10-14",
+      "garden": "Plot 40, Mill Hams",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown with Year 4.",
+      "living": true
+     },
+     {
+      "id": "LAN25-13",
+      "parent": "LAN23-11",
+      "generation": 6,
+      "harvested": "2025-10-20",
+      "garden": "Plot 35, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "LAN26-14",
+      "parent": "LAN23-12",
+      "generation": 6,
+      "harvested": "2026-09-23",
+      "garden": "Plot 40, Mill Hams",
+      "packets": 13,
+      "status": "shelf",
+      "note": "Slugs took half, the rest did well.",
+      "living": true
+     },
+     {
+      "id": "W26-03",
+      "parent": "LAN25-13",
+      "generation": 7,
+      "harvested": "2026-10-13",
+      "garden": "Plot 24, The Brickyard",
+      "packets": 11,
+      "status": "quarantine",
+      "note": "",
+      "living": false
+     }
+    ],
+    "generations": 7,
+    "gardens": 12
+   }
+  },
+  "/varieties/coalface": {
+   "slug": "coalface",
+   "name": "Coalface",
+   "crop": "Broad bean",
+   "blurb": "Short plants, dark beans, no staking on a windy plot.",
+   "level": "hard",
+   "pollination": "insect",
+   "sow": {
+    "indoors": [
+     2,
+     3
+    ],
+    "outdoors": [
+     3,
+     4
+    ]
+   },
+   "harvest": [
+    6,
+    8
+   ],
+   "look": {
+    "shape": "broad",
+    "base": "#3a2a2f",
+    "mark": "#1a1114",
+    "pattern": "eye"
+   },
+   "packets": 43,
+   "keepers": 3,
+   "germination": 0.801,
+   "at_risk": false,
+   "risks": [],
+   "latin": "Vicia faba",
+   "story": "From the pit allotments at Upper Ferrow, sown on New Year's Day whatever the weather.",
+   "isolation_m": 400,
+   "min_plants": 16,
+   "saving": "Cage a block of plants in fine net before the flowers open, with a few bumblebees inside if you can. Pick pods when they are black.",
+   "shelf": [
+    {
+     "id": "COA26-09",
+     "garden": "Plot 3, Nettle Row",
+     "harvested": "2026-10-03",
+     "packets": 18,
+     "generation": 4,
+     "germination": {
+      "now": 0.778,
+      "low": 0.646,
+      "high": 0.87,
+      "tested_on": "2026-11-12",
+      "sown": 50,
+      "sprouted": 39
+     }
+    },
+    {
+     "id": "COA25-08",
+     "garden": "Plot 42, Mill Hams",
+     "harvested": "2025-10-13",
+     "packets": 17,
+     "generation": 5,
+     "germination": {
+      "now": 0.801,
+      "low": 0.623,
+      "high": 0.893,
+      "tested_on": "2025-11-22",
+      "sown": 25,
+      "sprouted": 21
+     }
+    },
+    {
+     "id": "COA24-07",
+     "garden": "Plot 25, Chapel Field",
+     "harvested": "2024-09-23",
+     "packets": 8,
+     "generation": 4,
+     "germination": {
+      "now": 0.789,
+      "low": 0.696,
+      "high": 0.83,
+      "tested_on": "2024-11-02",
+      "sown": 50,
+      "sprouted": 46
+     }
+    }
+   ],
+   "tree": {
+    "variety": "coalface",
+    "batches": [
+     {
+      "id": "COA12-01",
+      "parent": null,
+      "generation": 0,
+      "harvested": "2012-10-04",
+      "garden": "The donor's garden",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "COA13-02",
+      "parent": "COA12-01",
+      "generation": 1,
+      "harvested": "2013-10-26",
+      "garden": "Plot 32, The Brickyard",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Wet August. Dried them on the boiler.",
+      "living": false
+     },
+     {
+      "id": "COA16-04",
+      "parent": "COA12-01",
+      "generation": 1,
+      "harvested": "2016-09-05",
+      "garden": "Plot 30, The Brickyard",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Wet August. Dried them on the boiler.",
+      "living": true
+     },
+     {
+      "id": "COA14-03",
+      "parent": "COA13-02",
+      "generation": 2,
+      "harvested": "2014-10-10",
+      "garden": "Plot 3, Nettle Row",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "COA20-05",
+      "parent": "COA16-04",
+      "generation": 2,
+      "harvested": "2020-09-03",
+      "garden": "Plot 40, Mill Hams",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Short row but very true.",
+      "living": true
+     },
+     {
+      "id": "COA23-06",
+      "parent": "COA20-05",
+      "generation": 3,
+      "harvested": "2023-10-26",
+      "garden": "Plot 32, The Brickyard",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Best crop in years.",
+      "living": true
+     },
+     {
+      "id": "COA24-07",
+      "parent": "COA23-06",
+      "generation": 4,
+      "harvested": "2024-09-23",
+      "garden": "Plot 25, Chapel Field",
+      "packets": 8,
+      "status": "shelf",
+      "note": "Grown up the shed.",
+      "living": true
+     },
+     {
+      "id": "COA26-09",
+      "parent": "COA23-06",
+      "generation": 4,
+      "harvested": "2026-10-03",
+      "garden": "Plot 3, Nettle Row",
+      "packets": 18,
+      "status": "shelf",
+      "note": "Grown up the shed.",
+      "living": true
+     },
+     {
+      "id": "COA25-08",
+      "parent": "COA24-07",
+      "generation": 5,
+      "harvested": "2025-10-13",
+      "garden": "Plot 42, Mill Hams",
+      "packets": 17,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     }
+    ],
+    "generations": 5,
+    "gardens": 7
+   }
+  },
+  "/varieties/parish-long": {
+   "slug": "parish-long",
+   "name": "Parish Long",
+   "crop": "Broad bean",
+   "blurb": "Eight beans to a pod. Tall, so give it string.",
+   "level": "hard",
+   "pollination": "insect",
+   "sow": {
+    "indoors": [
+     2,
+     3
+    ],
+    "outdoors": [
+     3,
+     4
+    ]
+   },
+   "harvest": [
+    6,
+    8
+   ],
+   "look": {
+    "shape": "broad",
+    "base": "#b7a36a",
+    "mark": "#4a3b1c",
+    "pattern": "eye"
+   },
+   "packets": 9,
+   "keepers": 1,
+   "germination": 0.952,
+   "at_risk": true,
+   "risks": [
+    "Only 1 garden has returned seed in three years",
+    "9 packets left"
+   ],
+   "latin": "Vicia faba",
+   "story": "The vicarage grew it for the harvest supper. The recipe needs two hundredweight.",
+   "isolation_m": 400,
+   "min_plants": 16,
+   "saving": "Cage a block of plants in fine net before the flowers open, with a few bumblebees inside if you can. Pick pods when they are black.",
+   "shelf": [
+    {
+     "id": "PAR25-13",
+     "garden": "Plot 17, Chapel Field",
+     "harvested": "2025-10-03",
+     "packets": 9,
+     "generation": 6,
+     "germination": {
+      "now": 0.952,
+      "low": 0.884,
+      "high": 0.952,
+      "tested_on": "2025-11-12",
+      "sown": 50,
+      "sprouted": 50
+     }
+    }
+   ],
+   "tree": {
+    "variety": "parish-long",
+    "batches": [
+     {
+      "id": "PAR10-01",
+      "parent": null,
+      "generation": 0,
+      "harvested": "2010-10-04",
+      "garden": "The donor's garden",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown with Year 4.",
+      "living": true
+     },
+     {
+      "id": "PAR11-02",
+      "parent": "PAR10-01",
+      "generation": 1,
+      "harvested": "2011-09-21",
+      "garden": "Plot 32, The Brickyard",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Slugs took half, the rest did well.",
+      "living": false
+     },
+     {
+      "id": "PAR14-05",
+      "parent": "PAR10-01",
+      "generation": 1,
+      "harvested": "2014-10-04",
+      "garden": "Plot 24, The Brickyard",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown with Year 4.",
+      "living": true
+     },
+     {
+      "id": "PAR12-03",
+      "parent": "PAR11-02",
+      "generation": 2,
+      "harvested": "2012-10-20",
+      "garden": "Plot 14, Canal Side",
+      "packets": 0,
+      "status": "rejected",
+      "note": "Came up mixed the next year.",
+      "living": false
+     },
+     {
+      "id": "PAR13-04",
+      "parent": "PAR11-02",
+      "generation": 2,
+      "harvested": "2013-10-22",
+      "garden": "Plot 33, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown up the shed.",
+      "living": false
+     },
+     {
+      "id": "PAR16-06",
+      "parent": "PAR14-05",
+      "generation": 2,
+      "harvested": "2016-09-22",
+      "garden": "Plot 31, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Slugs took half, the rest did well.",
+      "living": false
+     },
+     {
+      "id": "PAR17-07",
+      "parent": "PAR14-05",
+      "generation": 2,
+      "harvested": "2017-10-17",
+      "garden": "Plot 14, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown up the shed.",
+      "living": true
+     },
+     {
+      "id": "PAR18-08",
+      "parent": "PAR16-06",
+      "generation": 3,
+      "harvested": "2018-09-02",
+      "garden": "Plot 7, Nettle Row",
+      "packets": 0,
+      "status": "rejected",
+      "note": "Came up mixed the next year.",
+      "living": false
+     },
+     {
+      "id": "PAR20-09",
+      "parent": "PAR17-07",
+      "generation": 3,
+      "harvested": "2020-09-28",
+      "garden": "Plot 42, Mill Hams",
+      "packets": 0,
+      "status": "rejected",
+      "note": "Came up mixed the next year.",
+      "living": true
+     },
+     {
+      "id": "PAR22-10",
+      "parent": "PAR20-09",
+      "generation": 4,
+      "harvested": "2022-10-23",
+      "garden": "Plot 28, The Brickyard",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "PAR23-11",
+      "parent": "PAR22-10",
+      "generation": 5,
+      "harvested": "2023-09-13",
+      "garden": "Plot 28, The Brickyard",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Slugs took half, the rest did well.",
+      "living": true
+     },
+     {
+      "id": "PAR23-12",
+      "parent": "PAR22-10",
+      "generation": 5,
+      "harvested": "2023-09-26",
+      "garden": "Plot 17, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown up the shed.",
+      "living": false
+     },
+     {
+      "id": "PAR25-13",
+      "parent": "PAR23-11",
+      "generation": 6,
+      "harvested": "2025-10-03",
+      "garden": "Plot 17, Chapel Field",
+      "packets": 9,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     }
+    ],
+    "generations": 6,
+    "gardens": 10
+   }
+  },
+  "/varieties/lamplighter": {
+   "slug": "lamplighter",
+   "name": "Lamplighter",
+   "crop": "Climbing bean",
+   "blurb": "Yellow pods you can find at dusk. Crisp, and never stringy.",
+   "level": "easy",
+   "pollination": "self",
+   "sow": {
+    "indoors": [
+     4,
+     5
+    ],
+    "outdoors": [
+     5,
+     6
+    ]
+   },
+   "harvest": [
+    7,
+    10
+   ],
+   "look": {
+    "shape": "bean",
+    "base": "#e9b949",
+    "mark": "#7a3b12",
+    "pattern": "eye"
+   },
+   "packets": 46,
+   "keepers": 3,
+   "germination": 0.875,
+   "at_risk": false,
+   "risks": [],
+   "latin": "Phaseolus vulgaris",
+   "story": "Grown along the canal railings at Ferrow, where the pods showed up when the lamps were lit.",
+   "isolation_m": 5,
+   "min_plants": 6,
+   "saving": "Leave pods on the plant until they rattle. Shell them, dry the beans indoors for two weeks, then freeze them for two days to kill any weevils.",
+   "shelf": [
+    {
+     "id": "LAM26-21",
+     "garden": "Plot 7, Nettle Row",
+     "harvested": "2026-10-11",
+     "packets": 18,
+     "generation": 4,
+     "germination": {
+      "now": 0.858,
+      "low": 0.736,
+      "high": 0.928,
+      "tested_on": "2026-11-20",
+      "sown": 50,
+      "sprouted": 43
+     }
+    },
+    {
+     "id": "LAM25-20",
+     "garden": "Plot 23, Chapel Field",
+     "harvested": "2025-09-26",
+     "packets": 16,
+     "generation": 4,
+     "germination": {
+      "now": 0.875,
+      "low": 0.772,
+      "high": 0.921,
+      "tested_on": "2025-11-05",
+      "sown": 50,
+      "sprouted": 46
+     }
+    },
+    {
+     "id": "LAM24-19",
+     "garden": "Plot 39, Upper Ferrow",
+     "harvested": "2024-09-16",
+     "packets": 12,
+     "generation": 5,
+     "germination": {
+      "now": 0.787,
+      "low": 0.642,
+      "high": 0.836,
+      "tested_on": "2024-10-26",
+      "sown": 25,
+      "sprouted": 23
+     }
+    }
+   ],
+   "tree": {
+    "variety": "lamplighter",
+    "batches": [
+     {
+      "id": "LAM11-01",
+      "parent": null,
+      "generation": 0,
+      "harvested": "2011-10-04",
+      "garden": "The donor's garden",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "LAM12-02",
+      "parent": "LAM11-01",
+      "generation": 1,
+      "harvested": "2012-10-09",
+      "garden": "Plot 26, The Brickyard",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown up the shed.",
+      "living": false
+     },
+     {
+      "id": "LAM13-03",
+      "parent": "LAM11-01",
+      "generation": 1,
+      "harvested": "2013-10-13",
+      "garden": "Plot 42, Mill Hams",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "LAM15-05",
+      "parent": "LAM11-01",
+      "generation": 1,
+      "harvested": "2015-09-22",
+      "garden": "Plot 18, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Short row but very true.",
+      "living": true
+     },
+     {
+      "id": "LAM14-04",
+      "parent": "LAM12-02",
+      "generation": 2,
+      "harvested": "2014-10-15",
+      "garden": "Plot 14, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "LAM16-06",
+      "parent": "LAM13-03",
+      "generation": 2,
+      "harvested": "2016-10-02",
+      "garden": "Plot 40, Mill Hams",
+      "packets": 0,
+      "status": "rejected",
+      "note": "Came up mixed the next year.",
+      "living": false
+     },
+     {
+      "id": "LAM18-08",
+      "parent": "LAM15-05",
+      "generation": 2,
+      "harvested": "2018-10-15",
+      "garden": "Plot 35, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown with Year 4.",
+      "living": false
+     },
+     {
+      "id": "LAM19-11",
+      "parent": "LAM15-05",
+      "generation": 2,
+      "harvested": "2019-09-11",
+      "garden": "Plot 11, Nettle Row",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown with Year 4.",
+      "living": false
+     },
+     {
+      "id": "LAM19-12",
+      "parent": "LAM15-05",
+      "generation": 2,
+      "harvested": "2019-09-21",
+      "garden": "Plot 17, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Short row but very true.",
+      "living": true
+     },
+     {
+      "id": "LAM17-07",
+      "parent": "LAM14-04",
+      "generation": 3,
+      "harvested": "2017-10-13",
+      "garden": "Plot 7, Nettle Row",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "LAM18-09",
+      "parent": "LAM14-04",
+      "generation": 3,
+      "harvested": "2018-09-19",
+      "garden": "Plot 17, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "LAM20-13",
+      "parent": "LAM19-12",
+      "generation": 3,
+      "harvested": "2020-10-25",
+      "garden": "Plot 17, Chapel Field",
+      "packets": 0,
+      "status": "rejected",
+      "note": "Came up mixed the next year.",
+      "living": false
+     },
+     {
+      "id": "LAM21-15",
+      "parent": "LAM19-12",
+      "generation": 3,
+      "harvested": "2021-10-17",
+      "garden": "Plot 3, Nettle Row",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "LAM23-18",
+      "parent": "LAM19-12",
+      "generation": 3,
+      "harvested": "2023-10-13",
+      "garden": "Plot 10, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Short row but very true.",
+      "living": true
+     },
+     {
+      "id": "LAM19-10",
+      "parent": "LAM17-07",
+      "generation": 4,
+      "harvested": "2019-10-25",
+      "garden": "Plot 28, The Brickyard",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown with Year 4.",
+      "living": false
+     },
+     {
+      "id": "LAM20-14",
+      "parent": "LAM18-09",
+      "generation": 4,
+      "harvested": "2020-09-11",
+      "garden": "Plot 23, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "LAM23-17",
+      "parent": "LAM21-15",
+      "generation": 4,
+      "harvested": "2023-09-22",
+      "garden": "Plot 17, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "LAM25-20",
+      "parent": "LAM21-15",
+      "generation": 4,
+      "harvested": "2025-09-26",
+      "garden": "Plot 23, Chapel Field",
+      "packets": 16,
+      "status": "shelf",
+      "note": "Short row but very true.",
+      "living": true
+     },
+     {
+      "id": "LAM26-21",
+      "parent": "LAM23-18",
+      "generation": 4,
+      "harvested": "2026-10-11",
+      "garden": "Plot 7, Nettle Row",
+      "packets": 18,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "LAM22-16",
+      "parent": "LAM19-10",
+      "generation": 5,
+      "harvested": "2022-09-19",
+      "garden": "Plot 39, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Wet August. Dried them on the boiler.",
+      "living": false
+     },
+     {
+      "id": "LAM24-19",
+      "parent": "LAM23-17",
+      "generation": 5,
+      "harvested": "2024-09-16",
+      "garden": "Plot 39, Upper Ferrow",
+      "packets": 12,
+      "status": "shelf",
+      "note": "Grown with Year 4.",
+      "living": true
+     }
+    ],
+    "generations": 5,
+    "gardens": 15
+   }
+  },
+  "/varieties/magpie-nell": {
+   "slug": "magpie-nell",
+   "name": "Magpie Nell",
+   "crop": "Climbing bean",
+   "blurb": "Half black, half white. A drying bean that stays firm in a stew.",
+   "level": "easy",
+   "pollination": "self",
+   "sow": {
+    "indoors": [
+     4,
+     5
+    ],
+    "outdoors": [
+     5,
+     6
+    ]
+   },
+   "harvest": [
+    7,
+    10
+   ],
+   "look": {
+    "shape": "bean",
+    "base": "#f3ede2",
+    "mark": "#1d1b22",
+    "pattern": "half"
+   },
+   "packets": 28,
+   "keepers": 6,
+   "germination": 0.978,
+   "at_risk": false,
+   "risks": [],
+   "latin": "Phaseolus vulgaris",
+   "story": "Nell Arkwright kept these in a mustard tin for forty years and sowed them on her birthday. The tin came to us with eleven beans in it. Nine came up.",
+   "isolation_m": 5,
+   "min_plants": 6,
+   "saving": "Leave pods on the plant until they rattle. Shell them, dry the beans indoors for two weeks, then freeze them for two days to kill any weevils.",
+   "shelf": [
+    {
+     "id": "MAG26-30",
+     "garden": "Plot 4, Mill Hams",
+     "harvested": "2026-10-27",
+     "packets": 15,
+     "generation": 9,
+     "germination": {
+      "now": 0.978,
+      "low": 0.893,
+      "high": 0.995,
+      "tested_on": "2026-12-06",
+      "sown": 50,
+      "sprouted": 49
+     }
+    },
+    {
+     "id": "MAG25-28",
+     "garden": "Plot 40, Mill Hams",
+     "harvested": "2025-10-28",
+     "packets": 5,
+     "generation": 9,
+     "germination": {
+      "now": 0.756,
+      "low": 0.67,
+      "high": 0.821,
+      "tested_on": "2025-12-07",
+      "sown": 100,
+      "sprouted": 79
+     }
+    },
+    {
+     "id": "MAG25-29",
+     "garden": "Plot 11, Nettle Row",
+     "harvested": "2025-09-01",
+     "packets": 8,
+     "generation": 8,
+     "germination": {
+      "now": 0.776,
+      "low": 0.655,
+      "high": 0.853,
+      "tested_on": "2025-10-11",
+      "sown": 50,
+      "sprouted": 41
+     }
+    }
+   ],
+   "tree": {
+    "variety": "magpie-nell",
+    "batches": [
+     {
+      "id": "MAG09-01",
+      "parent": null,
+      "generation": 0,
+      "harvested": "2009-10-04",
+      "garden": "The donor's garden",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Wet August. Dried them on the boiler.",
+      "living": true
+     },
+     {
+      "id": "MAG11-02",
+      "parent": "MAG09-01",
+      "generation": 1,
+      "harvested": "2011-10-20",
+      "garden": "Plot 31, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown with Year 4.",
+      "living": false
+     },
+     {
+      "id": "MAG12-04",
+      "parent": "MAG09-01",
+      "generation": 1,
+      "harvested": "2012-09-01",
+      "garden": "Plot 42, Mill Hams",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown up the shed.",
+      "living": false
+     },
+     {
+      "id": "MAG12-05",
+      "parent": "MAG09-01",
+      "generation": 1,
+      "harvested": "2012-09-05",
+      "garden": "Plot 11, Nettle Row",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown with Year 4.",
+      "living": false
+     },
+     {
+      "id": "MAG13-08",
+      "parent": "MAG09-01",
+      "generation": 1,
+      "harvested": "2013-09-22",
+      "garden": "Plot 14, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Best crop in years.",
+      "living": false
+     },
+     {
+      "id": "MAG13-07",
+      "parent": "MAG09-01",
+      "generation": 1,
+      "harvested": "2013-10-01",
+      "garden": "Plot 31, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown with Year 4.",
+      "living": true
+     },
+     {
+      "id": "MAG13-06",
+      "parent": "MAG09-01",
+      "generation": 1,
+      "harvested": "2013-10-15",
+      "garden": "Plot 21, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown up the shed.",
+      "living": false
+     },
+     {
+      "id": "MAG12-03",
+      "parent": "MAG11-02",
+      "generation": 2,
+      "harvested": "2012-09-20",
+      "garden": "Plot 12, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Short row but very true.",
+      "living": false
+     },
+     {
+      "id": "MAG14-09",
+      "parent": "MAG12-05",
+      "generation": 2,
+      "harvested": "2014-09-01",
+      "garden": "Plot 30, The Brickyard",
+      "packets": 0,
+      "status": "rejected",
+      "note": "Came up mixed the next year.",
+      "living": false
+     },
+     {
+      "id": "MAG14-10",
+      "parent": "MAG13-07",
+      "generation": 2,
+      "harvested": "2014-09-27",
+      "garden": "Plot 37, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown with Year 4.",
+      "living": true
+     },
+     {
+      "id": "MAG15-11",
+      "parent": "MAG13-06",
+      "generation": 2,
+      "harvested": "2015-09-03",
+      "garden": "Plot 40, Mill Hams",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown up the shed.",
+      "living": false
+     },
+     {
+      "id": "MAG17-14",
+      "parent": "MAG13-07",
+      "generation": 2,
+      "harvested": "2017-10-08",
+      "garden": "Plot 38, Mill Hams",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "MAG17-15",
+      "parent": "MAG13-07",
+      "generation": 2,
+      "harvested": "2017-10-19",
+      "garden": "Plot 3, Nettle Row",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown with Year 4.",
+      "living": false
+     },
+     {
+      "id": "MAG16-12",
+      "parent": "MAG14-10",
+      "generation": 3,
+      "harvested": "2016-09-10",
+      "garden": "Plot 4, Mill Hams",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown with Year 4.",
+      "living": false
+     },
+     {
+      "id": "MAG17-13",
+      "parent": "MAG14-10",
+      "generation": 3,
+      "harvested": "2017-09-20",
+      "garden": "Plot 28, The Brickyard",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "MAG18-17",
+      "parent": "MAG15-11",
+      "generation": 3,
+      "harvested": "2018-09-05",
+      "garden": "Plot 30, The Brickyard",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "MAG19-18",
+      "parent": "MAG17-14",
+      "generation": 3,
+      "harvested": "2019-09-10",
+      "garden": "Plot 4, Mill Hams",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Best crop in years.",
+      "living": false
+     },
+     {
+      "id": "MAG18-16",
+      "parent": "MAG17-13",
+      "generation": 4,
+      "harvested": "2018-10-17",
+      "garden": "Plot 7, Nettle Row",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Slugs took half, the rest did well.",
+      "living": true
+     },
+     {
+      "id": "MAG21-22",
+      "parent": "MAG18-17",
+      "generation": 4,
+      "harvested": "2021-09-15",
+      "garden": "Plot 33, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "MAG21-21",
+      "parent": "MAG18-17",
+      "generation": 4,
+      "harvested": "2021-10-15",
+      "garden": "Plot 4, Mill Hams",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "MAG19-19",
+      "parent": "MAG18-16",
+      "generation": 5,
+      "harvested": "2019-09-19",
+      "garden": "Plot 10, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown with Year 4.",
+      "living": true
+     },
+     {
+      "id": "MAG20-20",
+      "parent": "MAG19-19",
+      "generation": 6,
+      "harvested": "2020-09-12",
+      "garden": "Plot 14, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "MAG22-23",
+      "parent": "MAG20-20",
+      "generation": 7,
+      "harvested": "2022-10-14",
+      "garden": "Plot 23, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Short row but very true.",
+      "living": true
+     },
+     {
+      "id": "MAG22-24",
+      "parent": "MAG20-20",
+      "generation": 7,
+      "harvested": "2022-10-16",
+      "garden": "Plot 18, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "MAG24-26",
+      "parent": "MAG22-24",
+      "generation": 8,
+      "harvested": "2024-09-16",
+      "garden": "Plot 5, Nettle Row",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "MAG24-25",
+      "parent": "MAG22-23",
+      "generation": 8,
+      "harvested": "2024-09-17",
+      "garden": "Plot 26, The Brickyard",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Best crop in years.",
+      "living": true
+     },
+     {
+      "id": "MAG25-29",
+      "parent": "MAG22-23",
+      "generation": 8,
+      "harvested": "2025-09-01",
+      "garden": "Plot 11, Nettle Row",
+      "packets": 8,
+      "status": "shelf",
+      "note": "Wet August. Dried them on the boiler.",
+      "living": true
+     },
+     {
+      "id": "MAG25-27",
+      "parent": "MAG22-23",
+      "generation": 8,
+      "harvested": "2025-09-10",
+      "garden": "Plot 10, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown up the shed.",
+      "living": false
+     },
+     {
+      "id": "MAG25-28",
+      "parent": "MAG24-25",
+      "generation": 9,
+      "harvested": "2025-10-28",
+      "garden": "Plot 40, Mill Hams",
+      "packets": 5,
+      "status": "shelf",
+      "note": "Grown with Year 4.",
+      "living": true
+     },
+     {
+      "id": "MAG26-30",
+      "parent": "MAG25-29",
+      "generation": 9,
+      "harvested": "2026-10-27",
+      "garden": "Plot 4, Mill Hams",
+      "packets": 15,
+      "status": "shelf",
+      "note": "Slugs took half, the rest did well.",
+      "living": true
+     }
+    ],
+    "generations": 9,
+    "gardens": 21
+   }
+  },
+  "/varieties/rooks-egg": {
+   "slug": "rooks-egg",
+   "name": "Rook's Egg",
+   "crop": "Climbing bean",
+   "blurb": "Pale green beans, flecked like an egg. Good fresh or dried.",
+   "level": "easy",
+   "pollination": "self",
+   "sow": {
+    "indoors": [
+     4,
+     5
+    ],
+    "outdoors": [
+     5,
+     6
+    ]
+   },
+   "harvest": [
+    7,
+    10
+   ],
+   "look": {
+    "shape": "bean",
+    "base": "#b9cbb7",
+    "mark": "#4a5a3a",
+    "pattern": "mottle"
+   },
+   "packets": 29,
+   "keepers": 3,
+   "germination": 0.937,
+   "at_risk": false,
+   "risks": [],
+   "latin": "Phaseolus vulgaris",
+   "story": "Two brothers on neighbouring plots each claimed it. We entered it under the bird.",
+   "isolation_m": 5,
+   "min_plants": 6,
+   "saving": "Leave pods on the plant until they rattle. Shell them, dry the beans indoors for two weeks, then freeze them for two days to kill any weevils.",
+   "shelf": [
+    {
+     "id": "ROO26-14",
+     "garden": "Plot 17, Chapel Field",
+     "harvested": "2026-09-23",
+     "packets": 8,
+     "generation": 5,
+     "germination": {
+      "now": 0.937,
+      "low": 0.835,
+      "high": 0.976,
+      "tested_on": "2026-11-02",
+      "sown": 50,
+      "sprouted": 47
+     }
+    },
+    {
+     "id": "ROO25-13",
+     "garden": "Plot 17, Chapel Field",
+     "harvested": "2025-09-20",
+     "packets": 11,
+     "generation": 4,
+     "germination": {
+      "now": 0.874,
+      "low": 0.712,
+      "high": 0.928,
+      "tested_on": "2025-10-30",
+      "sown": 25,
+      "sprouted": 23
+     }
+    },
+    {
+     "id": "ROO24-11",
+     "garden": "Plot 19, Chapel Field",
+     "harvested": "2024-09-02",
+     "packets": 10,
+     "generation": 5,
+     "germination": {
+      "now": 0.783,
+      "low": 0.638,
+      "high": 0.832,
+      "tested_on": "2024-10-12",
+      "sown": 25,
+      "sprouted": 23
+     }
+    }
+   ],
+   "tree": {
+    "variety": "rooks-egg",
+    "batches": [
+     {
+      "id": "ROO12-01",
+      "parent": null,
+      "generation": 0,
+      "harvested": "2012-10-04",
+      "garden": "The donor's garden",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Slugs took half, the rest did well.",
+      "living": true
+     },
+     {
+      "id": "ROO13-02",
+      "parent": "ROO12-01",
+      "generation": 1,
+      "harvested": "2013-10-06",
+      "garden": "Plot 14, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown up the shed.",
+      "living": false
+     },
+     {
+      "id": "ROO14-03",
+      "parent": "ROO12-01",
+      "generation": 1,
+      "harvested": "2014-10-02",
+      "garden": "Plot 35, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown with Year 4.",
+      "living": false
+     },
+     {
+      "id": "ROO15-04",
+      "parent": "ROO12-01",
+      "generation": 1,
+      "harvested": "2015-10-25",
+      "garden": "Plot 14, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "ROO16-05",
+      "parent": "ROO12-01",
+      "generation": 1,
+      "harvested": "2016-09-28",
+      "garden": "Plot 21, Chapel Field",
+      "packets": 0,
+      "status": "rejected",
+      "note": "Came up mixed the next year.",
+      "living": false
+     },
+     {
+      "id": "ROO18-06",
+      "parent": "ROO14-03",
+      "generation": 2,
+      "harvested": "2018-09-06",
+      "garden": "Plot 3, Nettle Row",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown with Year 4.",
+      "living": false
+     },
+     {
+      "id": "ROO19-07",
+      "parent": "ROO15-04",
+      "generation": 2,
+      "harvested": "2019-09-21",
+      "garden": "Plot 3, Nettle Row",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown up the shed.",
+      "living": true
+     },
+     {
+      "id": "ROO20-08",
+      "parent": "ROO18-06",
+      "generation": 3,
+      "harvested": "2020-10-26",
+      "garden": "Plot 38, Mill Hams",
+      "packets": 0,
+      "status": "rejected",
+      "note": "Came up mixed the next year.",
+      "living": false
+     },
+     {
+      "id": "ROO22-09",
+      "parent": "ROO19-07",
+      "generation": 3,
+      "harvested": "2022-10-04",
+      "garden": "Plot 17, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "ROO23-10",
+      "parent": "ROO22-09",
+      "generation": 4,
+      "harvested": "2023-09-11",
+      "garden": "Plot 10, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "ROO25-13",
+      "parent": "ROO22-09",
+      "generation": 4,
+      "harvested": "2025-09-20",
+      "garden": "Plot 17, Chapel Field",
+      "packets": 11,
+      "status": "shelf",
+      "note": "Best crop in years.",
+      "living": true
+     },
+     {
+      "id": "ROO24-11",
+      "parent": "ROO23-10",
+      "generation": 5,
+      "harvested": "2024-09-02",
+      "garden": "Plot 19, Chapel Field",
+      "packets": 10,
+      "status": "shelf",
+      "note": "Wet August. Dried them on the boiler.",
+      "living": true
+     },
+     {
+      "id": "ROO26-14",
+      "parent": "ROO25-13",
+      "generation": 5,
+      "harvested": "2026-09-23",
+      "garden": "Plot 17, Chapel Field",
+      "packets": 8,
+      "status": "shelf",
+      "note": "Grown with Year 4.",
+      "living": true
+     },
+     {
+      "id": "ROO25-12",
+      "parent": "ROO24-11",
+      "generation": 6,
+      "harvested": "2025-09-20",
+      "garden": "Plot 25, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown with Year 4.",
+      "living": false
+     }
+    ],
+    "generations": 6,
+    "gardens": 10
+   }
+  },
+  "/varieties/widow-tansy": {
+   "slug": "widow-tansy",
+   "name": "Widow Tansy",
+   "crop": "Climbing bean",
+   "blurb": "Dark red with cream splashes. Late, heavy and worth the wait.",
+   "level": "easy",
+   "pollination": "self",
+   "sow": {
+    "indoors": [
+     4,
+     5
+    ],
+    "outdoors": [
+     5,
+     6
+    ]
+   },
+   "harvest": [
+    7,
+    10
+   ],
+   "look": {
+    "shape": "bean",
+    "base": "#8c2f39",
+    "mark": "#f0d9cf",
+    "pattern": "splash"
+   },
+   "packets": 3,
+   "keepers": 1,
+   "germination": 0.958,
+   "at_risk": true,
+   "risks": [
+    "Only 1 garden has returned seed in three years",
+    "3 packets left"
+   ],
+   "latin": "Phaseolus vulgaris",
+   "story": "Named for the dye garden where it climbed the drying frames. Very few people grow it now.",
+   "isolation_m": 5,
+   "min_plants": 6,
+   "saving": "Leave pods on the plant until they rattle. Shell them, dry the beans indoors for two weeks, then freeze them for two days to kill any weevils.",
+   "shelf": [
+    {
+     "id": "WID26-07",
+     "garden": "Plot 30, The Brickyard",
+     "harvested": "2026-10-16",
+     "packets": 3,
+     "generation": 4,
+     "germination": {
+      "now": 0.958,
+      "low": 0.863,
+      "high": 0.987,
+      "tested_on": "2026-11-25",
+      "sown": 50,
+      "sprouted": 48
+     }
+    }
+   ],
+   "tree": {
+    "variety": "widow-tansy",
+    "batches": [
+     {
+      "id": "WID13-01",
+      "parent": null,
+      "generation": 0,
+      "harvested": "2013-10-04",
+      "garden": "The donor's garden",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "WID14-02",
+      "parent": "WID13-01",
+      "generation": 1,
+      "harvested": "2014-10-18",
+      "garden": "Plot 39, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Short row but very true.",
+      "living": false
+     },
+     {
+      "id": "WID16-03",
+      "parent": "WID13-01",
+      "generation": 1,
+      "harvested": "2016-10-15",
+      "garden": "Plot 9, Nettle Row",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Wet August. Dried them on the boiler.",
+      "living": true
+     },
+     {
+      "id": "WID17-04",
+      "parent": "WID13-01",
+      "generation": 1,
+      "harvested": "2017-10-26",
+      "garden": "Plot 31, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "WID20-05",
+      "parent": "WID16-03",
+      "generation": 2,
+      "harvested": "2020-09-08",
+      "garden": "Plot 9, Nettle Row",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Wet August. Dried them on the boiler.",
+      "living": true
+     },
+     {
+      "id": "WID21-06",
+      "parent": "WID20-05",
+      "generation": 3,
+      "harvested": "2021-10-15",
+      "garden": "Plot 7, Nettle Row",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "WID26-07",
+      "parent": "WID21-06",
+      "generation": 4,
+      "harvested": "2026-10-16",
+      "garden": "Plot 30, The Brickyard",
+      "packets": 3,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     }
+    ],
+    "generations": 4,
+    "gardens": 6
+   }
+  },
+  "/varieties/seven-sisters": {
+   "slug": "seven-sisters",
+   "name": "Seven Sisters",
+   "crop": "Kale",
+   "blurb": "A perennial kale that also sets seed. Cut it and it comes again.",
+   "level": "hard",
+   "pollination": "insect",
+   "sow": {
+    "indoors": [
+     3,
+     5
+    ],
+    "outdoors": [
+     4,
+     6
+    ]
+   },
+   "harvest": [
+    9,
+    12
+   ],
+   "look": {
+    "shape": "round",
+    "base": "#70504a",
+    "mark": "#422d2a",
+    "pattern": "plain"
+   },
+   "packets": 3,
+   "keepers": 1,
+   "germination": 0.782,
+   "at_risk": true,
+   "risks": [
+    "Only 1 garden has returned seed in three years",
+    "3 packets left"
+   ],
+   "latin": "Brassica oleracea",
+   "story": "Seven cuttings, seven gardens, one survivor. We would like six more.",
+   "isolation_m": 800,
+   "min_plants": 20,
+   "saving": "Kale flowers in its second spring and crosses with cabbage, broccoli and sprouts. Net twenty plants together and cut the stems when the pods are straw coloured.",
+   "shelf": [
+    {
+     "id": "SEV25-04",
+     "garden": "Plot 11, Nettle Row",
+     "harvested": "2025-10-11",
+     "packets": 3,
+     "generation": 3,
+     "germination": {
+      "now": 0.782,
+      "low": 0.699,
+      "high": 0.842,
+      "tested_on": "2025-11-20",
+      "sown": 100,
+      "sprouted": 82
+     }
+    }
+   ],
+   "tree": {
+    "variety": "seven-sisters",
+    "batches": [
+     {
+      "id": "SEV15-01",
+      "parent": null,
+      "generation": 0,
+      "harvested": "2015-10-04",
+      "garden": "The donor's garden",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "SEV19-02",
+      "parent": "SEV15-01",
+      "generation": 1,
+      "harvested": "2019-09-02",
+      "garden": "Plot 40, Mill Hams",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown up the shed.",
+      "living": true
+     },
+     {
+      "id": "SEV20-03",
+      "parent": "SEV19-02",
+      "generation": 2,
+      "harvested": "2020-09-13",
+      "garden": "Plot 10, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "SEV25-04",
+      "parent": "SEV20-03",
+      "generation": 3,
+      "harvested": "2025-10-11",
+      "garden": "Plot 11, Nettle Row",
+      "packets": 3,
+      "status": "shelf",
+      "note": "Grown up the shed.",
+      "living": true
+     }
+    ],
+    "generations": 3,
+    "gardens": 4
+   }
+  },
+  "/varieties/storm-collar": {
+   "slug": "storm-collar",
+   "name": "Storm Collar",
+   "crop": "Kale",
+   "blurb": "Ruffled, purple-black and sweeter after frost.",
+   "level": "hard",
+   "pollination": "insect",
+   "sow": {
+    "indoors": [
+     3,
+     5
+    ],
+    "outdoors": [
+     4,
+     6
+    ]
+   },
+   "harvest": [
+    9,
+    12
+   ],
+   "look": {
+    "shape": "round",
+    "base": "#5a3a3c",
+    "mark": "#341f22",
+    "pattern": "plain"
+   },
+   "packets": 0,
+   "keepers": 0,
+   "germination": 0.0,
+   "at_risk": true,
+   "risks": [
+    "No gardens have returned seed in three years",
+    "No packets left"
+   ],
+   "latin": "Brassica oleracea",
+   "story": "Stood through the winter of 2010 with snow to its collar, and fed the street.",
+   "isolation_m": 800,
+   "min_plants": 20,
+   "saving": "Kale flowers in its second spring and crosses with cabbage, broccoli and sprouts. Net twenty plants together and cut the stems when the pods are straw coloured.",
+   "shelf": [],
+   "tree": {
+    "variety": "storm-collar",
+    "batches": [
+     {
+      "id": "STO12-01",
+      "parent": null,
+      "generation": 0,
+      "harvested": "2012-10-04",
+      "garden": "The donor's garden",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Wet August. Dried them on the boiler.",
+      "living": false
+     },
+     {
+      "id": "STO13-02",
+      "parent": "STO12-01",
+      "generation": 1,
+      "harvested": "2013-10-02",
+      "garden": "Plot 16, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "STO14-03",
+      "parent": "STO13-02",
+      "generation": 2,
+      "harvested": "2014-09-21",
+      "garden": "Plot 18, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "STO18-04",
+      "parent": "STO14-03",
+      "generation": 3,
+      "harvested": "2018-09-02",
+      "garden": "Plot 7, Nettle Row",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "STO19-05",
+      "parent": "STO18-04",
+      "generation": 4,
+      "harvested": "2019-10-13",
+      "garden": "Plot 12, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "STO21-06",
+      "parent": "STO19-05",
+      "generation": 5,
+      "harvested": "2021-09-20",
+      "garden": "Plot 21, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "STO23-07",
+      "parent": "STO21-06",
+      "generation": 6,
+      "harvested": "2023-10-09",
+      "garden": "Plot 11, Nettle Row",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Best crop in years.",
+      "living": false
+     }
+    ],
+    "generations": 6,
+    "gardens": 7
+   }
+  },
+  "/varieties/little-hob": {
+   "slug": "little-hob",
+   "name": "Little Hob",
+   "crop": "Leek",
+   "blurb": "Short and fat. Fits the pan, hard to lift.",
+   "level": "medium",
+   "pollination": "insect",
+   "sow": {
+    "indoors": [
+     2,
+     3
+    ],
+    "outdoors": [
+     3,
+     4
+    ]
+   },
+   "harvest": [
+    10,
+    12
+   ],
+   "look": {
+    "shape": "chip",
+    "base": "#302d35",
+    "mark": "#17151a",
+    "pattern": "wrinkle"
+   },
+   "packets": 6,
+   "keepers": 2,
+   "germination": 0.868,
+   "at_risk": true,
+   "risks": [
+    "Only 2 gardens have returned seed in three years",
+    "6 packets left"
+   ],
+   "latin": "Allium ampeloprasum",
+   "story": "Bred by accident in a row nobody thinned.",
+   "isolation_m": 600,
+   "min_plants": 20,
+   "saving": "Leave twenty straight leeks to flower in their second summer. Cut the heads when black seed shows. Leek seed does not keep, so return it every year.",
+   "shelf": [
+    {
+     "id": "LIT26-07",
+     "garden": "Plot 37, Upper Ferrow",
+     "harvested": "2026-10-20",
+     "packets": 3,
+     "generation": 6,
+     "germination": {
+      "now": 0.868,
+      "low": 0.691,
+      "high": 0.945,
+      "tested_on": "2026-11-29",
+      "sown": 25,
+      "sprouted": 22
+     }
+    },
+    {
+     "id": "LIT25-06",
+     "garden": "Plot 25, Chapel Field",
+     "harvested": "2025-10-23",
+     "packets": 3,
+     "generation": 5,
+     "germination": {
+      "now": 0.634,
+      "low": 0.539,
+      "high": 0.691,
+      "tested_on": "2025-12-02",
+      "sown": 50,
+      "sprouted": 42
+     }
+    }
+   ],
+   "tree": {
+    "variety": "little-hob",
+    "batches": [
+     {
+      "id": "LIT16-01",
+      "parent": null,
+      "generation": 0,
+      "harvested": "2016-10-04",
+      "garden": "The donor's garden",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Best crop in years.",
+      "living": true
+     },
+     {
+      "id": "LIT18-02",
+      "parent": "LIT16-01",
+      "generation": 1,
+      "harvested": "2018-10-03",
+      "garden": "Plot 35, Upper Ferrow",
+      "packets": 0,
+      "status": "rejected",
+      "note": "Came up mixed the next year.",
+      "living": true
+     },
+     {
+      "id": "LIT20-03",
+      "parent": "LIT18-02",
+      "generation": 2,
+      "harvested": "2020-10-15",
+      "garden": "Plot 32, The Brickyard",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Best crop in years.",
+      "living": true
+     },
+     {
+      "id": "LIT21-04",
+      "parent": "LIT20-03",
+      "generation": 3,
+      "harvested": "2021-09-03",
+      "garden": "Plot 12, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "LIT23-05",
+      "parent": "LIT21-04",
+      "generation": 4,
+      "harvested": "2023-09-20",
+      "garden": "Plot 16, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Wet August. Dried them on the boiler.",
+      "living": true
+     },
+     {
+      "id": "LIT25-06",
+      "parent": "LIT23-05",
+      "generation": 5,
+      "harvested": "2025-10-23",
+      "garden": "Plot 25, Chapel Field",
+      "packets": 3,
+      "status": "shelf",
+      "note": "Best crop in years.",
+      "living": true
+     },
+     {
+      "id": "LIT26-07",
+      "parent": "LIT25-06",
+      "generation": 6,
+      "harvested": "2026-10-20",
+      "garden": "Plot 37, Upper Ferrow",
+      "packets": 3,
+      "status": "shelf",
+      "note": "Slugs took half, the rest did well.",
+      "living": true
+     }
+    ],
+    "generations": 6,
+    "gardens": 7
+   }
+  },
+  "/varieties/winter-mast": {
+   "slug": "winter-mast",
+   "name": "Winter Mast",
+   "crop": "Leek",
+   "blurb": "Long white shanks and blue flags. Stands until April.",
+   "level": "medium",
+   "pollination": "insect",
+   "sow": {
+    "indoors": [
+     2,
+     3
+    ],
+    "outdoors": [
+     3,
+     4
+    ]
+   },
+   "harvest": [
+    10,
+    12
+   ],
+   "look": {
+    "shape": "chip",
+    "base": "#26242b",
+    "mark": "#0f0e12",
+    "pattern": "wrinkle"
+   },
+   "packets": 17,
+   "keepers": 2,
+   "germination": 0.831,
+   "at_risk": false,
+   "risks": [
+    "Only 2 gardens have returned seed in three years"
+   ],
+   "latin": "Allium ampeloprasum",
+   "story": "The boatyard club grew them against each other for a ham. The ham is long gone.",
+   "isolation_m": 600,
+   "min_plants": 20,
+   "saving": "Leave twenty straight leeks to flower in their second summer. Cut the heads when black seed shows. Leek seed does not keep, so return it every year.",
+   "shelf": [
+    {
+     "id": "WIN26-17",
+     "garden": "Plot 12, Canal Side",
+     "harvested": "2026-09-21",
+     "packets": 10,
+     "generation": 16,
+     "germination": {
+      "now": 0.831,
+      "low": 0.75,
+      "high": 0.886,
+      "tested_on": "2026-10-31",
+      "sown": 100,
+      "sprouted": 85
+     }
+    },
+    {
+     "id": "WIN24-15",
+     "garden": "Plot 33, Upper Ferrow",
+     "harvested": "2024-10-22",
+     "packets": 7,
+     "generation": 14,
+     "germination": {
+      "now": 0.383,
+      "low": 0.341,
+      "high": 0.399,
+      "tested_on": "2024-12-01",
+      "sown": 50,
+      "sprouted": 47
+     }
+    }
+   ],
+   "tree": {
+    "variety": "winter-mast",
+    "batches": [
+     {
+      "id": "WIN09-01",
+      "parent": null,
+      "generation": 0,
+      "harvested": "2009-10-04",
+      "garden": "The donor's garden",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "WIN10-02",
+      "parent": "WIN09-01",
+      "generation": 1,
+      "harvested": "2010-10-17",
+      "garden": "Plot 18, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Best crop in years.",
+      "living": true
+     },
+     {
+      "id": "WIN12-03",
+      "parent": "WIN10-02",
+      "generation": 2,
+      "harvested": "2012-10-25",
+      "garden": "Plot 35, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "WIN13-04",
+      "parent": "WIN12-03",
+      "generation": 3,
+      "harvested": "2013-10-11",
+      "garden": "Plot 10, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Best crop in years.",
+      "living": true
+     },
+     {
+      "id": "WIN14-05",
+      "parent": "WIN13-04",
+      "generation": 4,
+      "harvested": "2014-10-25",
+      "garden": "Plot 12, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Best crop in years.",
+      "living": true
+     },
+     {
+      "id": "WIN15-06",
+      "parent": "WIN14-05",
+      "generation": 5,
+      "harvested": "2015-09-13",
+      "garden": "Plot 30, The Brickyard",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Wet August. Dried them on the boiler.",
+      "living": true
+     },
+     {
+      "id": "WIN16-07",
+      "parent": "WIN15-06",
+      "generation": 6,
+      "harvested": "2016-09-01",
+      "garden": "Plot 17, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "WIN17-08",
+      "parent": "WIN16-07",
+      "generation": 7,
+      "harvested": "2017-09-22",
+      "garden": "Plot 24, The Brickyard",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "WIN18-09",
+      "parent": "WIN17-08",
+      "generation": 8,
+      "harvested": "2018-10-17",
+      "garden": "Plot 25, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown up the shed.",
+      "living": true
+     },
+     {
+      "id": "WIN19-10",
+      "parent": "WIN18-09",
+      "generation": 9,
+      "harvested": "2019-09-04",
+      "garden": "Plot 23, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "WIN20-11",
+      "parent": "WIN19-10",
+      "generation": 10,
+      "harvested": "2020-09-07",
+      "garden": "Plot 39, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Wet August. Dried them on the boiler.",
+      "living": true
+     },
+     {
+      "id": "WIN21-12",
+      "parent": "WIN20-11",
+      "generation": 11,
+      "harvested": "2021-09-04",
+      "garden": "Plot 18, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "WIN22-13",
+      "parent": "WIN21-12",
+      "generation": 12,
+      "harvested": "2022-09-17",
+      "garden": "Plot 25, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown up the shed.",
+      "living": true
+     },
+     {
+      "id": "WIN23-14",
+      "parent": "WIN22-13",
+      "generation": 13,
+      "harvested": "2023-10-12",
+      "garden": "Plot 19, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "WIN24-15",
+      "parent": "WIN23-14",
+      "generation": 14,
+      "harvested": "2024-10-22",
+      "garden": "Plot 33, Upper Ferrow",
+      "packets": 7,
+      "status": "shelf",
+      "note": "Short row but very true.",
+      "living": true
+     },
+     {
+      "id": "WIN25-16",
+      "parent": "WIN24-15",
+      "generation": 15,
+      "harvested": "2025-09-14",
+      "garden": "Plot 3, Nettle Row",
+      "packets": 0,
+      "status": "rejected",
+      "note": "Came up mixed the next year.",
+      "living": true
+     },
+     {
+      "id": "WIN26-17",
+      "parent": "WIN25-16",
+      "generation": 16,
+      "harvested": "2026-09-21",
+      "garden": "Plot 12, Canal Side",
+      "packets": 10,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     }
+    ],
+    "generations": 16,
+    "gardens": 14
+   }
+  },
+  "/varieties/bronze-ferry": {
+   "slug": "bronze-ferry",
+   "name": "Bronze Ferry",
+   "crop": "Lettuce",
+   "blurb": "Crisp, red-edged leaves. Stands through a hot week.",
+   "level": "easy",
+   "pollination": "self",
+   "sow": {
+    "indoors": [
+     2,
+     4
+    ],
+    "outdoors": [
+     3,
+     8
+    ]
+   },
+   "harvest": [
+    5,
+    10
+   ],
+   "look": {
+    "shape": "sliver",
+    "base": "#d8cdb8",
+    "mark": "#a8997c",
+    "pattern": "ridge"
+   },
+   "packets": 25,
+   "keepers": 2,
+   "germination": 0.729,
+   "at_risk": false,
+   "risks": [
+    "Only 2 gardens have returned seed in three years"
+   ],
+   "latin": "Lactuca sativa",
+   "story": "Sold by the leaf to ferry passengers, who wore it under their hats.",
+   "isolation_m": 3,
+   "min_plants": 5,
+   "saving": "Let the best plants bolt, never the first to do so. When the flowers turn to fluff, shake them into a paper bag every few days.",
+   "shelf": [
+    {
+     "id": "BRO25-14",
+     "garden": "Plot 19, Chapel Field",
+     "harvested": "2025-09-24",
+     "packets": 7,
+     "generation": 8,
+     "germination": {
+      "now": 0.729,
+      "low": 0.567,
+      "high": 0.813,
+      "tested_on": "2025-11-03",
+      "sown": 25,
+      "sprouted": 21
+     }
+    },
+    {
+     "id": "BRO24-13",
+     "garden": "Plot 33, Upper Ferrow",
+     "harvested": "2024-09-09",
+     "packets": 18,
+     "generation": 7,
+     "germination": {
+      "now": 0.591,
+      "low": 0.522,
+      "high": 0.622,
+      "tested_on": "2024-10-19",
+      "sown": 50,
+      "sprouted": 46
+     }
+    }
+   ],
+   "tree": {
+    "variety": "bronze-ferry",
+    "batches": [
+     {
+      "id": "BRO13-01",
+      "parent": null,
+      "generation": 0,
+      "harvested": "2013-10-04",
+      "garden": "The donor's garden",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "BRO14-02",
+      "parent": "BRO13-01",
+      "generation": 1,
+      "harvested": "2014-10-20",
+      "garden": "Plot 25, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Best crop in years.",
+      "living": false
+     },
+     {
+      "id": "BRO15-03",
+      "parent": "BRO13-01",
+      "generation": 1,
+      "harvested": "2015-09-13",
+      "garden": "Plot 10, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown with Year 4.",
+      "living": true
+     },
+     {
+      "id": "BRO17-04",
+      "parent": "BRO15-03",
+      "generation": 2,
+      "harvested": "2017-09-07",
+      "garden": "Plot 19, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "BRO18-06",
+      "parent": "BRO17-04",
+      "generation": 3,
+      "harvested": "2018-09-14",
+      "garden": "Plot 35, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "BRO18-05",
+      "parent": "BRO17-04",
+      "generation": 3,
+      "harvested": "2018-10-12",
+      "garden": "Plot 39, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "BRO19-07",
+      "parent": "BRO18-05",
+      "generation": 4,
+      "harvested": "2019-09-25",
+      "garden": "Plot 16, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Slugs took half, the rest did well.",
+      "living": true
+     },
+     {
+      "id": "BRO20-08",
+      "parent": "BRO18-05",
+      "generation": 4,
+      "harvested": "2020-10-22",
+      "garden": "Plot 30, The Brickyard",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "BRO21-09",
+      "parent": "BRO20-08",
+      "generation": 5,
+      "harvested": "2021-09-28",
+      "garden": "Plot 28, The Brickyard",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown up the shed.",
+      "living": false
+     },
+     {
+      "id": "BRO21-10",
+      "parent": "BRO19-07",
+      "generation": 5,
+      "harvested": "2021-10-09",
+      "garden": "Plot 10, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "BRO22-11",
+      "parent": "BRO21-10",
+      "generation": 6,
+      "harvested": "2022-10-20",
+      "garden": "Plot 37, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "BRO23-12",
+      "parent": "BRO21-10",
+      "generation": 6,
+      "harvested": "2023-09-08",
+      "garden": "Plot 7, Nettle Row",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Best crop in years.",
+      "living": true
+     },
+     {
+      "id": "BRO24-13",
+      "parent": "BRO23-12",
+      "generation": 7,
+      "harvested": "2024-09-09",
+      "garden": "Plot 33, Upper Ferrow",
+      "packets": 18,
+      "status": "shelf",
+      "note": "Grown with Year 4.",
+      "living": true
+     },
+     {
+      "id": "BRO25-14",
+      "parent": "BRO24-13",
+      "generation": 8,
+      "harvested": "2025-09-24",
+      "garden": "Plot 19, Chapel Field",
+      "packets": 7,
+      "status": "shelf",
+      "note": "Grown up the shed.",
+      "living": true
+     }
+    ],
+    "generations": 8,
+    "gardens": 12
+   }
+  },
+  "/varieties/quakers-rest": {
+   "slug": "quakers-rest",
+   "name": "Quaker's Rest",
+   "crop": "Lettuce",
+   "blurb": "A soft, grey-green butterhead. Slow to bolt.",
+   "level": "easy",
+   "pollination": "self",
+   "sow": {
+    "indoors": [
+     2,
+     4
+    ],
+    "outdoors": [
+     3,
+     8
+    ]
+   },
+   "harvest": [
+    5,
+    10
+   ],
+   "look": {
+    "shape": "sliver",
+    "base": "#4a4038",
+    "mark": "#2c2621",
+    "pattern": "ridge"
+   },
+   "packets": 32,
+   "keepers": 2,
+   "germination": 0.953,
+   "at_risk": false,
+   "risks": [
+    "Only 2 gardens have returned seed in three years"
+   ],
+   "latin": "Lactuca sativa",
+   "story": "Grown in the burial ground garden, where the soil is deep and nobody hurries.",
+   "isolation_m": 3,
+   "min_plants": 5,
+   "saving": "Let the best plants bolt, never the first to do so. When the flowers turn to fluff, shake them into a paper bag every few days.",
+   "shelf": [
+    {
+     "id": "QUA26-20",
+     "garden": "Plot 4, Mill Hams",
+     "harvested": "2026-10-10",
+     "packets": 16,
+     "generation": 11,
+     "germination": {
+      "now": 0.953,
+      "low": 0.895,
+      "high": 0.977,
+      "tested_on": "2026-11-19",
+      "sown": 100,
+      "sprouted": 96
+     }
+    },
+    {
+     "id": "QUA25-19",
+     "garden": "Plot 39, Upper Ferrow",
+     "harvested": "2025-09-21",
+     "packets": 16,
+     "generation": 10,
+     "germination": {
+      "now": 0.78,
+      "low": 0.681,
+      "high": 0.829,
+      "tested_on": "2025-10-31",
+      "sown": 50,
+      "sprouted": 45
+     }
+    }
+   ],
+   "tree": {
+    "variety": "quakers-rest",
+    "batches": [
+     {
+      "id": "QUA11-01",
+      "parent": null,
+      "generation": 0,
+      "harvested": "2011-10-04",
+      "garden": "The donor's garden",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "QUA12-02",
+      "parent": "QUA11-01",
+      "generation": 1,
+      "harvested": "2012-10-12",
+      "garden": "Plot 9, Nettle Row",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "QUA13-03",
+      "parent": "QUA11-01",
+      "generation": 1,
+      "harvested": "2013-09-23",
+      "garden": "Plot 7, Nettle Row",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Wet August. Dried them on the boiler.",
+      "living": false
+     },
+     {
+      "id": "QUA14-04",
+      "parent": "QUA12-02",
+      "generation": 2,
+      "harvested": "2014-09-11",
+      "garden": "Plot 26, The Brickyard",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "QUA15-05",
+      "parent": "QUA14-04",
+      "generation": 3,
+      "harvested": "2015-09-12",
+      "garden": "Plot 6, Mill Hams",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Wet August. Dried them on the boiler.",
+      "living": true
+     },
+     {
+      "id": "QUA16-06",
+      "parent": "QUA15-05",
+      "generation": 4,
+      "harvested": "2016-10-11",
+      "garden": "Plot 38, Mill Hams",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown up the shed.",
+      "living": true
+     },
+     {
+      "id": "QUA17-07",
+      "parent": "QUA16-06",
+      "generation": 5,
+      "harvested": "2017-10-21",
+      "garden": "Plot 16, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown up the shed.",
+      "living": true
+     },
+     {
+      "id": "QUA18-08",
+      "parent": "QUA16-06",
+      "generation": 5,
+      "harvested": "2018-09-11",
+      "garden": "Plot 12, Canal Side",
+      "packets": 0,
+      "status": "rejected",
+      "note": "Came up mixed the next year.",
+      "living": false
+     },
+     {
+      "id": "QUA18-09",
+      "parent": "QUA16-06",
+      "generation": 5,
+      "harvested": "2018-10-27",
+      "garden": "Plot 31, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "QUA19-10",
+      "parent": "QUA17-07",
+      "generation": 6,
+      "harvested": "2019-10-25",
+      "garden": "Plot 12, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown up the shed.",
+      "living": true
+     },
+     {
+      "id": "QUA20-12",
+      "parent": "QUA18-09",
+      "generation": 6,
+      "harvested": "2020-09-23",
+      "garden": "Plot 17, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "QUA20-11",
+      "parent": "QUA19-10",
+      "generation": 7,
+      "harvested": "2020-09-24",
+      "garden": "Plot 40, Mill Hams",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown with Year 4.",
+      "living": true
+     },
+     {
+      "id": "QUA22-14",
+      "parent": "QUA20-12",
+      "generation": 7,
+      "harvested": "2022-10-10",
+      "garden": "Plot 25, Chapel Field",
+      "packets": 0,
+      "status": "rejected",
+      "note": "Came up mixed the next year.",
+      "living": false
+     },
+     {
+      "id": "QUA21-13",
+      "parent": "QUA20-11",
+      "generation": 8,
+      "harvested": "2021-10-16",
+      "garden": "Plot 3, Nettle Row",
+      "packets": 0,
+      "status": "rejected",
+      "note": "Came up mixed the next year.",
+      "living": false
+     },
+     {
+      "id": "QUA22-15",
+      "parent": "QUA20-11",
+      "generation": 8,
+      "harvested": "2022-10-09",
+      "garden": "Plot 26, The Brickyard",
+      "packets": 0,
+      "status": "rejected",
+      "note": "Came up mixed the next year.",
+      "living": true
+     },
+     {
+      "id": "QUA23-16",
+      "parent": "QUA22-15",
+      "generation": 9,
+      "harvested": "2023-10-03",
+      "garden": "Plot 4, Mill Hams",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "QUA23-17",
+      "parent": "QUA22-15",
+      "generation": 9,
+      "harvested": "2023-10-07",
+      "garden": "Plot 5, Nettle Row",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown with Year 4.",
+      "living": true
+     },
+     {
+      "id": "QUA24-18",
+      "parent": "QUA23-16",
+      "generation": 10,
+      "harvested": "2024-10-06",
+      "garden": "Plot 35, Upper Ferrow",
+      "packets": 0,
+      "status": "rejected",
+      "note": "Came up mixed the next year.",
+      "living": false
+     },
+     {
+      "id": "QUA25-19",
+      "parent": "QUA23-17",
+      "generation": 10,
+      "harvested": "2025-09-21",
+      "garden": "Plot 39, Upper Ferrow",
+      "packets": 16,
+      "status": "shelf",
+      "note": "Grown up the shed.",
+      "living": true
+     },
+     {
+      "id": "QUA26-20",
+      "parent": "QUA25-19",
+      "generation": 11,
+      "harvested": "2026-10-10",
+      "garden": "Plot 4, Mill Hams",
+      "packets": 16,
+      "status": "shelf",
+      "note": "Short row but very true.",
+      "living": true
+     }
+    ],
+    "generations": 11,
+    "gardens": 17
+   }
+  },
+  "/varieties/captain-teal": {
+   "slug": "captain-teal",
+   "name": "Captain Teal",
+   "crop": "Pea",
+   "blurb": "Purple pods, two metres tall. Eat them young or dry them for soup.",
+   "level": "easy",
+   "pollination": "self",
+   "sow": {
+    "indoors": [
+     2,
+     4
+    ],
+    "outdoors": [
+     3,
+     6
+    ]
+   },
+   "harvest": [
+    6,
+    9
+   ],
+   "look": {
+    "shape": "pea",
+    "base": "#8fa876",
+    "mark": "#56703f",
+    "pattern": "plain"
+   },
+   "packets": 27,
+   "keepers": 4,
+   "germination": 0.93,
+   "at_risk": false,
+   "risks": [],
+   "latin": "Pisum sativum",
+   "story": "A schoolteacher handed one pea to every child in the class of 1961. One of them kept growing it.",
+   "isolation_m": 5,
+   "min_plants": 10,
+   "saving": "Stop picking a metre of row and let the pods turn to parchment. Shell them when the peas are too hard to dent with a fingernail.",
+   "shelf": [
+    {
+     "id": "CAP26-26",
+     "garden": "Plot 11, Nettle Row",
+     "harvested": "2026-10-09",
+     "packets": 5,
+     "generation": 8,
+     "germination": {
+      "now": 0.797,
+      "low": 0.667,
+      "high": 0.884,
+      "tested_on": "2026-11-18",
+      "sown": 50,
+      "sprouted": 40
+     }
+    },
+    {
+     "id": "CAP25-25",
+     "garden": "Plot 11, Nettle Row",
+     "harvested": "2025-10-15",
+     "packets": 8,
+     "generation": 8,
+     "germination": {
+      "now": 0.93,
+      "low": 0.806,
+      "high": 0.93,
+      "tested_on": "2025-11-24",
+      "sown": 25,
+      "sprouted": 25
+     }
+    },
+    {
+     "id": "CAP25-24",
+     "garden": "Plot 3, Nettle Row",
+     "harvested": "2025-10-05",
+     "packets": 5,
+     "generation": 8,
+     "germination": {
+      "now": 0.843,
+      "low": 0.776,
+      "high": 0.882,
+      "tested_on": "2025-11-14",
+      "sown": 100,
+      "sprouted": 91
+     }
+    },
+    {
+     "id": "CAP24-23",
+     "garden": "Plot 35, Upper Ferrow",
+     "harvested": "2024-10-26",
+     "packets": 9,
+     "generation": 7,
+     "germination": {
+      "now": 0.704,
+      "low": 0.61,
+      "high": 0.755,
+      "tested_on": "2024-12-05",
+      "sown": 50,
+      "sprouted": 44
+     }
+    }
+   ],
+   "tree": {
+    "variety": "captain-teal",
+    "batches": [
+     {
+      "id": "CAP09-01",
+      "parent": null,
+      "generation": 0,
+      "harvested": "2009-10-04",
+      "garden": "The donor's garden",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "CAP10-03",
+      "parent": "CAP09-01",
+      "generation": 1,
+      "harvested": "2010-10-10",
+      "garden": "Plot 31, Upper Ferrow",
+      "packets": 0,
+      "status": "rejected",
+      "note": "Came up mixed the next year.",
+      "living": false
+     },
+     {
+      "id": "CAP10-02",
+      "parent": "CAP09-01",
+      "generation": 1,
+      "harvested": "2010-10-25",
+      "garden": "Plot 4, Mill Hams",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "CAP11-05",
+      "parent": "CAP10-02",
+      "generation": 2,
+      "harvested": "2011-09-11",
+      "garden": "Plot 5, Nettle Row",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown up the shed.",
+      "living": true
+     },
+     {
+      "id": "CAP11-04",
+      "parent": "CAP10-02",
+      "generation": 2,
+      "harvested": "2011-10-09",
+      "garden": "Plot 35, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "CAP12-06",
+      "parent": "CAP10-02",
+      "generation": 2,
+      "harvested": "2012-09-07",
+      "garden": "Plot 4, Mill Hams",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown with Year 4.",
+      "living": false
+     },
+     {
+      "id": "CAP12-07",
+      "parent": "CAP11-04",
+      "generation": 3,
+      "harvested": "2012-10-03",
+      "garden": "Plot 19, Chapel Field",
+      "packets": 0,
+      "status": "rejected",
+      "note": "Came up mixed the next year.",
+      "living": false
+     },
+     {
+      "id": "CAP14-08",
+      "parent": "CAP11-05",
+      "generation": 3,
+      "harvested": "2014-09-01",
+      "garden": "Plot 35, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Short row but very true.",
+      "living": true
+     },
+     {
+      "id": "CAP15-09",
+      "parent": "CAP14-08",
+      "generation": 4,
+      "harvested": "2015-10-06",
+      "garden": "Plot 35, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "CAP16-11",
+      "parent": "CAP14-08",
+      "generation": 4,
+      "harvested": "2016-10-07",
+      "garden": "Plot 5, Nettle Row",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Short row but very true.",
+      "living": true
+     },
+     {
+      "id": "CAP16-10",
+      "parent": "CAP14-08",
+      "generation": 4,
+      "harvested": "2016-10-26",
+      "garden": "Plot 9, Nettle Row",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "CAP17-12",
+      "parent": "CAP14-08",
+      "generation": 4,
+      "harvested": "2017-09-24",
+      "garden": "Plot 42, Mill Hams",
+      "packets": 0,
+      "status": "rejected",
+      "note": "Came up mixed the next year.",
+      "living": false
+     },
+     {
+      "id": "CAP19-15",
+      "parent": "CAP16-11",
+      "generation": 5,
+      "harvested": "2019-09-04",
+      "garden": "Plot 35, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "CAP19-14",
+      "parent": "CAP16-11",
+      "generation": 5,
+      "harvested": "2019-09-14",
+      "garden": "Plot 42, Mill Hams",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Slugs took half, the rest did well.",
+      "living": false
+     },
+     {
+      "id": "CAP19-13",
+      "parent": "CAP16-11",
+      "generation": 5,
+      "harvested": "2019-09-27",
+      "garden": "Plot 23, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Short row but very true.",
+      "living": false
+     },
+     {
+      "id": "CAP20-17",
+      "parent": "CAP19-14",
+      "generation": 6,
+      "harvested": "2020-10-16",
+      "garden": "Plot 9, Nettle Row",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown with Year 4.",
+      "living": false
+     },
+     {
+      "id": "CAP20-16",
+      "parent": "CAP19-13",
+      "generation": 6,
+      "harvested": "2020-10-22",
+      "garden": "Plot 33, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Short row but very true.",
+      "living": false
+     },
+     {
+      "id": "CAP21-18",
+      "parent": "CAP19-15",
+      "generation": 6,
+      "harvested": "2021-09-24",
+      "garden": "Plot 19, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Short row but very true.",
+      "living": true
+     },
+     {
+      "id": "CAP21-19",
+      "parent": "CAP19-14",
+      "generation": 6,
+      "harvested": "2021-10-10",
+      "garden": "Plot 16, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Short row but very true.",
+      "living": false
+     },
+     {
+      "id": "CAP22-21",
+      "parent": "CAP19-15",
+      "generation": 6,
+      "harvested": "2022-10-10",
+      "garden": "Plot 7, Nettle Row",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown up the shed.",
+      "living": true
+     },
+     {
+      "id": "CAP22-20",
+      "parent": "CAP21-18",
+      "generation": 7,
+      "harvested": "2022-09-24",
+      "garden": "Plot 19, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Slugs took half, the rest did well.",
+      "living": true
+     },
+     {
+      "id": "CAP24-22",
+      "parent": "CAP22-21",
+      "generation": 7,
+      "harvested": "2024-09-10",
+      "garden": "Plot 16, Canal Side",
+      "packets": 0,
+      "status": "rejected",
+      "note": "Came up mixed the next year.",
+      "living": false
+     },
+     {
+      "id": "CAP24-23",
+      "parent": "CAP22-21",
+      "generation": 7,
+      "harvested": "2024-10-26",
+      "garden": "Plot 35, Upper Ferrow",
+      "packets": 9,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "CAP25-24",
+      "parent": "CAP22-20",
+      "generation": 8,
+      "harvested": "2025-10-05",
+      "garden": "Plot 3, Nettle Row",
+      "packets": 5,
+      "status": "shelf",
+      "note": "Best crop in years.",
+      "living": true
+     },
+     {
+      "id": "CAP25-25",
+      "parent": "CAP22-20",
+      "generation": 8,
+      "harvested": "2025-10-15",
+      "garden": "Plot 11, Nettle Row",
+      "packets": 8,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "CAP26-26",
+      "parent": "CAP24-23",
+      "generation": 8,
+      "harvested": "2026-10-09",
+      "garden": "Plot 11, Nettle Row",
+      "packets": 5,
+      "status": "shelf",
+      "note": "Best crop in years.",
+      "living": true
+     },
+     {
+      "id": "W26-01",
+      "parent": "CAP25-25",
+      "generation": 9,
+      "harvested": "2026-10-11",
+      "garden": "Plot 10, Canal Side",
+      "packets": 9,
+      "status": "quarantine",
+      "note": "",
+      "living": false
+     }
+    ],
+    "generations": 9,
+    "gardens": 15
+   }
+  },
+  "/varieties/first-bell": {
+   "slug": "first-bell",
+   "name": "First Bell",
+   "crop": "Pea",
+   "blurb": "The earliest pea we have. Knee high and sweet by early June.",
+   "level": "easy",
+   "pollination": "self",
+   "sow": {
+    "indoors": [
+     2,
+     4
+    ],
+    "outdoors": [
+     3,
+     6
+    ]
+   },
+   "harvest": [
+    6,
+    9
+   ],
+   "look": {
+    "shape": "pea",
+    "base": "#d6d79a",
+    "mark": "#a9ab63",
+    "pattern": "wrinkle"
+   },
+   "packets": 22,
+   "keepers": 3,
+   "germination": 0.915,
+   "at_risk": false,
+   "risks": [],
+   "latin": "Pisum sativum",
+   "story": "Ready before the school bell rang for half term, which is how it was marketed to children who were meant to shell it.",
+   "isolation_m": 5,
+   "min_plants": 10,
+   "saving": "Stop picking a metre of row and let the pods turn to parchment. Shell them when the peas are too hard to dent with a fingernail.",
+   "shelf": [
+    {
+     "id": "FIR26-16",
+     "garden": "Plot 39, Upper Ferrow",
+     "harvested": "2026-09-24",
+     "packets": 4,
+     "generation": 7,
+     "germination": {
+      "now": 0.915,
+      "low": 0.746,
+      "high": 0.972,
+      "tested_on": "2026-11-03",
+      "sown": 25,
+      "sprouted": 23
+     }
+    },
+    {
+     "id": "FIR24-14",
+     "garden": "Plot 37, Upper Ferrow",
+     "harvested": "2024-10-15",
+     "packets": 12,
+     "generation": 6,
+     "germination": {
+      "now": 0.668,
+      "low": 0.52,
+      "high": 0.745,
+      "tested_on": "2024-11-24",
+      "sown": 25,
+      "sprouted": 21
+     }
+    },
+    {
+     "id": "FIR24-15",
+     "garden": "Plot 7, Nettle Row",
+     "harvested": "2024-10-02",
+     "packets": 6,
+     "generation": 6,
+     "germination": {
+      "now": 0.79,
+      "low": 0.685,
+      "high": 0.79,
+      "tested_on": "2024-11-11",
+      "sown": 25,
+      "sprouted": 25
+     }
+    }
+   ],
+   "tree": {
+    "variety": "first-bell",
+    "batches": [
+     {
+      "id": "FIR13-01",
+      "parent": null,
+      "generation": 0,
+      "harvested": "2013-10-04",
+      "garden": "The donor's garden",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "FIR14-03",
+      "parent": "FIR13-01",
+      "generation": 1,
+      "harvested": "2014-10-22",
+      "garden": "Plot 31, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "FIR14-02",
+      "parent": "FIR13-01",
+      "generation": 1,
+      "harvested": "2014-10-26",
+      "garden": "Plot 11, Nettle Row",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown with Year 4.",
+      "living": true
+     },
+     {
+      "id": "FIR16-04",
+      "parent": "FIR14-02",
+      "generation": 2,
+      "harvested": "2016-09-05",
+      "garden": "Plot 9, Nettle Row",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Slugs took half, the rest did well.",
+      "living": true
+     },
+     {
+      "id": "FIR16-05",
+      "parent": "FIR14-02",
+      "generation": 2,
+      "harvested": "2016-09-21",
+      "garden": "Plot 14, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Best crop in years.",
+      "living": false
+     },
+     {
+      "id": "FIR17-06",
+      "parent": "FIR16-04",
+      "generation": 3,
+      "harvested": "2017-09-16",
+      "garden": "Plot 21, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Slugs took half, the rest did well.",
+      "living": true
+     },
+     {
+      "id": "FIR19-07",
+      "parent": "FIR17-06",
+      "generation": 4,
+      "harvested": "2019-10-28",
+      "garden": "Plot 16, Canal Side",
+      "packets": 0,
+      "status": "rejected",
+      "note": "Came up mixed the next year.",
+      "living": false
+     },
+     {
+      "id": "FIR20-08",
+      "parent": "FIR17-06",
+      "generation": 4,
+      "harvested": "2020-09-12",
+      "garden": "Plot 38, Mill Hams",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Slugs took half, the rest did well.",
+      "living": true
+     },
+     {
+      "id": "FIR20-09",
+      "parent": "FIR17-06",
+      "generation": 4,
+      "harvested": "2020-10-11",
+      "garden": "Plot 35, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Slugs took half, the rest did well.",
+      "living": true
+     },
+     {
+      "id": "FIR21-10",
+      "parent": "FIR20-09",
+      "generation": 5,
+      "harvested": "2021-09-18",
+      "garden": "Plot 31, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "FIR22-12",
+      "parent": "FIR20-08",
+      "generation": 5,
+      "harvested": "2022-09-08",
+      "garden": "Plot 23, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "FIR22-11",
+      "parent": "FIR20-08",
+      "generation": 5,
+      "harvested": "2022-09-23",
+      "garden": "Plot 24, The Brickyard",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown up the shed.",
+      "living": true
+     },
+     {
+      "id": "FIR23-13",
+      "parent": "FIR21-10",
+      "generation": 6,
+      "harvested": "2023-10-27",
+      "garden": "Plot 25, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown up the shed.",
+      "living": true
+     },
+     {
+      "id": "FIR24-15",
+      "parent": "FIR22-11",
+      "generation": 6,
+      "harvested": "2024-10-02",
+      "garden": "Plot 7, Nettle Row",
+      "packets": 6,
+      "status": "shelf",
+      "note": "Wet August. Dried them on the boiler.",
+      "living": true
+     },
+     {
+      "id": "FIR24-14",
+      "parent": "FIR22-12",
+      "generation": 6,
+      "harvested": "2024-10-15",
+      "garden": "Plot 37, Upper Ferrow",
+      "packets": 12,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "FIR26-16",
+      "parent": "FIR23-13",
+      "generation": 7,
+      "harvested": "2026-09-24",
+      "garden": "Plot 39, Upper Ferrow",
+      "packets": 4,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     }
+    ],
+    "generations": 7,
+    "gardens": 15
+   }
+  },
+  "/varieties/maple-parson": {
+   "slug": "maple-parson",
+   "name": "Maple Parson",
+   "crop": "Pea",
+   "blurb": "A brown, nutty soup pea with two-coloured flowers.",
+   "level": "easy",
+   "pollination": "self",
+   "sow": {
+    "indoors": [
+     2,
+     4
+    ],
+    "outdoors": [
+     3,
+     6
+    ]
+   },
+   "harvest": [
+    6,
+    9
+   ],
+   "look": {
+    "shape": "pea",
+    "base": "#9c6b3f",
+    "mark": "#4d2c14",
+    "pattern": "mottle"
+   },
+   "packets": 0,
+   "keepers": 2,
+   "germination": 0.0,
+   "at_risk": true,
+   "risks": [
+    "Only 2 gardens have returned seed in three years",
+    "No packets left"
+   ],
+   "latin": "Pisum sativum",
+   "story": "Found in a labelled matchbox behind a pew. The label said only: good ones.",
+   "isolation_m": 5,
+   "min_plants": 10,
+   "saving": "Stop picking a metre of row and let the pods turn to parchment. Shell them when the peas are too hard to dent with a fingernail.",
+   "shelf": [],
+   "tree": {
+    "variety": "maple-parson",
+    "batches": [
+     {
+      "id": "MAP15-01",
+      "parent": null,
+      "generation": 0,
+      "harvested": "2015-10-04",
+      "garden": "The donor's garden",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "MAP16-02",
+      "parent": "MAP15-01",
+      "generation": 1,
+      "harvested": "2016-10-11",
+      "garden": "Plot 17, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "MAP17-03",
+      "parent": "MAP15-01",
+      "generation": 1,
+      "harvested": "2017-10-19",
+      "garden": "Plot 25, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Short row but very true.",
+      "living": false
+     },
+     {
+      "id": "MAP18-04",
+      "parent": "MAP17-03",
+      "generation": 2,
+      "harvested": "2018-09-22",
+      "garden": "Plot 21, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Wet August. Dried them on the boiler.",
+      "living": false
+     },
+     {
+      "id": "MAP19-05",
+      "parent": "MAP18-04",
+      "generation": 3,
+      "harvested": "2019-09-23",
+      "garden": "Plot 37, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "MAP22-06",
+      "parent": "MAP19-05",
+      "generation": 4,
+      "harvested": "2022-09-04",
+      "garden": "Plot 16, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "MAP23-07",
+      "parent": "MAP22-06",
+      "generation": 5,
+      "harvested": "2023-10-16",
+      "garden": "Plot 6, Mill Hams",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Short row but very true.",
+      "living": false
+     },
+     {
+      "id": "MAP24-08",
+      "parent": "MAP23-07",
+      "generation": 6,
+      "harvested": "2024-10-26",
+      "garden": "Plot 9, Nettle Row",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Wet August. Dried them on the boiler.",
+      "living": false
+     },
+     {
+      "id": "MAP25-09",
+      "parent": "MAP23-07",
+      "generation": 6,
+      "harvested": "2025-09-17",
+      "garden": "Plot 5, Nettle Row",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Best crop in years.",
+      "living": false
+     }
+    ],
+    "generations": 6,
+    "gardens": 9
+   }
+  },
+  "/varieties/painted-drum": {
+   "slug": "painted-drum",
+   "name": "Painted Drum",
+   "crop": "Runner bean",
+   "blurb": "Lilac and black beans from scarlet flowers. Bees love it.",
+   "level": "hard",
+   "pollination": "insect",
+   "sow": {
+    "indoors": [
+     4,
+     5
+    ],
+    "outdoors": [
+     5,
+     6
+    ]
+   },
+   "harvest": [
+    7,
+    10
+   ],
+   "look": {
+    "shape": "bean",
+    "base": "#c9a2c4",
+    "mark": "#2b1638",
+    "pattern": "mottle"
+   },
+   "packets": 27,
+   "keepers": 4,
+   "germination": 0.886,
+   "at_risk": false,
+   "risks": [],
+   "latin": "Phaseolus coccineus",
+   "story": "Won the longest bean at the Haverseed show six years running, then was banned from the class for a year to give others a chance.",
+   "isolation_m": 500,
+   "min_plants": 12,
+   "saving": "Bumblebees cross runner beans freely, so grow one variety only and ask your neighbours. Leave the first good pods to turn brown and papery.",
+   "shelf": [
+    {
+     "id": "PAI26-23",
+     "garden": "Plot 12, Canal Side",
+     "harvested": "2026-10-09",
+     "packets": 10,
+     "generation": 8,
+     "germination": {
+      "now": 0.886,
+      "low": 0.81,
+      "high": 0.933,
+      "tested_on": "2026-11-18",
+      "sown": 100,
+      "sprouted": 89
+     }
+    },
+    {
+     "id": "PAI25-22",
+     "garden": "Plot 5, Nettle Row",
+     "harvested": "2025-10-13",
+     "packets": 17,
+     "generation": 7,
+     "germination": {
+      "now": 0.836,
+      "low": 0.731,
+      "high": 0.889,
+      "tested_on": "2025-11-22",
+      "sown": 50,
+      "sprouted": 45
+     }
+    }
+   ],
+   "tree": {
+    "variety": "painted-drum",
+    "batches": [
+     {
+      "id": "PAI10-01",
+      "parent": null,
+      "generation": 0,
+      "harvested": "2010-10-04",
+      "garden": "The donor's garden",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown up the shed.",
+      "living": true
+     },
+     {
+      "id": "PAI11-02",
+      "parent": "PAI10-01",
+      "generation": 1,
+      "harvested": "2011-10-11",
+      "garden": "Plot 23, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown with Year 4.",
+      "living": true
+     },
+     {
+      "id": "PAI12-03",
+      "parent": "PAI11-02",
+      "generation": 2,
+      "harvested": "2012-10-21",
+      "garden": "Plot 30, The Brickyard",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Short row but very true.",
+      "living": false
+     },
+     {
+      "id": "PAI13-04",
+      "parent": "PAI11-02",
+      "generation": 2,
+      "harvested": "2013-10-06",
+      "garden": "Plot 10, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "PAI14-05",
+      "parent": "PAI13-04",
+      "generation": 3,
+      "harvested": "2014-09-27",
+      "garden": "Plot 32, The Brickyard",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Slugs took half, the rest did well.",
+      "living": false
+     },
+     {
+      "id": "PAI16-08",
+      "parent": "PAI13-04",
+      "generation": 3,
+      "harvested": "2016-10-15",
+      "garden": "Plot 37, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown up the shed.",
+      "living": false
+     },
+     {
+      "id": "PAI16-07",
+      "parent": "PAI13-04",
+      "generation": 3,
+      "harvested": "2016-10-16",
+      "garden": "Plot 25, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Short row but very true.",
+      "living": true
+     },
+     {
+      "id": "PAI15-06",
+      "parent": "PAI14-05",
+      "generation": 4,
+      "harvested": "2015-10-12",
+      "garden": "Plot 9, Nettle Row",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "PAI17-10",
+      "parent": "PAI16-07",
+      "generation": 4,
+      "harvested": "2017-09-12",
+      "garden": "Plot 38, Mill Hams",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Short row but very true.",
+      "living": true
+     },
+     {
+      "id": "PAI17-09",
+      "parent": "PAI14-05",
+      "generation": 4,
+      "harvested": "2017-10-25",
+      "garden": "Plot 7, Nettle Row",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "PAI18-11",
+      "parent": "PAI16-07",
+      "generation": 4,
+      "harvested": "2018-09-21",
+      "garden": "Plot 21, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown with Year 4.",
+      "living": false
+     },
+     {
+      "id": "PAI18-12",
+      "parent": "PAI16-08",
+      "generation": 4,
+      "harvested": "2018-09-28",
+      "garden": "Plot 42, Mill Hams",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown with Year 4.",
+      "living": false
+     },
+     {
+      "id": "PAI19-13",
+      "parent": "PAI17-10",
+      "generation": 5,
+      "harvested": "2019-10-04",
+      "garden": "Plot 38, Mill Hams",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Wet August. Dried them on the boiler.",
+      "living": true
+     },
+     {
+      "id": "PAI20-14",
+      "parent": "PAI18-12",
+      "generation": 5,
+      "harvested": "2020-09-01",
+      "garden": "Plot 30, The Brickyard",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Wet August. Dried them on the boiler.",
+      "living": false
+     },
+     {
+      "id": "PAI20-15",
+      "parent": "PAI18-12",
+      "generation": 5,
+      "harvested": "2020-10-12",
+      "garden": "Plot 40, Mill Hams",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown with Year 4.",
+      "living": false
+     },
+     {
+      "id": "PAI21-16",
+      "parent": "PAI20-15",
+      "generation": 6,
+      "harvested": "2021-09-04",
+      "garden": "Plot 23, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Short row but very true.",
+      "living": false
+     },
+     {
+      "id": "PAI22-17",
+      "parent": "PAI19-13",
+      "generation": 6,
+      "harvested": "2022-09-27",
+      "garden": "Plot 12, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "PAI23-19",
+      "parent": "PAI20-14",
+      "generation": 6,
+      "harvested": "2023-10-02",
+      "garden": "Plot 21, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown up the shed.",
+      "living": false
+     },
+     {
+      "id": "PAI23-18",
+      "parent": "PAI21-16",
+      "generation": 7,
+      "harvested": "2023-10-13",
+      "garden": "Plot 42, Mill Hams",
+      "packets": 0,
+      "status": "rejected",
+      "note": "Came up mixed the next year.",
+      "living": false
+     },
+     {
+      "id": "PAI24-21",
+      "parent": "PAI21-16",
+      "generation": 7,
+      "harvested": "2024-09-22",
+      "garden": "Plot 9, Nettle Row",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "PAI24-20",
+      "parent": "PAI21-16",
+      "generation": 7,
+      "harvested": "2024-10-17",
+      "garden": "Plot 10, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Short row but very true.",
+      "living": false
+     },
+     {
+      "id": "PAI25-22",
+      "parent": "PAI22-17",
+      "generation": 7,
+      "harvested": "2025-10-13",
+      "garden": "Plot 5, Nettle Row",
+      "packets": 17,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "PAI26-23",
+      "parent": "PAI25-22",
+      "generation": 8,
+      "harvested": "2026-10-09",
+      "garden": "Plot 12, Canal Side",
+      "packets": 10,
+      "status": "shelf",
+      "note": "Grown with Year 4.",
+      "living": true
+     }
+    ],
+    "generations": 8,
+    "gardens": 15
+   }
+  },
+  "/varieties/white-admiral": {
+   "slug": "white-admiral",
+   "name": "White Admiral",
+   "crop": "Runner bean",
+   "blurb": "White flowers and white beans. Sets pods in a cold, wet July.",
+   "level": "hard",
+   "pollination": "insect",
+   "sow": {
+    "indoors": [
+     4,
+     5
+    ],
+    "outdoors": [
+     5,
+     6
+    ]
+   },
+   "harvest": [
+    7,
+    10
+   ],
+   "look": {
+    "shape": "bean",
+    "base": "#f7f3ea",
+    "mark": "#d9cfbb",
+    "pattern": "plain"
+   },
+   "packets": 0,
+   "keepers": 1,
+   "germination": 0.0,
+   "at_risk": true,
+   "risks": [
+    "Only 1 garden has returned seed in three years",
+    "No packets left"
+   ],
+   "latin": "Phaseolus coccineus",
+   "story": "Came down the valley with a lock keeper who grew it up the boat poles.",
+   "isolation_m": 500,
+   "min_plants": 12,
+   "saving": "Bumblebees cross runner beans freely, so grow one variety only and ask your neighbours. Leave the first good pods to turn brown and papery.",
+   "shelf": [],
+   "tree": {
+    "variety": "white-admiral",
+    "batches": [
+     {
+      "id": "WHI14-01",
+      "parent": null,
+      "generation": 0,
+      "harvested": "2014-10-04",
+      "garden": "The donor's garden",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "WHI17-02",
+      "parent": "WHI14-01",
+      "generation": 1,
+      "harvested": "2017-09-17",
+      "garden": "Plot 35, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Short row but very true.",
+      "living": false
+     },
+     {
+      "id": "WHI18-03",
+      "parent": "WHI17-02",
+      "generation": 2,
+      "harvested": "2018-10-28",
+      "garden": "Plot 17, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "WHI22-04",
+      "parent": "WHI18-03",
+      "generation": 3,
+      "harvested": "2022-09-08",
+      "garden": "Plot 21, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown with Year 4.",
+      "living": false
+     },
+     {
+      "id": "WHI23-05",
+      "parent": "WHI22-04",
+      "generation": 4,
+      "harvested": "2023-09-20",
+      "garden": "Plot 37, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Best crop in years.",
+      "living": false
+     },
+     {
+      "id": "WHI25-06",
+      "parent": "WHI22-04",
+      "generation": 4,
+      "harvested": "2025-09-10",
+      "garden": "Plot 10, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     }
+    ],
+    "generations": 4,
+    "gardens": 6
+   }
+  },
+  "/varieties/bishops-lantern": {
+   "slug": "bishops-lantern",
+   "name": "Bishop's Lantern",
+   "crop": "Squash",
+   "blurb": "Flat, ribbed and orange. Sweet enough for cake.",
+   "level": "medium",
+   "pollination": "insect",
+   "sow": {
+    "indoors": [
+     4,
+     5
+    ],
+    "outdoors": [
+     5,
+     6
+    ]
+   },
+   "harvest": [
+    9,
+    10
+   ],
+   "look": {
+    "shape": "squash",
+    "base": "#efe2c4",
+    "mark": "#c9ae76",
+    "pattern": "rim"
+   },
+   "packets": 34,
+   "keepers": 6,
+   "germination": 0.898,
+   "at_risk": false,
+   "risks": [],
+   "latin": "Cucurbita maxima",
+   "story": "One sat on the chapter house windowsill from October until the following August, and was then eaten.",
+   "isolation_m": 600,
+   "min_plants": 5,
+   "saving": "Tape a female flower shut the evening before it opens. Next morning, dust it with a male flower from another plant and tape it again. Tie wool round that fruit.",
+   "shelf": [
+    {
+     "id": "BIS26-22",
+     "garden": "Plot 14, Canal Side",
+     "harvested": "2026-10-27",
+     "packets": 9,
+     "generation": 7,
+     "germination": {
+      "now": 0.898,
+      "low": 0.785,
+      "high": 0.955,
+      "tested_on": "2026-12-06",
+      "sown": 50,
+      "sprouted": 45
+     }
+    },
+    {
+     "id": "BIS26-23",
+     "garden": "Plot 5, Nettle Row",
+     "harvested": "2026-10-16",
+     "packets": 9,
+     "generation": 7,
+     "germination": {
+      "now": 0.838,
+      "low": 0.713,
+      "high": 0.914,
+      "tested_on": "2026-11-25",
+      "sown": 50,
+      "sprouted": 42
+     }
+    },
+    {
+     "id": "BIS25-21",
+     "garden": "Plot 7, Nettle Row",
+     "harvested": "2025-09-17",
+     "packets": 16,
+     "generation": 6,
+     "germination": {
+      "now": 0.74,
+      "low": 0.615,
+      "high": 0.828,
+      "tested_on": "2025-10-27",
+      "sown": 50,
+      "sprouted": 39
+     }
+    }
+   ],
+   "tree": {
+    "variety": "bishops-lantern",
+    "batches": [
+     {
+      "id": "BIS12-01",
+      "parent": null,
+      "generation": 0,
+      "harvested": "2012-10-04",
+      "garden": "The donor's garden",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Short row but very true.",
+      "living": true
+     },
+     {
+      "id": "BIS13-02",
+      "parent": "BIS12-01",
+      "generation": 1,
+      "harvested": "2013-09-03",
+      "garden": "Plot 21, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Short row but very true.",
+      "living": true
+     },
+     {
+      "id": "BIS13-03",
+      "parent": "BIS12-01",
+      "generation": 1,
+      "harvested": "2013-09-07",
+      "garden": "Plot 5, Nettle Row",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Slugs took half, the rest did well.",
+      "living": false
+     },
+     {
+      "id": "BIS14-04",
+      "parent": "BIS12-01",
+      "generation": 1,
+      "harvested": "2014-09-20",
+      "garden": "Plot 3, Nettle Row",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "BIS15-05",
+      "parent": "BIS13-02",
+      "generation": 2,
+      "harvested": "2015-09-02",
+      "garden": "Plot 7, Nettle Row",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Slugs took half, the rest did well.",
+      "living": true
+     },
+     {
+      "id": "BIS16-06",
+      "parent": "BIS13-03",
+      "generation": 2,
+      "harvested": "2016-10-07",
+      "garden": "Plot 12, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Slugs took half, the rest did well.",
+      "living": false
+     },
+     {
+      "id": "BIS16-07",
+      "parent": "BIS15-05",
+      "generation": 3,
+      "harvested": "2016-09-12",
+      "garden": "Plot 21, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "BIS18-10",
+      "parent": "BIS16-06",
+      "generation": 3,
+      "harvested": "2018-10-03",
+      "garden": "Plot 16, Canal Side",
+      "packets": 0,
+      "status": "rejected",
+      "note": "Came up mixed the next year.",
+      "living": false
+     },
+     {
+      "id": "BIS18-09",
+      "parent": "BIS16-06",
+      "generation": 3,
+      "harvested": "2018-10-22",
+      "garden": "Plot 6, Mill Hams",
+      "packets": 0,
+      "status": "rejected",
+      "note": "Came up mixed the next year.",
+      "living": false
+     },
+     {
+      "id": "BIS19-12",
+      "parent": "BIS16-06",
+      "generation": 3,
+      "harvested": "2019-09-22",
+      "garden": "Plot 21, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown with Year 4.",
+      "living": false
+     },
+     {
+      "id": "BIS17-08",
+      "parent": "BIS16-07",
+      "generation": 4,
+      "harvested": "2017-09-02",
+      "garden": "Plot 42, Mill Hams",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Slugs took half, the rest did well.",
+      "living": false
+     },
+     {
+      "id": "BIS20-14",
+      "parent": "BIS16-07",
+      "generation": 4,
+      "harvested": "2020-09-19",
+      "garden": "Plot 32, The Brickyard",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "BIS20-13",
+      "parent": "BIS19-12",
+      "generation": 4,
+      "harvested": "2020-10-05",
+      "garden": "Plot 42, Mill Hams",
+      "packets": 0,
+      "status": "rejected",
+      "note": "Came up mixed the next year.",
+      "living": false
+     },
+     {
+      "id": "BIS22-16",
+      "parent": "BIS19-12",
+      "generation": 4,
+      "harvested": "2022-10-20",
+      "garden": "Plot 18, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "BIS19-11",
+      "parent": "BIS17-08",
+      "generation": 5,
+      "harvested": "2019-10-19",
+      "garden": "Plot 6, Mill Hams",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "BIS22-15",
+      "parent": "BIS20-14",
+      "generation": 5,
+      "harvested": "2022-10-15",
+      "garden": "Plot 17, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "BIS23-18",
+      "parent": "BIS20-14",
+      "generation": 5,
+      "harvested": "2023-09-11",
+      "garden": "Plot 28, The Brickyard",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown with Year 4.",
+      "living": true
+     },
+     {
+      "id": "BIS23-17",
+      "parent": "BIS22-15",
+      "generation": 6,
+      "harvested": "2023-10-01",
+      "garden": "Plot 33, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown up the shed.",
+      "living": true
+     },
+     {
+      "id": "BIS24-19",
+      "parent": "BIS22-15",
+      "generation": 6,
+      "harvested": "2024-10-27",
+      "garden": "Plot 28, The Brickyard",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "BIS25-21",
+      "parent": "BIS23-18",
+      "generation": 6,
+      "harvested": "2025-09-17",
+      "garden": "Plot 7, Nettle Row",
+      "packets": 16,
+      "status": "shelf",
+      "note": "Grown with Year 4.",
+      "living": true
+     },
+     {
+      "id": "BIS25-20",
+      "parent": "BIS23-17",
+      "generation": 7,
+      "harvested": "2025-10-20",
+      "garden": "Plot 37, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "W26-02",
+      "parent": "BIS25-21",
+      "generation": 7,
+      "harvested": "2026-10-12",
+      "garden": "Plot 17, Chapel Field",
+      "packets": 10,
+      "status": "quarantine",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "BIS26-23",
+      "parent": "BIS23-17",
+      "generation": 7,
+      "harvested": "2026-10-16",
+      "garden": "Plot 5, Nettle Row",
+      "packets": 9,
+      "status": "shelf",
+      "note": "Short row but very true.",
+      "living": true
+     },
+     {
+      "id": "BIS26-22",
+      "parent": "BIS24-19",
+      "generation": 7,
+      "harvested": "2026-10-27",
+      "garden": "Plot 14, Canal Side",
+      "packets": 9,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     }
+    ],
+    "generations": 7,
+    "gardens": 16
+   }
+  },
+  "/varieties/blue-ewe": {
+   "slug": "blue-ewe",
+   "name": "Blue Ewe",
+   "crop": "Squash",
+   "blurb": "Slate blue skin, dry chestnut flesh. Two fruit to a plant.",
+   "level": "medium",
+   "pollination": "insect",
+   "sow": {
+    "indoors": [
+     4,
+     5
+    ],
+    "outdoors": [
+     5,
+     6
+    ]
+   },
+   "harvest": [
+    9,
+    10
+   ],
+   "look": {
+    "shape": "squash",
+    "base": "#f4ecd9",
+    "mark": "#d8c49a",
+    "pattern": "rim"
+   },
+   "packets": 4,
+   "keepers": 1,
+   "germination": 0.81,
+   "at_risk": true,
+   "risks": [
+    "Only 1 garden has returned seed in three years",
+    "4 packets left"
+   ],
+   "latin": "Cucurbita maxima",
+   "story": "From a distance, on a misty hillside, it fooled a sheepdog.",
+   "isolation_m": 600,
+   "min_plants": 5,
+   "saving": "Tape a female flower shut the evening before it opens. Next morning, dust it with a male flower from another plant and tape it again. Tie wool round that fruit.",
+   "shelf": [
+    {
+     "id": "BLU24-09",
+     "garden": "Plot 28, The Brickyard",
+     "harvested": "2024-10-07",
+     "packets": 4,
+     "generation": 5,
+     "germination": {
+      "now": 0.81,
+      "low": 0.722,
+      "high": 0.844,
+      "tested_on": "2024-11-16",
+      "sown": 50,
+      "sprouted": 47
+     }
+    }
+   ],
+   "tree": {
+    "variety": "blue-ewe",
+    "batches": [
+     {
+      "id": "BLU14-01",
+      "parent": null,
+      "generation": 0,
+      "harvested": "2014-10-04",
+      "garden": "The donor's garden",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Short row but very true.",
+      "living": true
+     },
+     {
+      "id": "BLU15-02",
+      "parent": "BLU14-01",
+      "generation": 1,
+      "harvested": "2015-09-22",
+      "garden": "Plot 38, Mill Hams",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Short row but very true.",
+      "living": true
+     },
+     {
+      "id": "BLU16-03",
+      "parent": "BLU15-02",
+      "generation": 2,
+      "harvested": "2016-09-16",
+      "garden": "Plot 37, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Short row but very true.",
+      "living": true
+     },
+     {
+      "id": "BLU17-04",
+      "parent": "BLU15-02",
+      "generation": 2,
+      "harvested": "2017-10-20",
+      "garden": "Plot 31, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "BLU19-05",
+      "parent": "BLU16-03",
+      "generation": 3,
+      "harvested": "2019-10-11",
+      "garden": "Plot 16, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Wet August. Dried them on the boiler.",
+      "living": true
+     },
+     {
+      "id": "BLU20-06",
+      "parent": "BLU17-04",
+      "generation": 3,
+      "harvested": "2020-10-17",
+      "garden": "Plot 7, Nettle Row",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown with Year 4.",
+      "living": false
+     },
+     {
+      "id": "BLU21-07",
+      "parent": "BLU20-06",
+      "generation": 4,
+      "harvested": "2021-10-25",
+      "garden": "Plot 35, Upper Ferrow",
+      "packets": 0,
+      "status": "rejected",
+      "note": "Came up mixed the next year.",
+      "living": false
+     },
+     {
+      "id": "BLU23-08",
+      "parent": "BLU19-05",
+      "generation": 4,
+      "harvested": "2023-10-28",
+      "garden": "Plot 28, The Brickyard",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "BLU24-09",
+      "parent": "BLU23-08",
+      "generation": 5,
+      "harvested": "2024-10-07",
+      "garden": "Plot 28, The Brickyard",
+      "packets": 4,
+      "status": "shelf",
+      "note": "Short row but very true.",
+      "living": true
+     },
+     {
+      "id": "BLU25-10",
+      "parent": "BLU24-09",
+      "generation": 6,
+      "harvested": "2025-10-08",
+      "garden": "Plot 24, The Brickyard",
+      "packets": 0,
+      "status": "rejected",
+      "note": "Came up mixed the next year.",
+      "living": false
+     }
+    ],
+    "generations": 6,
+    "gardens": 9
+   }
+  },
+  "/varieties/glasshouse-nine": {
+   "slug": "glasshouse-nine",
+   "name": "Glasshouse Nine",
+   "crop": "Tomato",
+   "blurb": "Small plum fruit on long trusses. Needs glass.",
+   "level": "easy",
+   "pollination": "self",
+   "sow": {
+    "indoors": [
+     2,
+     4
+    ],
+    "outdoors": null
+   },
+   "harvest": [
+    7,
+    10
+   ],
+   "look": {
+    "shape": "flat",
+    "base": "#dcbf8c",
+    "mark": "#a98750",
+    "pattern": "fuzz"
+   },
+   "packets": 3,
+   "keepers": 2,
+   "germination": 0.938,
+   "at_risk": true,
+   "risks": [
+    "Only 2 gardens have returned seed in three years",
+    "3 packets left"
+   ],
+   "latin": "Solanum lycopersicum",
+   "story": "The only plant to survive when the ninth glasshouse lost its heating.",
+   "isolation_m": 3,
+   "min_plants": 3,
+   "saving": "Squeeze the seed of a ripe fruit into a jar with a little water. After three days the jelly has gone. Rinse, then dry the seed on a plate, not on paper.",
+   "shelf": [
+    {
+     "id": "GLA26-05",
+     "garden": "Plot 10, Canal Side",
+     "harvested": "2026-09-19",
+     "packets": 3,
+     "generation": 4,
+     "germination": {
+      "now": 0.938,
+      "low": 0.873,
+      "high": 0.97,
+      "tested_on": "2026-10-29",
+      "sown": 100,
+      "sprouted": 94
+     }
+    }
+   ],
+   "tree": {
+    "variety": "glasshouse-nine",
+    "batches": [
+     {
+      "id": "GLA16-01",
+      "parent": null,
+      "generation": 0,
+      "harvested": "2016-10-04",
+      "garden": "The donor's garden",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "GLA17-02",
+      "parent": "GLA16-01",
+      "generation": 1,
+      "harvested": "2017-09-28",
+      "garden": "Plot 31, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "GLA23-03",
+      "parent": "GLA17-02",
+      "generation": 2,
+      "harvested": "2023-09-12",
+      "garden": "Plot 14, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Short row but very true.",
+      "living": true
+     },
+     {
+      "id": "GLA25-04",
+      "parent": "GLA23-03",
+      "generation": 3,
+      "harvested": "2025-09-20",
+      "garden": "Plot 30, The Brickyard",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Wet August. Dried them on the boiler.",
+      "living": true
+     },
+     {
+      "id": "GLA26-05",
+      "parent": "GLA25-04",
+      "generation": 4,
+      "harvested": "2026-09-19",
+      "garden": "Plot 10, Canal Side",
+      "packets": 3,
+      "status": "shelf",
+      "note": "Wet August. Dried them on the boiler.",
+      "living": true
+     }
+    ],
+    "generations": 4,
+    "gardens": 5
+   }
+  },
+  "/varieties/harbour-red": {
+   "slug": "harbour-red",
+   "name": "Harbour Red",
+   "crop": "Tomato",
+   "blurb": "Ripens outdoors in the north. Sharp, thin-skinned and generous.",
+   "level": "easy",
+   "pollination": "self",
+   "sow": {
+    "indoors": [
+     2,
+     4
+    ],
+    "outdoors": null
+   },
+   "harvest": [
+    7,
+    10
+   ],
+   "look": {
+    "shape": "flat",
+    "base": "#e3c99a",
+    "mark": "#b9975e",
+    "pattern": "fuzz"
+   },
+   "packets": 16,
+   "keepers": 4,
+   "germination": 0.964,
+   "at_risk": false,
+   "risks": [],
+   "latin": "Solanum lycopersicum",
+   "story": "A trawlerman grew it on deck in fish crates. It does not mind the wind.",
+   "isolation_m": 3,
+   "min_plants": 3,
+   "saving": "Squeeze the seed of a ripe fruit into a jar with a little water. After three days the jelly has gone. Rinse, then dry the seed on a plate, not on paper.",
+   "shelf": [
+    {
+     "id": "HAR26-34",
+     "garden": "Plot 19, Chapel Field",
+     "harvested": "2026-09-03",
+     "packets": 4,
+     "generation": 8,
+     "germination": {
+      "now": 0.917,
+      "low": 0.847,
+      "high": 0.956,
+      "tested_on": "2026-10-13",
+      "sown": 100,
+      "sprouted": 92
+     }
+    },
+    {
+     "id": "HAR25-32",
+     "garden": "Plot 38, Mill Hams",
+     "harvested": "2025-09-13",
+     "packets": 12,
+     "generation": 7,
+     "germination": {
+      "now": 0.964,
+      "low": 0.835,
+      "high": 0.964,
+      "tested_on": "2025-10-23",
+      "sown": 25,
+      "sprouted": 25
+     }
+    }
+   ],
+   "tree": {
+    "variety": "harbour-red",
+    "batches": [
+     {
+      "id": "HAR10-01",
+      "parent": null,
+      "generation": 0,
+      "harvested": "2010-10-04",
+      "garden": "The donor's garden",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Short row but very true.",
+      "living": true
+     },
+     {
+      "id": "HAR11-02",
+      "parent": "HAR10-01",
+      "generation": 1,
+      "harvested": "2011-10-09",
+      "garden": "Plot 37, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "HAR11-03",
+      "parent": "HAR10-01",
+      "generation": 1,
+      "harvested": "2011-10-12",
+      "garden": "Plot 40, Mill Hams",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown with Year 4.",
+      "living": false
+     },
+     {
+      "id": "HAR12-06",
+      "parent": "HAR10-01",
+      "generation": 1,
+      "harvested": "2012-09-04",
+      "garden": "Plot 18, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Best crop in years.",
+      "living": true
+     },
+     {
+      "id": "HAR12-05",
+      "parent": "HAR10-01",
+      "generation": 1,
+      "harvested": "2012-09-07",
+      "garden": "Plot 4, Mill Hams",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "HAR12-04",
+      "parent": "HAR10-01",
+      "generation": 1,
+      "harvested": "2012-09-14",
+      "garden": "Plot 10, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Best crop in years.",
+      "living": false
+     },
+     {
+      "id": "HAR13-07",
+      "parent": "HAR12-05",
+      "generation": 2,
+      "harvested": "2013-10-08",
+      "garden": "Plot 26, The Brickyard",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "HAR13-08",
+      "parent": "HAR12-06",
+      "generation": 2,
+      "harvested": "2013-10-17",
+      "garden": "Plot 32, The Brickyard",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Short row but very true.",
+      "living": true
+     },
+     {
+      "id": "HAR14-10",
+      "parent": "HAR12-06",
+      "generation": 2,
+      "harvested": "2014-09-18",
+      "garden": "Plot 21, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown up the shed.",
+      "living": false
+     },
+     {
+      "id": "HAR14-09",
+      "parent": "HAR12-05",
+      "generation": 2,
+      "harvested": "2014-10-22",
+      "garden": "Plot 18, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "HAR15-12",
+      "parent": "HAR12-06",
+      "generation": 2,
+      "harvested": "2015-09-25",
+      "garden": "Plot 32, The Brickyard",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "HAR15-11",
+      "parent": "HAR13-08",
+      "generation": 3,
+      "harvested": "2015-09-21",
+      "garden": "Plot 26, The Brickyard",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown up the shed.",
+      "living": true
+     },
+     {
+      "id": "HAR16-14",
+      "parent": "HAR13-08",
+      "generation": 3,
+      "harvested": "2016-09-26",
+      "garden": "Plot 19, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Wet August. Dried them on the boiler.",
+      "living": false
+     },
+     {
+      "id": "HAR16-13",
+      "parent": "HAR15-12",
+      "generation": 3,
+      "harvested": "2016-10-17",
+      "garden": "Plot 26, The Brickyard",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Wet August. Dried them on the boiler.",
+      "living": false
+     },
+     {
+      "id": "HAR17-17",
+      "parent": "HAR14-10",
+      "generation": 3,
+      "harvested": "2017-09-23",
+      "garden": "Plot 6, Mill Hams",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Short row but very true.",
+      "living": false
+     },
+     {
+      "id": "HAR17-15",
+      "parent": "HAR15-11",
+      "generation": 4,
+      "harvested": "2017-09-11",
+      "garden": "Plot 9, Nettle Row",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "HAR17-16",
+      "parent": "HAR16-13",
+      "generation": 4,
+      "harvested": "2017-10-17",
+      "garden": "Plot 16, Canal Side",
+      "packets": 0,
+      "status": "rejected",
+      "note": "Came up mixed the next year.",
+      "living": false
+     },
+     {
+      "id": "HAR18-19",
+      "parent": "HAR16-13",
+      "generation": 4,
+      "harvested": "2018-10-20",
+      "garden": "Plot 32, The Brickyard",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Best crop in years.",
+      "living": false
+     },
+     {
+      "id": "HAR18-18",
+      "parent": "HAR16-13",
+      "generation": 4,
+      "harvested": "2018-10-27",
+      "garden": "Plot 6, Mill Hams",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown with Year 4.",
+      "living": false
+     },
+     {
+      "id": "HAR19-20",
+      "parent": "HAR17-17",
+      "generation": 4,
+      "harvested": "2019-10-19",
+      "garden": "Plot 11, Nettle Row",
+      "packets": 0,
+      "status": "rejected",
+      "note": "Came up mixed the next year.",
+      "living": false
+     },
+     {
+      "id": "HAR19-21",
+      "parent": "HAR17-15",
+      "generation": 5,
+      "harvested": "2019-09-02",
+      "garden": "Plot 35, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown with Year 4.",
+      "living": true
+     },
+     {
+      "id": "HAR20-22",
+      "parent": "HAR17-15",
+      "generation": 5,
+      "harvested": "2020-09-19",
+      "garden": "Plot 14, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "HAR21-24",
+      "parent": "HAR18-18",
+      "generation": 5,
+      "harvested": "2021-09-07",
+      "garden": "Plot 38, Mill Hams",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": false
+     },
+     {
+      "id": "HAR21-23",
+      "parent": "HAR20-22",
+      "generation": 6,
+      "harvested": "2021-10-13",
+      "garden": "Plot 42, Mill Hams",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Best crop in years.",
+      "living": true
+     },
+     {
+      "id": "HAR22-25",
+      "parent": "HAR19-21",
+      "generation": 6,
+      "harvested": "2022-09-09",
+      "garden": "Plot 11, Nettle Row",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Slugs took half, the rest did well.",
+      "living": false
+     },
+     {
+      "id": "HAR22-27",
+      "parent": "HAR19-21",
+      "generation": 6,
+      "harvested": "2022-09-15",
+      "garden": "Plot 23, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Wet August. Dried them on the boiler.",
+      "living": true
+     },
+     {
+      "id": "HAR23-28",
+      "parent": "HAR21-24",
+      "generation": 6,
+      "harvested": "2023-09-19",
+      "garden": "Plot 24, The Brickyard",
+      "packets": 0,
+      "status": "rejected",
+      "note": "Came up mixed the next year.",
+      "living": false
+     },
+     {
+      "id": "HAR22-26",
+      "parent": "HAR21-23",
+      "generation": 7,
+      "harvested": "2022-09-02",
+      "garden": "Plot 10, Canal Side",
+      "packets": 0,
+      "status": "rejected",
+      "note": "Came up mixed the next year.",
+      "living": false
+     },
+     {
+      "id": "HAR23-29",
+      "parent": "HAR22-27",
+      "generation": 7,
+      "harvested": "2023-10-08",
+      "garden": "Plot 18, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown up the shed.",
+      "living": false
+     },
+     {
+      "id": "HAR24-30",
+      "parent": "HAR21-23",
+      "generation": 7,
+      "harvested": "2024-09-15",
+      "garden": "Plot 23, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "HAR25-32",
+      "parent": "HAR22-27",
+      "generation": 7,
+      "harvested": "2025-09-13",
+      "garden": "Plot 38, Mill Hams",
+      "packets": 12,
+      "status": "shelf",
+      "note": "",
+      "living": true
+     },
+     {
+      "id": "HAR25-31",
+      "parent": "HAR24-30",
+      "generation": 8,
+      "harvested": "2025-09-10",
+      "garden": "Plot 6, Mill Hams",
+      "packets": 0,
+      "status": "rejected",
+      "note": "Came up mixed the next year.",
+      "living": false
+     },
+     {
+      "id": "HAR25-33",
+      "parent": "HAR23-29",
+      "generation": 8,
+      "harvested": "2025-10-03",
+      "garden": "Plot 26, The Brickyard",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Short row but very true.",
+      "living": false
+     },
+     {
+      "id": "HAR26-34",
+      "parent": "HAR24-30",
+      "generation": 8,
+      "harvested": "2026-09-03",
+      "garden": "Plot 19, Chapel Field",
+      "packets": 4,
+      "status": "shelf",
+      "note": "Slugs took half, the rest did well.",
+      "living": true
+     }
+    ],
+    "generations": 8,
+    "gardens": 20
+   }
+  },
+  "/varieties/old-gold-tansley": {
+   "slug": "old-gold-tansley",
+   "name": "Old Gold Tansley",
+   "crop": "Tomato",
+   "blurb": "Yellow fruit the size of a fist. Mild, and good in a jar.",
+   "level": "easy",
+   "pollination": "self",
+   "sow": {
+    "indoors": [
+     2,
+     4
+    ],
+    "outdoors": null
+   },
+   "harvest": [
+    7,
+    10
+   ],
+   "look": {
+    "shape": "flat",
+    "base": "#ecd9a6",
+    "mark": "#c4a35c",
+    "pattern": "fuzz"
+   },
+   "packets": 4,
+   "keepers": 2,
+   "germination": 0.868,
+   "at_risk": true,
+   "risks": [
+    "Only 2 gardens have returned seed in three years",
+    "4 packets left"
+   ],
+   "latin": "Solanum lycopersicum",
+   "story": "Judged too ugly for the show in 1974. The judge asked for seed.",
+   "isolation_m": 3,
+   "min_plants": 3,
+   "saving": "Squeeze the seed of a ripe fruit into a jar with a little water. After three days the jelly has gone. Rinse, then dry the seed on a plate, not on paper.",
+   "shelf": [
+    {
+     "id": "OLD26-18",
+     "garden": "Plot 3, Nettle Row",
+     "harvested": "2026-10-06",
+     "packets": 4,
+     "generation": 6,
+     "germination": {
+      "now": 0.868,
+      "low": 0.789,
+      "high": 0.921,
+      "tested_on": "2026-11-15",
+      "sown": 100,
+      "sprouted": 87
+     }
+    }
+   ],
+   "tree": {
+    "variety": "old-gold-tansley",
+    "batches": [
+     {
+      "id": "OLD12-01",
+      "parent": null,
+      "generation": 0,
+      "harvested": "2012-10-04",
+      "garden": "The donor's garden",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Short row but very true.",
+      "living": true
+     },
+     {
+      "id": "OLD13-02",
+      "parent": "OLD12-01",
+      "generation": 1,
+      "harvested": "2013-10-19",
+      "garden": "Plot 35, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Short row but very true.",
+      "living": true
+     },
+     {
+      "id": "OLD14-03",
+      "parent": "OLD13-02",
+      "generation": 2,
+      "harvested": "2014-10-15",
+      "garden": "Plot 21, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown up the shed.",
+      "living": true
+     },
+     {
+      "id": "OLD16-06",
+      "parent": "OLD13-02",
+      "generation": 2,
+      "harvested": "2016-10-03",
+      "garden": "Plot 19, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Best crop in years.",
+      "living": false
+     },
+     {
+      "id": "OLD18-08",
+      "parent": "OLD13-02",
+      "generation": 2,
+      "harvested": "2018-09-20",
+      "garden": "Plot 25, Chapel Field",
+      "packets": 0,
+      "status": "rejected",
+      "note": "Came up mixed the next year.",
+      "living": false
+     },
+     {
+      "id": "OLD15-04",
+      "parent": "OLD14-03",
+      "generation": 3,
+      "harvested": "2015-10-03",
+      "garden": "Plot 4, Mill Hams",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Best crop in years.",
+      "living": true
+     },
+     {
+      "id": "OLD16-05",
+      "parent": "OLD15-04",
+      "generation": 4,
+      "harvested": "2016-09-18",
+      "garden": "Plot 11, Nettle Row",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Best crop in years.",
+      "living": false
+     },
+     {
+      "id": "OLD17-07",
+      "parent": "OLD15-04",
+      "generation": 4,
+      "harvested": "2017-10-26",
+      "garden": "Plot 23, Chapel Field",
+      "packets": 0,
+      "status": "rejected",
+      "note": "Came up mixed the next year.",
+      "living": false
+     },
+     {
+      "id": "OLD19-10",
+      "parent": "OLD15-04",
+      "generation": 4,
+      "harvested": "2019-10-16",
+      "garden": "Plot 16, Canal Side",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Wet August. Dried them on the boiler.",
+      "living": true
+     },
+     {
+      "id": "OLD19-09",
+      "parent": "OLD16-05",
+      "generation": 5,
+      "harvested": "2019-10-04",
+      "garden": "Plot 30, The Brickyard",
+      "packets": 0,
+      "status": "rejected",
+      "note": "Came up mixed the next year.",
+      "living": false
+     },
+     {
+      "id": "OLD20-11",
+      "parent": "OLD16-05",
+      "generation": 5,
+      "harvested": "2020-10-28",
+      "garden": "Plot 25, Chapel Field",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown up the shed.",
+      "living": false
+     },
+     {
+      "id": "OLD21-12",
+      "parent": "OLD16-05",
+      "generation": 5,
+      "harvested": "2021-09-02",
+      "garden": "Plot 3, Nettle Row",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Grown up the shed.",
+      "living": false
+     },
+     {
+      "id": "OLD22-13",
+      "parent": "OLD19-10",
+      "generation": 5,
+      "harvested": "2022-09-24",
+      "garden": "Plot 31, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Wet August. Dried them on the boiler.",
+      "living": true
+     },
+     {
+      "id": "OLD22-14",
+      "parent": "OLD19-10",
+      "generation": 5,
+      "harvested": "2022-10-03",
+      "garden": "Plot 39, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Best crop in years.",
+      "living": false
+     },
+     {
+      "id": "OLD23-15",
+      "parent": "OLD19-10",
+      "generation": 5,
+      "harvested": "2023-09-25",
+      "garden": "Plot 5, Nettle Row",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Slugs took half, the rest did well.",
+      "living": false
+     },
+     {
+      "id": "OLD24-16",
+      "parent": "OLD21-12",
+      "generation": 6,
+      "harvested": "2024-10-23",
+      "garden": "Plot 39, Upper Ferrow",
+      "packets": 0,
+      "status": "shelf",
+      "note": "Best crop in years.",
+      "living": false
+     },
+     {
+      "id": "OLD25-17",
+      "parent": "OLD22-14",
+      "generation": 6,
+      "harvested": "2025-09-25",
+      "garden": "Plot 17, Chapel Field",
+      "packets": 0,
+      "status": "rejected",
+      "note": "Came up mixed the next year.",
+      "living": false
+     },
+     {
+      "id": "OLD26-18",
+      "parent": "OLD22-13",
+      "generation": 6,
+      "harvested": "2026-10-06",
+      "garden": "Plot 3, Nettle Row",
+      "packets": 4,
+      "status": "shelf",
+      "note": "Best crop in years.",
+      "living": true
+     }
+    ],
+    "generations": 6,
+    "gardens": 15
+   }
+  }
+ },
+ "me": {
+  "name": "Robin",
+  "garden": "Fern Cottage",
+  "role": "member",
+  "allowance": {
+   "season": 2027,
+   "limit": 6,
+   "used": 2,
+   "left": 4
+  },
+  "loans": [
+   {
+    "id": "L2027-M900",
+    "season": 2027,
+    "lent_on": "2027-02-17",
+    "lines": [
+     {
+      "variety": "first-bell",
+      "name": "First Bell",
+      "batch": "FIR24-15",
+      "returned": false
+     },
+     {
+      "variety": "quakers-rest",
+      "name": "Quaker's Rest",
+      "batch": "QUA25-19",
+      "returned": false
+     }
+    ]
+   },
+   {
+    "id": "L2026-M900",
+    "season": 2026,
+    "lent_on": "2026-02-24",
+    "lines": [
+     {
+      "variety": "magpie-nell",
+      "name": "Magpie Nell",
+      "batch": "MAG25-29",
+      "returned": false
+     },
+     {
+      "variety": "painted-drum",
+      "name": "Painted Drum",
+      "batch": "PAI25-22",
+      "returned": false
+     },
+     {
+      "variety": "harbour-red",
+      "name": "Harbour Red",
+      "batch": "HAR25-33",
+      "returned": false
+     }
+    ]
+   }
+  ]
+ },
+ "new_me": {
+  "name": "Alex",
+  "garden": "Moss Bank School",
+  "role": "member",
+  "allowance": {
+   "season": 2027,
+   "limit": 6,
+   "used": 0,
+   "left": 6
+  },
+  "loans": []
+ },
+ "librarian_me": {
+  "name": "The desk",
+  "garden": "The Library",
+  "role": "librarian",
+  "allowance": {
+   "season": 2027,
+   "limit": 6,
+   "used": 0,
+   "left": 6
+  },
+  "loans": []
+ },
+ "waiting": [
+  {
+   "id": "W26-01",
+   "variety": "captain-teal",
+   "name": "Captain Teal",
+   "garden": "Plot 10, Canal Side",
+   "harvested": "2026-10-11",
+   "packets": 9,
+   "verdict": "true",
+   "reasons": [],
+   "tests": [
+    {
+     "on": "2026-12-10",
+     "sown": 100,
+     "sprouted": 94
+    }
+   ]
+  },
+  {
+   "id": "W26-02",
+   "variety": "bishops-lantern",
+   "name": "Bishop's Lantern",
+   "garden": "Plot 17, Chapel Field",
+   "harvested": "2026-10-12",
+   "packets": 10,
+   "verdict": "check",
+   "reasons": [
+    "Seed came from 3 plants. We ask for 5 to keep the variety healthy."
+   ],
+   "tests": []
+  },
+  {
+   "id": "W26-03",
+   "variety": "lanthorn",
+   "name": "Lanthorn",
+   "garden": "Plot 24, The Brickyard",
+   "harvested": "2026-10-13",
+   "packets": 11,
+   "verdict": "true",
+   "reasons": [],
+   "tests": []
+  }
+ ],
+ "loan": {
+  "request": {
+   "varieties": [
+    "captain-teal",
+    "lamplighter"
+   ]
+  },
+  "status": 201,
+  "response": {
+   "loan": {
+    "id": "L2027-EXAMPLE1",
+    "season": 2027,
+    "lent_on": "2027-03-13",
+    "lines": [
+     {
+      "variety": "captain-teal",
+      "name": "Captain Teal",
+      "batch": "CAP25-25",
+      "returned": false
+     },
+     {
+      "variety": "lamplighter",
+      "name": "Lamplighter",
+      "batch": "LAM25-20",
+      "returned": false
+     }
+    ]
+   },
+   "allowance": {
+    "season": 2027,
+    "limit": 6,
+    "used": 4,
+    "left": 2
+   }
+  }
+ },
+ "over_allowance": {
+  "request": {
+   "varieties": [
+    "dyers-fist",
+    "lanthorn",
+    "coalface",
+    "lamplighter",
+    "magpie-nell"
+   ]
+  },
+  "status": 409,
+  "response": {
+   "error": {
+    "code": "allowance_used",
+    "message": "You can borrow 6 packets a season and have 2 left. This would take 5.",
+    "details": []
+   }
+  }
+ },
+ "return_true": {
+  "loan": "L2026-M900",
+  "request": {
+   "variety": "magpie-nell",
+   "packets": 6,
+   "plants": 8
+  },
+  "status": 201,
+  "response": {
+   "id": "B2027-EXAMPLE1",
+   "variety": "magpie-nell",
+   "name": "Magpie Nell",
+   "generation": 9,
+   "packets": 6,
+   "verdict": "true",
+   "reasons": []
+  }
+ },
+ "return_crossed": {
+  "loan": "L2026-M900",
+  "request": {
+   "variety": "painted-drum",
+   "packets": 4,
+   "plants": 12,
+   "nearest_m": 60
+  },
+  "status": 201,
+  "response": {
+   "id": "B2027-EXAMPLE2",
+   "variety": "painted-drum",
+   "name": "Painted Drum",
+   "generation": 8,
+   "packets": 4,
+   "verdict": "crossed",
+   "reasons": [
+    "Insects will have carried pollen from 60 m away. We ask for 500 m or bagged flowers."
+   ]
+  }
+ },
+ "sowing": [
+  {
+   "plants": 1,
+   "germination": 0.95,
+   "seeds": 1
+  },
+  {
+   "plants": 1,
+   "germination": 0.8,
+   "seeds": 2
+  },
+  {
+   "plants": 1,
+   "germination": 0.55,
+   "seeds": 3
+  },
+  {
+   "plants": 1,
+   "germination": 0.3,
+   "seeds": 7
+  },
+  {
+   "plants": 1,
+   "germination": 0.05,
+   "seeds": 45
+  },
+  {
+   "plants": 4,
+   "germination": 0.95,
+   "seeds": 5
+  },
+  {
+   "plants": 4,
+   "germination": 0.8,
+   "seeds": 6
+  },
+  {
+   "plants": 4,
+   "germination": 0.55,
+   "seeds": 11
+  },
+  {
+   "plants": 4,
+   "germination": 0.3,
+   "seeds": 21
+  },
+  {
+   "plants": 4,
+   "germination": 0.05,
+   "seeds": 132
+  },
+  {
+   "plants": 10,
+   "germination": 0.95,
+   "seeds": 12
+  },
+  {
+   "plants": 10,
+   "germination": 0.8,
+   "seeds": 15
+  },
+  {
+   "plants": 10,
+   "germination": 0.55,
+   "seeds": 23
+  },
+  {
+   "plants": 10,
+   "germination": 0.3,
+   "seeds": 45
+  },
+  {
+   "plants": 10,
+   "germination": 0.05,
+   "seeds": 200
+  },
+  {
+   "plants": 25,
+   "germination": 0.95,
+   "seeds": 28
+  },
+  {
+   "plants": 25,
+   "germination": 0.8,
+   "seeds": 35
+  },
+  {
+   "plants": 25,
+   "germination": 0.55,
+   "seeds": 53
+  },
+  {
+   "plants": 25,
+   "germination": 0.3,
+   "seeds": 102
+  },
+  {
+   "plants": 25,
+   "germination": 0.05,
+   "seeds": 200
+  }
+ ],
+ "crossing": [
+  {
+   "rule": {
+    "pollination": "self",
+    "isolation_m": 5,
+    "min_plants": 6
+   },
+   "seed": {
+    "plants": 8,
+    "nearest_m": null,
+    "protected": false
+   },
+   "level": "true",
+   "reasons": []
+  },
+  {
+   "rule": {
+    "pollination": "self",
+    "isolation_m": 5,
+    "min_plants": 6
+   },
+   "seed": {
+    "plants": 8,
+    "nearest_m": 2,
+    "protected": false
+   },
+   "level": "check",
+   "reasons": [
+    "Another variety flowered 2 m away. We ask for 5 m."
+   ]
+  },
+  {
+   "rule": {
+    "pollination": "self",
+    "isolation_m": 5,
+    "min_plants": 6
+   },
+   "seed": {
+    "plants": 2,
+    "nearest_m": null,
+    "protected": false
+   },
+   "level": "check",
+   "reasons": [
+    "Seed came from 2 plants. We ask for 6 to keep the variety healthy."
+   ]
+  },
+  {
+   "rule": {
+    "pollination": "insect",
+    "isolation_m": 500,
+    "min_plants": 12
+   },
+   "seed": {
+    "plants": 12,
+    "nearest_m": 60,
+    "protected": false
+   },
+   "level": "crossed",
+   "reasons": [
+    "Insects will have carried pollen from 60 m away. We ask for 500 m or bagged flowers."
+   ]
+  },
+  {
+   "rule": {
+    "pollination": "insect",
+    "isolation_m": 500,
+    "min_plants": 12
+   },
+   "seed": {
+    "plants": 12,
+    "nearest_m": 300,
+    "protected": false
+   },
+   "level": "check",
+   "reasons": [
+    "Another variety flowered 300 m away. We ask for 500 m."
+   ]
+  },
+  {
+   "rule": {
+    "pollination": "insect",
+    "isolation_m": 500,
+    "min_plants": 12
+   },
+   "seed": {
+    "plants": 12,
+    "nearest_m": 60,
+    "protected": true
+   },
+   "level": "true",
+   "reasons": []
+  },
+  {
+   "rule": {
+    "pollination": "insect",
+    "isolation_m": 500,
+    "min_plants": 12
+   },
+   "seed": {
+    "plants": 1,
+    "nearest_m": 60,
+    "protected": true
+   },
+   "level": "check",
+   "reasons": [
+    "Seed came from 1 plant. We ask for 12 to keep the variety healthy."
+   ]
+  },
+  {
+   "rule": {
+    "pollination": "wind",
+    "isolation_m": 1000,
+    "min_plants": 16
+   },
+   "seed": {
+    "plants": 4,
+    "nearest_m": 499,
+    "protected": false
+   },
+   "level": "crossed",
+   "reasons": [
+    "Wind will have carried pollen from 499 m away. We ask for 1000 m or bagged flowers.",
+    "Seed came from 4 plants. We ask for 16 to keep the variety healthy."
+   ]
+  },
+  {
+   "rule": {
+    "pollination": "wind",
+    "isolation_m": 1000,
+    "min_plants": 16
+   },
+   "seed": {
+    "plants": 16,
+    "nearest_m": 1000,
+    "protected": false
+   },
+   "level": "true",
+   "reasons": []
+  }
+ ]
+}
