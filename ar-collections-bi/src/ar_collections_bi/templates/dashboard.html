@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+.viz-root { color-scheme: light; --page: #f9f9f9; --surface-1: #ffffff; --text-primary: #191919;
+  --text-secondary: #666666; --grid: #e7e7e7; --axis: #c2c2c2; --series-1: #257de0; --series-2: #f47230;
+  --good: #006c10; --warning: #8a5a00; --critical: #b42324; --border: #e2e2e2; }
+@media (prefers-color-scheme: dark) {
+  .viz-root { color-scheme: dark; --page: #0b0b0b; --surface-1: #191919; --text-primary: #efefef;
+    --text-secondary: #9c9c9c; --grid: #303030; --axis: #474747; --series-1: #338ced; --series-2: #e76624;
+    --good: #53c556; --warning: #fbb315; --critical: #eb6263; --border: #303030; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.viz-root { background: var(--page); color: var(--text-primary); min-height: 100vh; padding: 20px 28px 40px; }
+header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; }
+h1 { font-size: 22px; margin: 0 0 4px; }
+.sub { color: var(--text-secondary); font-size: 13px; margin: 0; }
+label { font-size: 13px; color: var(--text-secondary); }
+select { font: inherit; font-size: 14px; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border);
+  background: var(--surface-1); color: var(--text-primary); min-width: 260px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 18px 0; }
+.tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+.tile .name { font-size: 12px; color: var(--text-secondary); }
+.tile .value { font-size: 26px; font-weight: 650; margin: 4px 0; font-variant-numeric: tabular-nums; }
+.tile .meta { font-size: 12px; color: var(--text-secondary); display: flex; flex-direction: column; gap: 2px; }
+.status { font-weight: 600; }
+.status.green { color: var(--good); } .status.amber { color: var(--warning); } .status.red { color: var(--critical); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 12px; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+.card h2 { font-size: 14px; margin: 0 0 2px; } .card p { margin: 0; font-size: 12px; color: var(--text-secondary); }
+.chart { height: 300px; }
+.wide { grid-column: 1 / -1; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+th { color: var(--text-secondary); font-weight: 600; position: sticky; top: 0; background: var(--surface-1); }
+td.num, th.num { text-align: right; }
+.table-wrap { max-height: 420px; overflow: auto; margin-top: 8px; }
+footer { margin-top: 18px; font-size: 12px; color: var(--text-secondary); }
+</style>
+</head>
+<body>
+<div class="viz-root">
+<header>
+  <div>
+    <h1>__TITLE__</h1>
+    <p class="sub">Holloway Trade Supplies (synthetic data) · month-end position at __AS_OF__ · targets in brackets</p>
+  </div>
+  <div><label for="view">View&nbsp;</label><select id="view"></select></div>
+</header>
+<section class="tiles" id="tiles" aria-label="KPI tiles"></section>
+<section class="grid">
+  <div class="card"><h2>Days sales outstanding</h2><p>3-month DSO vs best possible DSO; gap = days delinquent</p>
+    <div id="dso" class="chart"></div></div>
+  <div class="card"><h2>AR by ageing bucket</h2><p>Month-end balance by days past due</p>
+    <div id="ageing" class="chart"></div></div>
+  <div class="card"><h2>Invoiced vs cash collected</h2><p>Monthly totals</p>
+    <div id="cash" class="chart"></div></div>
+  <div class="card wide"><h2>Customer worklist</h2><p id="wl-sub">Accounts with overdue balances, largest first</p>
+    <div class="table-wrap"><table id="worklist"></table></div></div>
+</section>
+<footer>Built by <code>ar-bi dashboard</code> from the DuckDB warehouse. KPI definitions: docs/KPI_DEFINITIONS.md.</footer>
+</div>
+<script>__PLOTLY__</script>
+<script>
+const DATA = __DATA__;
+const css = n => getComputedStyle(document.querySelector('.viz-root')).getPropertyValue(n).trim();
+const gbp = v => v >= 1e6 ? '£' + (v / 1e6).toFixed(2) + 'm' : '£' + Math.round(v / 1e3).toLocaleString() + 'k';
+const money = v => '£' + Math.round(v).toLocaleString();
+function layout(extra) {
+  return Object.assign({ margin: { l: 48, r: 12, t: 28, b: 28 }, paper_bgcolor: 'rgba(0,0,0,0)',
+    plot_bgcolor: 'rgba(0,0,0,0)', font: { color: css('--text-secondary'), size: 11 },
+    hovermode: 'x unified', legend: { orientation: 'h', x: 0, y: 1.14 },
+    xaxis: { gridcolor: css('--grid'), linecolor: css('--axis'), tickangle: 0, nticks: 8 },
+    yaxis: { gridcolor: css('--grid'), zeroline: false } }, extra || {});
+}
+const select = document.getElementById('view');
+Object.keys(DATA.views).forEach(id => { const o = document.createElement('option'); o.value = id; o.textContent = id;
+  select.appendChild(o); });
+function tiles(v) {
+  document.getElementById('tiles').innerHTML = v.tiles.map(t => {
+    const icon = { green: '✓ On target', amber: '! Near target', red: '✕ Off target', none: '' }[t.rag];
+    const better = t.change === 0 ? '' : ((t.change < 0) !== t.higher_is_better ? 'better' : 'worse');
+    const unit = t.unit === 'pct' ? ' pts' : t.unit === 'days' ? ' days' : '';
+    const change = t.unit === 'gbp' ? (t.change >= 0 ? '+' : '−') + gbp(Math.abs(t.change))
+      : (t.change >= 0 ? '+' : '−') + Math.abs(t.change).toFixed(1) + unit;
+    const target = t.target === null ? '' : ' (' + t.target + (t.unit === 'pct' ? '%' : '') + ')';
+    return `<div class="tile"><div class="name">${t.name}${target}</div><div class="value">${t.display}</div>
+      <div class="meta"><span>${change} vs last month ${t.unit === 'gbp' ? '' : better}</span>
+      <span class="status ${t.rag}">${icon}</span></div></div>`; }).join('');
+}
+function worklist(v) {
+  const keep = r => v.dimension === 'All' || (v.dimension === 'Region' && r.region === v.member)
+    || (v.dimension === 'Segment' && r.segment === v.member)
+    || (v.dimension === 'Collector' && r.collector_name === v.member);
+  const rows = DATA.worklist.filter(keep).slice(0, 40);
+  document.getElementById('wl-sub').textContent = 'Accounts with overdue balances, largest first · '
+    + DATA.worklist.filter(keep).length + ' accounts';
+  document.getElementById('worklist').innerHTML = '<thead><tr><th>#</th><th>Customer</th><th>Segment</th>'
+    + '<th>Region</th><th>Collector</th><th>Band</th><th class="num">Overdue</th><th class="num">90+</th><th class="num">Limit used</th>'
+    + '<th class="num">Days late</th><th>Next action</th></tr></thead><tbody>'
+    + rows.map(r => `<tr><td>${r.overdue_rank}</td><td title="${r.account_code} · ${r.collector_name}">`
+      + `${r.customer_name}</td><td>${r.segment}</td><td>${r.region}</td><td>${r.collector_name}</td><td>${r.risk_band}</td><td class="num">${money(r.overdue)}</td>`
+      + `<td class="num">${money(r.over_90)}</td><td class="num">${r.credit_utilisation_pct.toFixed(0)}%</td>`
+      + `<td class="num">${r.weighted_days_late_6m === null ? '–' : r.weighted_days_late_6m.toFixed(0)}</td>`
+      + `<td>${r.next_action}</td></tr>`).join('') + '</tbody>';
+}
+function render() {
+  const v = DATA.views[select.value];
+  tiles(v);
+  Plotly.react('dso', [
+    { x: v.months, y: v.best_dso, name: 'Best possible DSO', mode: 'lines',
+      line: { color: css('--text-secondary'), width: 1.5, dash: 'dash' } },
+    { x: v.months, y: v.dso, name: 'DSO', mode: 'lines+markers', fill: 'tonexty',
+      fillcolor: 'rgba(37,125,224,0.15)', line: { color: css('--series-1'), width: 2 }, marker: { size: 5 } },
+  ], layout({ shapes: [{ type: 'line', xref: 'paper', x0: 0, x1: 1, y0: DATA.dso_target, y1: DATA.dso_target,
+      line: { color: css('--critical'), width: 1, dash: 'dot' } }], yaxis: { title: 'days',
+      gridcolor: css('--grid'), zeroline: false } }), { displaylogo: false, responsive: true });
+  Plotly.react('ageing', DATA.buckets.map((b, i) => ({ type: 'bar', name: b, x: v.months, y: v.ageing[b],
+      marker: { color: DATA.bucket_colours[i], line: { color: css('--surface-1'), width: 1 } },
+      hovertemplate: b + ': £%{y:,.0f}<extra></extra>' })),
+    layout({ barmode: 'stack', legend: { orientation: 'h', x: 0, y: 1.14, traceorder: 'normal' }, yaxis: { tickprefix: '£', gridcolor: css('--grid') } }),
+    { displaylogo: false, responsive: true });
+  Plotly.react('cash', [
+    { type: 'bar', name: 'Invoiced', x: v.months, y: v.invoiced, marker: { color: css('--series-1') },
+      hovertemplate: 'Invoiced: £%{y:,.0f}<extra></extra>' },
+    { type: 'bar', name: 'Collected', x: v.months, y: v.collected, marker: { color: css('--series-2') },
+      hovertemplate: 'Collected: £%{y:,.0f}<extra></extra>' },
+  ], layout({ barmode: 'group', bargap: 0.25, yaxis: { tickprefix: '£', gridcolor: css('--grid') } }),
+    { displaylogo: false, responsive: true });
+  worklist(v);
+}
+select.addEventListener('change', render);
+render();
+</script>
+</body>
+</html>
