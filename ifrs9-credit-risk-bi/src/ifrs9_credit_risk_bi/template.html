@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credit risk, Pennard Group</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --page: #f3f5f7; --surface: #ffffff; --ink: #191919; --soft: #5c6166; --rule: #dde1e5;
+  --s1: #84b9f3; --s2: #2370cd; --s3: #0e3d7e; --up: #f47230; --down: #257de0; --total: #7a828a;
+  --heat: 37 125 224; --accent: #1b64be; --bad: #b42318; --good: #14702a;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #101214; --surface: #191919; --ink: #efefef; --soft: #a5abb1; --rule: #34383c;
+    --s1: #9dc8f7; --s2: #338ced; --s3: #1757ac; --up: #e76624; --down: #338ced; --total: #8b939b;
+    --heat: 51 140 237; --accent: #84b9f3; --bad: #ff9b8f; --good: #7ddc8d;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.5 system-ui, "Segoe UI", sans-serif; }
+header, main { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+header { padding-top: 24px; }
+h1 { margin: 0; font-size: 1.7rem; line-height: 1.2; }
+h2 { margin: 0 0 4px; font-size: 1.15rem; line-height: 1.3; }
+p { margin: 0; max-width: 72ch; }
+.soft { color: var(--soft); }
+.filters { display: flex; flex-wrap: wrap; gap: 12px 20px; margin: 18px 0 14px; }
+.filters label { display: grid; gap: 2px; font-size: .875rem; font-weight: 600; }
+select { min-height: 40px; padding: 4px 10px; border: 1px solid var(--soft); border-radius: 4px; background: var(--surface); color: var(--ink); font: inherit; }
+[role=tablist] { display: flex; flex-wrap: wrap; gap: 4px 22px; border-bottom: 1px solid var(--rule); }
+[role=tab] { padding: 10px 0; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--soft); font: 600 1rem/1.2 inherit; font-family: inherit; cursor: pointer; }
+[role=tab][aria-selected=true] { border-color: var(--accent); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+main { padding-block: 20px 60px; }
+[role=tabpanel] { display: grid; gap: 20px; }
+[role=tabpanel][hidden] { display: none; }
+.card { min-width: 0; padding: 18px 20px; background: var(--surface); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 1px; background: var(--rule); }
+.tile { padding: 14px 18px; background: var(--surface); }
+.tile b { display: block; font-size: 1.75rem; font-weight: 650; line-height: 1.25; }
+.tile span { display: block; font-size: .9rem; color: var(--soft); }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 20px; }
+.scroll { overflow-x: auto; }
+svg { display: block; width: 100%; height: auto; min-width: 560px; margin-top: 10px; }
+svg text { fill: var(--soft); font-size: 13px; }
+svg text.halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+svg text.value { fill: var(--ink); font-weight: 600; }
+.grid { stroke: var(--rule); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 8px; font-size: .9rem; }
+.legend i { display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 2px; }
+table { width: 100%; border-collapse: collapse; margin-top: 10px; font-variant-numeric: tabular-nums; }
+th, td { padding: 7px 10px; border-bottom: 1px solid var(--rule); text-align: right; }
+th:first-child, td:first-child, .left, .text th { text-align: left; }
+thead th { color: var(--soft); font-size: .875rem; }
+.heat td { border: 2px solid var(--surface); }
+.verdict-low { color: var(--bad); font-weight: 600; }
+.verdict-ok { color: var(--good); font-weight: 600; }
+#tip { position: fixed; z-index: 1; max-width: 260px; padding: 7px 11px; border-radius: 4px; background: var(--ink); color: var(--surface); font-size: .875rem; pointer-events: none; white-space: pre-line; }
+#tip[hidden] { display: none; }
+.hit { fill: transparent; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Credit risk, Pennard Group</h1>
+  <p class="soft" id="scope"></p>
+  <div class="filters" id="filters"></div>
+  <div role="tablist" aria-label="Reports" id="tabs"></div>
+</header>
+<main id="main"></main>
+<div id="tip" hidden></div>
+<script>/*METRICS*/</script>
+<script>
+const DATA = /*DATA*/null;
+for (const name of ["position", "movement", "migration", "vintage", "calibration"]) {
+  const { columns, rows } = DATA[name];
+  DATA[name] = rows.map((row) => Object.fromEntries(columns.map((c, i) => [c, row[i]])));
+}
+const NAMES = { brand: DATA.brands, product: DATA.products };
+const months = [...new Set(DATA.position.map((r) => r.month_end))].sort();
+const monthName = (m) => new Date(m + "T12:00:00Z").toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
+const money = (v) => {
+  const a = Math.abs(v), sign = v < 0 ? "-" : "";
+  if (a >= 999.5e6) return `${sign}£${(a / 1e9).toFixed(2)}bn`;
+  if (a >= 99.95e3) return `${sign}£${(a / 1e6).toFixed(a >= 99.95e6 ? 0 : 1)}m`;
+  return `${sign}£${Math.round(a / 1e3)}k`;
+};
+const pct = (v, d = 1) => `${(v * 100).toFixed(d)}%`;
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+// ---- state lives in the address, so a view can be sent to a colleague ----
+const TABS = [["overview", "Overview"], ["movement", "Why it moved"], ["migration", "Stage migration"], ["vintage", "Lending quality"], ["model", "Model check"], ["controls", "Controls and definitions"]];
+const defaults = { tab: "overview", brand: "", product: "", from: months[Math.max(1, months.length - 12)], to: months.at(-1) };
+function readState() {
+  const s = { ...defaults, ...Object.fromEntries(new URLSearchParams(location.hash.slice(1))) };
+  if (!TABS.some(([id]) => id === s.tab)) s.tab = defaults.tab;
+  if (!(s.brand in NAMES.brand)) s.brand = "";
+  if (!(s.product in NAMES.product)) s.product = "";
+  if (!DATA.position.some((r) => (!s.brand || r.brand === s.brand) && (!s.product || r.product === s.product))) s.product = "";
+  if (!months.includes(s.from)) s.from = defaults.from;
+  if (!months.includes(s.to)) s.to = defaults.to;
+  if (s.from > s.to) s.from = s.to;
+  return s;
+}
+let f = readState();
+function setState(change) {
+  const next = { ...f, ...change };
+  history.replaceState(null, "", "#" + new URLSearchParams(Object.entries(next).filter(([k, v]) => v !== defaults[k])));
+  f = readState();
+  render();
+}
+
+// ---- small SVG helpers ----
+const tipped = (text, inner) => `<g data-tip="${esc(text)}">${inner}</g>`;
+function ticks(max, count = 4) {
+  const raw = max / count || 1, unit = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 2.5, 5, 10].map((m) => m * unit).find((s) => s >= raw);
+  return Array.from({ length: Math.ceil(max / step) + 1 }, (_, i) => i * step);
+}
+const svg = (w, h, label, body) => `<div class="scroll"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}">${body}</svg></div>`;
+const table = (head, rows, cls = "") => `<div class="scroll"><table class="${cls}"><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => (typeof c === "object" ? `<td ${c.attr}>${c.html}</td>` : i ? `<td>${c}</td>` : `<th scope="row">${c}</th>`)).join("")}</tr>`).join("")}</tbody></table></div>`;
+const bar = (x, y, w, h, fill) => `<rect x="${x}" y="${y}" width="${w}" height="${Math.max(h, 0)}" fill="${fill}"/>`;
+
+// ---- reports ----
+function overview() {
+  const h = headline(DATA, f);
+  const tiles = [
+    ["Loans to customers", money(h.balance), `at ${monthName(f.to)}`],
+    ["Loss allowance", money(h.allowance), h.overlay > 500 ? `${money(h.overlay)} is overlay` : "no overlay"],
+    ["Coverage", pct(h.coverage, 2), "allowance ÷ loans"],
+    ["In default (stage 3)", pct(h.stage3_share, 2), `stage 2: ${pct(h.stage2_share)}`],
+    ["Impairment charge", money(h.impairment_charge), "over the period"],
+    ["Cost of risk", `${Math.round(h.cost_of_risk * 1e4)} bps`, "a year, on average loans"],
+  ];
+  const shown = months.filter((m) => m <= f.to);
+  const at = shown.map((m) => {
+    const rows = select(DATA.position, f, { from: m, to: m });
+    return [1, 2, 3].map((s) => sumOf(rows.filter((r) => r.stage === s), "total_ecl"));
+  });
+  const W = 1100, H = 300, L = 58, B = 28, T = 12;
+  const scale = ticks(Math.max(...at.map((v) => v[0] + v[1] + v[2])));
+  const y = (v) => H - B - (v / scale.at(-1)) * (H - B - T);
+  const step = (W - L) / shown.length, width = Math.min(step - 4, 24);
+  const body = scale.map((v) => `<line class="grid" x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v ? money(v) : "£0"}</text>`).join("") +
+    shown.map((m, i) => {
+      let base = 0;
+      const x = L + i * step + (step - width) / 2;
+      const parts = at[i].map((v, s) => {
+        const top = y(base + v), bottom = y(base) - (s ? 2 : 0);
+        base += v;
+        return bar(x, top, width, bottom - top, `var(--s${s + 1})`);
+      }).join("");
+      const tip = `${monthName(m)}\nAllowance ${money(base)}\nStage 1 ${money(at[i][0])}\nStage 2 ${money(at[i][1])}\nStage 3 ${money(at[i][2])}`;
+      const label = i % 6 === 0 ? `<text x="${x + width / 2}" y="${H - 8}" text-anchor="middle">${monthName(m)}</text>` : "";
+      return tipped(tip, `<rect class="hit" x="${L + i * step}" y="${T}" width="${step}" height="${H - B - T}"/>${parts}`) + label;
+    }).join("");
+  const products = Object.keys(NAMES.product).filter((p) => !f.product || p === f.product).map((p) => [p, select(DATA.position, { ...f, product: p }, { from: f.to })]).filter(([, rows]) => rows.length);
+  const rows = products.map(([p]) => {
+    const x = headline(DATA, { ...f, product: p });
+    return [NAMES.product[p], money(x.balance), pct(x.stage2_share), pct(x.stage3_share), money(x.allowance), pct(x.coverage, 2), money(x.impairment_charge), Math.round(x.cost_of_risk * 1e4)];
+  });
+  return `<div class="tiles">${tiles.map(([a, b, c]) => `<div class="tile"><span>${a}</span><b>${b}</b><span>${c}</span></div>`).join("")}</div>
+  <section class="card"><h2>Loss allowance by stage</h2><p class="soft">Stage 1 holds one year of expected losses. Stages 2 and 3 hold losses over the whole life of the loan.</p>
+  <div class="legend">${[["Stage 1, performing", 1], ["Stage 2, risk has risen", 2], ["Stage 3, in default", 3]].map(([t, n]) => `<span><i style="background:var(--s${n})"></i>${t}</span>`).join("")}</div>
+  ${svg(W, H, "Loss allowance by stage and month", body)}</section>
+  <section class="card"><h2>By product</h2>${table(["Product", "Loans", "Stage 2", "Stage 3", "Allowance", "Coverage", "Charge", "Cost of risk, bps"], rows)}</section>`;
+}
+
+function movement() {
+  const w = waterfall(DATA, { ...f, from: f.from === months[0] ? months[1] : f.from });
+  const items = [{ label: "Opening", total: w.opening }, ...w.steps.filter((s) => Math.abs(s.value) >= 1), { label: "Closing", total: w.closing }];
+  const W = 1100, H = 380, L = 58, B = 48, T = 24;
+  let level = 0, top = 0;
+  const bars = items.map((s) => {
+    const from = s.total === undefined ? level : 0;
+    const to = s.total === undefined ? level + s.value : s.total;
+    level = to;
+    top = Math.max(top, from, to);
+    return { ...s, from, to };
+  });
+  const scale = ticks(top * 1.05);
+  const y = (v) => H - B - (v / scale.at(-1)) * (H - B - T);
+  const step = (W - L) / bars.length, width = Math.min(step * 0.6, 64);
+  const body = scale.map((v) => `<line class="grid" x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v ? money(v) : "£0"}</text>`).join("") +
+    bars.map((b, i) => {
+      const x = L + i * step + (step - width) / 2, hi = Math.max(b.from, b.to), lo = Math.min(b.from, b.to);
+      const fill = b.total !== undefined ? "var(--total)" : b.value > 0 ? "var(--up)" : "var(--down)";
+      const amount = b.total !== undefined ? money(b.total) : (b.value > 0 ? "+" : "") + money(b.value);
+      const words = b.label.split(" "), cut = Math.ceil(words.length / 2);
+      const lines = words.length > 1 ? [words.slice(0, cut).join(" "), words.slice(cut).join(" ")] : words;
+      const link = i < bars.length - 1 ? `<line class="grid" x1="${x + width}" x2="${x + step}" y1="${y(b.to)}" y2="${y(b.to)}" stroke-width="2"/>` : "";
+      return link + tipped(`${b.label}\n${amount}`, bar(x, y(hi), width, Math.max(y(lo) - y(hi), 2), fill) + `<text class="value" x="${x + width / 2}" y="${y(hi) - 7}" text-anchor="middle">${amount}</text>`) +
+        lines.map((t, k) => `<text x="${x + width / 2}" y="${H - B + 19 + k * 16}" text-anchor="middle">${esc(t)}</text>`).join("");
+    }).join("");
+  const flow = select(DATA.movement, f);
+  const charge = sumOf(flow, "impairment_charge"), off = sumOf(flow, "balance_written_off");
+  return `<section class="card"><h2>From ${money(w.opening)} to ${money(w.closing)}</h2>
+  <p class="soft">What changed the loss allowance between the start of ${monthName(f.from === months[0] ? months[1] : f.from)} and the end of ${monthName(f.to)}. Measured account by account; nothing is left over.</p>
+  <div class="legend"><span><i style="background:var(--up)"></i>Raises the allowance</span><span><i style="background:var(--down)"></i>Lowers it</span></div>
+  ${svg(W, H, "Waterfall of the loss allowance", body)}</section>
+  <section class="card"><h2>To the income statement</h2>${table(["Item", "Amount"], [["Change in the allowance", money(w.closing - w.opening)], ["Loans written off", money(off)], ["<b>Impairment charge</b>", `<b>${money(charge)}</b>`]])}</section>
+  <section class="card"><h2>What the steps mean</h2>${table(["Step", "Meaning"], DATA.drivers.map(([a, b]) => [a, { attr: 'class="left"', html: esc(b) }]), "text")}</section>`;
+}
+
+function migrationPage() {
+  const rows = migration(DATA, f);
+  const shade = (share) => `style="background:rgb(var(--heat) / ${(Math.min(1, Math.sqrt(share)) * 0.55).toFixed(2)})"`;
+  const heat = table(["From", "Stage 1", "Stage 2", "Stage 3", "Repaid", "Written off"], rows.map((r) => [r.from, ...r.cells.map((c) => ({ attr: shade(c.share), html: pct(c.share, c.share < 0.1 ? 2 : 1) }))]), "heat");
+  const cure = rows[1].cells[0].share, fall = rows[1].cells[2].share;
+  return `<section class="card"><h2>Where each stage goes in a month</h2><p class="soft">Average month between ${monthName(f.from)} and ${monthName(f.to)}, as a share of the opening balance. Each row adds up to 100%.</p>${heat}</section>
+  <section class="card"><p>In an average month, <b>${pct(cure, 1)}</b> of stage 2 balances recover to stage 1 and <b>${pct(fall, 1)}</b> fall into default.</p></section>`;
+}
+
+function vintagePage() {
+  const curves = vintages(DATA, f).filter((c) => c.points.length > 3 && c.lent >= 30);
+  if (!curves.length) return `<section class="card"><p>Not enough new lending in this selection to draw curves.</p></section>`;
+  const W = 1100, H = 400, L = 52, B = 44, T = 14, R = 80;
+  const xs = Math.max(...curves.flatMap((c) => c.points.map((p) => p.x)));
+  const scale = ticks(Math.max(0.005, ...curves.flatMap((c) => c.points.map((p) => p.y))));
+  const x = (v) => L + (v / xs) * (W - L - R), y = (v) => H - B - (v / scale.at(-1)) * (H - B - T);
+  const year = (c) => Number(c.cohort.slice(0, 4)), years = [...new Set(curves.map(year))];
+  const colour = (c) => `var(--s${years.indexOf(year(c)) + 1})`;
+  const last = [];
+  let labels = "";
+  const body = scale.map((v) => `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${pct(v)}</text>`).join("") +
+    Array.from({ length: Math.floor(xs / 6) + 1 }, (_, i) => `<text x="${x(i * 6)}" y="${H - B + 20}" text-anchor="middle">${i * 6}</text>`).join("") +
+    `<text x="${(L + W - R) / 2}" y="${H - 4}" text-anchor="middle">Months since the loan was made</text>` +
+    curves.map((c) => {
+      const d = c.points.map((p, i) => `${i ? "L" : "M"}${x(p.x).toFixed(1)} ${y(p.y).toFixed(1)}`).join("");
+      const end = c.points.at(-1), px = x(end.x), py = y(end.y);
+      const clash = last.some(([a, b]) => Math.abs(a - px) < 62 && Math.abs(b - py) < 14);
+      if (!clash) last.push([px, py]);
+      const tip = `Lent in ${c.cohort}: ${c.lent.toLocaleString("en-GB")} accounts\n${pct(end.y, 2)} defaulted within ${end.x} months`;
+      return tipped(tip, `<path d="${d}" fill="none" stroke="transparent" stroke-width="14"/><path d="${d}" fill="none" stroke="${colour(c)}" stroke-width="2"/><circle cx="${px}" cy="${py}" r="4" fill="${colour(c)}"/>`) + (clash ? "" : (labels += `<text class="halo" x="${px + 8}" y="${py + 4}">${c.cohort}</text>`, ""));
+    }).join("") + labels;
+  const at = (c, m) => { const p = c.points.find((q) => q.x === m); return p ? pct(p.y, 2) : "–"; };
+  return `<section class="card"><h2>Share of new lending that has defaulted</h2><p class="soft">One line for each quarter in which loans were made. A line above the older ones means those loans are going bad faster. The period filter does not apply here.</p>
+  <div class="legend">${years.map((v, i) => `<span><i style="background:var(--s${i + 1})"></i>Lent in ${v}</span>`).join("")}</div>${svg(W, H, "Cumulative default rate by months on book", body)}</section>
+  <section class="card"><h2>The same in numbers</h2>${table(["Lent in", "Accounts", "6 months", "12 months", "18 months", "24 months"], curves.map((c) => [c.cohort, c.lent.toLocaleString("en-GB"), at(c, 6), at(c, 12), at(c, 18), at(c, 24)]))}</section>`;
+}
+
+function modelPage() {
+  const all = calibration(DATA, f), dates = [...new Set(all.map((r) => r.observed_at))].sort();
+  return `<section class="card"><h2>Did the model predict the defaults?</h2><p class="soft">Accounts that were not in default on the date shown, followed for twelve months. The line is the 95% interval around the actual default rate; the model is in line when its dot falls on it. The period filter does not apply here.</p>
+  <div class="legend"><span><i style="background:var(--up);border-radius:50%"></i>Predicted</span><span><i style="background:var(--s2)"></i>Actual, with interval</span></div></section>
+  <div class="two">${dates.map((date) => {
+    const rows = all.filter((r) => r.observed_at === date).sort((a, b) => b.rate - a.rate);
+    const W = 560, RH = 46, L = 112, H = rows.length * RH + 34;
+    const scale = ticks(Math.max(...all.flatMap((r) => [r.high, r.predicted])), 4);
+    const x = (v) => L + (v / scale.at(-1)) * (W - L - 24);
+    const body = scale.map((v) => `<line class="grid" x1="${x(v)}" x2="${x(v)}" y1="4" y2="${H - 26}"/><text x="${x(v)}" y="${H - 8}" text-anchor="middle">${pct(v)}</text>`).join("") +
+      rows.map((r, i) => {
+        const cy = i * RH + 26;
+        return `<text class="value" x="0" y="${cy + 4}">${esc(NAMES.product[r.product])}</text>` + tipped(`${NAMES.product[r.product]}, ${r.n.toLocaleString("en-GB")} accounts\nPredicted ${pct(r.predicted, 2)}\nActual ${pct(r.rate, 2)} (${pct(r.low, 2)} to ${pct(r.high, 2)})`,
+          `<rect class="hit" x="${L}" y="${cy - 18}" width="${W - L}" height="36"/><line x1="${x(r.low)}" x2="${x(r.high)}" y1="${cy}" y2="${cy}" stroke="var(--s2)" stroke-width="4"/><rect x="${x(r.rate) - 2}" y="${cy - 9}" width="4" height="18" fill="var(--s2)"/><circle cx="${x(r.predicted)}" cy="${cy}" r="6" fill="var(--up)" stroke="var(--surface)" stroke-width="2"/>`);
+      }).join("");
+    return `<section class="card"><h2>${monthName(date)}, model ${rows[0].model}</h2>${svg(W, H, `Predicted and actual default rates, ${monthName(date)}`, body)}
+    ${table(["Product", "Expected", "Actual", "Model is"], rows.map((r) => [NAMES.product[r.product], Math.round(r.expected), r.actual, { attr: `class="${r.verdict === "in line" ? "verdict-ok" : "verdict-low"}"`, html: r.verdict }]))}</section>`;
+  }).join("")}</div>`;
+}
+
+function controls() {
+  return `<section class="card"><h2>Controls run on this build</h2>${table(["Control", "Result", "Detail"], DATA.checks.map((c) => [esc(c.name), { attr: `class="left ${c.passed ? "verdict-ok" : "verdict-low"}"`, html: c.passed ? "Passed" : "Failed" }, { attr: 'class="left"', html: esc(c.detail) }]), "text")}</section>
+  <section class="card"><h2>Definitions</h2>${table(["Metric", "Meaning"], DATA.metrics.map((m) => [esc(m.label), { attr: 'class="left"', html: esc(m.meaning) }]), "text")}</section>`;
+}
+
+// ---- page ----
+const PAGES = { overview, movement, migration: migrationPage, vintage: vintagePage, model: modelPage, controls };
+function render() {
+  const options = (map, all) => `<option value="">${all}</option>` + Object.entries(map).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("");
+  const focus = document.activeElement?.id;
+  document.getElementById("filters").innerHTML = [
+    ["brand", "Brand", options(NAMES.brand, "All brands")], ["product", "Product", options(NAMES.product, "All products")],
+    ["from", "From", months.slice(1).map((m) => `<option value="${m}">${monthName(m)}</option>`).join("")], ["to", "To", months.slice(1).map((m) => `<option value="${m}">${monthName(m)}</option>`).join("")],
+  ].map(([id, label, html]) => `<label>${label}<select id="${id}">${html}</select></label>`).join("");
+  for (const id of ["brand", "product", "from", "to"]) {
+    const el = document.getElementById(id);
+    el.value = f[id];
+    el.onchange = () => setState({ [id]: el.value });
+  }
+  document.getElementById("tabs").innerHTML = TABS.map(([id, label]) => `<button role="tab" id="tab-${id}" aria-controls="panel" aria-selected="${id === f.tab}" tabindex="${id === f.tab ? 0 : -1}">${label}</button>`).join("");
+  document.getElementById("main").innerHTML = `<div role="tabpanel" id="panel" aria-labelledby="tab-${f.tab}">${PAGES[f.tab]()}</div>`;
+  for (const box of document.querySelectorAll(".scroll")) if (box.scrollWidth > box.clientWidth) box.tabIndex = 0;
+  if (focus) document.getElementById(focus)?.focus();
+}
+document.getElementById("scope").textContent = `Prepared for: ${DATA.user}. Pennard Group is an invented bank; all data is synthetic.`;
+document.getElementById("tabs").addEventListener("click", (e) => { const id = e.target.id?.slice(4); if (id) setState({ tab: id }); });
+document.getElementById("tabs").addEventListener("keydown", (e) => {
+  const move = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+  if (!move) return;
+  const at = TABS.findIndex(([id]) => id === f.tab), next = TABS[(at + move + TABS.length) % TABS.length][0];
+  setState({ tab: next });
+  document.getElementById(`tab-${next}`).focus();
+});
+const tip = document.getElementById("tip");
+document.addEventListener("pointermove", (e) => {
+  const text = e.target.closest?.("[data-tip]")?.dataset.tip;
+  tip.hidden = !text;
+  if (!text) return;
+  tip.textContent = text;
+  tip.style.left = `${Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8)}px`;
+  tip.style.top = `${Math.min(e.clientY + 14, innerHeight - tip.offsetHeight - 8)}px`;
+});
+addEventListener("hashchange", () => { f = readState(); render(); });
+render();
+</script>
+</body>
+</html>
