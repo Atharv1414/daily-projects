@@ -1,0 +1,119 @@
+.skip-link {
+  position: absolute;
+  top: -10rem;
+  left: var(--space-4);
+  z-index: 10;
+  padding: var(--space-2) var(--space-4);
+  background: var(--accent);
+  color: var(--accent-ink);
+
+  &:focus {
+    top: var(--space-2);
+  }
+}
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+
+  &__inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-5);
+    align-items: center;
+    justify-content: space-between;
+    padding-block: var(--space-3);
+  }
+}
+
+.wordmark {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+
+  em {
+    font-style: normal;
+    font-weight: 400;
+  }
+
+  &__mark {
+    width: 2rem;
+    height: 2rem;
+  }
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  align-items: center;
+
+  a {
+    padding: var(--space-1) 0;
+    border-bottom: 2px solid transparent;
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      border-bottom-color: var(--line);
+    }
+
+    &[aria-current='page'] {
+      border-bottom-color: var(--accent);
+    }
+  }
+
+  &__basket {
+    display: inline-flex;
+    gap: var(--space-2);
+    align-items: center;
+  }
+}
+
+.badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.6rem;
+  height: 1.6rem;
+  padding: 0 0.35rem;
+  border-radius: 1rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.85rem;
+}
+
+main {
+  display: block;
+  padding-bottom: var(--space-8);
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.95rem;
+
+  &__inner {
+    padding-block: var(--space-6);
+  }
+
+  &__small {
+    font-size: 0.85rem;
+  }
+}
+
+.narrow {
+  max-width: 44rem;
+  padding-top: var(--space-7);
+}

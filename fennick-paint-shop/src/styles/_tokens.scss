@@ -1,0 +1,54 @@
+// Fennick Paint Works design tokens. The shop's own chrome stays quiet (cool paper, harbour-navy ink,
+// one cobalt accent) so the paint colours are the only loud thing on the page.
+@use '@fontsource-variable/bricolage-grotesque';
+@use '@fontsource-variable/public-sans';
+
+:root {
+  --font-display: 'Bricolage Grotesque Variable', 'Arial Narrow', sans-serif;
+  --font-body: 'Public Sans Variable', system-ui, sans-serif;
+  --ground: #eef1f4;
+  --surface: #fff;
+  --surface-2: #e3e8ee;
+  --ink: #1b2330;
+  --muted: #4a5566;
+  --line: #c3ccd7;
+  --accent: #2442b8;
+  --accent-ink: #fff;
+  --accent-soft: #dfe5fb;
+  --good: #1d6b40;
+  --bad: #a3271b;
+  --bad-soft: #fbe9e6;
+  --focus: #2442b8;
+  --shadow: 0 1px 2px rgb(16 24 40 / 8%), 0 8px 24px rgb(16 24 40 / 8%);
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --radius: 3px;
+  --page: min(1180px, 100% - 2rem);
+
+  color-scheme: light;
+
+  @media (prefers-color-scheme: dark) {
+    --ground: #12161c;
+    --surface: #1b2129;
+    --surface-2: #232b35;
+    --ink: #e8edf3;
+    --muted: #a6b0bd;
+    --line: #3a4452;
+    --accent: #9cb0ff;
+    --accent-ink: #0f1520;
+    --accent-soft: #263156;
+    --good: #7fd3a2;
+    --bad: #ff9c8f;
+    --bad-soft: #3a1f1c;
+    --focus: #9cb0ff;
+    --shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 8px 24px rgb(0 0 0 / 30%);
+
+    color-scheme: dark;
+  }
+}
