@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lettings-repair-dpo"
+version = "1.0.0"
+description = "Preference tuning (DPO) of a tiny transformer that drafts replies to tenant repair reports, against SFT, SFT on corrected data and a rules baseline."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "matplotlib>=3.8"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5", "hypothesis>=6.100"]
+train = ["torch>=2.3"]
+
+[project.scripts]
+repair-dpo = "lettings_repair_dpo.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/lettings_repair_dpo/*.py" = ["E501"]
+"tests/*.py" = ["E501"]
