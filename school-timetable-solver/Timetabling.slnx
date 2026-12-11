@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Timetabling.Domain/Timetabling.Domain.csproj" />
+    <Project Path="src/Timetabling.Application/Timetabling.Application.csproj" />
+    <Project Path="src/Timetabling.Api/Timetabling.Api.csproj" />
+    <Project Path="src/Timetabling.Cli/Timetabling.Cli.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Timetabling.Tests/Timetabling.Tests.csproj" />
+  </Folder>
+</Solution>
