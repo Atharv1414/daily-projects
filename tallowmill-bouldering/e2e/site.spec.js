@@ -35,6 +35,9 @@ test('find a problem on the wall, log it, and see it in the logbook', async ({ p
 })
 
 test('book a session from the keyboard after fixing errors', async ({ page }) => {
+  // Prices depend on the day (weekends are peak), so book from a fixed weekday morning:
+  // Wednesday 9 December 2026, 08:00 in London, when the 10:00 induction session is off-peak.
+  await page.clock.install({ time: new Date('2026-12-09T08:00:00Z') })
   await page.goto('/#/book')
   await page.getByRole('button', { name: 'Confirm booking' }).click()
   await expect(page.getByRole('alert')).toContainText('There are 4 problems')
