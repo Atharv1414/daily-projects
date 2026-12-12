@@ -71,8 +71,8 @@ INSTANTIATE_TEST_SUITE_P(
         StepCase{"ebgp", route(2, {1}), ibgp(route(1, {1})), DecisionStep::EbgpOverIbgp},
         StepCase{"igp", igp(route(2, {1}), 5), igp(route(1, {1}), 10), DecisionStep::IgpCost},
         StepCase{"router-id", route(1, {1}), route(2, {1}), DecisionStep::RouterId}),
-    [](const auto& info) {
-        std::string n = info.param.name;
+    [](const auto& test_case) {
+        std::string n = test_case.param.name;
         std::replace(n.begin(), n.end(), '-', '_');
         return n;
     });
