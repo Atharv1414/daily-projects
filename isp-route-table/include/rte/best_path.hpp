@@ -13,12 +13,12 @@ namespace rte {
 enum class DecisionStep : std::uint8_t {
     LocalPref,
     AsPathLength,
-    Origin,
+    OriginCode,
     Med,
     EbgpOverIbgp,
     IgpCost,
     RouterId,
-    PeerId,
+    LowestPeer,
     Identical,
 };
 

@@ -21,13 +21,13 @@ enum class PeerType : std::uint8_t { Ebgp, Ibgp };
 
 /// Commercial relationship with a neighbour (Gao-Rexford). It sets the default
 /// local preference: customers pay us, peers are free, transit costs us money.
-enum class Relationship : std::uint8_t { Customer, Peer, Transit, Internal };
+enum class Relationship : std::uint8_t { Customer, Peering, Transit, Internal };
 
 [[nodiscard]] constexpr std::uint32_t default_local_pref(Relationship r) noexcept {
     switch (r) {
         case Relationship::Customer:
             return 200;
-        case Relationship::Peer:
+        case Relationship::Peering:
             return 150;
         case Relationship::Transit:
             return 100;

@@ -21,7 +21,7 @@ std::string_view to_string(Relationship relationship) noexcept {
     switch (relationship) {
         case Relationship::Customer:
             return "customer";
-        case Relationship::Peer:
+        case Relationship::Peering:
             return "peer";
         case Relationship::Transit:
             return "transit";
@@ -37,7 +37,7 @@ std::string_view to_string(DecisionStep step) noexcept {
             return "local-pref";
         case DecisionStep::AsPathLength:
             return "as-path-length";
-        case DecisionStep::Origin:
+        case DecisionStep::OriginCode:
             return "origin";
         case DecisionStep::Med:
             return "med";
@@ -47,7 +47,7 @@ std::string_view to_string(DecisionStep step) noexcept {
             return "igp-cost";
         case DecisionStep::RouterId:
             return "router-id";
-        case DecisionStep::PeerId:
+        case DecisionStep::LowestPeer:
             return "peer-id";
         case DecisionStep::Identical:
             return "only-candidate";
@@ -80,7 +80,7 @@ Comparison compare_routes(const Route& a, const Route& b, bool compare_med) noex
     if (const int c =
             prefer_lower(static_cast<int>(a.attrs.origin), static_cast<int>(b.attrs.origin));
         c != 0) {
-        return {c, DecisionStep::Origin};
+        return {c, DecisionStep::OriginCode};
     }
     if (compare_med) {
         if (const int c = prefer_lower(a.attrs.med, b.attrs.med); c != 0) {
@@ -98,7 +98,7 @@ Comparison compare_routes(const Route& a, const Route& b, bool compare_med) noex
         return {c, DecisionStep::RouterId};
     }
     if (const int c = prefer_lower(a.peer, b.peer); c != 0) {
-        return {c, DecisionStep::PeerId};
+        return {c, DecisionStep::LowestPeer};
     }
     return {0, DecisionStep::Identical};
 }

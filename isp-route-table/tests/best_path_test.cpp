@@ -66,7 +66,7 @@ INSTANTIATE_TEST_SUITE_P(
         StepCase{"local-pref", route(1, {1, 2}, 150), route(2, {1}, 100), DecisionStep::LocalPref},
         StepCase{"as-path", route(1, {1}), route(2, {1, 2}), DecisionStep::AsPathLength},
         StepCase{"origin", with_origin(route(1, {1}), Origin::Igp),
-                 with_origin(route(2, {1}), Origin::Incomplete), DecisionStep::Origin},
+                 with_origin(route(2, {1}), Origin::Incomplete), DecisionStep::OriginCode},
         StepCase{"med", route(1, {1}, 100, 10), route(2, {1}, 100, 50), DecisionStep::Med},
         StepCase{"ebgp", route(2, {1}), ibgp(route(1, {1})), DecisionStep::EbgpOverIbgp},
         StepCase{"igp", igp(route(2, {1}), 5), igp(route(1, {1}), 10), DecisionStep::IgpCost},

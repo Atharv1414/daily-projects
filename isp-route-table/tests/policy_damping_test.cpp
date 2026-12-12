@@ -63,8 +63,9 @@ TEST(Policy, DefaultRouteOnlyFromTransitAndIbgpMayBeLong) {
 }
 
 TEST(Policy, LocalPrefFollowsTheMoney) {
-    EXPECT_GT(default_local_pref(Relationship::Customer), default_local_pref(Relationship::Peer));
-    EXPECT_GT(default_local_pref(Relationship::Peer), default_local_pref(Relationship::Transit));
+    EXPECT_GT(default_local_pref(Relationship::Customer),
+              default_local_pref(Relationship::Peering));
+    EXPECT_GT(default_local_pref(Relationship::Peering), default_local_pref(Relationship::Transit));
 }
 
 TEST(Damping, SuppressesAfterRepeatedFlapsAndReusesAfterDecay) {
