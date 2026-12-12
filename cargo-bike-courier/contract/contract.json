@@ -1,0 +1,2441 @@
+{
+ "generated_at": "2026-12-12T10:40",
+ "network": {
+  "climb_weight": 12,
+  "cobble_factor": 1.15,
+  "metres_per_unit": 4.2,
+  "places": [
+   {
+    "elevation_m": 4,
+    "id": "quay",
+    "name": "Kelder Quay",
+    "x": 180,
+    "y": 560
+   },
+   {
+    "elevation_m": 6,
+    "id": "canal",
+    "name": "Canal Basin",
+    "x": 110,
+    "y": 420
+   },
+   {
+    "elevation_m": 22,
+    "id": "mills",
+    "name": "Weaver's Mills",
+    "x": 250,
+    "y": 380
+   },
+   {
+    "elevation_m": 18,
+    "id": "station",
+    "name": "Station Square",
+    "x": 380,
+    "y": 470
+   },
+   {
+    "elevation_m": 3,
+    "id": "docks",
+    "name": "Netherby Docks",
+    "x": 560,
+    "y": 615
+   },
+   {
+    "elevation_m": 31,
+    "id": "market",
+    "name": "Corn Market",
+    "x": 480,
+    "y": 375
+   },
+   {
+    "elevation_m": 96,
+    "id": "castle",
+    "name": "Castle Hill",
+    "x": 410,
+    "y": 215
+   },
+   {
+    "elevation_m": 88,
+    "id": "grange",
+    "name": "Hollin Grange",
+    "x": 250,
+    "y": 110
+   },
+   {
+    "elevation_m": 74,
+    "id": "uni",
+    "name": "University Quarter",
+    "x": 585,
+    "y": 195
+   },
+   {
+    "elevation_m": 58,
+    "id": "infirmary",
+    "name": "Royal Infirmary",
+    "x": 650,
+    "y": 310
+   },
+   {
+    "elevation_m": 26,
+    "id": "brewery",
+    "name": "Old Brewery Yard",
+    "x": 700,
+    "y": 470
+   },
+   {
+    "elevation_m": 9,
+    "id": "retail",
+    "name": "Riverside Retail Park",
+    "x": 840,
+    "y": 600
+   },
+   {
+    "elevation_m": 121,
+    "id": "park",
+    "name": "Ridge Park",
+    "x": 800,
+    "y": 165
+   },
+   {
+    "elevation_m": 133,
+    "id": "heights",
+    "name": "Ashby Heights",
+    "x": 905,
+    "y": 300
+   }
+  ],
+  "streets": [
+   {
+    "a": "quay",
+    "b": "canal",
+    "bend": 1.1,
+    "name": "Towpath",
+    "surface": "cycleway",
+    "via_elevation_m": null
+   },
+   {
+    "a": "quay",
+    "b": "station",
+    "bend": 1.05,
+    "name": "Water Lane",
+    "surface": "tarmac",
+    "via_elevation_m": null
+   },
+   {
+    "a": "quay",
+    "b": "docks",
+    "bend": 1.15,
+    "name": "Riverside Path",
+    "surface": "cycleway",
+    "via_elevation_m": null
+   },
+   {
+    "a": "canal",
+    "b": "mills",
+    "bend": 1.05,
+    "name": "Loom Street",
+    "surface": "cobbles",
+    "via_elevation_m": null
+   },
+   {
+    "a": "mills",
+    "b": "station",
+    "bend": 1.1,
+    "name": "Bridge Street",
+    "surface": "tarmac",
+    "via_elevation_m": null
+   },
+   {
+    "a": "mills",
+    "b": "market",
+    "bend": 1.05,
+    "name": "Draper Row",
+    "surface": "tarmac",
+    "via_elevation_m": 36
+   },
+   {
+    "a": "station",
+    "b": "market",
+    "bend": 1.05,
+    "name": "Kirkgate",
+    "surface": "tarmac",
+    "via_elevation_m": null
+   },
+   {
+    "a": "station",
+    "b": "docks",
+    "bend": 1.1,
+    "name": "Netherby Road",
+    "surface": "tarmac",
+    "via_elevation_m": null
+   },
+   {
+    "a": "station",
+    "b": "castle",
+    "bend": 1.0,
+    "name": "Castle Steps",
+    "surface": "steps",
+    "via_elevation_m": null
+   },
+   {
+    "a": "market",
+    "b": "castle",
+    "bend": 1.15,
+    "name": "Castle Wynd",
+    "surface": "cobbles",
+    "via_elevation_m": null
+   },
+   {
+    "a": "market",
+    "b": "infirmary",
+    "bend": 1.1,
+    "name": "Infirmary Street",
+    "surface": "tarmac",
+    "via_elevation_m": null
+   },
+   {
+    "a": "market",
+    "b": "brewery",
+    "bend": 1.1,
+    "name": "Malt Street",
+    "surface": "tarmac",
+    "via_elevation_m": 38
+   },
+   {
+    "a": "mills",
+    "b": "grange",
+    "bend": 1.35,
+    "name": "Hollin Lane",
+    "surface": "tarmac",
+    "via_elevation_m": 54
+   },
+   {
+    "a": "castle",
+    "b": "grange",
+    "bend": 1.1,
+    "name": "Keep Road",
+    "surface": "tarmac",
+    "via_elevation_m": 101
+   },
+   {
+    "a": "castle",
+    "b": "uni",
+    "bend": 1.05,
+    "name": "College Walk",
+    "surface": "cycleway",
+    "via_elevation_m": null
+   },
+   {
+    "a": "uni",
+    "b": "infirmary",
+    "bend": 1.1,
+    "name": "Chancellor's Way",
+    "surface": "tarmac",
+    "via_elevation_m": null
+   },
+   {
+    "a": "uni",
+    "b": "park",
+    "bend": 1.15,
+    "name": "Ridge Road",
+    "surface": "tarmac",
+    "via_elevation_m": null
+   },
+   {
+    "a": "infirmary",
+    "b": "park",
+    "bend": 1.05,
+    "name": "Gallows Brow",
+    "surface": "tarmac",
+    "via_elevation_m": null
+   },
+   {
+    "a": "infirmary",
+    "b": "brewery",
+    "bend": 1.05,
+    "name": "Hop Lane",
+    "surface": "tarmac",
+    "via_elevation_m": null
+   },
+   {
+    "a": "brewery",
+    "b": "docks",
+    "bend": 1.1,
+    "name": "Wharf Road",
+    "surface": "tarmac",
+    "via_elevation_m": null
+   },
+   {
+    "a": "brewery",
+    "b": "retail",
+    "bend": 1.1,
+    "name": "Ings Lane",
+    "surface": "tarmac",
+    "via_elevation_m": null
+   },
+   {
+    "a": "brewery",
+    "b": "heights",
+    "bend": 1.05,
+    "name": "Long Brow",
+    "surface": "tarmac",
+    "via_elevation_m": null
+   },
+   {
+    "a": "docks",
+    "b": "retail",
+    "bend": 1.1,
+    "name": "River Cycleway",
+    "surface": "cycleway",
+    "via_elevation_m": null
+   },
+   {
+    "a": "retail",
+    "b": "heights",
+    "bend": 1.45,
+    "name": "Switchback Road",
+    "surface": "tarmac",
+    "via_elevation_m": 70
+   },
+   {
+    "a": "station",
+    "b": "brewery",
+    "bend": 1.0,
+    "name": "Kirk Brow",
+    "surface": "tarmac",
+    "via_elevation_m": 74
+   },
+   {
+    "a": "mills",
+    "b": "castle",
+    "bend": 1.0,
+    "name": "Chapel Bank",
+    "surface": "cobbles",
+    "via_elevation_m": null
+   },
+   {
+    "a": "quay",
+    "b": "mills",
+    "bend": 1.0,
+    "name": "Tannery Hill",
+    "surface": "tarmac",
+    "via_elevation_m": 47
+   },
+   {
+    "a": "docks",
+    "b": "infirmary",
+    "bend": 1.0,
+    "name": "Gallowgate",
+    "surface": "tarmac",
+    "via_elevation_m": 71
+   },
+   {
+    "a": "grange",
+    "b": "uni",
+    "bend": 1.05,
+    "name": "Moor Edge",
+    "surface": "tarmac",
+    "via_elevation_m": 118
+   },
+   {
+    "a": "park",
+    "b": "heights",
+    "bend": 1.1,
+    "name": "Terrace Road",
+    "surface": "tarmac",
+    "via_elevation_m": null
+   }
+  ]
+ },
+ "price_cases": [
+  {
+   "dropoff": "heights",
+   "expected": {
+    "price": {
+     "base_pence": 450,
+     "climb_pence": 684,
+     "co2e_saved_g": 570,
+     "distance_pence": 230,
+     "rider_pay_pence": 1090,
+     "size_pence": 150,
+     "speed_pence": 0,
+     "subtotal_pence": 1514,
+     "total_pence": 1817,
+     "vat_pence": 303,
+     "weight_pence": 0
+    },
+    "route": {
+     "climb_m": 114,
+     "descent_m": 12,
+     "distance_m": 2280,
+     "places": [
+      "market",
+      "brewery",
+      "heights"
+     ],
+     "profile": [
+      [
+       0,
+       31
+      ],
+      [
+       555,
+       38
+      ],
+      [
+       1110,
+       26
+      ],
+      [
+       2280,
+       133
+      ]
+     ],
+     "streets": [
+      "Malt Street",
+      "Long Brow"
+     ]
+    },
+    "shortest_distance_m": 2280
+   },
+   "kg": 4,
+   "pickup": "market",
+   "size": "parcel",
+   "speed": "scheduled"
+  },
+  {
+   "dropoff": "market",
+   "expected": {
+    "price": {
+     "base_pence": 450,
+     "climb_pence": 72,
+     "co2e_saved_g": 570,
+     "distance_pence": 230,
+     "rider_pay_pence": 649,
+     "size_pence": 150,
+     "speed_pence": 0,
+     "subtotal_pence": 902,
+     "total_pence": 1082,
+     "vat_pence": 180,
+     "weight_pence": 0
+    },
+    "route": {
+     "climb_m": 12,
+     "descent_m": 114,
+     "distance_m": 2280,
+     "places": [
+      "heights",
+      "brewery",
+      "market"
+     ],
+     "profile": [
+      [
+       0,
+       133
+      ],
+      [
+       1170,
+       26
+      ],
+      [
+       1725,
+       38
+      ],
+      [
+       2280,
+       31
+      ]
+     ],
+     "streets": [
+      "Long Brow",
+      "Malt Street"
+     ]
+    },
+    "shortest_distance_m": 2280
+   },
+   "kg": 4,
+   "pickup": "heights",
+   "size": "parcel",
+   "speed": "scheduled"
+  },
+  {
+   "dropoff": "castle",
+   "expected": {
+    "price": {
+     "base_pence": 450,
+     "climb_pence": 468,
+     "co2e_saved_g": 363,
+     "distance_pence": 150,
+     "rider_pay_pence": 1446,
+     "size_pence": 0,
+     "speed_pence": 941,
+     "subtotal_pence": 2009,
+     "total_pence": 2411,
+     "vat_pence": 402,
+     "weight_pence": 0
+    },
+    "route": {
+     "climb_m": 78,
+     "descent_m": 0,
+     "distance_m": 1450,
+     "places": [
+      "station",
+      "market",
+      "castle"
+     ],
+     "profile": [
+      [
+       0,
+       18
+      ],
+      [
+       610,
+       31
+      ],
+      [
+       1450,
+       96
+      ]
+     ],
+     "streets": [
+      "Kirkgate",
+      "Castle Wynd"
+     ]
+    },
+    "shortest_distance_m": 1450
+   },
+   "kg": 1,
+   "pickup": "station",
+   "size": "envelope",
+   "speed": "express"
+  },
+  {
+   "dropoff": "park",
+   "expected": {
+    "price": {
+     "base_pence": 450,
+     "climb_pence": 702,
+     "co2e_saved_g": 835,
+     "distance_pence": 340,
+     "rider_pay_pence": 1889,
+     "size_pence": 450,
+     "speed_pence": 342,
+     "subtotal_pence": 2624,
+     "total_pence": 3149,
+     "vat_pence": 525,
+     "weight_pence": 340
+    },
+    "route": {
+     "climb_m": 117,
+     "descent_m": 0,
+     "distance_m": 3340,
+     "places": [
+      "quay",
+      "station",
+      "market",
+      "infirmary",
+      "park"
+     ],
+     "profile": [
+      [
+       0,
+       4
+      ],
+      [
+       970,
+       18
+      ],
+      [
+       1580,
+       31
+      ],
+      [
+       2420,
+       58
+      ],
+      [
+       3340,
+       121
+      ]
+     ],
+     "streets": [
+      "Water Lane",
+      "Kirkgate",
+      "Infirmary Street",
+      "Gallows Brow"
+     ]
+    },
+    "shortest_distance_m": 3340
+   },
+   "kg": 42,
+   "pickup": "quay",
+   "size": "crate",
+   "speed": "same_day"
+  },
+  {
+   "dropoff": "retail",
+   "expected": {
+    "price": {
+     "base_pence": 450,
+     "climb_pence": 36,
+     "co2e_saved_g": 325,
+     "distance_pence": 130,
+     "rider_pay_pence": 1956,
+     "size_pence": 900,
+     "speed_pence": 0,
+     "subtotal_pence": 2716,
+     "total_pence": 3259,
+     "vat_pence": 543,
+     "weight_pence": 1200
+    },
+    "route": {
+     "climb_m": 6,
+     "descent_m": 0,
+     "distance_m": 1300,
+     "places": [
+      "docks",
+      "retail"
+     ],
+     "profile": [
+      [
+       0,
+       3
+      ],
+      [
+       1300,
+       9
+      ]
+     ],
+     "streets": [
+      "River Cycleway"
+     ]
+    },
+    "shortest_distance_m": 1300
+   },
+   "kg": 120,
+   "pickup": "docks",
+   "size": "bulky",
+   "speed": "scheduled"
+  },
+  {
+   "dropoff": "docks",
+   "expected": {
+    "price": {
+     "base_pence": 450,
+     "climb_pence": 0,
+     "co2e_saved_g": 833,
+     "distance_pence": 340,
+     "rider_pay_pence": 1529,
+     "size_pence": 150,
+     "speed_pence": 984,
+     "subtotal_pence": 2124,
+     "total_pence": 2549,
+     "vat_pence": 425,
+     "weight_pence": 200
+    },
+    "route": {
+     "climb_m": 0,
+     "descent_m": 85,
+     "distance_m": 3330,
+     "places": [
+      "grange",
+      "mills",
+      "station",
+      "docks"
+     ],
+     "profile": [
+      [
+       0,
+       88
+      ],
+      [
+       765,
+       54
+      ],
+      [
+       1530,
+       22
+      ],
+      [
+       2260,
+       18
+      ],
+      [
+       3330,
+       3
+      ]
+     ],
+     "streets": [
+      "Hollin Lane",
+      "Bridge Street",
+      "Netherby Road"
+     ]
+    },
+    "shortest_distance_m": 3330
+   },
+   "kg": 15,
+   "pickup": "grange",
+   "size": "parcel",
+   "speed": "express"
+  },
+  {
+   "dropoff": "heights",
+   "expected": {
+    "price": {
+     "base_pence": 450,
+     "climb_pence": 864,
+     "co2e_saved_g": 983,
+     "distance_pence": 400,
+     "rider_pay_pence": 1419,
+     "size_pence": 0,
+     "speed_pence": 257,
+     "subtotal_pence": 1971,
+     "total_pence": 2365,
+     "vat_pence": 394,
+     "weight_pence": 0
+    },
+    "route": {
+     "climb_m": 144,
+     "descent_m": 17,
+     "distance_m": 3930,
+     "places": [
+      "canal",
+      "mills",
+      "market",
+      "brewery",
+      "heights"
+     ],
+     "profile": [
+      [
+       0,
+       6
+      ],
+      [
+       640,
+       22
+      ],
+      [
+       1145,
+       36
+      ],
+      [
+       1650,
+       31
+      ],
+      [
+       2205,
+       38
+      ],
+      [
+       2760,
+       26
+      ],
+      [
+       3930,
+       133
+      ]
+     ],
+     "streets": [
+      "Loom Street",
+      "Draper Row",
+      "Malt Street",
+      "Long Brow"
+     ]
+    },
+    "shortest_distance_m": 3880
+   },
+   "kg": 2,
+   "pickup": "canal",
+   "size": "envelope",
+   "speed": "same_day"
+  },
+  {
+   "dropoff": "brewery",
+   "expected": {
+    "price": {
+     "base_pence": 450,
+     "climb_pence": 120,
+     "co2e_saved_g": 430,
+     "distance_pence": 180,
+     "rider_pay_pence": 648,
+     "size_pence": 150,
+     "speed_pence": 0,
+     "subtotal_pence": 900,
+     "total_pence": 1080,
+     "vat_pence": 180,
+     "weight_pence": 0
+    },
+    "route": {
+     "climb_m": 20,
+     "descent_m": 12,
+     "distance_m": 1720,
+     "places": [
+      "station",
+      "market",
+      "brewery"
+     ],
+     "profile": [
+      [
+       0,
+       18
+      ],
+      [
+       610,
+       31
+      ],
+      [
+       1165,
+       38
+      ],
+      [
+       1720,
+       26
+      ]
+     ],
+     "streets": [
+      "Kirkgate",
+      "Malt Street"
+     ]
+    },
+    "shortest_distance_m": 1340
+   },
+   "kg": 1,
+   "pickup": "station",
+   "size": "parcel",
+   "speed": "scheduled"
+  },
+  {
+   "dropoff": "heights",
+   "expected": {
+    "price": {
+     "base_pence": 450,
+     "climb_pence": 780,
+     "co2e_saved_g": 988,
+     "distance_pence": 400,
+     "rider_pay_pence": 1498,
+     "size_pence": 450,
+     "speed_pence": 0,
+     "subtotal_pence": 2080,
+     "total_pence": 2496,
+     "vat_pence": 416,
+     "weight_pence": 0
+    },
+    "route": {
+     "climb_m": 130,
+     "descent_m": 1,
+     "distance_m": 3950,
+     "places": [
+      "quay",
+      "docks",
+      "brewery",
+      "heights"
+     ],
+     "profile": [
+      [
+       0,
+       4
+      ],
+      [
+       1850,
+       3
+      ],
+      [
+       2780,
+       26
+      ],
+      [
+       3950,
+       133
+      ]
+     ],
+     "streets": [
+      "Riverside Path",
+      "Wharf Road",
+      "Long Brow"
+     ]
+    },
+    "shortest_distance_m": 3480
+   },
+   "kg": 25,
+   "pickup": "quay",
+   "size": "crate",
+   "speed": "scheduled"
+  },
+  {
+   "dropoff": "castle",
+   "expected": {
+    "price": {
+     "base_pence": 450,
+     "climb_pence": 420,
+     "co2e_saved_g": 533,
+     "distance_pence": 220,
+     "rider_pay_pence": 2532,
+     "size_pence": 900,
+     "speed_pence": 1506,
+     "subtotal_pence": 3516,
+     "total_pence": 4219,
+     "vat_pence": 703,
+     "weight_pence": 20
+    },
+    "route": {
+     "climb_m": 70,
+     "descent_m": 0,
+     "distance_m": 2130,
+     "places": [
+      "brewery",
+      "infirmary",
+      "uni",
+      "castle"
+     ],
+     "profile": [
+      [
+       0,
+       26
+      ],
+      [
+       740,
+       58
+      ],
+      [
+       1350,
+       74
+      ],
+      [
+       2130,
+       96
+      ]
+     ],
+     "streets": [
+      "Hop Lane",
+      "Chancellor's Way",
+      "College Walk"
+     ]
+    },
+    "shortest_distance_m": 1950
+   },
+   "kg": 61,
+   "pickup": "brewery",
+   "size": "bulky",
+   "speed": "express"
+  },
+  {
+   "dropoff": "heights",
+   "expected": {
+    "price": {
+     "base_pence": 450,
+     "climb_pence": 744,
+     "co2e_saved_g": 468,
+     "distance_pence": 190,
+     "rider_pay_pence": 1287,
+     "size_pence": 150,
+     "speed_pence": 233,
+     "subtotal_pence": 1787,
+     "total_pence": 2144,
+     "vat_pence": 357,
+     "weight_pence": 20
+    },
+    "route": {
+     "climb_m": 124,
+     "descent_m": 0,
+     "distance_m": 1870,
+     "places": [
+      "retail",
+      "heights"
+     ],
+     "profile": [
+      [
+       0,
+       9
+      ],
+      [
+       935,
+       70
+      ],
+      [
+       1870,
+       133
+      ]
+     ],
+     "streets": [
+      "Switchback Road"
+     ]
+    },
+    "shortest_distance_m": 1870
+   },
+   "kg": 6,
+   "pickup": "retail",
+   "size": "parcel",
+   "speed": "same_day"
+  },
+  {
+   "dropoff": "market",
+   "expected": {
+    "price": {
+     "base_pence": 450,
+     "climb_pence": 78,
+     "co2e_saved_g": 153,
+     "distance_pence": 70,
+     "rider_pay_pence": 431,
+     "size_pence": 0,
+     "speed_pence": 0,
+     "subtotal_pence": 598,
+     "total_pence": 718,
+     "vat_pence": 120,
+     "weight_pence": 0
+    },
+    "route": {
+     "climb_m": 13,
+     "descent_m": 0,
+     "distance_m": 610,
+     "places": [
+      "station",
+      "market"
+     ],
+     "profile": [
+      [
+       0,
+       18
+      ],
+      [
+       610,
+       31
+      ]
+     ],
+     "streets": [
+      "Kirkgate"
+     ]
+    },
+    "shortest_distance_m": 610
+   },
+   "kg": 1,
+   "pickup": "station",
+   "size": "envelope",
+   "speed": "scheduled"
+  }
+ ],
+ "responses": {
+  "advance": {
+   "bike": "any",
+   "climb_m": 54,
+   "code": "SS-01NCTT",
+   "distance_m": 2420,
+   "dropoff": "Royal Infirmary",
+   "kg": 14,
+   "pickup": "Kelder Quay",
+   "rider_pay_pence": 1121,
+   "size": "parcel",
+   "slot": "Sat 12 Dec 10:00-12:00",
+   "speed": "same_day",
+   "starts_at": "2026-12-12T10:00",
+   "status": "picked_up"
+  },
+  "board_after": {
+   "mine": [
+    {
+     "bike": "any",
+     "climb_m": 84,
+     "code": "SS-6W9M9W",
+     "distance_m": 1950,
+     "dropoff": "University Quarter",
+     "kg": 2,
+     "pickup": "Netherby Docks",
+     "rider_pay_pence": 939,
+     "size": "parcel",
+     "slot": "Sat 12 Dec 10:00-12:00",
+     "speed": "scheduled",
+     "starts_at": "2026-12-12T10:00",
+     "status": "picked_up"
+    },
+    {
+     "bike": "any",
+     "climb_m": 54,
+     "code": "SS-01NCTT",
+     "distance_m": 2420,
+     "dropoff": "Royal Infirmary",
+     "kg": 14,
+     "pickup": "Kelder Quay",
+     "rider_pay_pence": 1121,
+     "size": "parcel",
+     "slot": "Sat 12 Dec 10:00-12:00",
+     "speed": "same_day",
+     "starts_at": "2026-12-12T10:00",
+     "status": "picked_up"
+    }
+   ],
+   "open": [
+    {
+     "bike": "any",
+     "climb_m": 23,
+     "code": "SS-06RRXF",
+     "distance_m": 930,
+     "dropoff": "Old Brewery Yard",
+     "kg": 2,
+     "pickup": "Netherby Docks",
+     "rider_pay_pence": 495,
+     "size": "envelope",
+     "slot": "Sat 12 Dec 10:00-12:00",
+     "speed": "scheduled",
+     "starts_at": "2026-12-12T10:00",
+     "status": "booked"
+    },
+    {
+     "bike": "any",
+     "climb_m": 0,
+     "code": "SS-374R2B",
+     "distance_m": 610,
+     "dropoff": "Royal Infirmary",
+     "kg": 2,
+     "pickup": "University Quarter",
+     "rider_pay_pence": 374,
+     "size": "envelope",
+     "slot": "Sat 12 Dec 10:00-12:00",
+     "speed": "scheduled",
+     "starts_at": "2026-12-12T10:00",
+     "status": "booked"
+    },
+    {
+     "bike": "any",
+     "climb_m": 16,
+     "code": "SS-41DVQM",
+     "distance_m": 610,
+     "dropoff": "University Quarter",
+     "kg": 1,
+     "pickup": "Royal Infirmary",
+     "rider_pay_pence": 444,
+     "size": "envelope",
+     "slot": "Sat 12 Dec 12:00-14:00",
+     "speed": "scheduled",
+     "starts_at": "2026-12-12T12:00",
+     "status": "booked"
+    },
+    {
+     "bike": "any",
+     "climb_m": 22,
+     "code": "SS-N7MANQ",
+     "distance_m": 2390,
+     "dropoff": "Canal Basin",
+     "kg": 13,
+     "pickup": "University Quarter",
+     "rider_pay_pence": 815,
+     "size": "parcel",
+     "slot": "Sat 12 Dec 14:00-16:00",
+     "speed": "scheduled",
+     "starts_at": "2026-12-12T14:00",
+     "status": "booked"
+    },
+    {
+     "bike": "any",
+     "climb_m": 66,
+     "code": "SS-G4XKQQ",
+     "distance_m": 1530,
+     "dropoff": "Hollin Grange",
+     "kg": 13,
+     "pickup": "Weaver's Mills",
+     "rider_pay_pence": 948,
+     "size": "parcel",
+     "slot": "Sat 12 Dec 14:00-16:00",
+     "speed": "scheduled",
+     "starts_at": "2026-12-12T14:00",
+     "status": "booked"
+    },
+    {
+     "bike": "any",
+     "climb_m": 54,
+     "code": "SS-B6WTN6",
+     "distance_m": 2420,
+     "dropoff": "Royal Infirmary",
+     "kg": 2,
+     "pickup": "Kelder Quay",
+     "rider_pay_pence": 845,
+     "size": "parcel",
+     "slot": "Sat 12 Dec 14:00-16:00",
+     "speed": "scheduled",
+     "starts_at": "2026-12-12T14:00",
+     "status": "booked"
+    },
+    {
+     "bike": "any",
+     "climb_m": 4,
+     "code": "SS-FHKGA3",
+     "distance_m": 730,
+     "dropoff": "Weaver's Mills",
+     "kg": 2,
+     "pickup": "Station Square",
+     "rider_pay_pence": 399,
+     "size": "envelope",
+     "slot": "Sat 12 Dec 16:00-18:00",
+     "speed": "scheduled",
+     "starts_at": "2026-12-12T16:00",
+     "status": "booked"
+    },
+    {
+     "bike": "any",
+     "climb_m": 127,
+     "code": "SS-C21NQ1",
+     "distance_m": 2890,
+     "dropoff": "Ashby Heights",
+     "kg": 4,
+     "pickup": "Station Square",
+     "rider_pay_pence": 1189,
+     "size": "parcel",
+     "slot": "Mon 14 Dec 08:00-10:00",
+     "speed": "scheduled",
+     "starts_at": "2026-12-14T08:00",
+     "status": "booked"
+    },
+    {
+     "bike": "any",
+     "climb_m": 0,
+     "code": "SS-9SFDT7",
+     "distance_m": 640,
+     "dropoff": "Canal Basin",
+     "kg": 1,
+     "pickup": "Weaver's Mills",
+     "rider_pay_pence": 815,
+     "size": "envelope",
+     "slot": "Mon 14 Dec 10:00-12:00",
+     "speed": "express",
+     "starts_at": "2026-12-14T10:00",
+     "status": "booked"
+    },
+    {
+     "bike": "any",
+     "climb_m": 70,
+     "code": "SS-13B676",
+     "distance_m": 2130,
+     "dropoff": "Castle Hill",
+     "kg": 1,
+     "pickup": "Old Brewery Yard",
+     "rider_pay_pence": 785,
+     "size": "envelope",
+     "slot": "Mon 14 Dec 12:00-14:00",
+     "speed": "scheduled",
+     "starts_at": "2026-12-14T12:00",
+     "status": "booked"
+    },
+    {
+     "bike": "any",
+     "climb_m": 59,
+     "code": "SS-Y10QXN",
+     "distance_m": 1840,
+     "dropoff": "Ashby Heights",
+     "kg": 1,
+     "pickup": "University Quarter",
+     "rider_pay_pence": 716,
+     "size": "envelope",
+     "slot": "Mon 14 Dec 12:00-14:00",
+     "speed": "scheduled",
+     "starts_at": "2026-12-14T12:00",
+     "status": "booked"
+    },
+    {
+     "bike": "any",
+     "climb_m": 7,
+     "code": "SS-WN3KVB",
+     "distance_m": 1110,
+     "dropoff": "Old Brewery Yard",
+     "kg": 1,
+     "pickup": "Corn Market",
+     "rider_pay_pence": 441,
+     "size": "envelope",
+     "slot": "Mon 14 Dec 12:00-14:00",
+     "speed": "scheduled",
+     "starts_at": "2026-12-14T12:00",
+     "status": "booked"
+    },
+    {
+     "bike": "any",
+     "climb_m": 130,
+     "code": "SS-Z09308",
+     "distance_m": 2100,
+     "dropoff": "Ashby Heights",
+     "kg": 9,
+     "pickup": "Netherby Docks",
+     "rider_pay_pence": 2140,
+     "size": "parcel",
+     "slot": "Mon 14 Dec 14:00-16:00",
+     "speed": "express",
+     "starts_at": "2026-12-14T14:00",
+     "status": "booked"
+    },
+    {
+     "bike": "any",
+     "climb_m": 32,
+     "code": "SS-P65X0A",
+     "distance_m": 740,
+     "dropoff": "Royal Infirmary",
+     "kg": 2,
+     "pickup": "Old Brewery Yard",
+     "rider_pay_pence": 520,
+     "size": "envelope",
+     "slot": "Mon 14 Dec 14:00-16:00",
+     "speed": "scheduled",
+     "starts_at": "2026-12-14T14:00",
+     "status": "booked"
+    },
+    {
+     "bike": "any",
+     "climb_m": 93,
+     "code": "SS-X6GSEB",
+     "distance_m": 2520,
+     "dropoff": "Castle Hill",
+     "kg": 1,
+     "pickup": "Netherby Docks",
+     "rider_pay_pence": 913,
+     "size": "envelope",
+     "slot": "Mon 14 Dec 14:00-16:00",
+     "speed": "scheduled",
+     "starts_at": "2026-12-14T14:00",
+     "status": "booked"
+    },
+    {
+     "bike": "any",
+     "climb_m": 130,
+     "code": "SS-0NR62R",
+     "distance_m": 2100,
+     "dropoff": "Ashby Heights",
+     "kg": 7,
+     "pickup": "Netherby Docks",
+     "rider_pay_pence": 1350,
+     "size": "parcel",
+     "slot": "Mon 14 Dec 16:00-18:00",
+     "speed": "same_day",
+     "starts_at": "2026-12-14T16:00",
+     "status": "booked"
+    },
+    {
+     "bike": "any",
+     "climb_m": 32,
+     "code": "SS-EC2K3B",
+     "distance_m": 740,
+     "dropoff": "Royal Infirmary",
+     "kg": 2,
+     "pickup": "Old Brewery Yard",
+     "rider_pay_pence": 628,
+     "size": "parcel",
+     "slot": "Mon 14 Dec 16:00-18:00",
+     "speed": "scheduled",
+     "starts_at": "2026-12-14T16:00",
+     "status": "booked"
+    }
+   ],
+   "rider": {
+    "bike": "two_wheel",
+    "id": 2,
+    "max_active": 3,
+    "name": "Tom Brierley"
+   },
+   "today": {
+    "deliveries": 1,
+    "pay_pence": 762
+   }
+  },
+  "board_before": {
+   "mine": [
+    {
+     "bike": "any",
+     "climb_m": 84,
+     "code": "SS-6W9M9W",
+     "distance_m": 1950,
+     "dropoff": "University Quarter",
+     "kg": 2,
+     "pickup": "Netherby Docks",
+     "rider_pay_pence": 939,
+     "size": "parcel",
+     "slot": "Sat 12 Dec 10:00-12:00",
+     "speed": "scheduled",
+     "starts_at": "2026-12-12T10:00",
+     "status": "picked_up"
+    }
+   ],
+   "open": [
+    {
+     "bike": "any",
+     "climb_m": 54,
+     "code": "SS-01NCTT",
+     "distance_m": 2420,
+     "dropoff": "Royal Infirmary",
+     "kg": 14,
+     "pickup": "Kelder Quay",
+     "rider_pay_pence": 1121,
+     "size": "parcel",
+     "slot": "Sat 12 Dec 10:00-12:00",
+     "speed": "same_day",
+     "starts_at": "2026-12-12T10:00",
+     "status": "booked"
+    },
+    {
+     "bike": "any",
+     "climb_m": 23,
+     "code": "SS-06RRXF",
+     "distance_m": 930,
+     "dropoff": "Old Brewery Yard",
+     "kg": 2,
+     "pickup": "Netherby Docks",
+     "rider_pay_pence": 495,
+     "size": "envelope",
+     "slot": "Sat 12 Dec 10:00-12:00",
+     "speed": "scheduled",
+     "starts_at": "2026-12-12T10:00",
+     "status": "booked"
+    },
+    {
+     "bike": "any",
+     "climb_m": 0,
+     "code": "SS-374R2B",
+     "distance_m": 610,
+     "dropoff": "Royal Infirmary",
+     "kg": 2,
+     "pickup": "University Quarter",
+     "rider_pay_pence": 374,
+     "size": "envelope",
+     "slot": "Sat 12 Dec 10:00-12:00",
+     "speed": "scheduled",
+     "starts_at": "2026-12-12T10:00",
+     "status": "booked"
+    },
+    {
+     "bike": "any",
+     "climb_m": 16,
+     "code": "SS-41DVQM",
+     "distance_m": 610,
+     "dropoff": "University Quarter",
+     "kg": 1,
+     "pickup": "Royal Infirmary",
+     "rider_pay_pence": 444,
+     "size": "envelope",
+     "slot": "Sat 12 Dec 12:00-14:00",
+     "speed": "scheduled",
+     "starts_at": "2026-12-12T12:00",
+     "status": "booked"
+    },
+    {
+     "bike": "any",
+     "climb_m": 22,
+     "code": "SS-N7MANQ",
+     "distance_m": 2390,
+     "dropoff": "Canal Basin",
+     "kg": 13,
+     "pickup": "University Quarter",
+     "rider_pay_pence": 815,
+     "size": "parcel",
+     "slot": "Sat 12 Dec 14:00-16:00",
+     "speed": "scheduled",
+     "starts_at": "2026-12-12T14:00",
+     "status": "booked"
+    },
+    {
+     "bike": "any",
+     "climb_m": 66,
+     "code": "SS-G4XKQQ",
+     "distance_m": 1530,
+     "dropoff": "Hollin Grange",
+     "kg": 13,
+     "pickup": "Weaver's Mills",
+     "rider_pay_pence": 948,
+     "size": "parcel",
+     "slot": "Sat 12 Dec 14:00-16:00",
+     "speed": "scheduled",
+     "starts_at": "2026-12-12T14:00",
+     "status": "booked"
+    },
+    {
+     "bike": "any",
+     "climb_m": 54,
+     "code": "SS-B6WTN6",
+     "distance_m": 2420,
+     "dropoff": "Royal Infirmary",
+     "kg": 2,
+     "pickup": "Kelder Quay",
+     "rider_pay_pence": 845,
+     "size": "parcel",
+     "slot": "Sat 12 Dec 14:00-16:00",
+     "speed": "scheduled",
+     "starts_at": "2026-12-12T14:00",
+     "status": "booked"
+    },
+    {
+     "bike": "any",
+     "climb_m": 4,
+     "code": "SS-FHKGA3",
+     "distance_m": 730,
+     "dropoff": "Weaver's Mills",
+     "kg": 2,
+     "pickup": "Station Square",
+     "rider_pay_pence": 399,
+     "size": "envelope",
+     "slot": "Sat 12 Dec 16:00-18:00",
+     "speed": "scheduled",
+     "starts_at": "2026-12-12T16:00",
+     "status": "booked"
+    },
+    {
+     "bike": "any",
+     "climb_m": 127,
+     "code": "SS-C21NQ1",
+     "distance_m": 2890,
+     "dropoff": "Ashby Heights",
+     "kg": 4,
+     "pickup": "Station Square",
+     "rider_pay_pence": 1189,
+     "size": "parcel",
+     "slot": "Mon 14 Dec 08:00-10:00",
+     "speed": "scheduled",
+     "starts_at": "2026-12-14T08:00",
+     "status": "booked"
+    },
+    {
+     "bike": "any",
+     "climb_m": 0,
+     "code": "SS-9SFDT7",
+     "distance_m": 640,
+     "dropoff": "Canal Basin",
+     "kg": 1,
+     "pickup": "Weaver's Mills",
+     "rider_pay_pence": 815,
+     "size": "envelope",
+     "slot": "Mon 14 Dec 10:00-12:00",
+     "speed": "express",
+     "starts_at": "2026-12-14T10:00",
+     "status": "booked"
+    },
+    {
+     "bike": "any",
+     "climb_m": 70,
+     "code": "SS-13B676",
+     "distance_m": 2130,
+     "dropoff": "Castle Hill",
+     "kg": 1,
+     "pickup": "Old Brewery Yard",
+     "rider_pay_pence": 785,
+     "size": "envelope",
+     "slot": "Mon 14 Dec 12:00-14:00",
+     "speed": "scheduled",
+     "starts_at": "2026-12-14T12:00",
+     "status": "booked"
+    },
+    {
+     "bike": "any",
+     "climb_m": 59,
+     "code": "SS-Y10QXN",
+     "distance_m": 1840,
+     "dropoff": "Ashby Heights",
+     "kg": 1,
+     "pickup": "University Quarter",
+     "rider_pay_pence": 716,
+     "size": "envelope",
+     "slot": "Mon 14 Dec 12:00-14:00",
+     "speed": "scheduled",
+     "starts_at": "2026-12-14T12:00",
+     "status": "booked"
+    },
+    {
+     "bike": "any",
+     "climb_m": 7,
+     "code": "SS-WN3KVB",
+     "distance_m": 1110,
+     "dropoff": "Old Brewery Yard",
+     "kg": 1,
+     "pickup": "Corn Market",
+     "rider_pay_pence": 441,
+     "size": "envelope",
+     "slot": "Mon 14 Dec 12:00-14:00",
+     "speed": "scheduled",
+     "starts_at": "2026-12-14T12:00",
+     "status": "booked"
+    },
+    {
+     "bike": "any",
+     "climb_m": 130,
+     "code": "SS-Z09308",
+     "distance_m": 2100,
+     "dropoff": "Ashby Heights",
+     "kg": 9,
+     "pickup": "Netherby Docks",
+     "rider_pay_pence": 2140,
+     "size": "parcel",
+     "slot": "Mon 14 Dec 14:00-16:00",
+     "speed": "express",
+     "starts_at": "2026-12-14T14:00",
+     "status": "booked"
+    },
+    {
+     "bike": "any",
+     "climb_m": 32,
+     "code": "SS-P65X0A",
+     "distance_m": 740,
+     "dropoff": "Royal Infirmary",
+     "kg": 2,
+     "pickup": "Old Brewery Yard",
+     "rider_pay_pence": 520,
+     "size": "envelope",
+     "slot": "Mon 14 Dec 14:00-16:00",
+     "speed": "scheduled",
+     "starts_at": "2026-12-14T14:00",
+     "status": "booked"
+    },
+    {
+     "bike": "any",
+     "climb_m": 93,
+     "code": "SS-X6GSEB",
+     "distance_m": 2520,
+     "dropoff": "Castle Hill",
+     "kg": 1,
+     "pickup": "Netherby Docks",
+     "rider_pay_pence": 913,
+     "size": "envelope",
+     "slot": "Mon 14 Dec 14:00-16:00",
+     "speed": "scheduled",
+     "starts_at": "2026-12-14T14:00",
+     "status": "booked"
+    },
+    {
+     "bike": "any",
+     "climb_m": 130,
+     "code": "SS-0NR62R",
+     "distance_m": 2100,
+     "dropoff": "Ashby Heights",
+     "kg": 7,
+     "pickup": "Netherby Docks",
+     "rider_pay_pence": 1350,
+     "size": "parcel",
+     "slot": "Mon 14 Dec 16:00-18:00",
+     "speed": "same_day",
+     "starts_at": "2026-12-14T16:00",
+     "status": "booked"
+    },
+    {
+     "bike": "any",
+     "climb_m": 32,
+     "code": "SS-EC2K3B",
+     "distance_m": 740,
+     "dropoff": "Royal Infirmary",
+     "kg": 2,
+     "pickup": "Old Brewery Yard",
+     "rider_pay_pence": 628,
+     "size": "parcel",
+     "slot": "Mon 14 Dec 16:00-18:00",
+     "speed": "scheduled",
+     "starts_at": "2026-12-14T16:00",
+     "status": "booked"
+    }
+   ],
+   "rider": {
+    "bike": "two_wheel",
+    "id": 2,
+    "max_active": 3,
+    "name": "Tom Brierley"
+   },
+   "today": {
+    "deliveries": 1,
+    "pay_pence": 762
+   }
+  },
+  "booking": {
+   "bike": "any",
+   "co2e_saved_g": 723,
+   "code": "SS-C21NQ1",
+   "delivered_at": null,
+   "dropoff": {
+    "id": "heights",
+    "name": "Ashby Heights"
+   },
+   "events": [
+    {
+     "at": "2026-12-12T10:40",
+     "note": "",
+     "status": "booked"
+    }
+   ],
+   "kg": 4,
+   "pickup": {
+    "id": "station",
+    "name": "Station Square"
+   },
+   "price": {
+    "subtotal_pence": 1652,
+    "total_pence": 1982,
+    "vat_pence": 330
+   },
+   "recipient": "Nadia P.",
+   "rider": null,
+   "route": {
+    "climb_m": 127,
+    "descent_m": 12,
+    "distance_m": 2890,
+    "places": [
+     "station",
+     "market",
+     "brewery",
+     "heights"
+    ],
+    "profile": [
+     [
+      0,
+      18
+     ],
+     [
+      610,
+      31
+     ],
+     [
+      1165,
+      38
+     ],
+     [
+      1720,
+      26
+     ],
+     [
+      2890,
+      133
+     ]
+    ],
+    "streets": [
+     "Kirkgate",
+     "Malt Street",
+     "Long Brow"
+    ]
+   },
+   "size": "parcel",
+   "slot": {
+    "ends_at": "2026-12-14T10:00",
+    "starts_at": "2026-12-14T08:00"
+   },
+   "speed": "scheduled",
+   "status": "booked"
+  },
+  "claim_next": {
+   "bike": "any",
+   "climb_m": 54,
+   "code": "SS-01NCTT",
+   "distance_m": 2420,
+   "dropoff": "Royal Infirmary",
+   "kg": 14,
+   "pickup": "Kelder Quay",
+   "rider_pay_pence": 1121,
+   "size": "parcel",
+   "slot": "Sat 12 Dec 10:00-12:00",
+   "speed": "same_day",
+   "starts_at": "2026-12-12T10:00",
+   "status": "claimed"
+  },
+  "login": {
+   "rider": {
+    "bike": "two_wheel",
+    "id": 2,
+    "name": "Tom Brierley"
+   },
+   "token": "eyJyaWQiOjIsImV4cCI6MTc5NzExNTIwMH0.vWgmJ8FUE3yq5K6TF8AY13tUON3R0k9VHq5Qw57p2rU"
+  },
+  "login_failed": {
+   "error": "unauthorised",
+   "message": "that rider and PIN do not match"
+  },
+  "quote": {
+   "bike": "any",
+   "dropoff": "heights",
+   "kg": 4,
+   "pickup": "station",
+   "price": {
+    "base_pence": 450,
+    "climb_pence": 762,
+    "co2e_saved_g": 723,
+    "distance_pence": 290,
+    "rider_pay_pence": 1189,
+    "size_pence": 150,
+    "speed_pence": 0,
+    "subtotal_pence": 1652,
+    "total_pence": 1982,
+    "vat_pence": 330,
+    "weight_pence": 0
+   },
+   "route": {
+    "climb_m": 127,
+    "descent_m": 12,
+    "distance_m": 2890,
+    "places": [
+     "station",
+     "market",
+     "brewery",
+     "heights"
+    ],
+    "profile": [
+     [
+      0,
+      18
+     ],
+     [
+      610,
+      31
+     ],
+     [
+      1165,
+      38
+     ],
+     [
+      1720,
+      26
+     ],
+     [
+      2890,
+      133
+     ]
+    ],
+    "streets": [
+     "Kirkgate",
+     "Malt Street",
+     "Long Brow"
+    ]
+   },
+   "shortest": {
+    "climb_m": 163,
+    "distance_m": 2510,
+    "streets": [
+     "Kirk Brow",
+     "Long Brow"
+    ]
+   },
+   "size": "parcel",
+   "speed": "scheduled"
+  },
+  "riders": [
+   {
+    "bike": "trike",
+    "id": 1,
+    "name": "Aisha Khan"
+   },
+   {
+    "bike": "two_wheel",
+    "id": 6,
+    "name": "Callum Reid"
+   },
+   {
+    "bike": "two_wheel",
+    "id": 4,
+    "name": "Dan Whitworth"
+   },
+   {
+    "bike": "two_wheel",
+    "id": 9,
+    "name": "Ellie Fairbairn"
+   },
+   {
+    "bike": "trike",
+    "id": 7,
+    "name": "Joy Adeyemi"
+   },
+   {
+    "bike": "two_wheel",
+    "id": 8,
+    "name": "Kofi Mensah"
+   },
+   {
+    "bike": "two_wheel",
+    "id": 5,
+    "name": "Mei Lin"
+   },
+   {
+    "bike": "trike",
+    "id": 3,
+    "name": "Priya Shah"
+   },
+   {
+    "bike": "two_wheel",
+    "id": 2,
+    "name": "Tom Brierley"
+   }
+  ],
+  "slots": {
+   "bike": "two_wheel",
+   "date": "2026-12-14",
+   "slots": [
+    {
+     "bike": "two_wheel",
+     "capacity": 6,
+     "day": "2026-12-14",
+     "id": 371,
+     "label": "08:00-10:00",
+     "open": true,
+     "remaining": 6,
+     "start_hour": 8
+    },
+    {
+     "bike": "two_wheel",
+     "capacity": 6,
+     "day": "2026-12-14",
+     "id": 373,
+     "label": "10:00-12:00",
+     "open": true,
+     "remaining": 5,
+     "start_hour": 10
+    },
+    {
+     "bike": "two_wheel",
+     "capacity": 6,
+     "day": "2026-12-14",
+     "id": 375,
+     "label": "12:00-14:00",
+     "open": true,
+     "remaining": 3,
+     "start_hour": 12
+    },
+    {
+     "bike": "two_wheel",
+     "capacity": 6,
+     "day": "2026-12-14",
+     "id": 377,
+     "label": "14:00-16:00",
+     "open": true,
+     "remaining": 3,
+     "start_hour": 14
+    },
+    {
+     "bike": "two_wheel",
+     "capacity": 6,
+     "day": "2026-12-14",
+     "id": 379,
+     "label": "16:00-18:00",
+     "open": true,
+     "remaining": 4,
+     "start_hour": 16
+    }
+   ]
+  },
+  "stats": {
+   "as_of": "2026-12-12T10:40",
+   "daily": [
+    {
+     "co2e_g": 12086,
+     "co2e_running_g": 12086,
+     "day": "2026-11-16",
+     "deliveries": 27,
+     "deliveries_avg7": 27.0,
+     "distance_m": 48310,
+     "on_time": 26
+    },
+    {
+     "co2e_g": 10729,
+     "co2e_running_g": 22815,
+     "day": "2026-11-17",
+     "deliveries": 24,
+     "deliveries_avg7": 25.5,
+     "distance_m": 42890,
+     "on_time": 21
+    },
+    {
+     "co2e_g": 11462,
+     "co2e_running_g": 34277,
+     "day": "2026-11-18",
+     "deliveries": 27,
+     "deliveries_avg7": 26.0,
+     "distance_m": 45820,
+     "on_time": 21
+    },
+    {
+     "co2e_g": 8086,
+     "co2e_running_g": 42363,
+     "day": "2026-11-19",
+     "deliveries": 21,
+     "deliveries_avg7": 24.75,
+     "distance_m": 32330,
+     "on_time": 20
+    },
+    {
+     "co2e_g": 9342,
+     "co2e_running_g": 51705,
+     "day": "2026-11-20",
+     "deliveries": 20,
+     "deliveries_avg7": 23.8,
+     "distance_m": 37340,
+     "on_time": 18
+    },
+    {
+     "co2e_g": 5254,
+     "co2e_running_g": 56959,
+     "day": "2026-11-21",
+     "deliveries": 12,
+     "deliveries_avg7": 21.83,
+     "distance_m": 21000,
+     "on_time": 12
+    },
+    {
+     "co2e_g": 11925,
+     "co2e_running_g": 68884,
+     "day": "2026-11-23",
+     "deliveries": 24,
+     "deliveries_avg7": 22.14,
+     "distance_m": 47670,
+     "on_time": 22
+    },
+    {
+     "co2e_g": 12967,
+     "co2e_running_g": 81851,
+     "day": "2026-11-24",
+     "deliveries": 30,
+     "deliveries_avg7": 22.57,
+     "distance_m": 51830,
+     "on_time": 28
+    },
+    {
+     "co2e_g": 13282,
+     "co2e_running_g": 95133,
+     "day": "2026-11-25",
+     "deliveries": 29,
+     "deliveries_avg7": 23.29,
+     "distance_m": 53100,
+     "on_time": 26
+    },
+    {
+     "co2e_g": 9759,
+     "co2e_running_g": 104892,
+     "day": "2026-11-26",
+     "deliveries": 21,
+     "deliveries_avg7": 22.43,
+     "distance_m": 39020,
+     "on_time": 19
+    },
+    {
+     "co2e_g": 12126,
+     "co2e_running_g": 117018,
+     "day": "2026-11-27",
+     "deliveries": 28,
+     "deliveries_avg7": 23.43,
+     "distance_m": 48470,
+     "on_time": 26
+    },
+    {
+     "co2e_g": 6601,
+     "co2e_running_g": 123619,
+     "day": "2026-11-28",
+     "deliveries": 17,
+     "deliveries_avg7": 23.0,
+     "distance_m": 26380,
+     "on_time": 14
+    },
+    {
+     "co2e_g": 13346,
+     "co2e_running_g": 136965,
+     "day": "2026-11-30",
+     "deliveries": 31,
+     "deliveries_avg7": 25.71,
+     "distance_m": 53350,
+     "on_time": 27
+    },
+    {
+     "co2e_g": 11418,
+     "co2e_running_g": 148383,
+     "day": "2026-12-01",
+     "deliveries": 28,
+     "deliveries_avg7": 26.29,
+     "distance_m": 45640,
+     "on_time": 23
+    },
+    {
+     "co2e_g": 9839,
+     "co2e_running_g": 158222,
+     "day": "2026-12-02",
+     "deliveries": 24,
+     "deliveries_avg7": 25.43,
+     "distance_m": 39320,
+     "on_time": 24
+    },
+    {
+     "co2e_g": 12842,
+     "co2e_running_g": 171064,
+     "day": "2026-12-03",
+     "deliveries": 29,
+     "deliveries_avg7": 25.43,
+     "distance_m": 51330,
+     "on_time": 26
+    },
+    {
+     "co2e_g": 9305,
+     "co2e_running_g": 180369,
+     "day": "2026-12-04",
+     "deliveries": 25,
+     "deliveries_avg7": 26.0,
+     "distance_m": 37190,
+     "on_time": 25
+    },
+    {
+     "co2e_g": 4583,
+     "co2e_running_g": 184952,
+     "day": "2026-12-05",
+     "deliveries": 12,
+     "deliveries_avg7": 23.71,
+     "distance_m": 18320,
+     "on_time": 11
+    },
+    {
+     "co2e_g": 9910,
+     "co2e_running_g": 194862,
+     "day": "2026-12-07",
+     "deliveries": 25,
+     "deliveries_avg7": 24.86,
+     "distance_m": 39600,
+     "on_time": 23
+    },
+    {
+     "co2e_g": 9531,
+     "co2e_running_g": 204393,
+     "day": "2026-12-08",
+     "deliveries": 21,
+     "deliveries_avg7": 23.43,
+     "distance_m": 38100,
+     "on_time": 20
+    },
+    {
+     "co2e_g": 8852,
+     "co2e_running_g": 213245,
+     "day": "2026-12-09",
+     "deliveries": 22,
+     "deliveries_avg7": 22.57,
+     "distance_m": 35380,
+     "on_time": 21
+    },
+    {
+     "co2e_g": 8687,
+     "co2e_running_g": 221932,
+     "day": "2026-12-10",
+     "deliveries": 22,
+     "deliveries_avg7": 22.29,
+     "distance_m": 34730,
+     "on_time": 18
+    },
+    {
+     "co2e_g": 13375,
+     "co2e_running_g": 235307,
+     "day": "2026-12-11",
+     "deliveries": 32,
+     "deliveries_avg7": 22.71,
+     "distance_m": 53460,
+     "on_time": 28
+    },
+    {
+     "co2e_g": 3041,
+     "co2e_running_g": 238348,
+     "day": "2026-12-12",
+     "deliveries": 8,
+     "deliveries_avg7": 20.29,
+     "distance_m": 12150,
+     "on_time": 8
+    }
+   ],
+   "leaderboard": [
+    {
+     "bike": "trike",
+     "climb_m": 329,
+     "deliveries": 24,
+     "name": "Joy Adeyemi",
+     "pay_pence": 23550,
+     "position": 1
+    },
+    {
+     "bike": "two_wheel",
+     "climb_m": 437,
+     "deliveries": 19,
+     "name": "Callum Reid",
+     "pay_pence": 16246,
+     "position": 2
+    },
+    {
+     "bike": "trike",
+     "climb_m": 450,
+     "deliveries": 18,
+     "name": "Aisha Khan",
+     "pay_pence": 18327,
+     "position": 3
+    },
+    {
+     "bike": "trike",
+     "climb_m": 463,
+     "deliveries": 18,
+     "name": "Priya Shah",
+     "pay_pence": 14996,
+     "position": 3
+    },
+    {
+     "bike": "two_wheel",
+     "climb_m": 594,
+     "deliveries": 16,
+     "name": "Dan Whitworth",
+     "pay_pence": 13598,
+     "position": 5
+    },
+    {
+     "bike": "two_wheel",
+     "climb_m": 109,
+     "deliveries": 14,
+     "name": "Tom Brierley",
+     "pay_pence": 8312,
+     "position": 6
+    },
+    {
+     "bike": "two_wheel",
+     "climb_m": 126,
+     "deliveries": 8,
+     "name": "Kofi Mensah",
+     "pay_pence": 6137,
+     "position": 7
+    },
+    {
+     "bike": "two_wheel",
+     "climb_m": 372,
+     "deliveries": 8,
+     "name": "Mei Lin",
+     "pay_pence": 6384,
+     "position": 7
+    },
+    {
+     "bike": "two_wheel",
+     "climb_m": 225,
+     "deliveries": 5,
+     "name": "Ellie Fairbairn",
+     "pay_pence": 4590,
+     "position": 9
+    }
+   ],
+   "median_minutes_between_drops": 96.5,
+   "on_time_rate": 0.907,
+   "team_climb_m": 3105,
+   "totals": {
+    "climb_m": 22624,
+    "co2e_g": 363626,
+    "deliveries": 862,
+    "distance_m": 1453470,
+    "revenue_pence": 1065880,
+    "rider_pay_pence": 767451
+   }
+  },
+  "track_delivered": {
+   "bike": "any",
+   "co2e_saved_g": 515,
+   "code": "SS-4FX9RX",
+   "delivered_at": "2026-12-11T13:41",
+   "dropoff": {
+    "id": "uni",
+    "name": "University Quarter"
+   },
+   "events": [
+    {
+     "at": "2026-12-10T19:00",
+     "note": "",
+     "status": "booked"
+    },
+    {
+     "at": "2026-12-11T11:39",
+     "note": "",
+     "status": "claimed"
+    },
+    {
+     "at": "2026-12-11T12:45",
+     "note": "",
+     "status": "picked_up"
+    },
+    {
+     "at": "2026-12-11T13:41",
+     "note": "",
+     "status": "delivered"
+    }
+   ],
+   "kg": 1,
+   "pickup": {
+    "id": "station",
+    "name": "Station Square"
+   },
+   "price": {
+    "subtotal_pence": 996,
+    "total_pence": 1195,
+    "vat_pence": 199
+   },
+   "recipient": "Ben P.",
+   "rider": "Dan",
+   "route": {
+    "climb_m": 56,
+    "descent_m": 0,
+    "distance_m": 2060,
+    "places": [
+     "station",
+     "market",
+     "infirmary",
+     "uni"
+    ],
+    "profile": [
+     [
+      0,
+      18
+     ],
+     [
+      610,
+      31
+     ],
+     [
+      1450,
+      58
+     ],
+     [
+      2060,
+      74
+     ]
+    ],
+    "streets": [
+     "Kirkgate",
+     "Infirmary Street",
+     "Chancellor's Way"
+    ]
+   },
+   "size": "envelope",
+   "slot": {
+    "ends_at": "2026-12-11T14:00",
+    "starts_at": "2026-12-11T12:00"
+   },
+   "speed": "scheduled",
+   "status": "delivered"
+  },
+  "track_not_found": {
+   "error": "not_found",
+   "message": "no delivery has that tracking code"
+  },
+  "track_on_its_way": {
+   "bike": "any",
+   "co2e_saved_g": 570,
+   "code": "SS-7HQ2M1",
+   "delivered_at": null,
+   "dropoff": {
+    "id": "heights",
+    "name": "Ashby Heights"
+   },
+   "events": [
+    {
+     "at": "2026-12-12T09:49",
+     "note": "",
+     "status": "booked"
+    },
+    {
+     "at": "2026-12-12T09:49",
+     "note": "",
+     "status": "claimed"
+    },
+    {
+     "at": "2026-12-12T10:33",
+     "note": "",
+     "status": "picked_up"
+    }
+   ],
+   "kg": 6,
+   "pickup": {
+    "id": "market",
+    "name": "Corn Market"
+   },
+   "price": {
+    "subtotal_pence": 1764,
+    "total_pence": 2117,
+    "vat_pence": 353
+   },
+   "recipient": "Sam W.",
+   "rider": "Aisha",
+   "route": {
+    "climb_m": 114,
+    "descent_m": 12,
+    "distance_m": 2280,
+    "places": [
+     "market",
+     "brewery",
+     "heights"
+    ],
+    "profile": [
+     [
+      0,
+      31
+     ],
+     [
+      555,
+      38
+     ],
+     [
+      1110,
+      26
+     ],
+     [
+      2280,
+      133
+     ]
+    ],
+    "streets": [
+     "Malt Street",
+     "Long Brow"
+    ]
+   },
+   "size": "parcel",
+   "slot": {
+    "ends_at": "2026-12-12T12:00",
+    "starts_at": "2026-12-12T10:00"
+   },
+   "speed": "same_day",
+   "status": "picked_up"
+  }
+ },
+ "samples": {
+  "booked": "SS-B6WTN6",
+  "delivered": "SS-4FX9RX",
+  "demo_pin": "2468",
+  "on_its_way": "SS-7HQ2M1"
+ },
+ "tariff": {
+  "base_pence": 450,
+  "per_100m_pence": 10,
+  "per_climb_m_pence": 6,
+  "per_extra_kg_pence": 20,
+  "rider_share_percent": 72,
+  "sizes": {
+   "bulky": {
+    "bike": "trike",
+    "included_kg": 60,
+    "label": "Bulky load (trike with trailer)",
+    "max_kg": 120,
+    "surcharge_pence": 900
+   },
+   "crate": {
+    "bike": "trike",
+    "included_kg": 25,
+    "label": "Crate or catering order",
+    "max_kg": 60,
+    "surcharge_pence": 450
+   },
+   "envelope": {
+    "bike": "any",
+    "included_kg": 2,
+    "label": "Envelope or small packet",
+    "max_kg": 2,
+    "surcharge_pence": 0
+   },
+   "parcel": {
+    "bike": "any",
+    "included_kg": 5,
+    "label": "Parcel, up to a shoebox crate",
+    "max_kg": 15,
+    "surcharge_pence": 150
+   }
+  },
+  "speeds": {
+   "express": {
+    "flat_pence": 300,
+    "label": "Express, within 90 minutes",
+    "percent": 160
+   },
+   "same_day": {
+    "flat_pence": 0,
+    "label": "Same day, next free slot",
+    "percent": 115
+   },
+   "scheduled": {
+    "flat_pence": 0,
+    "label": "Scheduled two-hour slot",
+    "percent": 100
+   }
+  },
+  "van_g_co2e_per_km": 250,
+  "vat_percent": 20
+ }
+}

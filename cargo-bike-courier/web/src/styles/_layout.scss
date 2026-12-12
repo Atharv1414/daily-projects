@@ -1,0 +1,128 @@
+.masthead {
+  width: var(--page);
+  margin: 0 auto;
+  padding: 1.1rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+
+  &__mark {
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+
+  &__ring {
+    fill: var(--ink);
+  }
+
+  &__hill {
+    fill: none;
+    stroke: var(--hivis);
+    stroke-width: 3;
+  }
+
+  &__wheel,
+  &__frame {
+    fill: none;
+    stroke: var(--paper);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+  }
+
+  &__text {
+    font-weight: 800;
+    font-size: 1.2rem;
+    line-height: 1;
+    letter-spacing: -0.01em;
+
+    span {
+      display: block;
+      font-weight: 500;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+      margin-top: 0.2rem;
+    }
+  }
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__link {
+    display: inline-block;
+    padding: 0.45rem 0.85rem 0.35rem;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    font-weight: 650;
+    text-decoration: none;
+
+    &:hover {
+      border-color: var(--line);
+    }
+
+    @media (width <= 480px) {
+      padding: 0.4rem 0.6rem 0.3rem;
+      font-size: 0.95rem;
+    }
+
+    &[aria-current='page'] {
+      background: var(--ink);
+      color: var(--paper);
+    }
+  }
+}
+
+.main {
+  width: var(--page);
+  margin: 0 auto;
+  padding-bottom: 4rem;
+  min-height: 60vh;
+}
+
+.footer {
+  border-top: 2px solid var(--line);
+  background: var(--paper-2);
+
+  &__grid {
+    width: var(--page);
+    margin: 0 auto;
+    padding: 2rem 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 1rem 3rem;
+    font-size: 0.95rem;
+  }
+
+  &__disclaimer {
+    color: var(--ink-2);
+  }
+}
+
+.page-head {
+  padding: clamp(1.5rem, 5vw, 3rem) 0 1.5rem;
+  max-width: 52rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.6rem;
+  font: 600 0.8rem/1 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}

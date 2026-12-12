@@ -1,0 +1,51 @@
+// Design tokens. The palette comes from Ordnance Survey maps and courier hi-vis:
+// mint paper, bottle-green ink, contour greens, and a yellow route cased in ink.
+:root {
+  --paper: #eef3ec;
+  --paper-2: #e1eae2;
+  --card: #f8fbf7;
+  --ink: #0f3a2c;
+  --ink-2: #355446;
+  --line: #9fbbaa;
+  --contour: #bdd2c3;
+  --contour-index: #95b3a0;
+  --street: #fdfdf8;
+  --street-casing: #8ea89a;
+  --river: #cfe3e6;
+  --hivis: #f2d21b;
+  --hivis-ink: #0f3a2c;
+  --shortest: #6b5a8e;
+  --error: #a3241a;
+  --ok: #1d6a44;
+  --focus: #0b5cad;
+  --font-sans: 'Overpass Variable', 'Overpass', system-ui, sans-serif;
+  --font-mono: 'Overpass Mono', ui-monospace, monospace;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --gap: clamp(1rem, 2.5vw, 1.75rem);
+  --page: min(1180px, 100% - 2 * clamp(1rem, 4vw, 2.5rem));
+  --shadow: 0 1px 0 rgb(15 58 44 / 8%), 0 8px 24px -12px rgb(15 58 44 / 25%);
+
+  color-scheme: light;
+
+  @media (prefers-color-scheme: dark) {
+    --paper: #0c1914;
+    --paper-2: #11231c;
+    --card: #152a22;
+    --ink: #e3eee7;
+    --ink-2: #a9c2b5;
+    --line: #345446;
+    --contour: #1d382d;
+    --contour-index: #2b4d3f;
+    --street: #2a4338;
+    --street-casing: #0a1410;
+    --river: #12303a;
+    --shortest: #b9a6e6;
+    --error: #ff8f80;
+    --ok: #7fd6a6;
+    --focus: #8cc4ff;
+    --shadow: 0 1px 0 rgb(0 0 0 / 30%), 0 10px 28px -14px rgb(0 0 0 / 70%);
+
+    color-scheme: dark;
+  }
+}
