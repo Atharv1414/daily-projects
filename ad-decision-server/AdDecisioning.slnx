@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AdDecisioning.Domain/AdDecisioning.Domain.csproj" />
+    <Project Path="src/AdDecisioning.Application/AdDecisioning.Application.csproj" />
+    <Project Path="src/AdDecisioning.Api/AdDecisioning.Api.csproj" />
+    <Project Path="src/AdDecisioning.Cli/AdDecisioning.Cli.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AdDecisioning.Tests/AdDecisioning.Tests.csproj" />
+  </Folder>
+</Solution>
