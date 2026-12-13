@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: gen_claims_index
+    description: Monthly claims-cost inflation index (January 2021 = 1.0), illustrative rates.
+    columns:
+      - name: month_start
+        data_tests: [unique, not_null]
+  - name: raw_claims
+    description: >
+      Simulated claim register for the fictional insurer Fellmoor Mutual, including claims
+      reported after the valuation date. Contains source re-sends and mixed-case line codes.
+  - name: raw_claim_transactions
+    description: >
+      Simulated payments, case reserve movements, recoveries and payment reversals, with
+      re-sent duplicate rows. The simulated future is included; staging and the as-at logic
+      hide it from the reserving models.
+  - name: raw_earned_premium
+    description: Earned premium per line and accident quarter, in pence.

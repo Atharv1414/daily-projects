@@ -1,0 +1,39 @@
+name: claims_reserving
+version: "1.0.0"
+config-version: 2
+profile: claims_reserving
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+analysis-paths: ["analyses"]
+target-path: target
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  # Number of simulated claims across all lines (accident dates 2021-01-01 to the valuation date).
+  # Raise for benchmarks: dbt build --vars '{claim_count: 500000}'
+  claim_count: 60000
+  # The reserving valuation date. Everything after it is hidden from the reserving models.
+  valuation_date: "2026-09-30"
+  # Actual-vs-expected looks back this many quarters to a prior valuation.
+  ave_lookback_quarters: 4
+  # Origins less developed than this (share of ultimate reported) use Bornhuetter-Ferguson.
+  bf_threshold_developed: 0.6
+  # Development factors average the latest N diagonals (volume-weighted).
+  factor_diagonals: 8
+
+models:
+  claims_reserving:
+    generated:
+      +materialized: table
+      +schema: raw
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: table
+      +schema: intermediate
+    marts:
+      +materialized: table
+      +schema: marts

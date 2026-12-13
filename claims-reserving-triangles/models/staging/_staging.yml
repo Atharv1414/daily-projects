@@ -1,0 +1,70 @@
+version: 2
+
+models:
+  - name: stg_claims
+    description: One row per claim, latest extract, normalised line code.
+    columns:
+      - name: claim_id
+        data_tests: [unique, not_null]
+      - name: line_code
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [motor_own_damage, motor_bodily_injury, home_buildings, home_contents]
+          - relationships:
+              arguments:
+                to: ref('dim_line_of_business')
+                field: line_code
+      - name: report_lag_days
+        description: Days from accident to first notification; never negative.
+      - name: region
+        data_tests: [not_null]
+
+  - name: stg_claim_transactions
+    description: Deduplicated transactions split into paid and case-reserve effects.
+    columns:
+      - name: txn_id
+        data_tests: [unique, not_null]
+      - name: claim_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_claims')
+                field: claim_id
+      - name: txn_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [reserve_open, reserve_change, payment, payment_reversal, recovery]
+
+  - name: stg_earned_premium
+    description: Earned premium per line and accident quarter.
+
+unit_tests:
+  - name: stg_claims_keeps_latest_extract_and_normalises_codes
+    model: stg_claims
+    given:
+      - input: ref('raw_claims')
+        rows:
+          - {claim_id: C1, line_code: " MOTOR_OWN_DAMAGE ", accident_date: "2023-02-10", report_date: "2023-04-02", region: null, cat_code: null, extracted_at: "2023-04-02 02:00:00"}
+          - {claim_id: C1, line_code: "motor_own_damage", accident_date: "2023-02-10", report_date: "2023-04-02", region: "Wales", cat_code: null, extracted_at: "2023-04-03 02:00:00"}
+    expect:
+      rows:
+        - {claim_id: C1, line_code: motor_own_damage, accident_q: 8, report_q: 9, report_lag_days: 51, region: Wales}
+
+  - name: stg_transactions_drop_resends_and_split_paid_from_case
+    model: stg_claim_transactions
+    given:
+      - input: ref('raw_claim_transactions')
+        rows:
+          - {txn_id: T1, claim_id: C1, txn_date: "2023-04-02", txn_type: reserve_open, amount_pence: 50000, loaded_at: "2023-04-02 20:00:00"}
+          - {txn_id: T2, claim_id: C1, txn_date: "2023-05-01", txn_type: payment, amount_pence: 20000, loaded_at: "2023-05-01 20:00:00"}
+          - {txn_id: T2, claim_id: C1, txn_date: "2023-05-01", txn_type: payment, amount_pence: 20000, loaded_at: "2023-05-02 20:00:00"}
+      - input: ref('stg_claims')
+        rows:
+          - {claim_id: C1, line_code: home_contents, accident_q: 8}
+    expect:
+      rows:
+        - {txn_id: T1, paid_pence: 0, case_movement_pence: 50000, txn_q: 9}
+        - {txn_id: T2, paid_pence: 20000, case_movement_pence: 0, txn_q: 9}

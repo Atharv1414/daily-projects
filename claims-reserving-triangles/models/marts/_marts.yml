@@ -1,0 +1,209 @@
+version: 2
+
+models:
+  - name: dim_line_of_business
+    description: Reserving classes with the plan loss ratios used as Bornhuetter-Ferguson priors.
+    columns:
+      - name: line_code
+        data_tests: [unique, not_null]
+      - name: prior_loss_ratio
+        data_tests:
+          - value_between:
+              arguments:
+                low: 0.3
+                high: 1.2
+
+  - name: dim_accident_quarter
+    description: Accident quarters from 2021 Q1 to the valuation quarter.
+    columns:
+      - name: accident_q
+        data_tests: [unique, not_null]
+      - name: accident_quarter
+        data_tests: [unique]
+
+  - name: fct_triangle
+    description: Current valuation triangles with premium; pivot with analyses/triangle_pivot.sql.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [line_code, accident_q, dev_q]
+    columns:
+      - name: paid_gbp
+        description: Cumulative paid to the end of the development quarter (net of recoveries).
+      - name: case_outstanding_gbp
+        description: Outstanding case reserve at the end of the development quarter.
+        data_tests:
+          - value_between:
+              arguments:
+                low: 0
+                high: 1.0e10
+      - name: incurred_gbp
+        description: Paid plus outstanding case reserve.
+      - name: earned_premium_gbp
+        data_tests: [not_null]
+
+  - name: fct_chain_ladder
+    description: Chain-ladder ultimates per valuation, line, measure and origin.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [valuation, line_code, measure, accident_q]
+    columns:
+      - name: cdf_to_ultimate
+        description: >
+          Cumulative factor to ultimate. Bodily injury paid at age 1 is around 45 (almost
+          nothing is paid in the accident quarter), which is why immature origins use BF.
+        data_tests:
+          - not_null
+          - value_between:
+              arguments:
+                low: 0.8
+                high: 100
+
+  - name: fct_bornhuetter_ferguson
+    description: BF and Benktander ultimates on plan loss ratios, and Cape Cod on a data-driven one.
+
+  - name: fct_mack_origin
+    description: Mack standard error per origin (all-origin chain ladder, no tail).
+    columns:
+      - name: mack_se_gbp
+        data_tests:
+          - not_null
+          - value_between:
+              arguments:
+                low: 0
+                high: 1.0e10
+
+  - name: fct_mack_line
+    description: Mack standard error of the total reserve per line, with the covariance term.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [line_code, measure]
+
+  - name: fct_reserve_selection
+    description: Selected method and ultimate per line and origin at the current valuation.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [line_code, accident_q]
+    columns:
+      - name: selected_method
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [chain_ladder, bornhuetter_ferguson]
+
+  - name: fct_actual_vs_expected
+    description: Prior valuation's expected development over the lookback vs what emerged.
+    columns:
+      - name: ave_ratio
+        description: Actual / expected emergence; above 1 means more development than predicted.
+
+  - name: fct_hindsight
+    description: Every method's ultimate against the simulated true ultimate.
+    columns:
+      - name: method
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [chain_ladder_incurred, chain_ladder_paid, bornhuetter_ferguson, benktander, cape_cod, selected]
+
+  - name: rpt_reserve_summary
+    description: Headline reserve table per line plus total, with Mack CV and a 75th percentile.
+    columns:
+      - name: line_code
+        data_tests: [unique, not_null]
+      - name: reserve_cv
+        data_tests:
+          - value_between:
+              arguments:
+                low: 0
+                high: 1
+
+  - name: rpt_reporting_delay
+    description: Reporting-delay percentiles by line and overall.
+    columns:
+      - name: line_code
+        data_tests: [unique]
+
+exposures:
+  - name: quarterly_reserving_pack
+    type: dashboard
+    maturity: medium
+    description: >
+      The quarter-end reserving pack for Fellmoor Mutual's reserving committee: headline
+      reserves and uncertainty by line, method selection, actual-vs-expected and reporting delay.
+    owner:
+      name: Reserving team
+    depends_on:
+      - ref('rpt_reserve_summary')
+      - ref('fct_reserve_selection')
+      - ref('fct_actual_vs_expected')
+      - ref('rpt_reporting_delay')
+
+unit_tests:
+  - name: chain_ladder_multiplies_latest_diagonal_by_cdf
+    model: fct_chain_ladder
+    given:
+      - input: ref('int_triangle_long')
+        rows:
+          - {valuation: current, line_code: x, measure: incurred, accident_q: 0, dev_q: 3, value_gbp: 1000, is_latest_diagonal: true}
+          - {valuation: current, line_code: x, measure: incurred, accident_q: 2, dev_q: 1, value_gbp: 400, is_latest_diagonal: true}
+          - {valuation: current, line_code: x, measure: incurred, accident_q: 2, dev_q: 0, value_gbp: 1, is_latest_diagonal: false}
+      - input: ref('int_cumulative_factors')
+        rows:
+          - {valuation: current, line_code: x, measure: incurred, basis: selected, dev_q: 3, cdf_to_ultimate: 1.0}
+          - {valuation: current, line_code: x, measure: incurred, basis: selected, dev_q: 1, cdf_to_ultimate: 2.5}
+          - {valuation: current, line_code: x, measure: incurred, basis: mack, dev_q: 1, cdf_to_ultimate: 9.9}
+    expect:
+      rows:
+        - {accident_q: 0, ultimate_gbp: 1000, development_to_come_gbp: 0, share_developed: 1.0}
+        - {accident_q: 2, ultimate_gbp: 1000, development_to_come_gbp: 600, share_developed: 0.4}
+
+  - name: bornhuetter_ferguson_blends_prior_for_undeveloped_share
+    model: fct_bornhuetter_ferguson
+    given:
+      - input: ref('fct_chain_ladder')
+        rows:
+          - {valuation: current, line_code: x, measure: incurred, accident_q: 5, age_q: 2, latest_gbp: 400, cdf_to_ultimate: 2.5, share_developed: 0.4, ultimate_gbp: 1000}
+      - input: ref('dim_line_of_business')
+        rows:
+          - {line_code: x, prior_loss_ratio: 0.5}
+      - input: ref('stg_earned_premium')
+        rows:
+          - {line_code: x, accident_q: 5, earned_premium_pence: 200000}
+      - input: ref('int_valuations')
+        rows:
+          - {valuation: current, valuation_q: 6}
+    expect:
+      rows:
+        # prior ultimate 0.5 x 2000 = 1000; BF = 400 + 0.6 x 1000 = 1000; Benktander = 400 + 0.6 x 1000.
+        # Cape Cod LR = 400 / (2000 x 0.4) = 0.5, so it agrees here too.
+        - {prior_ultimate_gbp: 1000, bf_ultimate_gbp: 1000, benktander_ultimate_gbp: 1000, cape_cod_loss_ratio: 0.5, cape_cod_ultimate_gbp: 1000, chain_ladder_ultimate_gbp: 1000}
+
+  - name: reserve_selection_switches_to_bf_below_threshold
+    model: fct_reserve_selection
+    given:
+      - input: ref('fct_chain_ladder')
+        rows:
+          - {valuation: current, line_code: x, measure: incurred, accident_q: 1, age_q: 5, share_developed: 0.9, ultimate_gbp: 1100}
+          - {valuation: current, line_code: x, measure: paid, accident_q: 1, age_q: 5, share_developed: 0.8, ultimate_gbp: 1120}
+          - {valuation: current, line_code: x, measure: incurred, accident_q: 4, age_q: 2, share_developed: 0.3, ultimate_gbp: 3000}
+          - {valuation: current, line_code: x, measure: paid, accident_q: 4, age_q: 2, share_developed: 0.1, ultimate_gbp: 5000}
+      - input: ref('fct_bornhuetter_ferguson')
+        rows:
+          - {valuation: current, line_code: x, measure: incurred, accident_q: 1, bf_ultimate_gbp: 1050, benktander_ultimate_gbp: 1080, cape_cod_ultimate_gbp: 1060}
+          - {valuation: current, line_code: x, measure: incurred, accident_q: 4, bf_ultimate_gbp: 1400, benktander_ultimate_gbp: 1880, cape_cod_ultimate_gbp: 1500}
+      - input: ref('fct_triangle')
+        rows:
+          - {line_code: x, accident_q: 1, is_latest_diagonal: true, incurred_gbp: 990}
+          - {line_code: x, accident_q: 4, is_latest_diagonal: true, incurred_gbp: 900}
+      - input: ref('dim_accident_quarter')
+        rows:
+          - {accident_q: 1, accident_quarter: 2021Q2, accident_year: 2021}
+          - {accident_q: 4, accident_quarter: 2022Q1, accident_year: 2022}
+    expect:
+      rows:
+        - {accident_q: 1, selected_method: chain_ladder, selected_ultimate_gbp: 1100}
+        - {accident_q: 4, selected_method: bornhuetter_ferguson, selected_ultimate_gbp: 1400}

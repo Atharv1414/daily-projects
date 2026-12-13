@@ -1,0 +1,88 @@
+version: 2
+
+models:
+  - name: int_valuations
+    description: The current valuation and the prior one used for actual-vs-expected.
+    columns:
+      - name: valuation
+        data_tests: [unique, not_null]
+  - name: int_claim_movements
+    description: Paid, case and reported-count movements per line, origin and calendar quarter.
+  - name: int_triangle_cells
+    description: Cumulative triangles as at each valuation, one row per cell.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [valuation, line_code, accident_q, dev_q]
+  - name: int_triangle_long
+    description: Triangles unpivoted to (measure, value) rows.
+  - name: int_link_ratios
+    description: Individual age-to-age ratios per origin.
+  - name: int_development_factors
+    description: Candidate and selected age-to-age factors per development quarter.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [valuation, line_code, measure, dev_q]
+    columns:
+      - name: selected_factor
+        data_tests:
+          - not_null
+          - value_between:
+              arguments:
+                low: 0.5
+                high: 10
+  - name: int_tail_factors
+    description: Exponential-decay tail factor beyond the oldest development age.
+    columns:
+      - name: tail_factor
+        data_tests:
+          - value_between:
+              arguments:
+                low: 1.0
+                high: 1.25
+  - name: int_cumulative_factors
+    description: CDF to ultimate per age for the selected and Mack bases.
+  - name: int_projected_square
+    description: Each triangle completed to a square by recursive projection.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [valuation, line_code, measure, basis, accident_q, dev_q]
+  - name: int_mack_parameters
+    description: Mack f_k, S_k and sigma^2_k per development quarter.
+    columns:
+      - name: sigma2_k
+        data_tests:
+          - not_null
+          - value_between:
+              arguments:
+                low: 0
+                high: 1.0e12
+
+unit_tests:
+  - name: link_ratios_skip_zero_bases
+    model: int_link_ratios
+    given:
+      - input: ref('int_triangle_long')
+        rows:
+          - {valuation: current, valuation_q: 2, line_code: x, measure: paid, accident_q: 0, dev_q: 1, calendar_q: 0, value_gbp: 0}
+          - {valuation: current, valuation_q: 2, line_code: x, measure: paid, accident_q: 0, dev_q: 2, calendar_q: 1, value_gbp: 100}
+          - {valuation: current, valuation_q: 2, line_code: x, measure: paid, accident_q: 0, dev_q: 3, calendar_q: 2, value_gbp: 150}
+    expect:
+      rows:
+        - {accident_q: 0, dev_q: 2, link_ratio: 1.5}
+
+  - name: development_factors_volume_weight_and_medial_average
+    model: int_development_factors
+    given:
+      - input: ref('int_link_ratios')
+        rows:
+          - {valuation: current, valuation_q: 10, line_code: x, measure: paid, accident_q: 0, dev_q: 1, from_gbp: 100, to_gbp: 200, to_calendar_q: 3, link_ratio: 2.0}
+          - {valuation: current, valuation_q: 10, line_code: x, measure: paid, accident_q: 1, dev_q: 1, from_gbp: 300, to_gbp: 450, to_calendar_q: 4, link_ratio: 1.5}
+          - {valuation: current, valuation_q: 10, line_code: x, measure: paid, accident_q: 2, dev_q: 1, from_gbp: 100, to_gbp: 300, to_calendar_q: 5, link_ratio: 3.0}
+          - {valuation: current, valuation_q: 10, line_code: x, measure: paid, accident_q: 3, dev_q: 1, from_gbp: 500, to_gbp: 500, to_calendar_q: 6, link_ratio: 1.0}
+    expect:
+      rows:
+        # vw_all = 1450 / 1000; medial drops 1.0 and 3.0; simple = 7.5 / 4
+        - {dev_q: 1, n_origins: 4, vw_all: 1.45, simple_avg: 1.875, medial_avg: 1.75, selected_factor: 1.45}
