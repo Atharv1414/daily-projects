@@ -1,0 +1,126 @@
+// Ferncliffe design tokens. Light is a printed star-chart: cool chart paper, slate ink, a brass instrument
+// accent and heather from the moor. Dark is the observatory after sunset. "Red light" is for use at the
+// telescope: red keeps night vision, so every colour becomes a shade of red.
+
+$font-body: 'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible', system-ui, sans-serif;
+$font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;
+$measure: 68ch;
+$page: 76rem;
+$bp-md: 48rem;
+$bp-lg: 64rem;
+
+@mixin light {
+  --paper: #e9edf2;
+  --surface: #f7f9fb;
+  --surface-2: #dde3eb;
+  --ink: #18203a;
+  --muted: #47516b;
+  --line: #b9c3d2;
+  --brass: #845300;
+  --brass-soft: #c9963a;
+  --heather: #5f3f6e;
+  --focus: #1f5fbf;
+  --danger: #a3122a;
+  --ok: #1d6a43;
+  --chart-night: #1a2348;
+  --chart-dusk: #2b3f78;
+  --chart-twilight: #5871a8;
+  --chart-day: #8fb0d8;
+  --chart-horizon: #3a2f4f;
+  --chart-star: #fffbea;
+  --chart-line: #8fa3d6;
+  --chart-label: #e4e9f7;
+  --chart-planet: #ffcf6e;
+  --chart-grid: #ffffff26;
+  --chart-ring: #845300;
+  --chart-dso: #c3b4ff;
+  --moon-dark: #2c3450;
+  --moon-lit: #f4efd8;
+
+  color-scheme: light;
+}
+
+@mixin dark {
+  --paper: #0f1528;
+  --surface: #171f38;
+  --surface-2: #212b49;
+  --ink: #e7eaf3;
+  --muted: #aab3c9;
+  --line: #34405f;
+  --brass: #e7b75c;
+  --brass-soft: #b9893a;
+  --heather: #c9a6d8;
+  --focus: #8fb9ff;
+  --danger: #ff8a95;
+  --ok: #7fd3a4;
+  --chart-night: #0b1230;
+  --chart-dusk: #1e2c5c;
+  --chart-twilight: #3e5490;
+  --chart-day: #6f8fc0;
+  --chart-horizon: #2a2140;
+  --chart-star: #fffbea;
+  --chart-line: #6e83bb;
+  --chart-label: #dfe5f5;
+  --chart-planet: #ffcf6e;
+  --chart-grid: #ffffff1f;
+  --chart-ring: #e7b75c;
+  --chart-dso: #b7a6ff;
+  --moon-dark: #2c3450;
+  --moon-lit: #f4efd8;
+
+  color-scheme: dark;
+}
+
+@mixin red {
+  --paper: #120404;
+  --surface: #1d0807;
+  --surface-2: #2a0c0a;
+  --ink: #ff8f80;
+  --muted: #e0695b;
+  --line: #5a1a14;
+  --brass: #ff9f8f;
+  --brass-soft: #b8483b;
+  --heather: #ff8070;
+  --focus: #ffb3a8;
+  --danger: #ffc2b8;
+  --ok: #ff9f8f;
+  --chart-night: #160303;
+  --chart-dusk: #220605;
+  --chart-twilight: #2e0907;
+  --chart-day: #3a0c09;
+  --chart-horizon: #250605;
+  --chart-star: #ff6a55;
+  --chart-line: #7a2318;
+  --chart-label: #ff8f80;
+  --chart-planet: #ffa08f;
+  --chart-grid: #ff4a3a22;
+  --chart-ring: #ff8f80;
+  --chart-dso: #d9503f;
+  --moon-dark: #2a0a08;
+  --moon-lit: #ff8a78;
+
+  color-scheme: dark;
+}
+
+:root {
+  @include light;
+
+  --radius: 6px;
+  --space: clamp(1rem, 0.6rem + 1.6vw, 2rem);
+
+  @media (prefers-color-scheme: dark) {
+    @include dark;
+  }
+}
+
+:root[data-theme='light'] {
+  @include light;
+}
+
+:root[data-theme='dark'] {
+  @include dark;
+}
+
+:root[data-theme='red'] {
+  @include red;
+}

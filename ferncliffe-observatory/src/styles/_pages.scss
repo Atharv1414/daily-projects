@@ -1,0 +1,680 @@
+@use 'tokens' as *;
+
+// Home ---------------------------------------------------------------------------------------------
+
+.hero {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  padding-block: clamp(2rem, 5vw, 4.5rem);
+
+  @media (min-width: $bp-lg) {
+    grid-template-columns: 1.05fr 1fr;
+    gap: 3.5rem;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  &__sky {
+    margin: 0;
+    justify-self: center;
+    width: min(100%, 31rem);
+
+    figcaption {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 0.5rem;
+      text-align: center;
+    }
+  }
+}
+
+.tonight {
+  background: var(--surface-2);
+  border-block: 1px solid var(--line);
+  padding-block: 2rem 1.5rem;
+
+  h2 {
+    margin-top: 0;
+  }
+
+  &__date {
+    display: block;
+    font-family: $font-mono;
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--muted);
+    margin-top: 0.3rem;
+  }
+
+  &__figures {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 1rem 2rem;
+    margin: 0;
+
+    div {
+      border-top: 3px solid var(--brass);
+      padding-top: 0.6rem;
+    }
+
+    dt {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    dd {
+      margin: 0;
+    }
+  }
+
+  &__best {
+    margin-top: 1.5rem;
+  }
+}
+
+.figure {
+  font-family: $font-mono;
+  font-size: clamp(1.8rem, 1.4rem + 1.6vw, 2.6rem);
+  font-weight: 500;
+  line-height: 1.2;
+
+  &--moon {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+}
+
+.timetable {
+  margin-top: 3.5rem;
+
+  &__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+  }
+
+  &__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 2px solid var(--ink);
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr auto;
+    gap: 1rem;
+    align-items: center;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--line);
+    max-width: none;
+  }
+
+  &__date {
+    display: grid;
+    justify-items: center;
+    font-family: $font-mono;
+    line-height: 1.1;
+  }
+
+  &__day,
+  &__month {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+
+  &__num {
+    font-size: 1.7rem;
+    font-weight: 500;
+  }
+
+  &__what {
+    display: grid;
+
+    span {
+      color: var(--muted);
+    }
+  }
+
+  &__row--deep &__num {
+    color: var(--heather);
+  }
+}
+
+.pillars {
+  display: grid;
+  gap: 2rem;
+  margin-top: 3.5rem;
+
+  @media (min-width: $bp-md) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  article {
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  h2 {
+    font-size: 1.25rem;
+    margin-top: 0;
+  }
+}
+
+// Sky ----------------------------------------------------------------------------------------------
+
+.sky-page {
+  &__head {
+    padding-top: 2rem;
+  }
+
+  &__grid {
+    display: grid;
+    gap: 2rem;
+
+    @media (min-width: $bp-lg) {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+
+  &__chart {
+    max-width: 34rem;
+    width: 100%;
+    justify-self: center;
+  }
+}
+
+.controls {
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.6rem;
+  }
+
+  &__time {
+    font-family: $font-mono;
+    font-size: 1.2rem;
+    margin-left: 0.4rem;
+    color: var(--brass);
+  }
+
+  &__scale {
+    display: flex;
+    justify-content: space-between;
+    font-family: $font-mono;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+}
+
+.sky-facts {
+  margin-top: 1.5rem;
+
+  h2 {
+    font-size: 1.2rem;
+  }
+
+  &__list {
+    margin: 0;
+
+    div {
+      display: grid;
+      grid-template-columns: minmax(8rem, 0.8fr) 1.4fr;
+      gap: 0.75rem;
+      padding-block: 0.5rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    dt {
+      color: var(--muted);
+    }
+
+    dd {
+      margin: 0;
+    }
+  }
+
+  &__moon dd {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+  }
+}
+
+.whats-up {
+  margin-top: 2.5rem;
+
+  &__table {
+    width: 100%;
+    min-width: 30rem;
+
+    th,
+    td {
+      text-align: left;
+      padding: 0.5rem 0.75rem 0.5rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    thead th {
+      font-family: $font-mono;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+  }
+}
+
+// Visit and booking ---------------------------------------------------------------------------------
+
+.visit {
+  padding-top: 2rem;
+
+  &__grid {
+    display: grid;
+    gap: 2rem;
+
+    @media (min-width: $bp-lg) {
+      grid-template-columns: 1.4fr 1fr;
+    }
+  }
+
+  &__aside {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+
+    h2 {
+      margin-top: 0;
+      font-size: 1.25rem;
+    }
+  }
+
+  &__count {
+    font-family: $font-mono;
+    color: var(--muted);
+  }
+}
+
+.sessions {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.session {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+  max-width: none;
+
+  h3 {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+
+  p {
+    margin: 0.15rem 0 0;
+  }
+
+  &__left {
+    font-family: $font-mono;
+    font-size: 0.9rem;
+    color: var(--muted);
+
+    &--low {
+      color: var(--danger);
+    }
+  }
+
+  &__full {
+    font-family: $font-mono;
+    color: var(--muted);
+  }
+
+  &--deep {
+    border-left: 4px solid var(--heather);
+    padding-left: 0.75rem;
+  }
+
+  &--moon {
+    border-left: 4px solid var(--brass-soft);
+    padding-left: 0.75rem;
+  }
+}
+
+.prices {
+  width: 100%;
+
+  th,
+  td {
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    font-weight: 400;
+  }
+
+  td {
+    text-align: right;
+    font-family: $font-mono;
+  }
+}
+
+.mine {
+  list-style: none;
+  padding: 0;
+
+  li {
+    display: grid;
+    gap: 0.2rem;
+    padding-block: 0.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+.book {
+  max-width: 48rem;
+
+  &__form {
+    margin-top: 1.5rem;
+
+    fieldset {
+      border: 0;
+      padding: 0;
+      margin: 0;
+    }
+
+    legend h2 {
+      margin: 0 0 1rem;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+}
+
+.stepper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0;
+  counter-reset: step;
+  font-family: $font-mono;
+  font-size: 0.9rem;
+
+  li {
+    counter-increment: step;
+    color: var(--muted);
+
+    &::before {
+      content: counter(step) '. ';
+    }
+  }
+
+  &__now {
+    color: var(--ink) !important;
+    font-weight: 500;
+    border-bottom: 3px solid var(--brass);
+  }
+
+  &__done::after {
+    content: ' ✓';
+  }
+}
+
+.basket {
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+
+  &__table {
+    width: 100%;
+
+    th,
+    td {
+      padding: 0.35rem 0;
+      text-align: left;
+      font-weight: 400;
+    }
+
+    td {
+      text-align: right;
+      font-family: $font-mono;
+    }
+
+    tfoot th,
+    tfoot td {
+      border-top: 2px solid var(--ink);
+      font-weight: 700;
+    }
+  }
+
+  &__saving {
+    color: var(--ok);
+    font-weight: 700;
+    margin-bottom: 0;
+  }
+}
+
+.review {
+  div {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: 1rem;
+    padding-block: 0.4rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  dt {
+    color: var(--muted);
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+// Schools ------------------------------------------------------------------------------------------
+
+.schools {
+  padding-top: 2rem;
+
+  &__form {
+    max-width: 44rem;
+    margin-top: 2.5rem;
+  }
+}
+
+.workshops {
+  list-style: none;
+  padding: 0;
+}
+
+.workshop {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr;
+  gap: 1rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--line);
+  max-width: none;
+
+  h2 {
+    margin: 0;
+  }
+
+  &__num {
+    font-family: $font-mono;
+    font-size: 1.8rem;
+    color: var(--brass);
+  }
+
+  &__meta {
+    font-family: $font-mono;
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin: 0.3rem 0;
+  }
+}
+
+// Learn --------------------------------------------------------------------------------------------
+
+.learn {
+  padding-top: 2rem;
+}
+
+.articles {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+
+  li {
+    max-width: none;
+  }
+}
+
+.article-link {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+
+  &__title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: var(--brass);
+    text-underline-offset: 0.2em;
+  }
+
+  &__summary {
+    color: var(--muted);
+  }
+
+  &__meta {
+    font-family: $font-mono;
+    font-size: 0.82rem;
+    color: var(--brass);
+  }
+}
+
+.article {
+  max-width: 52rem;
+}
+
+.demo {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+  margin-block: 1.5rem;
+
+  @media (min-width: $bp-md) {
+    grid-template-columns: 1.4fr 1fr;
+  }
+
+  &__orbit,
+  &__finder,
+  &__field {
+    width: 100%;
+    max-width: 30rem;
+    background: var(--chart-night);
+    border-radius: var(--radius);
+    display: block;
+  }
+
+  &__result {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+  }
+
+  &__phase {
+    font-weight: 700;
+    font-size: 1.15rem;
+  }
+
+  &__ray {
+    stroke: var(--chart-planet);
+    stroke-width: 2;
+    fill: none;
+  }
+
+  &__note {
+    fill: var(--chart-label);
+    font-size: 12px;
+    font-family: $font-mono;
+  }
+
+  &__path {
+    fill: none;
+    stroke: var(--chart-line);
+    stroke-dasharray: 3 5;
+  }
+
+  &__earth {
+    fill: #3f7fbf;
+  }
+
+  &__moon-dark {
+    fill: var(--moon-dark);
+    stroke: var(--chart-line);
+  }
+
+  &__moon-lit {
+    fill: var(--moon-lit);
+  }
+
+  &__line {
+    stroke: var(--chart-line);
+  }
+
+  &__star {
+    fill: var(--chart-star);
+
+    &--key {
+      fill: var(--chart-planet);
+    }
+  }
+
+  &__pointer {
+    stroke: var(--chart-planet);
+    stroke-width: 1.5;
+    stroke-dasharray: 5 4;
+  }
+
+  &__field-bg {
+    fill: #6b6f86;
+  }
+
+  &__dot {
+    fill: var(--chart-star);
+  }
+}
+
+.not-found {
+  padding-block: 3rem;
+}

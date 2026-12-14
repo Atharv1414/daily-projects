@@ -1,0 +1,154 @@
+@use 'tokens' as *;
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  background: var(--surface);
+  padding: 0.6rem 1rem;
+  z-index: 10;
+
+  &:focus {
+    top: 1rem;
+  }
+}
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+
+  &__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    padding-block: 0.9rem;
+  }
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 750;
+  font-size: 1.08rem;
+  line-height: 1.1;
+  text-decoration: none;
+  margin-right: auto;
+
+  em {
+    display: block;
+    font-style: normal;
+    font-family: $font-mono;
+    font-weight: 500;
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--brass);
+  }
+
+  &__mark {
+    width: 2.6rem;
+    height: 2.2rem;
+    flex: none;
+  }
+
+  &__dome {
+    fill: var(--ink);
+  }
+
+  &__slit {
+    fill: var(--paper);
+  }
+
+  &__moor {
+    fill: var(--heather);
+  }
+
+  &__star {
+    fill: var(--brass);
+  }
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.1rem;
+
+  a {
+    text-decoration: none;
+    padding: 0.35rem 0;
+    border-bottom: 3px solid transparent;
+
+    &[aria-current='page'] {
+      border-bottom-color: var(--brass);
+      font-weight: 700;
+    }
+  }
+}
+
+.theme-switch {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px;
+  margin: 0;
+
+  &__option {
+    position: relative;
+
+    input {
+      position: absolute;
+      opacity: 0;
+      inset: 0;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    span {
+      display: block;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-family: $font-mono;
+    }
+
+    input:checked + span {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    input:focus-visible + span {
+      outline: 3px solid var(--focus);
+      outline-offset: 1px;
+    }
+  }
+}
+
+.site-footer {
+  margin-top: 5rem;
+  border-top: 1px solid var(--line);
+  background: var(--surface-2);
+  padding-block: 2.5rem;
+
+  &__inner {
+    display: grid;
+    gap: 1.5rem;
+
+    @media (min-width: $bp-md) {
+      grid-template-columns: 1fr 1.3fr;
+    }
+  }
+
+  &__name {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 750;
+  }
+
+  &__small {
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+}
