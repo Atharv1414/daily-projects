@@ -1,0 +1,25 @@
+$ patch-agent baseline      (budget: 120 candidate patches per fault, 8 parallel workers, 4 min 5 s)
+F01  visible=fixed  hidden=FAIL  tried=114  Exactly £250 wrongly triggers Section 20 consultation
+F02  visible=no     hidden=-     tried=120  Long-term agreement threshold typed as £1,000
+F03  visible=no     hidden=-     tried=120  Left-over pennies go alphabetically, not to the largest remainder
+F04  visible=no     hidden=-     tried=120  Shares assumed to be percentages that add up to 100
+F05  visible=fixed  hidden=pass  tried= 34  Lady Day on the wrong date
+F06  visible=no     hidden=-     tried=120  s20B limit shortened to 12 months
+F07  visible=no     hidden=-     tried=120  Interest on a 360-day year
+F08  visible=fixed  hidden=pass  tried= 93  Margin multiplied instead of added
+F09  visible=fixed  hidden=pass  tried= 85  Demand payable with only one of the two statutory items
+F10  visible=fixed  hidden=pass  tried= 24  Reserve contribution overshoots the target
+F11  visible=no     hidden=-     tried=120  VAT rate typed as 2%
+F12  visible=no     hidden=-     tried=120  Banker's rounding instead of half-up
+F13  visible=no     hidden=-     tried=120  Month arithmetic crashes on the 31st
+F14  visible=fixed  hidden=pass  tried= 97  Days late off by one
+
+Baseline repaired 6/14 on the visible tests; 5/14 also pass the hidden tests (1 overfitted patch).
+
+The overfitted F01 "fix":
+--- a/blockledger/money.py
++++ b/blockledger/money.py
+@@ -17,2 +17,2 @@
+ def pounds(amount_pence: int) -> Decimal:
+-    return (Decimal(amount_pence) / 100).quantize(PENNY)
++    return (Decimal(amount_pence) / 101).quantize(PENNY)

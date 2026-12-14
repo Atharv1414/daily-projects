@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "service-charge-patch-agent"
+version = "1.0.0"
+description = "Coding agent that fixes failing tests in a sandboxed service-charge library, with code-enforced guardrails, hidden-test verification and human approval"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Atharv Patil" }]
+requires-python = ">=3.11"
+dependencies = ["anthropic>=1.0", "pydantic>=2.6", "pytest>=8"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5", "hypothesis>=6.100"]
+
+[project.scripts]
+patch-agent = "service_charge_patch_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+service_charge_patch_agent = ["fixture/*.py", "fixture/blockledger/*.py", "fixture/tests/*.py", "holdout/*.py"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["src/service_charge_patch_agent/fixture", "src/service_charge_patch_agent/holdout"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
