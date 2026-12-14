@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/WardWatch.Domain/WardWatch.Domain.csproj" />
+    <Project Path="src/WardWatch.Application/WardWatch.Application.csproj" />
+    <Project Path="src/WardWatch.Api/WardWatch.Api.csproj" />
+    <Project Path="src/WardWatch.Sim/WardWatch.Sim.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/WardWatch.Tests/WardWatch.Tests.csproj" />
+  </Folder>
+</Solution>
