@@ -1,0 +1,300 @@
+{
+  "settings": {
+    "customers": 80000,
+    "seed": 20261215,
+    "folds": 5,
+    "validation_share": 0.2,
+    "test_share": 0.3,
+    "bootstrap_rounds": 500,
+    "economics": {
+      "discount_per_month": 3.0,
+      "discount_months": 12,
+      "contact_cost": 2.5,
+      "network_cost_per_month": 17.0,
+      "value_months": 24
+    }
+  },
+  "experiment": {
+    "offered": 40000,
+    "control": 40000,
+    "split_p_value": 1.0,
+    "largest_imbalance": 0.00931,
+    "worst_feature": "region=Yorkshire"
+  },
+  "average_effect": {
+    "estimate": 0.02097,
+    "low": 0.01629,
+    "high": 0.02566
+  },
+  "validation": [
+    {
+      "model": "r_learner",
+      "validation_qini": 7.70735
+    },
+    {
+      "model": "dr_learner",
+      "validation_qini": 7.20152
+    },
+    {
+      "model": "s_learner",
+      "validation_qini": 6.57722
+    },
+    {
+      "model": "logistic",
+      "validation_qini": 5.96429
+    },
+    {
+      "model": "t_learner",
+      "validation_qini": 5.69844
+    }
+  ],
+  "chosen": "r_learner",
+  "test_qini": [
+    {
+      "model": "churn_risk",
+      "qini": 7.67895,
+      "low": 5.34765,
+      "high": 10.36182,
+      "gain_over_churn_risk": 0.0,
+      "gain_low": 0.0,
+      "gain_high": 0.0
+    },
+    {
+      "model": "logistic",
+      "qini": 8.47143,
+      "low": 5.91137,
+      "high": 11.09695,
+      "gain_over_churn_risk": 0.68859,
+      "gain_low": -1.88758,
+      "gain_high": 3.19398
+    },
+    {
+      "model": "s_learner",
+      "qini": 8.80669,
+      "low": 6.6478,
+      "high": 11.25567,
+      "gain_over_churn_risk": 1.10231,
+      "gain_low": -1.32349,
+      "gain_high": 3.34843
+    },
+    {
+      "model": "t_learner",
+      "qini": 9.24118,
+      "low": 6.83543,
+      "high": 12.00195,
+      "gain_over_churn_risk": 1.6049,
+      "gain_low": -1.20025,
+      "gain_high": 4.228
+    },
+    {
+      "model": "r_learner",
+      "qini": 8.2668,
+      "low": 6.11991,
+      "high": 10.82286,
+      "gain_over_churn_risk": 0.6079,
+      "gain_low": -1.65738,
+      "gain_high": 2.93304
+    },
+    {
+      "model": "dr_learner",
+      "qini": 8.05391,
+      "low": 5.81517,
+      "high": 10.51041,
+      "gain_over_churn_risk": 0.38371,
+      "gain_low": -1.7907,
+      "gain_high": 2.72504
+    }
+  ],
+  "policies": [
+    {
+      "policy": "Offer to everyone",
+      "share_offered": 1.0,
+      "profit_per_1000": -26521.95763,
+      "low": -29951.36555,
+      "high": -23092.54971,
+      "gain_over_risk": -27495.65659,
+      "gain_low": -30218.02162,
+      "gain_high": -24773.29156,
+      "true_profit_per_1000": -26158.79725
+    },
+    {
+      "policy": "Highest churn risk, top 18%",
+      "share_offered": 0.18,
+      "profit_per_1000": 973.69896,
+      "low": -1109.80678,
+      "high": 3057.2047,
+      "gain_over_risk": 0.0,
+      "gain_low": 0.0,
+      "gain_high": 0.0,
+      "true_profit_per_1000": 1360.36539
+    },
+    {
+      "policy": "Uplift (r_learner)",
+      "share_offered": 0.08542,
+      "profit_per_1000": 2346.30556,
+      "low": 887.73511,
+      "high": 3804.876,
+      "gain_over_risk": 1372.6066,
+      "gain_low": -366.63546,
+      "gain_high": 3111.84866,
+      "true_profit_per_1000": 2933.81629
+    },
+    {
+      "policy": "Perfect knowledge (not achievable)",
+      "share_offered": 0.10646,
+      "profit_per_1000": null,
+      "low": null,
+      "high": null,
+      "gain_over_risk": null,
+      "gain_low": null,
+      "gain_high": null,
+      "true_profit_per_1000": 3400.71984
+    }
+  ],
+  "calibration_slope": 0.83495,
+  "bands": [
+    {
+      "band": 1,
+      "customers": 2400,
+      "predicted": 0.12437,
+      "measured": 0.13455,
+      "low": 0.09946,
+      "high": 0.16965,
+      "churn_if_left_alone": 0.33796
+    },
+    {
+      "band": 2,
+      "customers": 2400,
+      "predicted": 0.03934,
+      "measured": 0.0224,
+      "low": -0.00928,
+      "high": 0.05408,
+      "churn_if_left_alone": 0.20613
+    },
+    {
+      "band": 3,
+      "customers": 2400,
+      "predicted": 0.02218,
+      "measured": 0.02119,
+      "low": -0.00786,
+      "high": 0.05024,
+      "churn_if_left_alone": 0.16708
+    },
+    {
+      "band": 4,
+      "customers": 2400,
+      "predicted": 0.01595,
+      "measured": 0.02018,
+      "low": -0.00714,
+      "high": 0.04751,
+      "churn_if_left_alone": 0.14458
+    },
+    {
+      "band": 5,
+      "customers": 2400,
+      "predicted": 0.01213,
+      "measured": 0.00408,
+      "low": -0.02542,
+      "high": 0.03357,
+      "churn_if_left_alone": 0.16414
+    },
+    {
+      "band": 6,
+      "customers": 2400,
+      "predicted": 0.00661,
+      "measured": 0.01401,
+      "low": -0.00916,
+      "high": 0.03719,
+      "churn_if_left_alone": 0.0996
+    },
+    {
+      "band": 7,
+      "customers": 2400,
+      "predicted": 0.00417,
+      "measured": 0.00627,
+      "low": -0.01338,
+      "high": 0.02592,
+      "churn_if_left_alone": 0.06742
+    },
+    {
+      "band": 8,
+      "customers": 2400,
+      "predicted": 0.00241,
+      "measured": -0.02238,
+      "low": -0.0429,
+      "high": -0.00185,
+      "churn_if_left_alone": 0.0597
+    },
+    {
+      "band": 9,
+      "customers": 2400,
+      "predicted": -0.0027,
+      "measured": 0.00666,
+      "low": -0.01622,
+      "high": 0.02955,
+      "churn_if_left_alone": 0.09302
+    },
+    {
+      "band": 10,
+      "customers": 2400,
+      "predicted": -0.01461,
+      "measured": -0.00562,
+      "low": -0.02745,
+      "high": 0.0162,
+      "churn_if_left_alone": 0.07806
+    }
+  ],
+  "rules_agreement": 0.94746,
+  "observational": [
+    {
+      "source": "Agent log, simple comparison",
+      "estimate": -5.36447,
+      "low": -5.97781,
+      "high": -4.75112,
+      "true_effect": 1.97502
+    },
+    {
+      "source": "Agent log, adjusted",
+      "estimate": 1.97615,
+      "low": 1.4565,
+      "high": 2.4958,
+      "true_effect": 1.97502
+    },
+    {
+      "source": "Randomised pilot",
+      "estimate": 2.0975,
+      "low": 1.62888,
+      "high": 2.56612,
+      "true_effect": 1.97502
+    }
+  ],
+  "against_truth": {
+    "logistic": {
+      "rmse_points": 3.27805,
+      "rank_correlation": 0.79357
+    },
+    "s_learner": {
+      "rmse_points": 2.37503,
+      "rank_correlation": 0.78014
+    },
+    "t_learner": {
+      "rmse_points": 3.10148,
+      "rank_correlation": 0.62728
+    },
+    "r_learner": {
+      "rmse_points": 2.55755,
+      "rank_correlation": 0.79259
+    },
+    "dr_learner": {
+      "rmse_points": 2.59124,
+      "rank_correlation": 0.79803
+    }
+  },
+  "pilot_size": {
+    "2500": -509.96571,
+    "5000": -126.24374,
+    "10000": 1585.45508,
+    "20000": 2410.67695,
+    "56000": 2663.03575
+  }
+}
