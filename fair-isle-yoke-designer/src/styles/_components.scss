@@ -1,0 +1,163 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.9rem;
+  padding: 0.5rem 1.3rem;
+  border: 2px solid var(--accent);
+  border-radius: 3px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover { filter: brightness(1.12); }
+  &:active { translate: 0 1px; }
+
+  &[aria-disabled='true'],
+  &:disabled { border-color: var(--control); background: transparent; color: var(--muted); cursor: not-allowed; filter: none; }
+
+  &--quiet {
+    min-height: 2.6rem;
+    border: 1.5px solid var(--control);
+    background: transparent;
+    color: var(--ink);
+
+    &:hover:not(:disabled) { border-color: var(--ink); filter: none; }
+  }
+}
+
+.hint { color: var(--muted); font-size: 0.94rem; }
+.error { color: var(--accent); font-weight: 600; font-size: 0.94rem; }
+.status { min-height: 1.6em; font-weight: 600; }
+
+.panel {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.field {
+  display: grid;
+  gap: 0.3rem;
+
+  > span,
+  > label { font-weight: 600; font-size: 0.97rem; }
+
+  input:not([type='range']),
+  select {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.4rem 0.7rem;
+    border: 1.5px solid var(--control);
+    border-radius: 3px;
+    background: var(--ground);
+
+    &[aria-invalid='true'] { border-color: var(--accent); border-width: 2px; }
+  }
+
+  .input--short { max-width: 11rem; }
+  input[type='range'] { width: 100%; min-height: 1.75rem; accent-color: var(--accent); }
+
+  &--inline {
+    grid-auto-flow: column;
+    justify-content: start;
+    align-items: center;
+    gap: 0.6rem;
+
+    select { width: auto; }
+  }
+}
+
+.knit-band { display: block; }
+.mini-chart { display: block; width: 100%; }
+.mini-chart__ground { fill: var(--ground); }
+.mini-chart__ink { fill: var(--ink); }
+.ball { display: block; width: 100%; }
+.yoke-canvas { display: block; width: 100%; aspect-ratio: 1; }
+
+.dot {
+  display: inline-block;
+  width: 0.95em;
+  height: 0.95em;
+  margin-right: 0.55em;
+  border-radius: 50%;
+  border: 1px solid var(--control);
+  vertical-align: -0.1em;
+}
+
+.shades {
+  legend { margin-bottom: 0.4rem; font-size: 0.97rem; }
+
+  &__row { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; max-width: 24rem; }
+
+  &__dab {
+    position: relative;
+    display: block;
+    aspect-ratio: 1;
+    border: 1px solid var(--control);
+    background: var(--dab);
+    cursor: pointer;
+
+    input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+
+    &:has(:checked) { outline: 3px solid var(--ink); outline-offset: 1px; z-index: 1; }
+    &:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; z-index: 2; }
+  }
+}
+
+.toggle {
+  display: flex;
+  justify-content: center;
+
+  label { position: relative; cursor: pointer; }
+  input { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
+
+  span { display: block; padding: 0.45rem 1rem; border: 1.5px solid var(--control); background: var(--surface); font-weight: 600; font-size: 0.95rem; }
+  label + label span { border-left: 0; }
+  input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--ground); }
+  input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+}
+
+.chart-editor {
+  display: grid;
+  gap: 0.8rem;
+
+  &__grid {
+    display: grid;
+    gap: 1px;
+    width: 100%;
+    max-width: calc(var(--across) * 1.75rem);
+    padding: 1px;
+    background: var(--control);
+    touch-action: none;
+    cursor: crosshair;
+  }
+
+  &__row { display: grid; grid-template-columns: repeat(var(--across), 1fr); gap: 1px; }
+
+  [role='gridcell'] {
+    aspect-ratio: 8 / 7;
+    background: var(--ground);
+
+    &.is-on { background: var(--ink); }
+    &:focus-visible { outline: 3px solid var(--accent); outline-offset: 0; z-index: 1; box-shadow: 0 0 0 5px var(--surface); position: relative; }
+  }
+
+  &__tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 1rem; }
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+
+  > span { font-weight: 600; font-size: 0.95rem; }
+  output { min-width: 1.6rem; text-align: center; font-variant-numeric: tabular-nums; }
+  button { width: 2.2rem; height: 2.2rem; border: 1.5px solid var(--control); border-radius: 3px; background: transparent; cursor: pointer; }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+}

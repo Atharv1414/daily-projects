@@ -1,0 +1,36 @@
+// Lichen on aubergine, with madder for anything you can press.
+:root {
+  --ground: #eef1c8;
+  --surface: #fafbe9;
+  --ink: #2a1330;
+  --muted: #5c4762;
+  --line: #bfc38d;
+  --control: #84875a;
+  --accent: #a31c33;
+  --accent-ink: #fff;
+  --good: #22603a;
+  --night: #2a1330;
+  --night-ink: #eef0c2;
+  --night-muted: #cdbfcf;
+  --night-accent: #ff9aa5;
+  --display: 'Hepta Slab Variable', 'Rockwell', serif;
+  --text: 'Instrument Sans Variable', 'Helvetica Neue', sans-serif;
+  --gutter: clamp(1rem, 4vw, 3.5rem);
+
+  color-scheme: light;
+
+  @media (prefers-color-scheme: dark) {
+    --ground: #1c0e21;
+    --surface: #2a1932;
+    --ink: #f0f1d4;
+    --muted: #c9bacb;
+    --line: #573f60;
+    --control: #95809c;
+    --accent: #ff9aa5;
+    --accent-ink: #2a0d14;
+    --good: #9fd6a6;
+    --night: #130817;
+
+    color-scheme: dark;
+  }
+}
