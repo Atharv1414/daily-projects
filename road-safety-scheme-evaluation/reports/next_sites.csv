@@ -1,0 +1,21 @@
+site_id,kind,recent,model,bayes,excess
+MS01243,signal junction,19,6.67,15.66,8.99
+MS02263,signal junction,15,5.28,11.89,6.61
+MS01319,signal junction,14,3.96,10.13,6.17
+MS02206,link,14,3.81,9.98,6.17
+MS01695,priority junction,14,3.77,9.94,6.17
+MS00587,link,14,3.39,9.52,6.13
+MS00566,priority junction,14,4.59,10.7,6.11
+MS00210,priority junction,14,2.54,8.34,5.8
+MS01804,link,14,2.47,8.23,5.75
+MS00325,signal junction,14,5.93,11.62,5.69
+MS00932,priority junction,13,3.75,9.32,5.57
+MS00112,priority junction,13,3.66,9.23,5.57
+MS02106,link,13,3.57,9.13,5.56
+MS02232,priority junction,13,4.03,9.58,5.55
+MS00635,priority junction,12,3.34,8.31,4.97
+MS02140,signal junction,12,3.87,8.83,4.95
+MS00311,link,12,3.09,8.03,4.94
+MS00220,priority junction,12,4.12,9.04,4.92
+MS00091,link,12,4.34,9.21,4.87
+MS01091,priority junction,12,2.7,7.54,4.85

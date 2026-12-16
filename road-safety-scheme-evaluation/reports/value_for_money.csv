@@ -1,0 +1,16 @@
+scheme,method,sites,cost,prevented_per_year,net_benefit,bcr,bcr_low,bcr_high
+Junction redesign,before_after,28,17967829.898,79.997,57811793.801,4.218,3.619,4.744
+Junction redesign,comparison,28,17967829.898,55.041,34171748.385,2.902,2.294,3.435
+Junction redesign,empirical_bayes,28,17967829.898,29.56,10034163.537,1.558,0.984,2.066
+Pedestrian crossing,before_after,37,5174443.191,92.491,82439915.2,16.932,14.145,19.446
+Pedestrian crossing,comparison,37,5174443.191,56.477,48324950.021,10.339,7.49,12.903
+Pedestrian crossing,empirical_bayes,37,5174443.191,22.079,15740083.062,4.042,1.364,6.466
+Signal upgrade,before_after,26,6115958.692,84.198,73642518.304,13.041,11.046,14.821
+Signal upgrade,comparison,26,6115958.692,51.859,43009378.925,8.032,5.986,9.853
+Signal upgrade,empirical_bayes,26,6115958.692,35.624,27629688.864,5.518,3.579,7.252
+Speed cameras,before_after,5,878413.293,10.981,9523475.042,11.842,6.274,15.828
+Speed cameras,comparison,5,878413.293,8.071,6767384.261,8.704,3.112,12.703
+Speed cameras,empirical_bayes,5,878413.293,1.196,254422.839,1.29,-3.884,5.074
+Speed-activated sign,before_after,24,518038.675,44.432,41571633.813,81.248,53.741,105.718
+Speed-activated sign,comparison,24,518038.675,18.024,16555934.274,32.959,4.934,57.838
+Speed-activated sign,empirical_bayes,24,518038.675,-6.184,-6375688.817,-11.307,-37.652,12.239

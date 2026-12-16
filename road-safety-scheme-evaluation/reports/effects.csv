@@ -1,0 +1,19 @@
+scheme,method,ratio,low,high,observed,expected,sites
+All schemes,before_after,0.5983,0.5654,0.633,2559.0,4275.3333,120
+All schemes,comparison,0.7109,0.6692,0.7552,2559.0,3597.513,120
+All schemes,empirical_bayes,0.8492,0.8042,0.8967,2559.0,3012.3115,120
+Junction redesign,before_after,0.5084,0.447,0.5782,450.0,883.3333,28
+Junction redesign,comparison,0.6004,0.527,0.6841,450.0,747.8055,28
+Junction redesign,empirical_bayes,0.7368,0.6511,0.8338,450.0,609.682,28
+Pedestrian crossing,before_after,0.6017,0.5425,0.6672,760.0,1261.3333,37
+Pedestrian crossing,comparison,0.7121,0.6407,0.7914,760.0,1065.6011,37
+Pedestrian crossing,empirical_bayes,0.8635,0.7817,0.954,760.0,878.9802,37
+Signal upgrade,before_after,0.5583,0.498,0.6259,615.0,1099.6667,26
+Signal upgrade,comparison,0.6723,0.598,0.7558,615.0,912.9983,26
+Signal upgrade,empirical_bayes,0.7492,0.6704,0.8373,615.0,819.5443,26
+Speed cameras,before_after,0.5425,0.3884,0.7576,66.0,120.0,5
+Speed cameras,comparison,0.6172,0.4414,0.8632,66.0,105.4375,5
+Speed cameras,empirical_bayes,0.9161,0.6701,1.2526,66.0,71.3055,5
+Speed-activated sign,before_after,0.7317,0.651,0.8226,668.0,911.0,24
+Speed-activated sign,comparison,0.8705,0.7728,0.9806,668.0,765.6706,24
+Speed-activated sign,empirical_bayes,1.0537,0.9418,1.179,668.0,632.7995,24
