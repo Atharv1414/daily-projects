@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The CRDT, the redline views and the contract checks. No I/O and no packages. -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="Redline.Tests" />
+  </ItemGroup>
+
+</Project>
