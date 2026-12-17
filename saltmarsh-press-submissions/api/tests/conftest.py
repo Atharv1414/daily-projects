@@ -26,14 +26,14 @@ SCORES = {"voice": 4, "premise": 4, "prose": 3, "fit": 4}
 @pytest.fixture(scope="session")
 def client() -> TestClient:
     """Read-only tests share one seeded in-memory app."""
-    return TestClient(create_app(Settings(log_level="WARNING")))
+    return TestClient(create_app(Settings(mongo_url=None, log_level="WARNING")))
 
 
 @pytest.fixture
 def fresh() -> TestClient:
     """Tests that write get their own seeded database and a clock they can move."""
     clock = Clock(DEMO_NOW)
-    app = create_app(Settings(log_level="WARNING"), clock)
+    app = create_app(Settings(mongo_url=None, log_level="WARNING"), clock)
     return TestClient(app)
 
 

@@ -42,7 +42,7 @@ def sample_submission() -> dict:
 
 def record_contract() -> dict:
     """Responses from a freshly seeded in-memory API. Re-run after changing the API."""
-    client = TestClient(create_app(Settings(log_level="WARNING")))
+    client = TestClient(create_app(Settings(mongo_url=None, log_level="WARNING")))
     reader = {"Authorization": f"Bearer {DEMO_READER_TOKEN}"}
     editor = {"Authorization": f"Bearer {DEMO_EDITOR_TOKEN}"}
     stats = client.get("/api/stats").json()
@@ -90,7 +90,7 @@ def record_contract() -> dict:
 
 
 def report() -> None:
-    client = TestClient(create_app(Settings(log_level="WARNING")))
+    client = TestClient(create_app(Settings(mongo_url=None, log_level="WARNING")))
     editor = {"Authorization": f"Bearer {DEMO_EDITOR_TOKEN}"}
     cal = client.get("/api/desk/calibration", headers=editor).json()
     truth = {r.id: r.leniency for r in READERS}
