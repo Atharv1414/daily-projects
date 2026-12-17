@@ -88,7 +88,7 @@ INSTANTIATE_TEST_SUITE_P(
                       std::pair{"layer retention=1e6 limit=2e6 reinstatements=1.5", "whole number"},
                       std::pair{"layer retention=1e6 limit=2e6 rol=2", "rol"},
                       std::pair{"retrocession yes", "unknown keyword"}),
-    [](const auto& info) { return "case" + std::to_string(info.index); });
+    [](const auto& param_info) { return "case" + std::to_string(param_info.index); });
 
 TEST(Programme, RejectsOverlappingLayers) {
     std::istringstream in(

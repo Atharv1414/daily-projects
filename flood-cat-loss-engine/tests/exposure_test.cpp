@@ -69,7 +69,7 @@ INSTANTIATE_TEST_SUITE_P(
                       BadRow{"1,1,masonry,residential,1,1,9,0,2", "floor_height_m"},
                       BadRow{"1,1,masonry,residential,1,1,0.2,0,0", "limit"},
                       BadRow{"0,1,masonry,residential,1,1,0.2,0,2", "duplicate id 0"}),
-    [](const auto& info) { return "case" + std::to_string(info.index); });
+    [](const auto& param_info) { return "case" + std::to_string(param_info.index); });
 
 TEST(PortfolioCsv, RejectsWrongHeaderAndEmptyFiles) {
     std::istringstream empty("");
