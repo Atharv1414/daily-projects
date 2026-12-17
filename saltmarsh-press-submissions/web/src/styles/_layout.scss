@@ -1,0 +1,135 @@
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding: 1rem var(--gutter);
+  border-bottom: 1px solid var(--line);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+  color: var(--ink);
+
+  &__mark {
+    width: 2.2rem;
+    height: 2.2rem;
+    color: var(--primary);
+  }
+
+  &__name {
+    font-family: var(--display);
+    font-size: 1.45rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+
+    em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--lavender);
+    }
+  }
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__link {
+    display: inline-block;
+    padding: 0.35rem 0;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+
+    &:hover {
+      border-bottom-color: var(--line);
+    }
+
+    &[aria-current='page'] {
+      border-bottom-color: var(--lichen);
+    }
+  }
+}
+
+.footer {
+  margin-top: 5rem;
+  border-top: 1px solid var(--line);
+  background: var(--sunk);
+
+  &__inner {
+    max-width: 70rem;
+    padding: 2rem var(--gutter) 3rem;
+    font-size: 0.93rem;
+    color: var(--muted);
+
+    strong {
+      color: var(--ink);
+    }
+  }
+
+  &__small {
+    font-size: 0.85rem;
+  }
+}
+
+.page {
+  padding: clamp(2rem, 5vw, 3.5rem) var(--gutter) 0;
+  max-width: 76rem;
+
+  &--narrow {
+    max-width: 44rem;
+  }
+
+  &--form {
+    max-width: 52rem;
+  }
+
+  &__head {
+    margin-bottom: 1.75rem;
+
+    &--row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+  }
+
+  &__lede {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: var(--measure);
+  }
+}
+
+.eyebrow {
+  margin: 0 0 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.band {
+  padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter) 0;
+  max-width: 76rem;
+
+  &__title {
+    max-width: 30ch;
+    padding-top: 1rem;
+    border-top: 3px solid var(--ink);
+    display: inline-block;
+  }
+}

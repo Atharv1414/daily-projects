@@ -1,0 +1,735 @@
+{
+ "tokens": {
+  "reader": "SALT-READ-TERN-4471",
+  "editor": "SALT-EDIT-0001"
+ },
+ "status_demo": {
+  "ref": "AUTUMN-0012",
+  "token": "K7QP-M2XW"
+ },
+ "stats": {
+  "today": "2027-03-12",
+  "window": {
+   "id": "spring-2027",
+   "name": "Spring 2027 window",
+   "opens": "2027-03-01",
+   "closes": "2027-03-31",
+   "cap": 450,
+   "received": 176,
+   "remaining": 274,
+   "days_left": 19,
+   "genres": [
+    "Literary fiction",
+    "Nature writing",
+    "Short stories",
+    "Memoir"
+   ],
+   "state": "open"
+  },
+  "windows": [
+   {
+    "id": "autumn-2027",
+    "name": "Autumn 2027 window",
+    "opens": "2027-09-01",
+    "closes": "2027-09-30",
+    "cap": 500,
+    "received": 0,
+    "remaining": 500,
+    "days_left": 0,
+    "genres": [
+     "Literary fiction",
+     "Nature writing",
+     "Short stories",
+     "Memoir"
+    ],
+    "state": "upcoming"
+   },
+   {
+    "id": "spring-2027",
+    "name": "Spring 2027 window",
+    "opens": "2027-03-01",
+    "closes": "2027-03-31",
+    "cap": 450,
+    "received": 176,
+    "remaining": 274,
+    "days_left": 19,
+    "genres": [
+     "Literary fiction",
+     "Nature writing",
+     "Short stories",
+     "Memoir"
+    ],
+    "state": "open"
+   },
+   {
+    "id": "autumn-2026",
+    "name": "Autumn 2026 window",
+    "opens": "2026-09-01",
+    "closes": "2026-09-30",
+    "cap": 650,
+    "received": 612,
+    "remaining": 38,
+    "days_left": 0,
+    "genres": [
+     "Literary fiction",
+     "Nature writing",
+     "Short stories",
+     "Memoir"
+    ],
+    "state": "closed"
+   }
+  ],
+  "genres": [
+   {
+    "genre": "Literary fiction",
+    "count": 79
+   },
+   {
+    "genre": "Nature writing",
+    "count": 46
+   },
+   {
+    "genre": "Memoir",
+    "count": 28
+   },
+   {
+    "genre": "Short stories",
+    "count": 23
+   }
+  ],
+  "answered": 594,
+  "median_days_to_answer": 59.0,
+  "within_twelve_weeks": 0.904,
+  "full_requests": 33,
+  "readers": 8
+ },
+ "windows": [
+  {
+   "id": "autumn-2027",
+   "name": "Autumn 2027 window",
+   "opens": "2027-09-01",
+   "closes": "2027-09-30",
+   "cap": 500,
+   "received": 0,
+   "remaining": 500,
+   "days_left": 0,
+   "genres": [
+    "Literary fiction",
+    "Nature writing",
+    "Short stories",
+    "Memoir"
+   ],
+   "state": "upcoming"
+  },
+  {
+   "id": "spring-2027",
+   "name": "Spring 2027 window",
+   "opens": "2027-03-01",
+   "closes": "2027-03-31",
+   "cap": 450,
+   "received": 176,
+   "remaining": 274,
+   "days_left": 19,
+   "genres": [
+    "Literary fiction",
+    "Nature writing",
+    "Short stories",
+    "Memoir"
+   ],
+   "state": "open"
+  },
+  {
+   "id": "autumn-2026",
+   "name": "Autumn 2026 window",
+   "opens": "2026-09-01",
+   "closes": "2026-09-30",
+   "cap": 650,
+   "received": 612,
+   "remaining": 38,
+   "days_left": 0,
+   "genres": [
+    "Literary fiction",
+    "Nature writing",
+    "Short stories",
+    "Memoir"
+   ],
+   "state": "closed"
+  }
+ ],
+ "submission": {
+  "request": {
+   "window": "spring-2027",
+   "title": "The Long Wall",
+   "genre": "Literary fiction",
+   "words": 84000,
+   "pitch": "A sea wall is about to be breached on purpose, and the family whose farm it protects has a week to decide whether to fight it.",
+   "opening": "The river ran grey and slow past the boatyard, and nobody on the hard looked up. The river ran grey and slow past the boatyard, and nobody on the hard looked up. The river ran grey and slow past the boatyard, and nobody on the hard looked up. The river ran grey and slow past the boatyard, and nobody on the hard looked up. The river ran grey and slow past the boatyard, and nobody on the hard looked up. The river ran grey and slow past the boatyard, and nobody on the hard looked up. The river ran grey and slow past the boatyard, and nobody on the hard looked up. The river ran grey and slow past the boatyard, and nobody on the hard looked up. The river ran grey and slow past the boatyard, and nobody on the hard looked up. The river ran grey and slow past the boatyard, and nobody on the hard looked up. The river ran grey and slow past the boatyard, and nobody on the hard looked up. The river ran grey and slow past the boatyard, and nobody on the hard looked up.",
+   "author_name": "Morwenna Hale",
+   "email": "morwenna@example.com",
+   "consent": true
+  },
+  "response": {
+   "ref": "SPRING-0177",
+   "token": "Q4TR-8VHN",
+   "status": {
+    "label": "Received",
+    "explanation": "Your opening pages are in the queue for a first read."
+   }
+  }
+ },
+ "duplicate": {
+  "status": 409,
+  "response": {
+   "error": {
+    "code": "conflict",
+    "message": "You've already sent us this book in this window.",
+    "details": []
+   }
+  }
+ },
+ "status": {
+  "ref": "AUTUMN-0012",
+  "title": "The Wader Country",
+  "genre": "Literary fiction",
+  "received": "2026-09-19",
+  "status": {
+   "label": "Full manuscript requested",
+   "explanation": "We'd love to read the whole book. Please reply to our email with it."
+  },
+  "timeline": [
+   {
+    "label": "Received",
+    "on": "2026-09-19"
+   },
+   {
+    "label": "Being read",
+    "on": "2026-10-11"
+   },
+   {
+    "label": "With an editor",
+    "on": "2026-10-24"
+   },
+   {
+    "label": "Full manuscript requested",
+    "on": "2026-11-23"
+   }
+  ]
+ },
+ "me_reader": {
+  "id": "r-tern",
+  "name": "Nell Achterberg",
+  "role": "reader"
+ },
+ "me_editor": {
+  "id": "e-jo",
+  "name": "Jo Penhaligon",
+  "role": "editor"
+ },
+ "queue": {
+  "for_you": 159,
+  "tiebreaks": 1,
+  "read_by_you": 166,
+  "current": null
+ },
+ "claim": {
+  "manuscript": {
+   "ref": "SPRING-0172",
+   "title": "Four Hours After High Water",
+   "genre": "Nature writing",
+   "words": 69000,
+   "pitch": "A work of nature writing of about 69,000 words. A retired lifeboatman starts writing letters to the men he couldn't save. It will sit alongside books that care about place and about people on the edge of it.",
+   "opening": "The night the power went, the whole island came to the chapel because the chapel had a generator and Mrs Absalom had a key. There were forty-three of us and two dogs. Somebody had brought a ham. The wind was doing the thing it does on Mersea in January, pushing at the windows like it has forgotten something inside, and the radio said the causeway would be under by ten and stay under till morning. That was when Colin Peck stood up by the font, cleared his throat, and said he had something he needed to tell everybody before the water came, in case he didn't get another chance. We all thought it would be about the money. It was not about the money.",
+   "opening_words": 124,
+   "tiebreak": true,
+   "reads_so_far": 2,
+   "lease_until": "2027-03-12T10:45:00+00:00",
+   "rubric": [
+    {
+     "key": "voice",
+     "question": "Does the writing sound like someone, from the first line?"
+    },
+    {
+     "key": "premise",
+     "question": "Is there a question here a reader will want answered?"
+    },
+    {
+     "key": "prose",
+     "question": "Is it clean, precise and free of padding?"
+    },
+    {
+     "key": "fit",
+     "question": "Does it belong on our list: place, nature, the edges of things?"
+    }
+   ]
+  }
+ },
+ "read": {
+  "request": {
+   "scores": {
+    "voice": 4,
+    "premise": 3,
+    "prose": 4,
+    "fit": 5
+   },
+   "note": "Lovely."
+  },
+  "response": {
+   "ref": "SPRING-0172",
+   "status": "editor",
+   "reads": [
+    {
+     "reader": "another reader",
+     "total": 10
+    },
+    {
+     "reader": "another reader",
+     "total": 5
+    },
+    {
+     "reader": "r-tern",
+     "total": 16
+    }
+   ]
+  }
+ },
+ "desk": {
+  "total": 29,
+  "page": 1,
+  "per_page": 8,
+  "pages": 4,
+  "sort": "calibrated",
+  "genre": null,
+  "genres": [
+   "Literary fiction",
+   "Memoir",
+   "Nature writing",
+   "Short stories"
+  ],
+  "threshold": 14.0,
+  "items": [
+   {
+    "ref": "AUTUMN-0165",
+    "title": "The Low Ground",
+    "genre": "Nature writing",
+    "words": 61000,
+    "pitch": "A work of nature writing of about 61,000 words. A retired lifeboatman starts writing letters to the men he couldn't save. It will sit alongside books that care about place and about people on the edge of it.",
+    "received": "2026-09-13",
+    "raw": 19.5,
+    "calibrated": 19.29,
+    "reads": [
+     {
+      "reader": "Felix Marram",
+      "total": 20,
+      "adjusted": 18.6,
+      "scores": {
+       "voice": 5,
+       "premise": 5,
+       "prose": 5,
+       "fit": 5
+      },
+      "note": ""
+     },
+     {
+      "reader": "Priya Madgwick",
+      "total": 19,
+      "adjusted": 20.0,
+      "scores": {
+       "voice": 4,
+       "premise": 5,
+       "prose": 5,
+       "fit": 5
+      },
+      "note": ""
+     }
+    ],
+    "raw_rank": 1,
+    "rank": 1
+   },
+   {
+    "ref": "AUTUMN-0307",
+    "title": "The Grey Water",
+    "genre": "Literary fiction",
+    "words": 59000,
+    "pitch": "A novel of about 59,000 words. A family on the Blackwater has to decide whether to let the sea back in. It will sit alongside books that care about place and about people on the edge of it.",
+    "received": "2026-09-03",
+    "raw": 19.5,
+    "calibrated": 19.29,
+    "reads": [
+     {
+      "reader": "Priya Madgwick",
+      "total": 19,
+      "adjusted": 20.0,
+      "scores": {
+       "voice": 5,
+       "premise": 5,
+       "prose": 5,
+       "fit": 4
+      },
+      "note": ""
+     },
+     {
+      "reader": "Felix Marram",
+      "total": 20,
+      "adjusted": 18.6,
+      "scores": {
+       "voice": 5,
+       "premise": 5,
+       "prose": 5,
+       "fit": 5
+      },
+      "note": ""
+     }
+    ],
+    "raw_rank": 2,
+    "rank": 2
+   },
+   {
+    "ref": "AUTUMN-0168",
+    "title": "The Neap Light",
+    "genre": "Nature writing",
+    "words": 71000,
+    "pitch": "A work of nature writing of about 71,000 words. Two sisters inherit a failing salt works and each other's secrets. It will sit alongside books that care about place and about people on the edge of it.",
+    "received": "2026-09-06",
+    "raw": 18.5,
+    "calibrated": 18.41,
+    "reads": [
+     {
+      "reader": "Priya Madgwick",
+      "total": 18,
+      "adjusted": 20.0,
+      "scores": {
+       "voice": 4,
+       "premise": 5,
+       "prose": 5,
+       "fit": 4
+      },
+      "note": ""
+     },
+     {
+      "reader": "Owen Treharne",
+      "total": 19,
+      "adjusted": 16.8,
+      "scores": {
+       "voice": 4,
+       "premise": 5,
+       "prose": 5,
+       "fit": 5
+      },
+      "note": ""
+     }
+    ],
+    "raw_rank": 4,
+    "rank": 3
+   },
+   {
+    "ref": "AUTUMN-0592",
+    "title": "The Low Hours",
+    "genre": "Memoir",
+    "words": 91000,
+    "pitch": "A memoir of about 91,000 words. A family on the Blackwater has to decide whether to let the sea back in. It will sit alongside books that care about place and about people on the edge of it.",
+    "received": "2026-09-23",
+    "raw": 19,
+    "calibrated": 18.17,
+    "reads": [
+     {
+      "reader": "Ruth Bellamy",
+      "total": 19,
+      "adjusted": 18.8,
+      "scores": {
+       "voice": 5,
+       "premise": 5,
+       "prose": 4,
+       "fit": 5
+      },
+      "note": ""
+     },
+     {
+      "reader": "Felix Marram",
+      "total": 19,
+      "adjusted": 17.6,
+      "scores": {
+       "voice": 5,
+       "premise": 4,
+       "prose": 5,
+       "fit": 5
+      },
+      "note": ""
+     }
+    ],
+    "raw_rank": 3,
+    "rank": 4
+   },
+   {
+    "ref": "AUTUMN-0195",
+    "title": "The Slack Wall",
+    "genre": "Literary fiction",
+    "words": 57000,
+    "pitch": "A novel of about 57,000 words. A grief memoir that becomes, without meaning to, a book about curlews. It will sit alongside books that care about place and about people on the edge of it.",
+    "received": "2026-09-06",
+    "raw": 16,
+    "calibrated": 18.15,
+    "reads": [
+     {
+      "reader": "Hester Quayle",
+      "total": 18,
+      "adjusted": 19.5,
+      "scores": {
+       "voice": 4,
+       "premise": 5,
+       "prose": 4,
+       "fit": 5
+      },
+      "note": ""
+     },
+     {
+      "reader": "Priya Madgwick",
+      "total": 14,
+      "adjusted": 16.8,
+      "scores": {
+       "voice": 4,
+       "premise": 3,
+       "prose": 4,
+       "fit": 3
+      },
+      "note": ""
+     }
+    ],
+    "raw_rank": 16,
+    "rank": 5
+   },
+   {
+    "ref": "AUTUMN-0009",
+    "title": "The Reed Light",
+    "genre": "Nature writing",
+    "words": 95000,
+    "pitch": "A work of nature writing of about 95,000 words. How a marsh is made, unmade and argued over, told through its plants. It will sit alongside books that care about place and about people on the edge of it.",
+    "received": "2026-09-26",
+    "raw": 16.5,
+    "calibrated": 17.95,
+    "reads": [
+     {
+      "reader": "Tobias Fenn",
+      "total": 18,
+      "adjusted": 18.1,
+      "scores": {
+       "voice": 5,
+       "premise": 5,
+       "prose": 3,
+       "fit": 5
+      },
+      "note": ""
+     },
+     {
+      "reader": "Priya Madgwick",
+      "total": 15,
+      "adjusted": 17.8,
+      "scores": {
+       "voice": 3,
+       "premise": 4,
+       "prose": 4,
+       "fit": 4
+      },
+      "note": ""
+     }
+    ],
+    "raw_rank": 13,
+    "rank": 6
+   },
+   {
+    "ref": "AUTUMN-0584",
+    "title": "The Neap Water",
+    "genre": "Memoir",
+    "words": 100000,
+    "pitch": "A memoir of about 100,000 words. A teenager runs away to an island bird reserve and is found by the wrong person. It will sit alongside books that care about place and about people on the edge of it.",
+    "received": "2026-09-07",
+    "raw": 17,
+    "calibrated": 17.94,
+    "reads": [
+     {
+      "reader": "Nell Achterberg",
+      "total": 18,
+      "adjusted": 18.4,
+      "scores": {
+       "voice": 5,
+       "premise": 4,
+       "prose": 5,
+       "fit": 4
+      },
+      "note": ""
+     },
+     {
+      "reader": "Hester Quayle",
+      "total": 16,
+      "adjusted": 17.5,
+      "scores": {
+       "voice": 5,
+       "premise": 3,
+       "prose": 4,
+       "fit": 4
+      },
+      "note": ""
+     }
+    ],
+    "raw_rank": 12,
+    "rank": 7
+   },
+   {
+    "ref": "AUTUMN-0102",
+    "title": "The Grey Year",
+    "genre": "Nature writing",
+    "words": 105000,
+    "pitch": "A work of nature writing of about 105,000 words. Linked stories about one street in Harwich over a hundred years. It will sit alongside books that care about place and about people on the edge of it.",
+    "received": "2026-09-20",
+    "raw": 18,
+    "calibrated": 17.64,
+    "reads": [
+     {
+      "reader": "Owen Treharne",
+      "total": 19,
+      "adjusted": 16.8,
+      "scores": {
+       "voice": 5,
+       "premise": 4,
+       "prose": 5,
+       "fit": 5
+      },
+      "note": ""
+     },
+     {
+      "reader": "Hester Quayle",
+      "total": 17,
+      "adjusted": 18.5,
+      "scores": {
+       "voice": 4,
+       "premise": 4,
+       "prose": 5,
+       "fit": 4
+      },
+      "note": ""
+     }
+    ],
+    "raw_rank": 6,
+    "rank": 8
+   }
+  ]
+ },
+ "calibration": {
+  "readers": [
+   {
+    "id": "r-knot",
+    "name": "Priya Madgwick",
+    "reads": 160,
+    "shared": 155,
+    "mean_total": 9.72,
+    "leniency": -2.83,
+    "raw_leniency": -2.98,
+    "mean_abs_gap": 3.11,
+    "correlation": 0.867
+   },
+   {
+    "id": "r-avocet",
+    "name": "Hester Quayle",
+    "reads": 183,
+    "shared": 175,
+    "mean_total": 10.63,
+    "leniency": -1.47,
+    "raw_leniency": -1.53,
+    "mean_abs_gap": 2.16,
+    "correlation": 0.844
+   },
+   {
+    "id": "r-tern",
+    "name": "Nell Achterberg",
+    "reads": 167,
+    "shared": 159,
+    "mean_total": 11.78,
+    "leniency": -0.41,
+    "raw_leniency": -0.43,
+    "mean_abs_gap": 1.82,
+    "correlation": 0.805
+   },
+   {
+    "id": "r-skua",
+    "name": "Tobias Fenn",
+    "reads": 170,
+    "shared": 165,
+    "mean_total": 12.29,
+    "leniency": -0.06,
+    "raw_leniency": -0.06,
+    "mean_abs_gap": 1.78,
+    "correlation": 0.836
+   },
+   {
+    "id": "r-plover",
+    "name": "Ruth Bellamy",
+    "reads": 174,
+    "shared": 169,
+    "mean_total": 12.22,
+    "leniency": 0.23,
+    "raw_leniency": 0.25,
+    "mean_abs_gap": 1.91,
+    "correlation": 0.792
+   },
+   {
+    "id": "r-curlew",
+    "name": "Sam Okonedo",
+    "reads": 164,
+    "shared": 154,
+    "mean_total": 12.96,
+    "leniency": 0.79,
+    "raw_leniency": 0.83,
+    "mean_abs_gap": 1.81,
+    "correlation": 0.824
+   },
+   {
+    "id": "r-godwit",
+    "name": "Felix Marram",
+    "reads": 176,
+    "shared": 169,
+    "mean_total": 14.06,
+    "leniency": 1.42,
+    "raw_leniency": 1.49,
+    "mean_abs_gap": 1.91,
+    "correlation": 0.868
+   },
+   {
+    "id": "r-dunlin",
+    "name": "Owen Treharne",
+    "reads": 181,
+    "shared": 170,
+    "mean_total": 13.87,
+    "leniency": 2.18,
+    "raw_leniency": 2.29,
+    "mean_abs_gap": 2.56,
+    "correlation": 0.837
+   }
+  ],
+  "agreement": {
+   "raw_kappa": 0.669,
+   "calibrated_kappa": 0.823
+  },
+  "history": {
+   "decided": 594,
+   "requested": 33,
+   "raw_hits": 27,
+   "calibrated_hits": 29,
+   "changed_places": 7
+  }
+ },
+ "invalid": {
+  "error": {
+   "code": "invalid",
+   "message": "Some answers need another look.",
+   "details": [
+    {
+     "field": "words",
+     "message": "Input should be greater than or equal to 40000"
+    },
+    {
+     "field": "email",
+     "message": "String should have at least 3 characters"
+    }
+   ]
+  }
+ }
+}

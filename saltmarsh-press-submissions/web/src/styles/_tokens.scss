@@ -1,0 +1,54 @@
+// Saltmarsh: pale salt-grey ground, deep estuary ink, samphire green for action, sea lavender
+// for emphasis, lichen gold for the tide line. Dark mode is the marsh at dusk.
+:root {
+  --ground: #eef1ec;
+  --surface: #fbfcf9;
+  --sunk: #e2e8e1;
+  --ink: #13292a;
+  --muted: #475a57;
+  --line: #c3cdc6;
+  --primary: #3b6820;
+  --primary-ink: #fff;
+  --primary-hover: #2f5418;
+  --lavender: #5a4683;
+  --lichen: #b07f0c;
+  --water: #6f9ca2;
+  --water-back: #a9c7c6;
+  --error: #a3261b;
+  --error-bg: #fbe9e6;
+  --ok: #2b6436;
+  --ok-bg: #e3f1e3;
+  --focus: #1f5fbf;
+  --display: 'Newsreader Variable', 'Iowan Old Style', georgia, serif;
+  --text: 'Public Sans Variable', 'Segoe UI', system-ui, sans-serif;
+  --radius: 3px;
+  --measure: 64ch;
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --shadow: 0 1px 0 rgb(19 41 42 / 8%), 0 8px 24px -12px rgb(19 41 42 / 25%);
+
+  color-scheme: light;
+
+  @media (prefers-color-scheme: dark) {
+    --ground: #0f1c1d;
+    --surface: #162a2b;
+    --sunk: #0b1516;
+    --ink: #e5ece6;
+    --muted: #a9bab4;
+    --line: #34494a;
+    --primary: #a6cf6f;
+    --primary-ink: #102010;
+    --primary-hover: #bede8f;
+    --lavender: #cbbcf0;
+    --lichen: #e2b443;
+    --water: #3f7a80;
+    --water-back: #2a5559;
+    --error: #ffa497;
+    --error-bg: #3a1a17;
+    --ok: #a6dcae;
+    --ok-bg: #173022;
+    --focus: #8ab8ff;
+    --shadow: 0 1px 0 rgb(0 0 0 / 30%), 0 10px 30px -14px rgb(0 0 0 / 60%);
+
+    color-scheme: dark;
+  }
+}
