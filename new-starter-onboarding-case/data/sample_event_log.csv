@@ -1,0 +1,817 @@
+case_id,activity,timestamp,resource
+BFG-25-00001,Offer accepted,2025-01-06 08:00:00.000000,Recruiter
+BFG-25-00001,Contract sent,2025-01-10 10:15:00.328831,HR admin
+BFG-25-00001,Contract signed,2025-01-12 10:08:00.381340,Candidate
+BFG-25-00001,Right to work check - passed,2025-01-16 14:57:00.320820,Branch
+BFG-25-00001,Kit ordered,2025-01-18 11:43:00.730780,HR admin
+BFG-25-00001,References received,2025-01-18 15:22:00.803551,Referee
+BFG-25-00001,References received,2025-01-18 15:22:00.803551,Referee
+BFG-25-00001,Start date moved,2025-01-19 08:10:00.047196,HR admin
+BFG-25-00001,Induction booked,2025-01-19 08:10:00.047196,HR admin
+BFG-25-00001,First day,2025-01-21 08:00:00.000000,Site manager
+BFG-25-00001,Kit delivered,2025-01-23 14:13:00.583008,Supplier
+BFG-25-00001,Payroll set up,2025-01-23 16:56:00.967562,Payroll
+BFG-25-00001,IT account requested,2025-01-31 12:13:00.434486,HR admin
+BFG-25-00001,IT account created,2025-02-06 15:18:00.901138,IT
+BFG-25-00001,References requested,,HR admin
+BFG-25-00002,Offer accepted,2025-01-06 08:00:00.000000,Recruiter
+BFG-25-00002,Contract sent,2025-01-14 14:57:00.556256,HR admin
+BFG-25-00002,References requested,2025-01-15 10:29:00.046536,HR admin
+BFG-25-00002,Contract signed,2025-01-15 14:48:00.309806,Candidate
+BFG-25-00002,Right-to-work check passed,2025-01-21 15:30:00.856072,Branch
+BFG-25-00002,Kit ordered,2025-01-26 09:01:00.231049,HR admin
+BFG-25-00002,DBS check submitted,2025-01-27 12:05:00.643496,HR admin
+BFG-25-00002,References received,2025-01-30 13:17:00.463990,Referee
+BFG-25-00002,Kit delivered,2025-01-31 08:16:00.325023,Supplier
+BFG-25-00002,Payroll set up,2025-02-01 09:59:00.143585,Payroll
+BFG-25-00002,Candidate withdrew,2025-02-02 10:45:00.236219,Candidate
+BFG-25-00002,SIA licence verified,,Compliance
+BFG-25-00003,Offer accepted,2025-01-06 08:00:00.000000,Recruiter
+BFG-25-00003,Contract sent,2025-01-07 14:04:00.841366,HR admin
+BFG-25-00003,Contract sent,2025-01-08 08:11:00.415443,HR admin
+BFG-25-00003,Contract signed,2025-01-09 12:27:00.955396,Candidate
+BFG-25-00003,References requested,2025-01-10 10:03:00.419949,HR admin
+BFG-25-00003,Refs received,2025-01-16 10:12:00.379231,Referee
+BFG-25-00003,Right-to-work check passed,2025-01-16 13:58:00.694154,Branch
+BFG-25-00003,Candidate withdrew,2025-01-18 08:55:00.161317,Candidate
+BFG-25-00003,DBS check submitted,2025-01-18 16:20:00.500314,HR admin
+BFG-25-00004,Offer accepted,2025-01-06 08:00:00.000000,Recruiter
+BFG-25-00004,Contract sent,2025-01-07 14:38:00.381758,HR admin
+BFG-25-00004,contract signed (DocuSign),2025-01-08 10:42:00.517723,Candidate
+BFG-25-00004,References requested,2025-01-09 16:21:00.765538,HR admin
+BFG-25-00004,IT account requested,2025-01-12 10:06:00.283184,HR admin
+BFG-25-00004,IT account created,2025-01-15 12:17:00.735580,IT
+BFG-25-00004,References received,2025-01-17 09:53:00.064638,Referee
+BFG-25-00004,RTW check passed,2025-01-17 13:02:00.917697,Branch
+BFG-25-00004,Kit ordered,2025-01-18 11:35:00.298455,HR admin
+BFG-25-00004,Payroll set up,2025-01-19 12:51:00.353171,Payroll
+BFG-25-00004,Induction booked,2025-01-20 08:54:00.043695,HR admin
+BFG-25-00004,Start date moved,2025-01-20 08:54:00.043695,HR admin
+BFG-25-00004,First day,2025-01-21 08:00:00.000000,Site manager
+BFG-25-00004,Kit delivered,2025-01-26 12:25:00.922368,Supplier
+BFG-25-00005,Offer accepted,2025-01-06 08:00:00.000000,Recruiter
+BFG-25-00005,Contract sent,2025-01-07 16:22:00.319087,HR admin
+BFG-25-00005,Contract signed,2025-01-10 09:50:00.703579,Candidate
+BFG-25-00005,References requested,2025-01-12 09:00:00.946364,HR admin
+BFG-25-00005,References received,2025-01-13 14:41:00.779701,Referee
+BFG-25-00005,Payroll set up,2025-01-17 13:29:00.529974,Payroll
+BFG-25-00005,Kit ordered,2025-01-19 08:43:00.531811,HR admin
+BFG-25-00005,DBS check submitted,2025-01-19 12:10:00.244822,HR admin
+BFG-25-00005,Induction booked,2025-01-29 08:38:00.475890,HR admin
+BFG-25-00005,Start date moved,2025-01-29 08:38:00.475890,HR admin
+BFG-25-00005,Start date moved,2025-01-29 08:38:00.475890,HR admin
+BFG-25-00005,DBS check cleared,2025-01-29 12:51:00.885711,DBS
+BFG-25-00005,First day,2025-01-31 08:00:00.000000,Site manager
+BFG-25-00005,Kit delivered,2025-01-31 16:14:00.727767,Supplier
+BFG-25-00005,Right to work check - passed,,Branch
+BFG-25-00006,Offer accepted,2025-01-06 08:00:00.000000,Recruiter
+BFG-25-00006,Contract sent,2025-01-11 13:54:00.415135,HR admin
+BFG-25-00006,Contract signed,2025-01-17 15:28:00.933555,Candidate
+BFG-25-00006,References requested,2025-01-20 10:31:00.979222,HR admin
+BFG-25-00006,Right-to-work check passed,2025-01-22 15:59:00.452921,Branch
+BFG-25-00006,Kit ordered,2025-01-26 11:44:00.105574,HR admin
+BFG-25-00006,Kit delivered,2025-01-31 12:00:00.446464,Supplier
+BFG-25-00006,IT account requested,2025-02-02 15:38:00.631752,HR admin
+BFG-25-00006,IT account created,2025-02-06 11:32:00.697540,IT
+BFG-25-00006,References received,2025-02-07 12:58:00.912173,Referee
+BFG-25-00006,Start date moved,2025-02-08 12:16:00.772942,HR admin
+BFG-25-00006,Induction booked,2025-02-08 12:16:00.772942,HR admin
+BFG-25-00006,Payroll set up,2025-02-08 13:53:00.840393,Payroll
+BFG-25-00006,First day,2025-02-10 08:00:00.000000,Site manager
+BFG-25-00007,Offer accepted,2025-01-06 08:00:00.000000,Recruiter
+BFG-25-00007,Contract sent,2025-01-07 16:34:00.333144,HR admin
+BFG-25-00007,Contract signed,2025-01-09 09:21:00.567930,Candidate
+BFG-25-00007,References requested,2025-01-09 14:09:00.212280,HR admin
+BFG-25-00007,Right to work check - passed,2025-01-17 15:06:00.295538,Branch
+BFG-25-00007,Kit ordered,2025-01-19 12:18:00.562752,HR admin
+BFG-25-00007,SIA licence verified,2025-01-19 14:30:00.057141,Compliance
+BFG-25-00007,Kit delivered,2025-01-21 15:23:00.592268,Supplier
+BFG-25-00007,DBS check submitted,2025-01-22 09:41:00.604488,HR admin
+BFG-25-00007,References received,2025-01-25 16:48:00.331973,Referee
+BFG-25-00007,DBS check cleared,2025-01-29 10:55:00.195135,DBS
+BFG-25-00007,Start date moved,2025-01-31 16:58:00.102048,HR admin
+BFG-25-00007,Induction booked,2025-01-31 16:58:00.102048,HR admin
+BFG-25-00007,Payroll set up,2025-02-08 10:27:00.863889,Payroll
+BFG-25-00007,First day,,Site manager
+BFG-25-00008,Offer accepted,2025-01-06 08:00:00.000000,Recruiter
+BFG-25-00008,Contract sent,2025-01-10 16:59:00.086462,HR admin
+BFG-25-00008,Contract signed,2025-01-15 09:51:00.704108,Candidate
+BFG-25-00008,References requested,2025-01-16 13:18:00.005942,HR admin
+BFG-25-00008,Right-to-work check passed,2025-01-19 16:27:00.350760,Branch
+BFG-25-00008,Kit ordered,2025-01-23 11:25:00.438773,HR admin
+BFG-25-00008,Refs received,2025-01-24 11:58:00.554302,Referee
+BFG-25-00008,Start date moved,2025-01-25 12:43:00.251369,HR admin
+BFG-25-00008,Induction booked,2025-01-25 12:43:00.251369,HR admin
+BFG-25-00008,Payroll set up,2025-01-26 09:10:00.218058,Payroll
+BFG-25-00008,First day,2025-01-27 08:00:00.000000,Site manager
+BFG-25-00008,Kit delivered,2025-02-03 12:26:00.981646,Supplier
+BFG-25-00009,Offer accepted,2025-01-06 08:00:00.000000,Recruiter
+BFG-25-00009,Contract sent,2025-01-08 16:28:00.325293,HR admin
+BFG-25-00009,Contract signed,2025-01-09 10:25:00.740587,Candidate
+BFG-25-00009,References requested,2025-01-11 13:18:00.012104,HR admin
+BFG-25-00009,Refs received,2025-01-14 14:54:00.099700,Referee
+BFG-25-00009,Right-to-work check passed,2025-01-17 16:25:00.944261,Branch
+BFG-25-00009,SIA licence verified,2025-01-18 09:45:00.766505,Compliance
+BFG-25-00009,Payroll set up,2025-01-19 08:47:00.099639,Payroll
+BFG-25-00009,DBS check submitted,2025-01-19 16:29:00.628614,HR admin
+BFG-25-00009,Kit ordered,2025-01-20 15:43:00.312554,HR admin
+BFG-25-00009,DBS check cleared,2025-01-22 10:21:00.891665,DBS
+BFG-25-00009,Kit delivered,2025-01-22 11:50:00.937966,Supplier
+BFG-25-00009,Start date moved,2025-01-23 09:02:00.783165,HR admin
+BFG-25-00009,Induction booked,2025-01-23 09:02:00.783165,HR admin
+BFG-25-00009,First day,2025-01-25 08:00:00.000000,Site manager
+BFG-25-00010,Offer accepted,2025-01-07 08:00:00.000000,Recruiter
+BFG-25-00010,Contract sent,2025-01-09 13:54:00.070474,HR admin
+BFG-25-00010,Contract signed,2025-01-12 12:53:00.105738,Candidate
+BFG-25-00010,References requested,2025-01-14 12:31:00.242541,HR admin
+BFG-25-00010,References received,2025-01-23 14:27:00.595948,Referee
+BFG-25-00010,Right-to-work check passed,2025-01-23 16:55:00.771025,Branch
+BFG-25-00010,Induction booked,2025-01-24 10:54:00.760685,HR admin
+BFG-25-00010,Start date moved,2025-01-24 10:54:00.760685,HR admin
+BFG-25-00010,Induction booked,2025-01-24 10:54:00.760685,HR admin
+BFG-25-00010,Payroll set up,2025-01-24 14:06:00.296963,Payroll
+BFG-25-00010,First day,2025-01-26 08:00:00.000000,Site manager
+BFG-25-00010,Kit ordered,2025-01-26 09:41:00.513486,HR admin
+BFG-25-00010,Kit delivered,2025-02-02 12:44:00.273930,Supplier
+BFG-25-00010,IT account requested,2025-02-02 13:46:00.985666,HR admin
+BFG-25-00010,IT account created,2025-02-03 08:49:00.402661,IT
+BFG-25-00011,Offer accepted,2025-01-07 08:00:00.000000,Recruiter
+BFG-25-00011,Contract sent,2025-01-08 11:42:00.867156,HR admin
+BFG-25-00011,References requested,2025-01-12 08:58:00.162934,HR admin
+BFG-25-00011,Contract signed,2025-01-12 14:48:00.969407,Candidate
+BFG-25-00011,Right to work check - passed,2025-01-15 10:03:00.023921,Branch
+BFG-25-00011,Kit ordered,2025-01-18 08:53:00.118094,HR admin
+BFG-25-00011,References received,2025-01-30 13:20:00.489006,Referee
+BFG-25-00011,Induction booked,2025-02-02 10:45:00.076268,HR admin
+BFG-25-00011,Start date moved,2025-02-02 10:45:00.076268,HR admin
+BFG-25-00011,First day,2025-02-03 08:00:00.000000,Site manager
+BFG-25-00011,Payroll set up,2025-02-03 15:06:00.781818,Payroll
+BFG-25-00011,Kit delivered,2025-02-05 08:08:00.733766,Supplier
+BFG-25-00012,Offer accepted,2025-01-07 08:00:00.000000,Recruiter
+BFG-25-00012,Contract sent,2025-01-12 16:46:00.180585,HR admin
+BFG-25-00012,Contract signed,2025-01-13 11:14:00.947433,Candidate
+BFG-25-00012,References requested,2025-01-15 09:12:00.729745,HR admin
+BFG-25-00012,IT account requested,2025-01-19 09:10:00.142008,HR admin
+BFG-25-00012,IT account requested,2025-01-19 09:10:00.142008,HR admin
+BFG-25-00012,IT account created,2025-01-21 08:23:00.881907,IT
+BFG-25-00012,Refs received,2025-01-22 13:12:00.728969,Referee
+BFG-25-00012,Right-to-work check passed,2025-01-23 12:52:00.782154,Branch
+BFG-25-00012,Payroll set up,2025-01-25 15:50:00.884738,Payroll
+BFG-25-00012,Kit ordered,2025-01-27 09:49:00.070565,HR admin
+BFG-25-00012,Start date moved,2025-01-27 14:26:00.637614,HR admin
+BFG-25-00012,Induction booked,2025-01-27 14:26:00.637614,HR admin
+BFG-25-00012,First day,2025-01-28 08:00:00.000000,Site manager
+BFG-25-00012,Kit delivered,2025-02-01 15:01:00.195346,Supplier
+BFG-25-00013,Offer accepted,2025-01-07 08:00:00.000000,Recruiter
+BFG-25-00013,Contract sent,2025-01-09 10:23:00.534569,HR admin
+BFG-25-00013,Contract Signed,2025-01-10 13:48:00.723896,Candidate
+BFG-25-00013,References requested,2025-01-13 13:50:00.368633,HR admin
+BFG-25-00013,References received,2025-01-15 13:22:00.891276,Referee
+BFG-25-00013,Right-to-work check passed,2025-01-17 14:35:00.901800,Branch
+BFG-25-00013,Induction booked,2025-01-18 12:34:00.472226,HR admin
+BFG-25-00013,First day,2025-01-21 08:00:00.000000,Site manager
+BFG-25-00013,Payroll set up,2025-01-21 14:42:00.540379,Payroll
+BFG-25-00013,Kit ordered,2025-01-23 09:25:00.802009,HR admin
+BFG-25-00013,Kit delivered,2025-02-05 10:53:00.321682,Supplier
+BFG-25-00014,Offer accepted,2025-01-07 08:00:00.000000,Recruiter
+BFG-25-00014,Contract sent,2025-01-10 14:32:00.712890,HR admin
+BFG-25-00014,contract signed (DocuSign),2025-01-11 12:54:00.457383,Candidate
+BFG-25-00014,Contract Signed,2025-01-11 12:54:00.457383,Candidate
+BFG-25-00014,References requested,2025-01-12 08:22:00.001954,HR admin
+BFG-25-00014,Right-to-work check passed,2025-01-14 13:41:00.364848,Branch
+BFG-25-00014,DBS check submitted,2025-01-16 08:48:00.776622,HR admin
+BFG-25-00014,SIA licence verified,2025-01-18 15:22:00.045708,Compliance
+BFG-25-00014,Kit ordered,2025-01-19 13:14:00.682944,HR admin
+BFG-25-00014,Kit delivered,2025-01-21 08:57:00.167738,Supplier
+BFG-25-00014,DBS check cleared,2025-01-23 11:03:00.283971,DBS
+BFG-25-00014,Payroll set up,2025-01-27 14:55:00.380711,Payroll
+BFG-25-00014,References received,2025-01-27 15:46:00.568570,Referee
+BFG-25-00014,Start date moved,2025-01-28 09:45:00.136943,HR admin
+BFG-25-00014,Induction booked,2025-01-28 09:45:00.136943,HR admin
+BFG-25-00014,First day,2025-01-29 08:00:00.000000,Site manager
+BFG-25-00015,Offer accepted,2025-01-07 08:00:00.000000,Recruiter
+BFG-25-00015,Contract sent,2025-01-11 11:33:00.598350,HR admin
+BFG-25-00015,Contract signed,2025-01-13 09:19:00.248263,Candidate
+BFG-25-00015,References requested,2025-01-14 11:12:00.610305,HR admin
+BFG-25-00015,IT account requested,2025-01-15 09:51:00.518056,HR admin
+BFG-25-00015,IT account created,2025-01-17 11:34:00.385145,IT
+BFG-25-00015,Right-to-work check passed,2025-01-24 11:43:00.809954,Branch
+BFG-25-00015,References received,2025-01-24 11:58:00.916425,Referee
+BFG-25-00015,Start date moved,2025-01-26 10:05:00.842298,HR admin
+BFG-25-00015,Induction booked,2025-01-26 10:05:00.842298,HR admin
+BFG-25-00015,First day,2025-01-28 08:00:00.000000,Site manager
+BFG-25-00015,Payroll set up,2025-01-28 10:40:00.748184,Payroll
+BFG-25-00015,Kit delivered,2025-01-30 16:12:00.534129,Supplier
+BFG-25-00015,Kit ordered,,HR admin
+BFG-25-00016,Offer accepted,2025-01-07 08:00:00.000000,Recruiter
+BFG-25-00016,Contract sent,2025-01-08 09:38:00.447594,HR admin
+BFG-25-00016,Contract signed,2025-01-11 09:48:00.585278,Candidate
+BFG-25-00016,References requested,2025-01-13 13:50:00.195535,HR admin
+BFG-25-00016,RTW check passed,2025-01-14 12:34:00.272484,Branch
+BFG-25-00016,IT account requested,2025-01-14 16:16:00.003740,HR admin
+BFG-25-00016,DBS check submitted,2025-01-16 11:19:00.353692,HR admin
+BFG-25-00016,Kit ordered,2025-01-17 13:03:00.265044,HR admin
+BFG-25-00016,IT account created,2025-01-20 08:55:00.169837,IT
+BFG-25-00016,References received,2025-01-21 11:00:00.896413,Referee
+BFG-25-00016,Payroll set up,2025-01-23 12:17:00.117015,Payroll
+BFG-25-00016,Kit delivered,2025-01-24 16:56:00.930954,Supplier
+BFG-25-00016,DBS check cleared,2025-02-10 12:13:00.254109,DBS
+BFG-25-00016,Induction booked,2025-02-12 12:05:00.651109,HR admin
+BFG-25-00016,Start date moved,2025-02-12 12:05:00.651109,HR admin
+BFG-25-00016,First day,2025-02-13 08:00:00.000000,Site manager
+BFG-25-00017,Offer accepted,2025-01-08 08:00:00.000000,Recruiter
+BFG-25-00017,Contract sent,2025-01-14 16:39:00.719854,HR admin
+BFG-25-00017,Contract Signed,2025-01-18 08:41:00.049695,Candidate
+BFG-25-00017,References requested,2025-01-19 15:39:00.713283,HR admin
+BFG-25-00017,IT account requested,2025-01-20 14:08:00.563814,HR admin
+BFG-25-00017,References received,2025-01-23 15:39:00.431343,Referee
+BFG-25-00017,Right-to-work check passed,2025-01-23 16:12:00.766236,Branch
+BFG-25-00017,Kit ordered,2025-01-25 08:30:00.472008,HR admin
+BFG-25-00017,Start date moved,2025-01-26 09:17:00.307630,HR admin
+BFG-25-00017,Induction booked,2025-01-26 09:17:00.307630,HR admin
+BFG-25-00017,IT account created,2025-01-26 10:54:00.320149,IT
+BFG-25-00017,First day,2025-01-28 08:00:00.000000,Site manager
+BFG-25-00017,Kit delivered,2025-01-30 09:24:00.091434,Supplier
+BFG-25-00017,Payroll set up,2025-01-30 12:49:00.934305,Payroll
+BFG-25-00018,Offer accepted,2025-01-08 08:00:00.000000,Recruiter
+BFG-25-00018,Contract Signed,2025-01-14 10:05:00.970235,Candidate
+BFG-25-00018,References requested,2025-01-17 13:10:00.707396,HR admin
+BFG-25-00018,Right-to-work check passed,2025-01-18 12:04:00.236178,Branch
+BFG-25-00018,Kit ordered,2025-01-19 15:58:00.361551,HR admin
+BFG-25-00018,Kit delivered,2025-01-22 15:01:00.184584,Supplier
+BFG-25-00018,IT account requested,2025-01-23 12:57:00.959427,HR admin
+BFG-25-00018,IT account created,2025-01-25 10:34:00.115803,IT
+BFG-25-00018,References received,2025-01-31 11:39:00.762339,Referee
+BFG-25-00018,Start date moved,2025-02-02 13:16:00.601631,HR admin
+BFG-25-00018,Induction booked,2025-02-02 13:16:00.601631,HR admin
+BFG-25-00018,First day,2025-02-03 08:00:00.000000,Site manager
+BFG-25-00018,Payroll set up,2025-02-04 10:55:00.767674,Payroll
+BFG-25-00018,Contract sent,,HR admin
+BFG-25-00019,Offer accepted,2025-01-08 08:00:00.000000,Recruiter
+BFG-25-00019,Contract sent,2025-01-15 14:24:00.583226,HR admin
+BFG-25-00019,Contract Signed,2025-01-17 11:51:00.618708,Candidate
+BFG-25-00019,References requested,2025-01-18 10:18:00.934873,HR admin
+BFG-25-00019,References received,2025-01-19 12:00:00.112940,Referee
+BFG-25-00019,IT account requested,2025-01-20 13:42:00.502437,HR admin
+BFG-25-00019,IT account created,2025-01-22 08:33:00.415452,IT
+BFG-25-00019,Right-to-work check passed,2025-01-22 11:30:00.246282,Branch
+BFG-25-00019,Kit ordered,2025-01-24 10:20:00.876176,HR admin
+BFG-25-00019,Start date moved,2025-01-26 12:38:00.434286,HR admin
+BFG-25-00019,Induction booked,2025-01-26 12:38:00.434286,HR admin
+BFG-25-00019,First day,2025-01-27 08:00:00.000000,Site manager
+BFG-25-00019,Payroll set up,2025-01-27 16:31:00.364675,Payroll
+BFG-25-00019,Kit delivered,2025-01-29 09:24:00.260901,Supplier
+BFG-25-00020,Offer accepted,2025-01-08 08:00:00.000000,Recruiter
+BFG-25-00020,Contract sent,2025-01-10 13:59:00.219465,HR admin
+BFG-25-00020,Contract signed,2025-01-12 10:06:00.771830,Candidate
+BFG-25-00020,References requested,2025-01-13 11:11:00.587518,HR admin
+BFG-25-00020,References received,2025-01-16 08:13:00.530984,Referee
+BFG-25-00020,RTW check passed,2025-01-21 14:42:00.872913,Branch
+BFG-25-00020,Payroll set up,2025-01-23 12:43:00.905495,Payroll
+BFG-25-00020,DBS check submitted,2025-01-23 13:39:00.505889,HR admin
+BFG-25-00020,Kit ordered,2025-01-24 16:17:00.606086,HR admin
+BFG-25-00020,Kit delivered,2025-01-31 15:50:00.066023,Supplier
+BFG-25-00020,DBS check cleared,2025-02-03 15:11:00.211913,DBS
+BFG-25-00020,Induction booked,2025-02-04 16:26:00.015528,HR admin
+BFG-25-00020,Start date moved,2025-02-04 16:26:00.015528,HR admin
+BFG-25-00020,First day,2025-02-06 08:00:00.000000,Site manager
+BFG-25-00021,Offer accepted,2025-01-08 08:00:00.000000,Recruiter
+BFG-25-00021,Contract sent,2025-01-14 14:17:00.762921,HR admin
+BFG-25-00021,Contract Signed,2025-01-24 14:09:00.443734,Candidate
+BFG-25-00021,References requested,2025-01-27 13:00:00.252340,HR admin
+BFG-25-00021,Right-to-work check passed,2025-01-30 08:20:00.188762,Branch
+BFG-25-00021,References received,2025-02-02 13:24:00.896836,Referee
+BFG-25-00021,Start date moved,2025-02-03 09:25:00.453822,HR admin
+BFG-25-00021,Induction booked,2025-02-03 09:25:00.453822,HR admin
+BFG-25-00021,Kit ordered,2025-02-03 11:39:00.058741,HR admin
+BFG-25-00021,First day,2025-02-05 08:00:00.000000,Site manager
+BFG-25-00021,Kit delivered,2025-02-05 08:09:00.672827,Supplier
+BFG-25-00021,Payroll set up,2025-02-09 16:21:00.653027,Payroll
+BFG-25-00022,Offer accepted,2025-01-08 08:00:00.000000,Recruiter
+BFG-25-00022,Contract sent,2025-01-13 12:07:00.081800,HR admin
+BFG-25-00022,Contract signed,2025-01-16 15:28:00.921318,Candidate
+BFG-25-00022,References requested,2025-01-17 12:03:00.574940,HR admin
+BFG-25-00022,References received,2025-01-19 11:18:00.268451,Referee
+BFG-25-00022,Right-to-work check passed,2025-01-22 11:09:00.542339,Branch
+BFG-25-00022,Start date moved,2025-01-23 09:31:00.336183,HR admin
+BFG-25-00022,Induction booked,2025-01-23 09:31:00.336183,HR admin
+BFG-25-00022,Kit ordered,2025-01-23 15:36:00.891746,HR admin
+BFG-25-00022,First day,2025-01-25 08:00:00.000000,Site manager
+BFG-25-00022,Payroll set up,2025-01-25 09:06:00.883698,Payroll
+BFG-25-00022,Kit delivered,2025-01-27 09:56:00.591437,Supplier
+BFG-25-00023,Offer accepted,2025-01-08 08:00:00.000000,Recruiter
+BFG-25-00023,Contract sent,2025-01-09 11:21:00.240298,HR admin
+BFG-25-00023,contract signed (DocuSign),2025-01-13 10:20:00.959609,Candidate
+BFG-25-00023,References requested,2025-01-14 15:13:00.593117,HR admin
+BFG-25-00023,Right-to-work check passed,2025-01-17 10:12:00.596823,Branch
+BFG-25-00023,Kit ordered,2025-01-21 13:28:00.639833,HR admin
+BFG-25-00023,IT account requested,2025-01-21 16:09:00.293809,HR admin
+BFG-25-00023,IT account created,2025-01-23 11:11:00.336012,IT
+BFG-25-00023,References received,2025-01-25 10:10:00.851406,Referee
+BFG-25-00023,Payroll set up,2025-01-26 13:42:00.290206,Payroll
+BFG-25-00023,Kit delivered,2025-01-27 13:40:00.223857,Supplier
+BFG-25-00023,Start date moved,2025-01-30 14:40:00.995779,HR admin
+BFG-25-00023,Induction booked,2025-01-30 14:40:00.995779,HR admin
+BFG-25-00023,First day,2025-01-31 08:00:00.000000,Site manager
+BFG-25-00024,Offer accepted,2025-01-08 08:00:00.000000,Recruiter
+BFG-25-00024,Contract sent,2025-01-12 15:51:00.984092,HR admin
+BFG-25-00024,Contract signed,2025-01-14 13:09:00.146547,Candidate
+BFG-25-00024,References requested,2025-01-15 14:58:00.172794,HR admin
+BFG-25-00024,References received,2025-01-20 16:22:00.523154,Referee
+BFG-25-00024,Kit ordered,2025-01-24 08:30:00.887932,HR admin
+BFG-25-00024,Start date moved,2025-01-24 13:23:00.038222,HR admin
+BFG-25-00024,Induction booked,2025-01-24 13:23:00.038222,HR admin
+BFG-25-00024,Right-to-work check passed,2025-01-24 16:02:00.385142,Branch
+BFG-25-00024,First day,2025-01-26 08:00:00.000000,Site manager
+BFG-25-00024,Payroll set up,2025-01-28 13:11:00.662651,Payroll
+BFG-25-00024,Kit delivered,2025-01-30 08:01:00.971136,Supplier
+BFG-25-00025,Offer accepted,2025-01-09 08:00:00.000000,Recruiter
+BFG-25-00025,Contract sent,2025-01-15 16:40:00.712526,HR admin
+BFG-25-00025,contract signed (DocuSign),2025-01-24 08:04:00.606393,Candidate
+BFG-25-00025,References requested,2025-01-25 15:44:00.436846,HR admin
+BFG-25-00025,Right-to-work check passed,2025-01-28 15:38:00.047531,Branch
+BFG-25-00025,IT account requested,2025-01-29 12:19:00.035543,HR admin
+BFG-25-00025,DBS check submitted,2025-01-30 10:28:00.976894,HR admin
+BFG-25-00025,Kit ordered,2025-02-01 13:11:00.753875,HR admin
+BFG-25-00025,IT account created,2025-02-03 15:35:00.612643,IT
+BFG-25-00025,DBS check cleared,2025-02-04 11:30:00.065764,DBS
+BFG-25-00025,Kit delivered,2025-02-06 16:51:00.666727,Supplier
+BFG-25-00025,References received,2025-02-07 13:19:00.873882,Referee
+BFG-25-00025,Payroll set up,2025-02-09 13:32:00.845576,Payroll
+BFG-25-00025,Start date moved,2025-02-10 16:49:00.867577,HR admin
+BFG-25-00025,Induction booked,2025-02-10 16:49:00.867577,HR admin
+BFG-25-00025,First day,2025-02-11 08:00:00.000000,Site manager
+BFG-25-00026,Offer accepted,2025-01-09 08:00:00.000000,Recruiter
+BFG-25-00026,Contract sent,2025-01-10 15:22:00.297878,HR admin
+BFG-25-00026,Contract signed,2025-01-12 09:54:00.256490,Candidate
+BFG-25-00026,Contract signed,2025-01-12 09:54:00.256490,Candidate
+BFG-25-00026,References requested,2025-01-13 14:45:00.441702,HR admin
+BFG-25-00026,Right to work check - passed,2025-01-19 10:13:00.251250,Branch
+BFG-25-00026,DBS check submitted,2025-01-21 09:29:00.983868,HR admin
+BFG-25-00026,References received,2025-01-23 09:03:00.323102,Referee
+BFG-25-00026,Kit ordered,2025-01-25 16:15:00.996035,HR admin
+BFG-25-00026,Payroll set up,2025-01-26 15:01:00.355942,Payroll
+BFG-25-00026,DBS check cleared,2025-01-27 13:55:00.800268,DBS
+BFG-25-00026,Start date moved,2025-01-28 14:35:00.684080,HR admin
+BFG-25-00026,Induction booked,2025-01-28 14:35:00.684080,HR admin
+BFG-25-00026,First day,2025-01-29 08:00:00.000000,Site manager
+BFG-25-00026,Kit delivered,2025-02-07 10:17:00.528230,Supplier
+BFG-25-00027,Offer accepted,2025-01-09 08:00:00.000000,Recruiter
+BFG-25-00027,Contract sent,2025-01-13 12:27:00.716310,HR admin
+BFG-25-00027,Contract Signed,2025-01-19 09:16:00.409552,Candidate
+BFG-25-00027,References requested,2025-01-20 09:13:00.885847,HR admin
+BFG-25-00027,Right-to-work check passed,2025-01-25 08:19:00.254866,Branch
+BFG-25-00027,DBS check submitted,2025-01-27 09:56:00.416363,HR admin
+BFG-25-00027,Kit ordered,2025-01-30 08:16:00.963964,HR admin
+BFG-25-00027,SIA licence verified,2025-01-30 16:18:00.262164,Compliance
+BFG-25-00027,References received,2025-02-03 13:36:00.436692,Referee
+BFG-25-00027,Payroll set up,2025-02-07 08:19:00.434853,Payroll
+BFG-25-00027,DBS check cleared,2025-02-09 14:31:00.286662,DBS
+BFG-25-00027,Kit delivered,2025-02-10 13:30:00.141458,Supplier
+BFG-25-00027,Start date moved,2025-02-12 16:26:00.343451,HR admin
+BFG-25-00027,Induction booked,2025-02-12 16:26:00.343451,HR admin
+BFG-25-00027,First day,2025-02-13 08:00:00.000000,Site manager
+BFG-25-00028,Offer accepted,2025-01-09 08:00:00.000000,Recruiter
+BFG-25-00028,Contract sent,2025-01-11 16:25:00.658383,HR admin
+BFG-25-00028,Contract signed,2025-01-13 09:21:00.456164,Candidate
+BFG-25-00028,References requested,2025-01-15 13:54:00.164784,HR admin
+BFG-25-00028,Right-to-work check passed,2025-01-16 15:12:00.019707,Branch
+BFG-25-00028,Kit ordered,2025-01-20 14:39:00.872665,HR admin
+BFG-25-00028,Kit delivered,2025-01-25 13:53:00.222505,Supplier
+BFG-25-00028,References received,2025-02-06 16:57:00.839226,Referee
+BFG-25-00028,Start date moved,2025-02-08 08:12:00.454151,HR admin
+BFG-25-00028,Induction booked,2025-02-08 08:12:00.454151,HR admin
+BFG-25-00028,First day,2025-02-09 08:00:00.000000,Site manager
+BFG-25-00028,Payroll set up,2025-02-13 08:12:00.305427,Payroll
+BFG-25-00029,Offer accepted,2025-01-09 08:00:00.000000,Recruiter
+BFG-25-00029,Contract sent,2025-01-10 15:37:00.809228,HR admin
+BFG-25-00029,Contract signed,2025-01-12 10:22:00.443758,Candidate
+BFG-25-00029,References requested,2025-01-12 15:09:00.864533,HR admin
+BFG-25-00029,Right-to-work check passed,2025-01-18 14:37:00.875571,Branch
+BFG-25-00029,Kit ordered,2025-01-20 08:07:00.197658,HR admin
+BFG-25-00029,References received,2025-01-21 11:21:00.512005,Referee
+BFG-25-00029,DBS check submitted,2025-01-22 13:13:00.854404,HR admin
+BFG-25-00029,SIA licence verified,2025-01-22 16:10:00.704049,Compliance
+BFG-25-00029,Payroll set up,2025-01-23 08:57:00.907809,Payroll
+BFG-25-00029,Kit delivered,2025-01-24 08:39:00.884405,Supplier
+BFG-25-00029,DBS check cleared,2025-01-25 15:03:00.232007,DBS
+BFG-25-00029,Induction booked,2025-01-27 10:43:00.496017,HR admin
+BFG-25-00029,Start date moved,2025-01-27 10:43:00.496017,HR admin
+BFG-25-00029,First day,2025-01-29 08:00:00.000000,Site manager
+BFG-25-00030,References received,1970-01-01 00:00:00.000000,Referee
+BFG-25-00030,Offer accepted,2025-01-09 08:00:00.000000,Recruiter
+BFG-25-00030,Contract sent,2025-01-13 14:30:00.906130,HR admin
+BFG-25-00030,Contract signed,2025-01-15 09:14:00.188537,Candidate
+BFG-25-00030,References requested,2025-01-17 13:11:00.832459,HR admin
+BFG-25-00030,Right-to-work check passed,2025-01-19 15:33:00.233950,Branch
+BFG-25-00030,DBS check submitted,2025-01-20 14:50:00.163656,HR admin
+BFG-25-00030,DBS check submitted,2025-01-20 14:50:00.163656,HR admin
+BFG-25-00030,Kit ordered,2025-01-25 13:59:00.722488,HR admin
+BFG-25-00030,Payroll set up,2025-01-26 13:19:00.575646,Payroll
+BFG-25-00030,Kit delivered,2025-01-27 09:13:00.803055,Supplier
+BFG-25-00030,DBS check cleared,2025-01-31 13:32:00.397057,DBS
+BFG-25-00030,Induction booked,2025-02-02 11:37:00.137153,HR admin
+BFG-25-00030,Start date moved,2025-02-02 11:37:00.137153,HR admin
+BFG-25-00030,First day,2025-02-04 08:00:00.000000,Site manager
+BFG-25-00031,Offer accepted,2025-01-10 08:00:00.000000,Recruiter
+BFG-25-00031,Contract sent,2025-01-11 11:47:00.962396,HR admin
+BFG-25-00031,Contract Signed,2025-01-14 13:42:00.748113,Candidate
+BFG-25-00031,References requested,2025-01-14 15:17:00.956231,HR admin
+BFG-25-00031,IT account requested,2025-01-17 13:23:00.097422,HR admin
+BFG-25-00031,References received,2025-01-18 12:25:00.010315,Referee
+BFG-25-00031,Right-to-work check passed,2025-01-20 13:54:00.468366,Branch
+BFG-25-00031,IT account created,2025-01-21 14:18:00.847570,IT
+BFG-25-00031,Induction booked,2025-01-22 12:02:00.092400,HR admin
+BFG-25-00031,Kit ordered,2025-01-23 13:06:00.185463,HR admin
+BFG-25-00031,Payroll set up,2025-01-23 13:16:00.466753,Payroll
+BFG-25-00031,First day,2025-01-24 08:00:00.000000,Site manager
+BFG-25-00031,Kit delivered,2025-02-02 10:58:00.970968,Supplier
+BFG-25-00032,Offer accepted,2025-01-10 08:00:00.000000,Recruiter
+BFG-25-00032,Contract sent,2025-01-11 14:10:00.994858,HR admin
+BFG-25-00032,Contract sent,2025-01-11 14:10:00.994858,HR admin
+BFG-25-00032,Contract signed,2025-01-13 08:55:00.013108,Candidate
+BFG-25-00032,References requested,2025-01-15 10:53:00.349165,HR admin
+BFG-25-00032,RTW check passed,2025-01-21 09:30:00.621417,Branch
+BFG-25-00032,DBS check submitted,2025-01-22 08:37:00.693153,HR admin
+BFG-25-00032,Refs received,2025-01-23 14:39:00.878646,Referee
+BFG-25-00032,Kit ordered,2025-01-24 16:34:00.292549,HR admin
+BFG-25-00032,Payroll set up,2025-01-26 15:31:00.230632,Payroll
+BFG-25-00032,Kit delivered,2025-01-29 16:38:00.281450,Supplier
+BFG-25-00032,DBS check cleared,2025-02-05 14:33:00.480104,DBS
+BFG-25-00032,Start date moved,2025-02-06 08:24:00.243938,HR admin
+BFG-25-00032,Induction booked,2025-02-06 08:24:00.243938,HR admin
+BFG-25-00032,First day,2025-02-07 08:00:00.000000,Site manager
+BFG-25-00033,Offer accepted,2025-01-10 08:00:00.000000,Recruiter
+BFG-25-00033,Contract sent,2025-01-11 13:23:00.989875,HR admin
+BFG-25-00033,Contract Signed,2025-01-15 10:17:00.693343,Candidate
+BFG-25-00033,References requested,2025-01-18 08:01:00.034165,HR admin
+BFG-25-00033,Right-to-work check passed,2025-01-22 11:38:00.842367,Branch
+BFG-25-00033,Kit ordered,2025-01-25 12:04:00.084431,HR admin
+BFG-25-00033,References received,2025-01-27 14:28:00.981984,Referee
+BFG-25-00033,Start date moved,2025-01-29 08:34:00.427772,HR admin
+BFG-25-00033,Induction booked,2025-01-29 08:34:00.427772,HR admin
+BFG-25-00033,Kit delivered,2025-01-29 16:45:00.625631,Supplier
+BFG-25-00033,First day,2025-01-30 08:00:00.000000,Site manager
+BFG-25-00033,Payroll set up,2025-02-01 16:55:00.930024,Payroll
+BFG-25-00034,Offer accepted,2025-01-10 08:00:00.000000,Recruiter
+BFG-25-00034,Contract sent,2025-01-12 09:15:00.600364,HR admin
+BFG-25-00034,Contract signed,2025-01-18 10:30:00.961008,Candidate
+BFG-25-00034,References requested,2025-01-19 14:51:00.749513,HR admin
+BFG-25-00034,IT account requested,2025-01-20 13:53:00.776080,HR admin
+BFG-25-00034,Right to work check - passed,2025-01-21 15:48:00.033723,Branch
+BFG-25-00034,IT account created,2025-01-24 13:57:00.933043,IT
+BFG-25-00034,Kit ordered,2025-01-25 15:48:00.676821,HR admin
+BFG-25-00034,Kit delivered,2025-01-27 13:49:00.003590,Supplier
+BFG-25-00034,Refs received,2025-01-28 10:42:00.341905,Referee
+BFG-25-00034,Induction booked,2025-01-28 15:10:00.384230,HR admin
+BFG-25-00034,Start date moved,2025-01-28 15:10:00.384230,HR admin
+BFG-25-00034,Payroll set up,2025-01-29 08:11:00.859821,Payroll
+BFG-25-00034,First day,2025-01-30 08:00:00.000000,Site manager
+BFG-25-00035,Offer accepted,2025-01-10 08:00:00.000000,Recruiter
+BFG-25-00035,Offer accepted,2025-01-10 08:00:00.000000,Recruiter
+BFG-25-00035,Contract sent,2025-01-14 15:02:00.643056,HR admin
+BFG-25-00035,Contract sent,2025-01-15 09:44:00.500755,HR admin
+BFG-25-00035,Contract signed,2025-01-17 09:29:00.799288,Candidate
+BFG-25-00035,References requested,2025-01-17 16:21:00.572457,HR admin
+BFG-25-00035,Right-to-work check passed,2025-01-24 14:19:00.166501,Branch
+BFG-25-00035,Kit ordered,2025-01-25 16:51:00.385239,HR admin
+BFG-25-00035,DBS check submitted,2025-01-26 16:05:00.797455,HR admin
+BFG-25-00035,References received,2025-01-26 16:54:00.587752,Referee
+BFG-25-00035,Kit delivered,2025-01-28 16:07:00.842207,Supplier
+BFG-25-00035,Payroll set up,2025-01-29 13:24:00.940396,Payroll
+BFG-25-00035,Start date moved,2025-01-30 14:05:00.173453,HR admin
+BFG-25-00035,Induction booked,2025-01-30 14:05:00.173453,HR admin
+BFG-25-00035,DBS check cleared,2025-01-30 14:28:00.483062,DBS
+BFG-25-00035,First day,2025-02-01 08:00:00.000000,Site manager
+BFG-25-00036,Offer accepted,2025-01-10 08:00:00.000000,Recruiter
+BFG-25-00036,Contract sent,2025-01-16 08:10:00.196160,HR admin
+BFG-25-00036,Contract signed,2025-01-18 09:28:00.956719,Candidate
+BFG-25-00036,References requested,2025-01-18 10:17:00.046060,HR admin
+BFG-25-00036,RTW check passed,2025-01-28 14:35:00.305508,Branch
+BFG-25-00036,DBS check submitted,2025-01-29 10:19:00.537990,HR admin
+BFG-25-00036,Kit ordered,2025-01-30 14:35:00.826502,HR admin
+BFG-25-00036,References received,2025-01-30 15:53:00.600020,Referee
+BFG-25-00036,SIA licence verified,2025-01-31 14:15:00.829256,Compliance
+BFG-25-00036,Kit delivered,2025-02-01 10:09:00.383768,Supplier
+BFG-25-00036,Payroll set up,2025-02-03 10:20:00.432568,Payroll
+BFG-25-00036,DBS check cleared,2025-02-05 13:23:00.682603,DBS
+BFG-25-00036,Start date moved,2025-02-06 12:33:00.443746,HR admin
+BFG-25-00036,Induction booked,2025-02-06 12:33:00.443746,HR admin
+BFG-25-00036,First day,2025-02-07 08:00:00.000000,Site manager
+BFG-25-00037,Offer accepted,2025-01-13 08:00:00.000000,Recruiter
+BFG-25-00037,Contract sent,2025-01-14 15:28:00.960226,HR admin
+BFG-25-00037,Contract signed,2025-01-16 12:17:00.588756,Candidate
+BFG-25-00037,References requested,2025-01-17 15:04:00.221823,HR admin
+BFG-25-00037,IT account requested,2025-01-18 12:28:00.193263,HR admin
+BFG-25-00037,IT account created,2025-01-20 16:36:00.047822,IT
+BFG-25-00037,Right-to-work check passed,2025-01-22 09:42:00.570178,Branch
+BFG-25-00037,Kit ordered,2025-01-25 11:01:00.804295,HR admin
+BFG-25-00037,Candidate withdrew,2025-01-30 13:31:00.673526,Candidate
+BFG-25-00038,Offer accepted,2025-01-13 08:00:00.000000,Recruiter
+BFG-25-00038,Contract sent,2025-01-18 12:38:00.187858,HR admin
+BFG-25-00038,Contract signed,2025-01-22 11:16:00.060659,Candidate
+BFG-25-00038,References requested,2025-01-24 16:15:00.071601,HR admin
+BFG-25-00038,Refs received,2025-01-28 08:54:00.631854,Referee
+BFG-25-00038,Right-to-work check passed,2025-01-28 10:08:00.956918,Branch
+BFG-25-00038,Payroll set up,2025-01-30 10:52:00.060978,Payroll
+BFG-25-00038,DBS check submitted,2025-01-31 14:01:00.516200,HR admin
+BFG-25-00038,Kit ordered,2025-02-01 12:16:00.405515,HR admin
+BFG-25-00038,Kit delivered,2025-02-05 09:03:00.376984,Supplier
+BFG-25-00038,DBS check cleared,2025-02-10 14:15:00.374131,DBS
+BFG-25-00038,Start date moved,2025-02-12 15:28:00.229125,HR admin
+BFG-25-00038,Induction booked,2025-02-12 15:28:00.229125,HR admin
+BFG-25-00038,First day,2025-02-13 08:00:00.000000,Site manager
+BFG-25-00039,Offer accepted,2025-01-13 08:00:00.000000,Recruiter
+BFG-25-00039,Contract sent,2025-01-14 11:18:00.945039,HR admin
+BFG-25-00039,contract signed (DocuSign),2025-01-18 08:17:00.447604,Candidate
+BFG-25-00039,References requested,2025-01-20 12:28:00.601267,HR admin
+BFG-25-00039,Candidate withdrew,2025-01-23 08:19:00.129296,Candidate
+BFG-25-00040,Offer accepted,2025-01-13 08:00:00.000000,Recruiter
+BFG-25-00040,Contract sent,2025-01-14 08:32:00.696126,HR admin
+BFG-25-00040,Contract signed,2025-01-17 12:51:00.550011,Candidate
+BFG-25-00040,References requested,2025-01-19 09:50:00.568574,HR admin
+BFG-25-00040,Right-to-work check passed,2025-01-21 08:18:00.797733,Branch
+BFG-25-00040,DBS check submitted,2025-01-23 14:53:00.071253,HR admin
+BFG-25-00040,SIA licence verified,2025-01-25 10:48:00.432409,Compliance
+BFG-25-00040,Kit ordered,2025-01-25 15:49:00.510194,HR admin
+BFG-25-00040,Kit delivered,2025-01-30 14:42:00.572118,Supplier
+BFG-25-00040,References received,2025-02-04 12:38:00.190452,Referee
+BFG-25-00040,DBS check cleared,2025-02-06 10:48:00.617522,DBS
+BFG-25-00040,Start date moved,2025-02-07 15:56:00.385681,HR admin
+BFG-25-00040,Induction booked,2025-02-07 15:56:00.385681,HR admin
+BFG-25-00040,First day,2025-02-08 08:00:00.000000,Site manager
+BFG-25-00040,Payroll set up,2025-02-09 11:27:00.134279,Payroll
+BFG-25-00041,Offer accepted,2025-01-13 08:00:00.000000,Recruiter
+BFG-25-00041,Contract sent,2025-01-14 14:32:00.844329,HR admin
+BFG-25-00041,Contract Signed,2025-01-15 11:55:00.038520,Candidate
+BFG-25-00041,References requested,2025-01-18 11:58:00.134820,HR admin
+BFG-25-00041,References received,2025-01-23 15:32:00.618464,Referee
+BFG-25-00041,Right-to-work check passed,2025-02-10 09:30:00.899700,Branch
+BFG-25-00041,Payroll set up,2025-02-12 16:23:00.343196,Payroll
+BFG-25-00041,Kit ordered,2025-02-14 13:28:00.711922,HR admin
+BFG-25-00041,Induction booked,2025-02-17 08:05:00.539587,HR admin
+BFG-25-00041,Start date moved,2025-02-17 08:05:00.539587,HR admin
+BFG-25-00041,Kit delivered,2025-02-17 16:42:00.548741,Supplier
+BFG-25-00041,First day,2025-02-18 08:00:00.000000,Site manager
+BFG-25-00042,Offer accepted,2025-01-13 08:00:00.000000,Recruiter
+BFG-25-00042,Contract sent,2025-01-16 10:31:00.305100,HR admin
+BFG-25-00042,Contract signed,2025-01-17 12:42:00.909864,Candidate
+BFG-25-00042,References requested,2025-01-21 10:23:00.579895,HR admin
+BFG-25-00042,Right-to-work check passed,2025-01-22 15:18:00.200547,Branch
+BFG-25-00042,References received,2025-01-24 09:27:00.244259,Referee
+BFG-25-00042,Kit ordered,2025-01-24 10:48:00.588384,HR admin
+BFG-25-00042,Kit delivered,2025-01-26 10:26:00.389808,Supplier
+BFG-25-00042,Payroll set up,2025-01-27 13:02:00.423435,Payroll
+BFG-25-00042,DBS check submitted,2025-01-30 12:23:00.313672,HR admin
+BFG-25-00042,DBS check cleared,2025-02-02 08:15:00.956235,DBS
+BFG-25-00042,Start date moved,2025-02-03 14:25:00.522334,HR admin
+BFG-25-00042,Induction booked,2025-02-03 14:25:00.522334,HR admin
+BFG-25-00042,First day,2025-02-05 08:00:00.000000,Site manager
+BFG-25-00043,IT account requested,1970-01-01 00:00:00.000000,HR admin
+BFG-25-00043,Offer accepted,2025-01-14 08:00:00.000000,Recruiter
+BFG-25-00043,Contract sent,2025-01-15 11:08:00.912390,HR admin
+BFG-25-00043,References requested,2025-01-20 10:27:00.365640,HR admin
+BFG-25-00043,Contract signed,2025-01-20 13:20:00.254825,Candidate
+BFG-25-00043,Right-to-work check rejected,2025-01-25 11:31:00.674779,Branch
+BFG-25-00043,Right-to-work check passed,2025-01-30 10:53:00.390798,Branch
+BFG-25-00043,IT account created,2025-01-31 13:08:00.553635,IT
+BFG-25-00043,Refs received,2025-02-04 08:11:00.461075,Referee
+BFG-25-00043,Kit ordered,2025-02-04 12:07:00.638697,HR admin
+BFG-25-00043,Payroll set up,2025-02-05 13:43:00.809464,Payroll
+BFG-25-00043,Kit delivered,2025-02-07 15:36:00.495568,Supplier
+BFG-25-00043,Induction booked,2025-02-08 16:31:00.467489,HR admin
+BFG-25-00043,Start date moved,2025-02-08 16:31:00.467489,HR admin
+BFG-25-00043,First day,2025-02-09 08:00:00.000000,Site manager
+BFG-25-00044,Offer accepted,2025-01-14 08:00:00.000000,Recruiter
+BFG-25-00044,Contract sent,2025-01-18 09:49:00.027952,HR admin
+BFG-25-00044,Contract signed,2025-01-21 15:06:00.134672,Candidate
+BFG-25-00044,References requested,2025-01-22 11:13:00.441788,HR admin
+BFG-25-00044,Right-to-work check passed,2025-01-25 13:28:00.852483,Branch
+BFG-25-00044,SIA licence verified,2025-01-27 16:41:00.324249,Compliance
+BFG-25-00044,Kit ordered,2025-01-29 16:52:00.724414,HR admin
+BFG-25-00044,References received,2025-01-31 10:34:00.681167,Referee
+BFG-25-00044,Kit delivered,2025-01-31 10:55:00.962131,Supplier
+BFG-25-00044,Payroll set up,2025-02-01 11:43:00.811247,Payroll
+BFG-25-00044,Candidate withdrew,2025-02-02 16:32:00.282247,Candidate
+BFG-25-00045,Offer accepted,2025-01-14 08:00:00.000000,Recruiter
+BFG-25-00045,Contract sent,2025-01-17 09:18:00.380630,HR admin
+BFG-25-00045,Contract signed,2025-01-19 11:24:00.908443,Candidate
+BFG-25-00045,References requested,2025-01-21 16:05:00.296766,HR admin
+BFG-25-00045,Refs received,2025-01-23 08:27:00.058648,Referee
+BFG-25-00045,Right-to-work check rejected,2025-01-26 12:10:00.879820,Branch
+BFG-25-00045,Right-to-work check passed,2025-02-01 08:41:00.621638,Branch
+BFG-25-00045,Payroll set up,2025-02-03 09:35:00.975895,Payroll
+BFG-25-00045,Kit ordered,2025-02-06 16:06:00.693751,HR admin
+BFG-25-00045,DBS check submitted,2025-02-08 11:24:00.719843,HR admin
+BFG-25-00045,Kit delivered,2025-02-11 09:51:00.394114,Supplier
+BFG-25-00045,DBS check cleared,2025-02-15 09:36:00.196125,DBS
+BFG-25-00045,Induction booked,2025-02-16 14:20:00.503596,HR admin
+BFG-25-00045,Start date moved,2025-02-16 14:20:00.503596,HR admin
+BFG-25-00045,First day,2025-02-18 08:00:00.000000,Site manager
+BFG-25-00046,Offer accepted,2025-01-14 08:00:00.000000,Recruiter
+BFG-25-00046,Contract sent,2025-01-17 11:56:00.330029,HR admin
+BFG-25-00046,Contract signed,2025-01-18 12:39:00.524767,Candidate
+BFG-25-00046,References requested,2025-01-19 12:48:00.163002,HR admin
+BFG-25-00046,Right-to-work check rejected,2025-01-21 09:04:00.166129,Branch
+BFG-25-00046,Right-to-work check passed,2025-01-26 13:39:00.667532,Branch
+BFG-25-00046,References received,2025-01-27 16:14:00.272660,Referee
+BFG-25-00046,Kit ordered,2025-01-29 08:24:00.938237,HR admin
+BFG-25-00046,Payroll set up,2025-01-29 12:29:00.582025,Payroll
+BFG-25-00046,DBS check submitted,2025-01-30 13:14:00.438214,HR admin
+BFG-25-00046,Kit delivered,2025-02-03 12:18:00.543826,Supplier
+BFG-25-00046,DBS check cleared,2025-02-04 14:58:00.959484,DBS
+BFG-25-00046,Induction booked,2025-02-09 10:30:00.185737,HR admin
+BFG-25-00046,Start date moved,2025-02-09 10:30:00.185737,HR admin
+BFG-25-00046,First day,2025-02-10 08:00:00.000000,Site manager
+BFG-25-00047,Offer accepted,2025-01-14 08:00:00.000000,Recruiter
+BFG-25-00047,Contract sent,2025-01-15 15:47:00.833817,HR admin
+BFG-25-00047,contract signed (DocuSign),2025-01-18 15:04:00.417061,Candidate
+BFG-25-00047,References requested,2025-01-21 13:00:00.395745,HR admin
+BFG-25-00047,Right-to-work check passed,2025-01-25 16:55:00.216425,Branch
+BFG-25-00047,IT account requested,2025-01-27 08:07:00.451004,HR admin
+BFG-25-00047,IT account created,2025-01-28 12:54:00.250983,IT
+BFG-25-00047,Kit ordered,2025-01-30 10:03:00.834604,HR admin
+BFG-25-00047,Refs received,2025-01-30 13:30:00.210699,Referee
+BFG-25-00047,Payroll set up,2025-02-03 14:10:00.089688,Payroll
+BFG-25-00047,Kit delivered,2025-02-04 16:29:00.592651,Supplier
+BFG-25-00047,Candidate withdrew,2025-02-05 16:01:00.018405,Candidate
+BFG-25-00047,DBS check submitted,,HR admin
+BFG-25-00048,Offer accepted,2025-01-14 08:00:00.000000,Recruiter
+BFG-25-00048,Contract sent,2025-01-16 14:02:00.290811,HR admin
+BFG-25-00048,Contract signed,2025-01-19 10:08:00.339640,Candidate
+BFG-25-00048,References requested,2025-01-22 09:18:00.288800,HR admin
+BFG-25-00048,Right-to-work check passed,2025-01-24 15:31:00.236728,Branch
+BFG-25-00048,Kit ordered,2025-01-27 16:28:00.699130,HR admin
+BFG-25-00048,References received,2025-01-29 12:38:00.918653,Referee
+BFG-25-00048,Start date moved,2025-01-30 10:47:00.362023,HR admin
+BFG-25-00048,Induction booked,2025-01-30 10:47:00.362023,HR admin
+BFG-25-00048,Payroll set up,2025-01-30 12:32:00.610929,Payroll
+BFG-25-00048,First day,2025-01-31 08:00:00.000000,Site manager
+BFG-25-00048,Kit delivered,2025-02-03 11:19:00.671118,Supplier
+BFG-25-00049,Offer accepted,2025-01-14 08:00:00.000000,Recruiter
+BFG-25-00049,Contract sent,2025-01-15 12:31:00.860340,HR admin
+BFG-25-00049,Contract signed,2025-01-22 09:17:00.836777,Candidate
+BFG-25-00049,References requested,2025-01-22 15:23:00.190550,HR admin
+BFG-25-00049,RTW check passed,2025-01-27 15:29:00.553442,Branch
+BFG-25-00049,Kit ordered,2025-01-29 09:52:00.011871,HR admin
+BFG-25-00049,Kit delivered,2025-02-02 13:43:00.931935,Supplier
+BFG-25-00049,References received,2025-02-02 14:42:00.466868,Referee
+BFG-25-00049,Start date moved,2025-02-03 16:17:00.584198,HR admin
+BFG-25-00049,Induction booked,2025-02-03 16:17:00.584198,HR admin
+BFG-25-00049,First day,2025-02-05 08:00:00.000000,Site manager
+BFG-25-00049,Payroll set up,2025-02-07 09:44:00.143992,Payroll
+BFG-25-00050,Offer accepted,2025-01-14 08:00:00.000000,Recruiter
+BFG-25-00050,Contract sent,2025-01-18 13:24:00.683705,HR admin
+BFG-25-00050,Contract signed,2025-01-19 11:32:00.292863,Candidate
+BFG-25-00050,References requested,2025-01-20 12:20:00.480907,HR admin
+BFG-25-00050,References received,2025-02-01 12:32:00.794051,Referee
+BFG-25-00050,Right-to-work check rejected,2025-02-01 12:42:00.662163,Branch
+BFG-25-00050,RTW check passed,2025-02-05 13:30:00.802374,Branch
+BFG-25-00050,Candidate withdrew,2025-02-07 14:51:00.592441,Candidate
+BFG-25-00050,DBS check submitted,2025-02-07 15:33:00.618472,HR admin
+BFG-25-00050,Kit ordered,2025-02-07 16:37:00.605818,HR admin
+BFG-25-00051,Offer accepted,2025-01-15 08:00:00.000000,Recruiter
+BFG-25-00051,Contract sent,2025-01-17 11:33:00.355213,HR admin
+BFG-25-00051,Contract signed,2025-01-18 12:00:00.749710,Candidate
+BFG-25-00051,References requested,2025-01-21 08:50:00.573732,HR admin
+BFG-25-00051,RTW check passed,2025-01-21 12:30:00.281976,Branch
+BFG-25-00051,Kit ordered,2025-01-24 12:35:00.407980,HR admin
+BFG-25-00051,References received,2025-01-24 13:48:00.442466,Referee
+BFG-25-00051,Induction booked,2025-01-25 10:32:00.493497,HR admin
+BFG-25-00051,Payroll set up,2025-01-27 14:25:00.427972,Payroll
+BFG-25-00051,First day,2025-01-29 08:00:00.000000,Site manager
+BFG-25-00051,Kit delivered,2025-01-29 14:01:00.200785,Supplier
+BFG-25-00052,Offer accepted,2025-01-15 08:00:00.000000,Recruiter
+BFG-25-00052,Contract sent,2025-01-16 09:15:00.355898,HR admin
+BFG-25-00052,Contract signed,2025-01-20 12:15:00.625199,Candidate
+BFG-25-00052,References requested,2025-01-22 10:51:00.821628,HR admin
+BFG-25-00052,Right-to-work check passed,2025-01-27 16:27:00.354148,Branch
+BFG-25-00052,Kit ordered,2025-01-28 12:04:00.458595,HR admin
+BFG-25-00052,Kit delivered,2025-02-02 15:09:00.241317,Supplier
+BFG-25-00052,Refs received,2025-02-11 16:12:00.723840,Referee
+BFG-25-00052,Start date moved,2025-02-12 16:03:00.807333,HR admin
+BFG-25-00052,Induction booked,2025-02-12 16:03:00.807333,HR admin
+BFG-25-00052,First day,2025-02-14 08:00:00.000000,Site manager
+BFG-25-00052,Payroll set up,2025-02-15 12:55:00.927386,Payroll
+BFG-25-00053,Offer accepted,2025-01-15 08:00:00.000000,Recruiter
+BFG-25-00053,Contract sent,2025-01-16 09:46:00.229751,HR admin
+BFG-25-00053,Contract signed,2025-01-20 11:41:00.231424,Candidate
+BFG-25-00053,References requested,2025-01-21 12:35:00.622482,HR admin
+BFG-25-00053,References received,2025-01-28 10:24:00.537399,Referee
+BFG-25-00053,Right-to-work check rejected,2025-02-04 15:44:00.158759,Branch
+BFG-25-00053,Right-to-work check passed,2025-02-07 13:25:00.461190,Branch
+BFG-25-00053,SIA licence verified,2025-02-08 11:09:00.432803,Compliance
+BFG-25-00053,Kit ordered,2025-02-08 16:10:00.934623,HR admin
+BFG-25-00053,DBS check submitted,2025-02-09 14:24:00.144941,HR admin
+BFG-25-00053,Payroll set up,2025-02-10 13:08:00.986557,Payroll
+BFG-25-00053,Kit delivered,2025-02-20 14:08:00.555595,Supplier
+BFG-25-00053,DBS check cleared,2025-02-26 14:17:00.785197,DBS
+BFG-25-00053,Start date moved,2025-02-27 10:04:00.519563,HR admin
+BFG-25-00053,First day,2025-03-01 08:00:00.000000,Site manager
+BFG-25-00053,Induction booked,,HR admin
+BFG-25-00054,Offer accepted,2025-01-15 08:00:00.000000,Recruiter
+BFG-25-00054,Contract sent,2025-01-16 09:07:00.455785,HR admin
+BFG-25-00054,Contract signed,2025-01-18 08:11:00.234048,Candidate
+BFG-25-00054,References requested,2025-01-21 11:33:00.818692,HR admin
+BFG-25-00054,Right-to-work check passed,2025-01-24 10:45:00.342417,Branch
+BFG-25-00054,Kit ordered,2025-01-29 15:06:00.599737,HR admin
+BFG-25-00054,DBS check submitted,2025-02-03 08:28:00.319278,HR admin
+BFG-25-00054,Kit delivered,2025-02-04 13:41:00.586912,Supplier
+BFG-25-00054,DBS check cleared,2025-02-15 12:53:00.328510,DBS
+BFG-25-00054,References received,2025-03-04 14:02:00.776406,Referee
+BFG-25-00054,Induction booked,2025-03-05 11:43:00.828964,HR admin
+BFG-25-00054,Start date moved,2025-03-05 11:43:00.828964,HR admin
+BFG-25-00054,First day,2025-03-07 08:00:00.000000,Site manager
+BFG-25-00054,Payroll set up,2025-03-07 12:47:00.794998,Payroll
+BFG-25-00054,SIA licence verified,,Compliance
+BFG-25-00055,Offer accepted,2025-01-15 08:00:00.000000,Recruiter
+BFG-25-00055,Contract sent,2025-01-16 13:22:00.190164,HR admin
+BFG-25-00055,Contract signed,2025-01-18 12:06:00.517862,Candidate
+BFG-25-00055,References requested,2025-01-20 15:56:00.025117,HR admin
+BFG-25-00055,IT account requested,2025-01-21 16:08:00.277532,HR admin
+BFG-25-00055,RTW check passed,2025-01-23 09:28:00.551338,Branch
+BFG-25-00055,IT account created,2025-01-25 08:20:00.786295,IT
+BFG-25-00055,Kit ordered,2025-01-25 16:56:00.726513,HR admin
+BFG-25-00055,References received,2025-01-26 08:17:00.056040,Referee
+BFG-25-00055,Payroll set up,2025-01-27 14:31:00.355332,Payroll
+BFG-25-00055,Induction booked,2025-01-28 15:34:00.617584,HR admin
+BFG-25-00055,Start date moved,2025-01-28 15:34:00.617584,HR admin
+BFG-25-00055,First day,2025-01-30 08:00:00.000000,Site manager
+BFG-25-00055,Kit delivered,2025-02-02 08:53:00.411853,Supplier
+BFG-25-00056,Offer accepted,2025-01-15 08:00:00.000000,Recruiter
+BFG-25-00056,Contract sent,2025-01-17 08:07:00.526101,HR admin
+BFG-25-00056,Contract signed,2025-01-19 15:57:00.553689,Candidate
+BFG-25-00056,References requested,2025-01-20 09:31:00.938930,HR admin
+BFG-25-00056,Right-to-work check passed,2025-01-25 12:26:00.812192,Branch
+BFG-25-00056,DBS check submitted,2025-01-27 11:36:00.650072,HR admin
+BFG-25-00056,Kit ordered,2025-01-29 09:13:00.597407,HR admin
+BFG-25-00056,References received,2025-01-29 14:55:00.915255,Referee
+BFG-25-00056,Kit delivered,2025-02-01 16:50:00.200079,Supplier
+BFG-25-00056,Payroll set up,2025-02-06 08:22:00.202796,Payroll
+BFG-25-00056,DBS check returned,2025-02-06 11:34:00.525815,DBS
+BFG-25-00056,DBS check cleared,2025-02-10 16:54:00.088337,DBS
+BFG-25-00056,Induction booked,2025-02-13 10:24:00.802263,HR admin
+BFG-25-00056,Start date moved,2025-02-13 10:24:00.802263,HR admin
+BFG-25-00056,First day,2025-02-14 08:00:00.000000,Site manager
+BFG-25-00057,Offer accepted,2025-01-15 08:00:00.000000,Recruiter
+BFG-25-00057,Contract sent,2025-01-16 09:02:00.636297,HR admin
+BFG-25-00057,Contract signed,2025-01-18 14:33:00.012606,Candidate
+BFG-25-00057,References requested,2025-01-19 08:22:00.353923,HR admin
+BFG-25-00057,Right-to-work check passed,2025-01-23 16:49:00.128795,Branch
+BFG-25-00057,References received,2025-01-25 13:01:00.594951,Referee
+BFG-25-00057,Kit ordered,2025-01-25 15:56:00.975420,HR admin
+BFG-25-00057,Induction booked,2025-01-28 14:56:00.860238,HR admin
+BFG-25-00057,Start date moved,2025-01-28 14:56:00.860238,HR admin
+BFG-25-00057,Payroll set up,2025-01-29 14:46:00.272956,Payroll
+BFG-25-00057,First day,2025-01-30 08:00:00.000000,Site manager
+BFG-25-00057,Kit delivered,2025-02-01 15:41:00.622701,Supplier
+BFG-25-00057,IT account requested,2025-02-04 08:05:00.393914,HR admin
+BFG-25-00057,IT account created,2025-02-07 09:16:00.275325,IT
+BFG-25-00058,Offer accepted,2025-01-16 08:00:00.000000,Recruiter
+BFG-25-00058,Contract sent,2025-01-18 11:13:00.768360,HR admin
+BFG-25-00058,Contract signed,2025-01-19 09:49:00.614939,Candidate
+BFG-25-00058,References requested,2025-01-20 11:23:00.288491,HR admin
+BFG-25-00058,Right-to-work check passed,2025-01-22 12:10:00.467191,Branch
+BFG-25-00058,DBS check submitted,2025-01-26 16:13:00.006120,HR admin
+BFG-25-00058,Kit ordered,2025-01-27 09:25:00.068111,HR admin
+BFG-25-00058,SIA licence verified,2025-01-27 11:22:00.398000,Compliance
+BFG-25-00058,References received,2025-01-29 10:47:00.299415,Referee
+BFG-25-00058,DBS check cleared,2025-01-29 14:12:00.791969,DBS
+BFG-25-00058,Induction booked,2025-01-30 10:57:00.447877,HR admin
+BFG-25-00058,Start date moved,2025-01-30 10:57:00.447877,HR admin
+BFG-25-00058,Induction booked,2025-01-30 10:57:00.447877,HR admin
+BFG-25-00058,First day,2025-01-31 08:00:00.000000,Site manager
+BFG-25-00058,Kit delivered,2025-02-09 14:25:00.216083,Supplier
+BFG-25-00058,Kit delivered,2025-02-09 14:25:00.216083,Supplier
+BFG-25-00058,Payroll set up,,Payroll
+BFG-25-00059,Offer accepted,2025-01-16 08:00:00.000000,Recruiter
+BFG-25-00059,Contract sent,2025-01-18 12:13:00.225998,HR admin
+BFG-25-00059,Contract signed,2025-01-25 09:27:00.115638,Candidate
+BFG-25-00059,References requested,2025-01-25 15:25:00.252928,HR admin
+BFG-25-00059,References received,2025-01-30 13:38:00.338600,Referee
+BFG-25-00059,Right-to-work check passed,2025-01-31 15:47:00.341347,Branch
+BFG-25-00059,Kit ordered,2025-02-01 08:59:00.097195,HR admin
+BFG-25-00059,SIA licence verified,2025-02-01 10:00:00.299020,Compliance
+BFG-25-00059,Payroll set up,2025-02-01 15:07:00.898874,Payroll
+BFG-25-00059,DBS check submitted,2025-02-04 15:35:00.998333,HR admin
+BFG-25-00059,Kit delivered,2025-02-06 16:19:00.401826,Supplier
+BFG-25-00059,DBS check cleared,2025-02-09 10:39:00.473176,DBS
+BFG-25-00059,Induction booked,2025-02-10 09:18:00.597694,HR admin
+BFG-25-00059,Start date moved,2025-02-10 09:18:00.597694,HR admin
+BFG-25-00059,First day,2025-02-12 08:00:00.000000,Site manager
+BFG-25-00060,Offer accepted,2025-01-16 08:00:00.000000,Recruiter
+BFG-25-00060,Contract sent,2025-01-17 15:14:00.200767,HR admin
+BFG-25-00060,Contract Signed,2025-01-20 13:04:00.987956,Candidate
+BFG-25-00060,References requested,2025-01-23 10:56:00.485686,HR admin
+BFG-25-00060,Right-to-work check passed,2025-01-27 13:12:00.894899,Branch
+BFG-25-00060,DBS check submitted,2025-01-30 09:19:00.558943,HR admin
+BFG-25-00060,References received,2025-01-31 15:40:00.319041,Referee
+BFG-25-00060,References received,2025-01-31 15:40:00.319041,Referee
+BFG-25-00060,Payroll set up,2025-02-01 12:09:00.077379,Payroll
+BFG-25-00060,SIA licence verified,2025-02-01 15:48:00.188701,Compliance
+BFG-25-00060,DBS check cleared,2025-02-04 14:16:00.733861,DBS
+BFG-25-00060,Kit ordered,2025-02-05 12:26:00.079131,HR admin
+BFG-25-00060,Induction booked,2025-02-05 16:25:00.840301,HR admin
+BFG-25-00060,Start date moved,2025-02-05 16:25:00.840301,HR admin
+BFG-25-00060,First day,2025-02-06 08:00:00.000000,Site manager
+BFG-25-00060,Kit delivered,2025-02-13 12:43:00.501686,Supplier
