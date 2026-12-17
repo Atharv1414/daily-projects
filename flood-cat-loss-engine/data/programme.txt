@@ -1,0 +1,6 @@
+# A leaner alternative tower: buy less of the top, keep more of the middle.
+name Wexmoor Mutual 2027 (lean option)
+quota_share 0.10
+layer name=L1 retention=20e6 limit=30e6 reinstatements=1 rol=0.11
+layer name=L2 retention=50e6 limit=100e6 reinstatements=1 rol=0.035
+layer name=L3 retention=150e6 limit=100e6 reinstatements=0 rol=0.014
