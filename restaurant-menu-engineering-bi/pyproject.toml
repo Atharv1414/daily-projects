@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "restaurant-menu-engineering-bi"
+version = "1.0.0"
+description = "Menu engineering and margin BI for a five-site restaurant group: DuckDB star schema with SCD2 menu costs, governed metrics layer and a Plotly dashboard"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Atharv Patil" }]
+requires-python = ">=3.10"
+dependencies = ["duckdb>=1.1", "pandas>=2.2", "numpy>=1.26", "plotly>=5.20", "matplotlib>=3.8"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6"]
+
+[project.scripts]
+menu-bi = "restaurant_menu_engineering_bi.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=restaurant_menu_engineering_bi --cov-report=term-missing"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

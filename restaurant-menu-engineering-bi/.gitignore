@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Generated data and outputs
+data/raw/
+reports/
+*.db
+*.duckdb
+*.duckdb.wal
+.DS_Store
