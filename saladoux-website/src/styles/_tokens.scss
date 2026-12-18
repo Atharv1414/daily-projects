@@ -1,0 +1,78 @@
+:root {
+  color-scheme: light dark;
+  --display: 'Cormorant Garamond', 'Times New Roman', serif;
+  --script: 'Nothing You Could Do', 'Segoe Script', cursive;
+  --text: 'Jost Variable', system-ui, sans-serif;
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+  --max: 76rem;
+  --radius: 4px;
+  --radius-small: 3px;
+  --flourish: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 20'%3E%3Cpath d='M4 9.4h58v1.2H4zM98 9.4h58v1.2H98z'/%3E%3Cpath d='M80 2c8 4 8 12 0 16-8-4-8-12 0-16z'/%3E%3Ccircle cx='68' cy='10' r='2'/%3E%3Ccircle cx='92' cy='10' r='2'/%3E%3C/svg%3E");
+
+  // Saladoux's own palette: the sage of its logo, cream, kraft-paper bowls and warm wood
+  --ground: #faf8f3;
+  --surface: #fff;
+  --tint: #f2efe8;
+  --ink: #23261f;
+  --muted: #5f6259;
+  --line: #e4dfd3;
+  --sage: #9aa38a; // the logo disc, sampled from Saladoux's Instagram
+  --sage-deep: #4e5a3e;
+  --leaf: #3f4a33; // buttons and links: deep olive
+  --leaf-ink: #f6f2e9;
+  --gold: #b08955; // kraft, for ornament only
+  --gold-text: #5b4524;
+  --accent: #a0482a; // roasted-veg terracotta
+  --accent-ink: #fff;
+  --accent-soft: #f4e1d6;
+  --accent-strong: #8a3b20;
+  --sun: #b08955;
+  --ok: #3f6b3a;
+  --warn: #7a4b00;
+  --bad: #a4241c;
+  --rim: #cfae7f;
+  --rim-inside: #ead9bb;
+  --rim-shadow: rgb(60 45 25 / 18%);
+  --hero-ink: #23261f;
+  --hero-muted: #4f5249;
+  --spot: rgb(154 163 138 / 16%);
+  --band: #f2efe8;
+  --band-deep: #e9e5dc;
+  --band-ink: #23261f;
+  --band-muted: #5f6259;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #141513;
+    --surface: #1c1d1a;
+    --tint: #232420;
+    --ink: #efeee8;
+    --muted: #b9b8ae;
+    --line: #34352f;
+    --sage: #9aa38a;
+    --sage-deep: #c3caa9;
+    --leaf: #c3caa9;
+    --leaf-ink: #1a1f17;
+    --gold: #c9a674;
+    --gold-text: #e2c79c;
+    --accent: #e9a07f;
+    --accent-ink: #2a1208;
+    --accent-soft: #3b2219;
+    --accent-strong: #f3b79b;
+    --sun: #c9a674;
+    --ok: #a3d39a;
+    --warn: #f0c15a;
+    --bad: #ff8a80;
+    --rim: #c4a271;
+    --rim-inside: #e3d1b1;
+    --rim-shadow: rgb(0 0 0 / 50%);
+    --hero-ink: #efeee8;
+    --hero-muted: #c9c8be;
+    --spot: rgb(154 163 138 / 16%);
+    --band: #1c1d1a;
+    --band-deep: #111210;
+    --band-ink: #efeee8;
+    --band-muted: #b9b8ae;
+  }
+}
