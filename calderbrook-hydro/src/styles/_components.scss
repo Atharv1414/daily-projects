@@ -1,0 +1,523 @@
+@use 'tokens' as *;
+
+.eyebrow {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 0.8rem;
+}
+
+.lead {
+  font-size: clamp(1.1rem, 2vw, 1.25rem);
+  color: var(--muted);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 0.75rem 1.2rem;
+  border-radius: var(--radius);
+  border: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--surface-2);
+  }
+
+  &--primary {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: var(--teal-ink);
+
+    &:hover {
+      background: var(--teal);
+      box-shadow: inset 0 -4px 0 var(--gorse);
+    }
+  }
+
+  &--small {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.92rem;
+  }
+
+  &[aria-pressed='true'] {
+    background: var(--gorse);
+    border-color: var(--gorse);
+    color: var(--gorse-ink);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  margin-top: 1.6rem;
+}
+
+// Cards: grants. A gorse spotlight follows the pointer (React Bits SpotlightCard).
+.cards {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  margin-top: 1rem;
+}
+
+.spotlight {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(260px circle at var(--spot-x, 50%) var(--spot-y, 50%), var(--spot), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  &:hover::before,
+  &:focus-within::before {
+    opacity: 1;
+  }
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--teal);
+  border-radius: var(--radius);
+  padding: 1.2rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+
+  p {
+    margin-bottom: 0.6rem;
+  }
+
+  &__meta {
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  &__title {
+    margin-bottom: 0.4rem;
+  }
+
+  &__amount {
+    margin-top: auto;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.35rem;
+    color: var(--teal);
+  }
+}
+
+// Forms
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+
+  &__label {
+    font-weight: 600;
+  }
+
+  &__hint {
+    font-size: 0.92rem;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  &__error {
+    color: var(--error);
+    font-weight: 600;
+    margin: 0;
+  }
+
+  &--error {
+    border-left: 4px solid var(--error);
+    padding-left: 0.8rem;
+  }
+}
+
+input:not([type='checkbox'], [type='radio'], [type='range']),
+select {
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 2px solid var(--muted);
+  border-radius: var(--radius);
+  padding: 0.55rem 0.7rem;
+  width: 100%;
+  max-width: 26rem;
+
+  &[aria-invalid='true'] {
+    border-color: var(--error);
+  }
+}
+
+input[type='range'] {
+  width: 100%;
+  accent-color: var(--teal);
+}
+
+.check {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.8rem;
+
+  input {
+    width: 1.35rem;
+    height: 1.35rem;
+    accent-color: var(--teal);
+  }
+
+  .field__error {
+    flex-basis: 100%;
+  }
+}
+
+.form-grid {
+  display: grid;
+  gap: 0 1.5rem;
+
+  @media (width >= $break-md) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.error-summary {
+  border: 4px solid var(--error);
+  padding: 1rem 1.2rem;
+  margin-bottom: 1.5rem;
+  background: var(--surface);
+
+  &__title {
+    font-size: 1.2rem;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+
+  a {
+    color: var(--error);
+    font-weight: 600;
+  }
+}
+
+.money {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+
+  input {
+    font-size: 1.4rem;
+    max-width: 12rem;
+  }
+}
+
+.confirm {
+  background: var(--teal-soft);
+  border-left: 6px solid var(--teal);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+
+  h2:focus {
+    outline: none;
+  }
+
+  &__ref {
+    font-size: 1.3rem;
+  }
+
+  &__note {
+    color: var(--muted);
+    font-style: italic;
+  }
+}
+
+.empty {
+  background: var(--surface);
+  border: 2px dashed var(--line);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+}
+
+// Charts
+.chart {
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.8rem;
+
+  svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  &__grid {
+    stroke: var(--line);
+    stroke-width: 1;
+  }
+
+  &__tick,
+  &__axis {
+    fill: var(--muted);
+    font-size: 12px;
+    font-family: var(--font-body);
+  }
+
+  &__axis {
+    font-weight: 600;
+  }
+
+  &__band {
+    fill: var(--teal-soft);
+  }
+
+  &__band-label {
+    fill: var(--teal);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  &__line {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2.5;
+  }
+
+  &__marker {
+    stroke: var(--heather);
+    stroke-width: 2;
+    stroke-dasharray: 4 4;
+  }
+
+  &__dot {
+    fill: var(--gorse);
+    stroke: var(--ink);
+    stroke-width: 2;
+  }
+
+  &__bar {
+    fill: var(--teal);
+    opacity: 0.75;
+
+    &--on {
+      fill: var(--gorse);
+      opacity: 1;
+    }
+  }
+
+  &__stack {
+    &--warmth {
+      fill: var(--teal);
+      background: var(--teal);
+    }
+
+    &--young {
+      fill: var(--gorse);
+      background: var(--gorse);
+    }
+
+    &--river {
+      fill: var(--water-top);
+      background: var(--water-top);
+    }
+
+    &--town {
+      fill: var(--heather);
+      background: var(--heather);
+    }
+  }
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.6rem 0 0;
+  font-size: 0.9rem;
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  &__swatch {
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 2px;
+  }
+}
+
+// The weir drawing
+.weir {
+  margin: 0;
+
+  &__svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+  }
+
+  &__moor {
+    fill: var(--moor);
+  }
+
+  &__bank {
+    fill: var(--bank);
+  }
+
+  &__water-top {
+    stop-color: var(--water-top);
+  }
+
+  &__water-deep {
+    stop-color: var(--water-deep);
+  }
+
+  &__sheet {
+    fill: var(--sheet);
+    opacity: 0.9;
+  }
+
+  &__stone {
+    fill: var(--stone);
+  }
+
+  &__bed {
+    fill: var(--bed);
+  }
+
+  &__fishpass rect {
+    fill: var(--water-top);
+    stroke: var(--stone);
+    stroke-width: 2;
+  }
+
+  &__trough {
+    fill: var(--stone);
+  }
+
+  &__screw {
+    fill: var(--screw);
+  }
+
+  &__shaft {
+    fill: var(--flight);
+  }
+
+  &__flights {
+    path {
+      stroke: var(--flight);
+      stroke-width: 4;
+      stroke-linecap: round;
+    }
+
+    &--turning {
+      animation: flights var(--pitch-seconds, 1s) linear infinite;
+    }
+  }
+
+  &__house {
+    fill: var(--house);
+    stroke: var(--roof);
+    stroke-width: 2;
+  }
+
+  &__roof {
+    fill: var(--roof);
+  }
+
+  &__kw {
+    fill: var(--ink);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 22px;
+  }
+
+  &__unit {
+    fill: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  &__tag {
+    fill: var(--ink);
+    font-size: 15px;
+    font-weight: 600;
+    paint-order: stroke;
+    stroke: var(--surface);
+    stroke-width: 4px;
+    stroke-linejoin: round;
+
+    &--on-screw {
+      font-size: 14px;
+    }
+
+    &--bed {
+      fill: #fff;
+      stroke: #000;
+      stroke-width: 3px;
+      font-size: 13px;
+    }
+  }
+
+  &__caption {
+    font-size: 0.92rem;
+    color: var(--muted);
+    margin-top: 0.6rem;
+  }
+}
+
+@keyframes flights {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(20px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .weir__flights--turning {
+    animation: none;
+  }
+}

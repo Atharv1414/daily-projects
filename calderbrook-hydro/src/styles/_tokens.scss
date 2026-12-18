@@ -1,0 +1,89 @@
+// Calderbrook palette: Pennine river water, wet gritstone and gorse on the moor.
+// Light is a cool, rain-washed stone; dark is the river at dusk. Contrast pairs are checked by axe in both.
+$break-md: 760px;
+$break-lg: 1080px;
+
+@mixin light {
+  --ground: #edf2f1;
+  --surface: #fff;
+  --surface-2: #dfe8e6;
+  --ink: #11262a;
+  --muted: #45595d;
+  --line: #bfcfcc;
+  --teal: #0a6363;
+  --teal-ink: #fff;
+  --teal-soft: #cfe6e2;
+  --gorse: #f2c230;
+  --gorse-ink: #1c1600;
+  --heather: #6c4572;
+  --error: #b3261e;
+  --water-top: #5aa6b0;
+  --water-deep: #1e5f6c;
+  --sheet: #cfeef1;
+  --moor: #b9c8b3;
+  --bank: #8faa86;
+  --stone: #8b8f86;
+  --bed: #6d6a5d;
+  --screw: #c8d1cf;
+  --flight: #2f4448;
+  --house: #f7f9f8;
+  --roof: #3c4f52;
+  --spot: rgb(242 194 48 / 22%);
+  --shadow: 0 1px 2px rgb(17 38 42 / 8%), 0 8px 24px rgb(17 38 42 / 6%);
+
+  color-scheme: light;
+}
+
+@mixin dark {
+  --ground: #0b181b;
+  --surface: #12252a;
+  --surface-2: #183238;
+  --ink: #e4eeed;
+  --muted: #a6babc;
+  --line: #2a464c;
+  --teal: #62c6b8;
+  --teal-ink: #062022;
+  --teal-soft: #173d3e;
+  --gorse: #f2c94c;
+  --gorse-ink: #1c1600;
+  --heather: #d2a6d6;
+  --error: #ff9b8f;
+  --water-top: #2f7f8c;
+  --water-deep: #0f3a43;
+  --sheet: #7fc6cf;
+  --moor: #23392f;
+  --bank: #2f4a39;
+  --stone: #6c7069;
+  --bed: #3c3a32;
+  --screw: #33494d;
+  --flight: #b8cccb;
+  --house: #1d353a;
+  --roof: #8fa6a8;
+  --spot: rgb(242 201 76 / 16%);
+  --shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 8px 24px rgb(0 0 0 / 30%);
+
+  color-scheme: dark;
+}
+
+:root {
+  @include light;
+
+  --font-display: 'Familjen Grotesk', 'Helvetica Neue', arial, sans-serif;
+  --font-body: 'Public Sans', 'Helvetica Neue', arial, sans-serif;
+  --radius: 6px;
+  --gap: clamp(1rem, 3vw, 2rem);
+  --measure: 66ch;
+  --page: 1180px;
+
+  @media (prefers-color-scheme: dark) {
+    @include dark;
+  }
+}
+
+:root[data-theme='light'] {
+  @include light;
+}
+
+:root[data-theme='dark'] {
+  @include dark;
+}
