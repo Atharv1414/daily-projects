@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "OrderSaga.Api": {
+      "commandName": "Project",
+      "applicationUrl": "http://localhost:5094",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}

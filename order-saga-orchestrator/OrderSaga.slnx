@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/OrderSaga.Domain/OrderSaga.Domain.csproj" />
+    <Project Path="src/OrderSaga.Application/OrderSaga.Application.csproj" />
+    <Project Path="src/OrderSaga.Api/OrderSaga.Api.csproj" />
+    <Project Path="src/OrderSaga.Sim/OrderSaga.Sim.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/OrderSaga.Tests/OrderSaga.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Pure domain: the saga state machine, no I/O, no packages. -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="OrderSaga.Tests" />
+  </ItemGroup>
+
+</Project>
