@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "course-handbook-graphrag"
+version = "1.0.0"
+description = "Multi-hop question answering over a university course handbook: a knowledge graph built from the text, graph-guided retrieval, checked citations and measured refusals, against flat and iterative BM25 baselines."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5", "hypothesis>=6.100"]
+llm = ["anthropic>=0.40"]
+
+[project.scripts]
+handbook-rag = "course_handbook_graphrag.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+# Handbook prose and question wordings are data; wrapping them would make them harder to proofread.
+"src/course_handbook_graphrag/corpus.py" = ["E501"]
+"src/course_handbook_graphrag/questions.py" = ["E501"]

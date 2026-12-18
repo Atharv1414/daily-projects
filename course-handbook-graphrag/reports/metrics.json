@@ -1,0 +1,269 @@
+{
+  "seed": 2026,
+  "k": 5,
+  "corpus": {
+    "passages": 184,
+    "modules": 120,
+    "staff": 32,
+    "programmes": 16
+  },
+  "questions": {
+    "dev": 188,
+    "test": 192
+  },
+  "extraction": {
+    "facts": 1204,
+    "gold": 1213,
+    "precision": 1.0,
+    "recall": 0.9925803792250618,
+    "f1": 0.9962763756723211
+  },
+  "graph": {
+    "facts": 1204,
+    "nodes": 387,
+    "relations": 15
+  },
+  "bm25_tuned": {
+    "k1": 1.8,
+    "b": 0.4,
+    "dev_accuracy_iterative": 0.6276595744680851
+  },
+  "dev": {
+    "flat-bm25": {
+      "questions": 188,
+      "accuracy": 0.4574468085106383,
+      "answerable_accuracy": 0.3780487804878049,
+      "wrong_answer_rate": 0.0,
+      "false_refusal_rate": 0.6219512195121951,
+      "refusal_recall": 1.0,
+      "support_recall": 0.6727642276422764,
+      "full_support": 0.4268292682926829,
+      "citation_precision": 1.0,
+      "p50_ms": 0.05260406760498881
+    },
+    "iterative-bm25": {
+      "questions": 188,
+      "accuracy": 0.6276595744680851,
+      "answerable_accuracy": 0.573170731707317,
+      "wrong_answer_rate": 0.0,
+      "false_refusal_rate": 0.4268292682926829,
+      "refusal_recall": 1.0,
+      "support_recall": 0.7921747967479674,
+      "full_support": 0.573170731707317,
+      "citation_precision": 0.9964539007092199,
+      "p50_ms": 0.1527084968984127
+    },
+    "graph": {
+      "questions": 188,
+      "accuracy": 0.9521276595744681,
+      "answerable_accuracy": 0.9451219512195121,
+      "wrong_answer_rate": 0.0,
+      "false_refusal_rate": 0.054878048780487805,
+      "refusal_recall": 1.0,
+      "support_recall": 0.9679878048780488,
+      "full_support": 0.9451219512195121,
+      "citation_precision": 0.9741935483870968,
+      "p50_ms": 0.05397951463237405
+    }
+  },
+  "test": {
+    "flat-bm25": {
+      "questions": 192,
+      "accuracy": 0.4427083333333333,
+      "answerable_accuracy": 0.3630952380952381,
+      "wrong_answer_rate": 0.0,
+      "false_refusal_rate": 0.6369047619047619,
+      "refusal_recall": 1.0,
+      "support_recall": 0.6453373015873016,
+      "full_support": 0.36904761904761907,
+      "citation_precision": 1.0,
+      "p50_ms": 0.04577101208269596
+    },
+    "iterative-bm25": {
+      "questions": 192,
+      "accuracy": 0.6458333333333334,
+      "answerable_accuracy": 0.5952380952380952,
+      "wrong_answer_rate": 0.0,
+      "false_refusal_rate": 0.40476190476190477,
+      "refusal_recall": 1.0,
+      "support_recall": 0.814484126984127,
+      "full_support": 0.6011904761904762,
+      "citation_precision": 1.0,
+      "p50_ms": 0.1368544762954116
+    },
+    "graph": {
+      "questions": 192,
+      "accuracy": 0.9375,
+      "answerable_accuracy": 0.9285714285714286,
+      "wrong_answer_rate": 0.0,
+      "false_refusal_rate": 0.07142857142857142,
+      "refusal_recall": 1.0,
+      "support_recall": 0.9623015873015873,
+      "full_support": 0.9285714285714286,
+      "citation_precision": 0.9743589743589743,
+      "p50_ms": 0.047686975449323654
+    }
+  },
+  "test_by_hops": {
+    "flat-bm25": {
+      "1": 1.0,
+      "2": 0.3854166666666667,
+      "3": 0.0,
+      "4": 0.0
+    },
+    "iterative-bm25": {
+      "1": 1.0,
+      "2": 0.6875,
+      "3": 0.2777777777777778,
+      "4": 0.0
+    },
+    "graph": {
+      "1": 1.0,
+      "2": 0.9166666666666666,
+      "3": 0.9444444444444444,
+      "4": 0.8333333333333334
+    }
+  },
+  "test_by_wording": {
+    "flat-bm25": {
+      "dev": 0.4479166666666667,
+      "paraphrase": 0.4375
+    },
+    "iterative-bm25": {
+      "dev": 0.6666666666666666,
+      "paraphrase": 0.625
+    },
+    "graph": {
+      "dev": 0.96875,
+      "paraphrase": 0.90625
+    }
+  },
+  "accuracy_vs_k": {
+    "2": {
+      "flat-bm25": 0.4375,
+      "iterative-bm25": 0.4427083333333333,
+      "graph": 0.6458333333333334
+    },
+    "3": {
+      "flat-bm25": 0.4375,
+      "iterative-bm25": 0.5208333333333334,
+      "graph": 0.8854166666666666
+    },
+    "4": {
+      "flat-bm25": 0.4427083333333333,
+      "iterative-bm25": 0.609375,
+      "graph": 0.9375
+    },
+    "5": {
+      "flat-bm25": 0.4427083333333333,
+      "iterative-bm25": 0.6458333333333334,
+      "graph": 0.9375
+    },
+    "6": {
+      "flat-bm25": 0.4427083333333333,
+      "iterative-bm25": 0.640625,
+      "graph": 0.9375
+    },
+    "8": {
+      "flat-bm25": 0.4427083333333333,
+      "iterative-bm25": 0.6614583333333334,
+      "graph": 0.9375
+    }
+  },
+  "graph_minus_iterative": [
+    0.2916666666666667,
+    0.22916666666666666,
+    0.3541666666666667
+  ],
+  "graph_minus_flat": [
+    0.4947916666666667,
+    0.421875,
+    0.5677083333333334
+  ],
+  "graph_failures": [
+    {
+      "question": "How many credits is the prerequisite of ENG6085 worth?",
+      "expected": "15",
+      "got": "REFUSE",
+      "plan": "prereq \u2192 credits",
+      "reason": "The passages I found do not give the prereq of ENG6085."
+    },
+    {
+      "question": "Who leads the module required before ENG6085?",
+      "expected": "Dr Luca Moreau",
+      "got": "REFUSE",
+      "plan": "prereq \u2192 convenor",
+      "reason": "The passages I found do not give the prereq of ENG6085."
+    },
+    {
+      "question": "Which room would I find the module leader of ENG6085 in?",
+      "expected": "Foundry Building 4.02G",
+      "got": "REFUSE",
+      "plan": "convenor \u2192 office",
+      "reason": "The passages I found do not give the convenor of ENG6085."
+    },
+    {
+      "question": "In which room is the director of BA History based?",
+      "expected": "Old Library 1.01B",
+      "got": "REFUSE",
+      "plan": "office \u2192 director \u2192 office",
+      "reason": "The passages I found do not give the office of BA History."
+    },
+    {
+      "question": "In which room is the director of MSc Engineering based?",
+      "expected": "Foundry Building 4.27",
+      "got": "REFUSE",
+      "plan": "office \u2192 director \u2192 office",
+      "reason": "The passages I found do not give the office of MSc Engineering."
+    },
+    {
+      "question": "In which room is the director of BSc Engineering based?",
+      "expected": "Foundry Building 1.08G",
+      "got": "REFUSE",
+      "plan": "office \u2192 director \u2192 office",
+      "reason": "The passages I found do not give the office of BSc Engineering."
+    },
+    {
+      "question": "In which room is the director of LLB Law based?",
+      "expected": "Chancery Court 4.01",
+      "got": "REFUSE",
+      "plan": "office \u2192 director \u2192 office",
+      "reason": "The passages I found do not give the office of LLB Law."
+    },
+    {
+      "question": "In which room is the director of BSc Psychology based?",
+      "expected": "Harrow Wing 1.15",
+      "got": "REFUSE",
+      "plan": "office \u2192 director \u2192 office",
+      "reason": "The passages I found do not give the office of BSc Psychology."
+    },
+    {
+      "question": "In which room is the director of MSc Psychology based?",
+      "expected": "Harrow Wing 1.06",
+      "got": "REFUSE",
+      "plan": "office \u2192 director \u2192 office",
+      "reason": "The passages I found do not give the office of MSc Psychology."
+    },
+    {
+      "question": "Where is the office of the convenor of the prerequisite of LAW5056?",
+      "expected": "Chancery Court 2.20B",
+      "got": "REFUSE",
+      "plan": "prereq \u2192 convenor \u2192 office",
+      "reason": "The passages I found do not give the prereq of LAW5056."
+    },
+    {
+      "question": "Who is the convenor of the prerequisite of the prerequisite of LAW6117?",
+      "expected": "Prof Luca Mensah",
+      "got": "REFUSE",
+      "plan": "prereq \u2192 prereq \u2192 convenor",
+      "reason": "The passages I found do not give the prereq of LAW5056."
+    },
+    {
+      "question": "Who leads the module required before the module required before LAW6117?",
+      "expected": "Prof Luca Mensah",
+      "got": "REFUSE",
+      "plan": "prereq \u2192 prereq \u2192 convenor",
+      "reason": "The passages I found do not give the prereq of LAW5056."
+    }
+  ]
+}
