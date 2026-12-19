@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740.0 535.0" font-family="Helvetica, Arial, sans-serif" font-size="12">
+<rect width="100%" height="100%" fill="#fbfbf8"/>
+<text x="30.0" y="42.0">Top view (headboard left, doors right)</text>
+<text x="30.0" y="216.0">Side view</text>
+<rect x="30.0" y="48.0" width="680.0" height="124.0" fill="none" stroke="#222" stroke-width="1.5"/>
+<rect x="30.0" y="222.0" width="680.0" height="135.0" fill="none" stroke="#222" stroke-width="1.5"/>
+<rect x="46.0" y="48.0" width="50.0" height="60.0" fill="#7b5cb8" fill-opacity="0.55" stroke="#fff"><title>PF5102-UKP-DRK-1</title></rect>
+<rect x="46.0" y="294.0" width="50.0" height="63.0" fill="#7b5cb8" fill-opacity="0.7" stroke="#fff"><title>PF5102-UKP-DRK-1</title></rect>
+<rect x="46.0" y="108.0" width="50.0" height="60.0" fill="#7b5cb8" fill-opacity="0.55" stroke="#fff"><title>PF5102-UKP-DRK-2</title></rect>
+<rect x="46.0" y="294.0" width="50.0" height="63.0" fill="#7b5cb8" fill-opacity="0.7" stroke="#fff"><title>PF5102-UKP-DRK-2</title></rect>
+<rect x="96.0" y="48.0" width="36.0" height="40.0" fill="#7b5cb8" fill-opacity="0.55" stroke="#fff"><title>PF5101-CGE-GMR-2</title></rect>
+<rect x="96.0" y="272.0" width="36.0" height="85.0" fill="#7b5cb8" fill-opacity="0.7" stroke="#fff"><title>PF5101-CGE-GMR-2</title></rect>
+<rect x="96.0" y="88.0" width="50.0" height="60.0" fill="#7b5cb8" fill-opacity="0.55" stroke="#fff"><title>PF5103-UKP-DRK-2</title></rect>
+<rect x="96.0" y="293.5" width="50.0" height="63.5" fill="#7b5cb8" fill-opacity="0.7" stroke="#fff"><title>PF5103-UKP-DRK-2</title></rect>
+<rect x="132.0" y="48.0" width="36.0" height="40.0" fill="#7b5cb8" fill-opacity="0.55" stroke="#fff"><title>PF5101-CGE-GMR-4</title></rect>
+<rect x="132.0" y="272.0" width="36.0" height="85.0" fill="#7b5cb8" fill-opacity="0.7" stroke="#fff"><title>PF5101-CGE-GMR-4</title></rect>
+<rect x="146.0" y="88.0" width="36.0" height="40.0" fill="#7b5cb8" fill-opacity="0.55" stroke="#fff"><title>PF5101-CGE-GMR-3</title></rect>
+<rect x="146.0" y="272.0" width="36.0" height="85.0" fill="#7b5cb8" fill-opacity="0.7" stroke="#fff"><title>PF5101-CGE-GMR-3</title></rect>
+<rect x="146.0" y="128.0" width="36.0" height="40.0" fill="#7b5cb8" fill-opacity="0.55" stroke="#fff"><title>PF5101-CGE-GMR-1</title></rect>
+<rect x="146.0" y="272.0" width="36.0" height="85.0" fill="#7b5cb8" fill-opacity="0.7" stroke="#fff"><title>PF5101-CGE-GMR-1</title></rect>
+<rect x="182.0" y="48.0" width="50.0" height="60.0" fill="#b5445c" fill-opacity="0.55" stroke="#fff"><title>PF4103-UKP-DRK-2</title></rect>
+<rect x="182.0" y="293.5" width="50.0" height="63.5" fill="#b5445c" fill-opacity="0.7" stroke="#fff"><title>PF4103-UKP-DRK-2</title></rect>
+<rect x="182.0" y="108.0" width="50.0" height="60.0" fill="#b5445c" fill-opacity="0.55" stroke="#fff"><title>PF4103-UKP-DRK-1</title></rect>
+<rect x="182.0" y="293.5" width="50.0" height="63.5" fill="#b5445c" fill-opacity="0.7" stroke="#fff"><title>PF4103-UKP-DRK-1</title></rect>
+<rect x="232.0" y="48.0" width="36.0" height="40.0" fill="#b5445c" fill-opacity="0.55" stroke="#fff"><title>PF4102-CGE-GMR-1</title></rect>
+<rect x="232.0" y="271.5" width="36.0" height="85.5" fill="#b5445c" fill-opacity="0.7" stroke="#fff"><title>PF4102-CGE-GMR-1</title></rect>
+<rect x="232.0" y="88.0" width="36.0" height="40.0" fill="#b5445c" fill-opacity="0.55" stroke="#fff"><title>PF4102-CGE-GMR-5</title></rect>
+<rect x="232.0" y="271.5" width="36.0" height="85.5" fill="#b5445c" fill-opacity="0.7" stroke="#fff"><title>PF4102-CGE-GMR-5</title></rect>
+<rect x="232.0" y="128.0" width="36.0" height="40.0" fill="#b5445c" fill-opacity="0.55" stroke="#fff"><title>PF4102-CGE-GMR-2</title></rect>
+<rect x="232.0" y="271.5" width="36.0" height="85.5" fill="#b5445c" fill-opacity="0.7" stroke="#fff"><title>PF4102-CGE-GMR-2</title></rect>
+<rect x="268.0" y="48.0" width="36.0" height="40.0" fill="#b5445c" fill-opacity="0.55" stroke="#fff"><title>PF4102-CGE-GMR-4</title></rect>
+<rect x="268.0" y="271.5" width="36.0" height="85.5" fill="#b5445c" fill-opacity="0.7" stroke="#fff"><title>PF4102-CGE-GMR-4</title></rect>
+<rect x="268.0" y="88.0" width="36.0" height="40.0" fill="#b5445c" fill-opacity="0.55" stroke="#fff"><title>PF4102-CGE-GMR-6</title></rect>
+<rect x="268.0" y="271.5" width="36.0" height="85.5" fill="#b5445c" fill-opacity="0.7" stroke="#fff"><title>PF4102-CGE-GMR-6</title></rect>
+<rect x="268.0" y="128.0" width="36.0" height="40.0" fill="#b5445c" fill-opacity="0.55" stroke="#fff"><title>PF4102-CGE-GMR-3</title></rect>
+<rect x="268.0" y="271.5" width="36.0" height="85.5" fill="#b5445c" fill-opacity="0.7" stroke="#fff"><title>PF4102-CGE-GMR-3</title></rect>
+<rect x="304.0" y="48.0" width="50.0" height="60.0" fill="#3a9a6a" fill-opacity="0.55" stroke="#fff"><title>PF3101-UKP-AMB-2</title></rect>
+<rect x="304.0" y="279.0" width="50.0" height="78.0" fill="#3a9a6a" fill-opacity="0.7" stroke="#fff"><title>PF3101-UKP-AMB-2</title></rect>
+<rect x="304.0" y="108.0" width="50.0" height="60.0" fill="#3a9a6a" fill-opacity="0.55" stroke="#fff"><title>PF3104-UKP-AMB-2</title></rect>
+<rect x="304.0" y="275.0" width="50.0" height="82.0" fill="#3a9a6a" fill-opacity="0.7" stroke="#fff"><title>PF3104-UKP-AMB-2</title></rect>
+<rect x="354.0" y="48.0" width="50.0" height="60.0" fill="#3a9a6a" fill-opacity="0.55" stroke="#fff"><title>PF3101-UKP-AMB-1</title></rect>
+<rect x="354.0" y="279.0" width="50.0" height="78.0" fill="#3a9a6a" fill-opacity="0.7" stroke="#fff"><title>PF3101-UKP-AMB-1</title></rect>
+<rect x="354.0" y="108.0" width="50.0" height="60.0" fill="#3a9a6a" fill-opacity="0.55" stroke="#fff"><title>PF3101-UKP-AMB-3</title></rect>
+<rect x="354.0" y="279.0" width="50.0" height="78.0" fill="#3a9a6a" fill-opacity="0.7" stroke="#fff"><title>PF3101-UKP-AMB-3</title></rect>
+<rect x="404.0" y="48.0" width="50.0" height="60.0" fill="#3a9a6a" fill-opacity="0.55" stroke="#fff"><title>PF3104-UKP-AMB-1</title></rect>
+<rect x="404.0" y="275.0" width="50.0" height="82.0" fill="#3a9a6a" fill-opacity="0.7" stroke="#fff"><title>PF3104-UKP-AMB-1</title></rect>
+<rect x="404.0" y="108.0" width="50.0" height="60.0" fill="#3a9a6a" fill-opacity="0.55" stroke="#fff"><title>PF3104-UKP-AMB-3</title></rect>
+<rect x="404.0" y="275.0" width="50.0" height="82.0" fill="#3a9a6a" fill-opacity="0.7" stroke="#fff"><title>PF3104-UKP-AMB-3</title></rect>
+<rect x="454.0" y="48.0" width="36.0" height="40.0" fill="#3a9a6a" fill-opacity="0.55" stroke="#fff"><title>PF3103-CGE-GMR-1</title></rect>
+<rect x="454.0" y="270.5" width="36.0" height="86.5" fill="#3a9a6a" fill-opacity="0.7" stroke="#fff"><title>PF3103-CGE-GMR-1</title></rect>
+<rect x="454.0" y="88.0" width="40.0" height="60.0" fill="#3a9a6a" fill-opacity="0.55" stroke="#fff"><title>PF3102-EUR-HBC-2</title></rect>
+<rect x="454.0" y="296.5" width="40.0" height="60.5" fill="#3a9a6a" fill-opacity="0.7" stroke="#fff"><title>PF3102-EUR-HBC-2</title></rect>
+<rect x="490.0" y="48.0" width="36.0" height="40.0" fill="#3a9a6a" fill-opacity="0.55" stroke="#fff"><title>PF3103-CGE-GMR-3</title></rect>
+<rect x="490.0" y="270.5" width="36.0" height="86.5" fill="#3a9a6a" fill-opacity="0.7" stroke="#fff"><title>PF3103-CGE-GMR-3</title></rect>
+<rect x="494.0" y="88.0" width="36.0" height="40.0" fill="#3a9a6a" fill-opacity="0.55" stroke="#fff"><title>PF3103-CGE-GMR-2</title></rect>
+<rect x="494.0" y="270.5" width="36.0" height="86.5" fill="#3a9a6a" fill-opacity="0.7" stroke="#fff"><title>PF3103-CGE-GMR-2</title></rect>
+<rect x="494.0" y="128.0" width="36.0" height="40.0" fill="#3a9a6a" fill-opacity="0.55" stroke="#fff"><title>PF3103-CGE-GMR-5</title></rect>
+<rect x="494.0" y="270.5" width="36.0" height="86.5" fill="#3a9a6a" fill-opacity="0.7" stroke="#fff"><title>PF3103-CGE-GMR-5</title></rect>
+<rect x="526.0" y="48.0" width="36.0" height="40.0" fill="#3a9a6a" fill-opacity="0.55" stroke="#fff"><title>PF3103-CGE-GMR-4</title></rect>
+<rect x="526.0" y="270.5" width="36.0" height="86.5" fill="#3a9a6a" fill-opacity="0.7" stroke="#fff"><title>PF3103-CGE-GMR-4</title></rect>
+<rect x="530.0" y="88.0" width="50.0" height="60.0" fill="#d9822b" fill-opacity="0.55" stroke="#fff"><title>PF2101-UKP-DRK-1</title></rect>
+<rect x="530.0" y="294.5" width="50.0" height="62.5" fill="#d9822b" fill-opacity="0.7" stroke="#fff"><title>PF2101-UKP-DRK-1</title></rect>
+<rect x="580.0" y="48.0" width="50.0" height="60.0" fill="#d9822b" fill-opacity="0.55" stroke="#fff"><title>PF2102-UKP-DRK-3</title></rect>
+<rect x="580.0" y="294.5" width="50.0" height="62.5" fill="#d9822b" fill-opacity="0.7" stroke="#fff"><title>PF2102-UKP-DRK-3</title></rect>
+<rect x="580.0" y="108.0" width="50.0" height="60.0" fill="#d9822b" fill-opacity="0.55" stroke="#fff"><title>PF2102-UKP-DRK-1</title></rect>
+<rect x="580.0" y="294.5" width="50.0" height="62.5" fill="#d9822b" fill-opacity="0.7" stroke="#fff"><title>PF2102-UKP-DRK-1</title></rect>
+<rect x="630.0" y="48.0" width="36.0" height="40.0" fill="#d9822b" fill-opacity="0.55" stroke="#fff"><title>PF2104-CGE-GMR-1</title></rect>
+<rect x="630.0" y="270.0" width="36.0" height="87.0" fill="#d9822b" fill-opacity="0.7" stroke="#fff"><title>PF2104-CGE-GMR-1</title></rect>
+<rect x="630.0" y="88.0" width="40.0" height="60.0" fill="#2f6db5" fill-opacity="0.55" stroke="#fff"><title>PF1101-EUR-HBC-1</title></rect>
+<rect x="630.0" y="291.0" width="40.0" height="66.0" fill="#2f6db5" fill-opacity="0.7" stroke="#fff"><title>PF1101-EUR-HBC-1</title></rect>
+<rect x="670.0" y="48.0" width="40.0" height="60.0" fill="#2f6db5" fill-opacity="0.55" stroke="#fff"><title>PF1102-EUR-HBC-2</title></rect>
+<rect x="670.0" y="305.5" width="40.0" height="51.5" fill="#2f6db5" fill-opacity="0.7" stroke="#fff"><title>PF1102-EUR-HBC-2</title></rect>
+<rect x="670.0" y="108.0" width="40.0" height="60.0" fill="#2f6db5" fill-opacity="0.55" stroke="#fff"><title>PF1102-EUR-HBC-1</title></rect>
+<rect x="670.0" y="305.5" width="40.0" height="51.5" fill="#2f6db5" fill-opacity="0.7" stroke="#fff"><title>PF1102-EUR-HBC-1</title></rect>
+<rect x="666.0" y="48.0" width="30.0" height="40.0" fill="#2f6db5" fill-opacity="0.55" stroke="#fff"><title>PF1103-HLF-CHL-1</title></rect>
+<rect x="666.0" y="259.5" width="30.0" height="46.0" fill="#2f6db5" fill-opacity="0.7" stroke="#fff"><title>PF1103-HLF-CHL-1</title></rect>
+<rect x="670.0" y="108.0" width="30.0" height="40.0" fill="#2f6db5" fill-opacity="0.55" stroke="#fff"><title>PF1103-HLF-CHL-2</title></rect>
+<rect x="670.0" y="259.5" width="30.0" height="46.0" fill="#2f6db5" fill-opacity="0.7" stroke="#fff"><title>PF1103-HLF-CHL-2</title></rect>
+<rect x="454.0" y="88.0" width="40.0" height="60.0" fill="#3a9a6a" fill-opacity="0.55" stroke="#fff"><title>PF3102-EUR-HBC-1</title></rect>
+<rect x="454.0" y="236.0" width="40.0" height="60.5" fill="#3a9a6a" fill-opacity="0.7" stroke="#fff"><title>PF3102-EUR-HBC-1</title></rect>
+<rect x="530.0" y="88.0" width="50.0" height="60.0" fill="#d9822b" fill-opacity="0.55" stroke="#fff"><title>PF2102-UKP-DRK-2</title></rect>
+<rect x="530.0" y="232.0" width="50.0" height="62.5" fill="#d9822b" fill-opacity="0.7" stroke="#fff"><title>PF2102-UKP-DRK-2</title></rect>
+<rect x="580.0" y="48.0" width="50.0" height="60.0" fill="#d9822b" fill-opacity="0.55" stroke="#fff"><title>PF2103-UKP-AMB-1</title></rect>
+<rect x="580.0" y="235.0" width="50.0" height="59.5" fill="#d9822b" fill-opacity="0.7" stroke="#fff"><title>PF2103-UKP-AMB-1</title></rect>
+<rect x="580.0" y="108.0" width="40.0" height="60.0" fill="#2f6db5" fill-opacity="0.55" stroke="#fff"><title>PF1101-EUR-HBC-2</title></rect>
+<rect x="580.0" y="228.5" width="40.0" height="66.0" fill="#2f6db5" fill-opacity="0.7" stroke="#fff"><title>PF1101-EUR-HBC-2</title></rect>
+<rect x="46.0" y="48.0" width="50.0" height="60.0" fill="#7b5cb8" fill-opacity="0.55" stroke="#fff"><title>PF5102-UKP-DRK-3</title></rect>
+<rect x="46.0" y="231.0" width="50.0" height="63.0" fill="#7b5cb8" fill-opacity="0.7" stroke="#fff"><title>PF5102-UKP-DRK-3</title></rect>
+<rect x="46.0" y="108.0" width="50.0" height="60.0" fill="#7b5cb8" fill-opacity="0.55" stroke="#fff"><title>PF5103-UKP-DRK-1</title></rect>
+<rect x="46.0" y="230.5" width="50.0" height="63.5" fill="#7b5cb8" fill-opacity="0.7" stroke="#fff"><title>PF5103-UKP-DRK-1</title></rect>
+<rect x="182.0" y="48.0" width="40.0" height="60.0" fill="#b5445c" fill-opacity="0.55" stroke="#fff"><title>PF4101-EUR-HBC-1</title></rect>
+<rect x="182.0" y="242.5" width="40.0" height="51.0" fill="#b5445c" fill-opacity="0.7" stroke="#fff"><title>PF4101-EUR-HBC-1</title></rect>
+<rect x="182.0" y="108.0" width="40.0" height="60.0" fill="#b5445c" fill-opacity="0.55" stroke="#fff"><title>PF4101-EUR-HBC-2</title></rect>
+<rect x="182.0" y="242.5" width="40.0" height="51.0" fill="#b5445c" fill-opacity="0.7" stroke="#fff"><title>PF4101-EUR-HBC-2</title></rect>
+<rect x="630.0" y="88.0" width="40.0" height="60.0" fill="#2f6db5" fill-opacity="0.55" stroke="#fff"><title>PF1101-EUR-HBC-3</title></rect>
+<rect x="630.0" y="225.0" width="40.0" height="66.0" fill="#2f6db5" fill-opacity="0.7" stroke="#fff"><title>PF1101-EUR-HBC-3</title></rect>
+<text x="30.0" y="419.0">Steer</text>
+<rect x="150.0" y="407.0" width="480.0" height="14" fill="#e6e6e0"/>
+<rect x="150.0" y="407.0" width="344.1" height="14" fill="#2f6db5"/>
+<line x1="550.0" y1="405.0" x2="550.0" y2="423.0" stroke="#222"/>
+<text x="638.0" y="419.0">86.0%</text>
+<text x="30.0" y="441.0">Drive + mid-lift</text>
+<rect x="150.0" y="429.0" width="480.0" height="14" fill="#e6e6e0"/>
+<rect x="150.0" y="429.0" width="251.3" height="14" fill="#2f6db5"/>
+<line x1="550.0" y1="427.0" x2="550.0" y2="445.0" stroke="#222"/>
+<text x="638.0" y="441.0">62.8%</text>
+<text x="30.0" y="463.0">Trailer tri-axle</text>
+<rect x="150.0" y="451.0" width="480.0" height="14" fill="#e6e6e0"/>
+<rect x="150.0" y="451.0" width="283.4" height="14" fill="#2f6db5"/>
+<line x1="550.0" y1="449.0" x2="550.0" y2="467.0" stroke="#222"/>
+<text x="638.0" y="463.0">70.8%</text>
+<text x="30.0" y="485.0">Gross</text>
+<rect x="150.0" y="473.0" width="480.0" height="14" fill="#e6e6e0"/>
+<rect x="150.0" y="473.0" width="325.7" height="14" fill="#2f6db5"/>
+<line x1="550.0" y1="471.0" x2="550.0" y2="489.0" stroke="#222"/>
+<text x="638.0" y="485.0">81.4%</text>
+<rect x="30.0" y="511.0" width="12" height="12" fill="#2f6db5"/>
+<text x="46.0" y="521.0">Drop 1</text>
+<rect x="110.0" y="511.0" width="12" height="12" fill="#d9822b"/>
+<text x="126.0" y="521.0">Drop 2</text>
+<rect x="190.0" y="511.0" width="12" height="12" fill="#3a9a6a"/>
+<text x="206.0" y="521.0">Drop 3</text>
+<rect x="270.0" y="511.0" width="12" height="12" fill="#b5445c"/>
+<text x="286.0" y="521.0">Drop 4</text>
+<rect x="350.0" y="511.0" width="12" height="12" fill="#7b5cb8"/>
+<text x="366.0" y="521.0">Drop 5</text>
+</svg>
