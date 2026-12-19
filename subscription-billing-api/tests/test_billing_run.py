@@ -121,3 +121,18 @@ def test_summary_report_mrr_and_cash(client, clock):
     assert report["collected_pence"] == round((4900 + 12900 + 49000) * 1.2)
     assert report["vat_collected_pence"] == (4900 + 12900 + 49000) // 5
     assert report["outstanding_pence"] == report["written_off_pence"] == 0
+
+
+def test_cancelling_a_past_due_subscription_stops_dunning(client, clock, gateway):
+    customer = make_customer(client, payment_method="pm_card_declined")
+    sub = subscribe(client, customer["id"], "team")
+    client.post(f"/subscriptions/{sub['id']}/cancel?at_period_end=false")
+    charges = len(gateway.charges)
+    assert "retries" not in run_billing(client, clock, date(2026, 4, 20))
+    assert len(gateway.charges) == charges
+    [inv] = invoices(client, customer["id"])
+    assert (inv["status"], inv["next_attempt_date"]) == ("open", None)
+    assert client.get("/reports/summary").json()["outstanding_pence"] == inv["total_pence"]
+    # The debt can still be settled by hand after a card update.
+    client.patch(f"/customers/{customer['id']}", json={"payment_method": "pm_card_ok"})
+    assert client.post(f"/invoices/{inv['id']}/pay").json()["status"] == "paid"

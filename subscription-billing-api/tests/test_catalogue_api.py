@@ -58,3 +58,9 @@ def test_update_payment_method_and_404s(client):
     assert client.get("/customers/999/invoices").status_code == 404
     assert client.get("/invoices/999").json()["error"]["code"] == "not_found"
     assert client.get("/subscriptions/999").status_code == 404
+
+
+def test_non_ascii_api_key_is_401_not_500(app):
+    resp = TestClient(app).get("/plans", headers={"X-API-Key": "caf\u00e9".encode("latin-1")})
+    assert resp.status_code == 401
+    assert resp.json()["error"]["code"] == "unauthorized"

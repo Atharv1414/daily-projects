@@ -333,6 +333,10 @@ class Billing:
         sub.canceled_on = on
         sub.cancel_reason = reason
         sub.cancel_at_period_end = False
+        # Stop automatic retries on anything still owed. The invoice stays open, so it is still
+        # reported as outstanding and the customer can settle it with POST /invoices/{id}/pay.
+        for invoice in self._open_invoices(sub):
+            invoice.next_attempt_date = None
         self.stats[f"canceled_{reason}"] += 1
         self.emit("subscription.canceled", on, {"subscription": sub.id, "reason": reason})
 

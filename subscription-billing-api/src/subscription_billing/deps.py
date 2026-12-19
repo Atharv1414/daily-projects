@@ -21,7 +21,8 @@ from .services import Billing
 def require_api_key(request: Request, x_api_key: str | None = Header(default=None)) -> None:
     """Reject requests without the merchant's secret API key."""
     expected = request.app.state.settings.api_key
-    if x_api_key is None or not hmac.compare_digest(x_api_key, expected):
+    # Compare bytes: compare_digest raises TypeError on non-ASCII str, which would be a 500.
+    if x_api_key is None or not hmac.compare_digest(x_api_key.encode(), expected.encode()):
         raise DomainError("unauthorized", "missing or invalid X-API-Key header", 401)
 
 

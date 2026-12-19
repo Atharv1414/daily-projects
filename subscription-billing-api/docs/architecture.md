@@ -45,6 +45,7 @@ stateDiagram-v2
 | VAT | 20% for `GB` customers. Other countries are treated as outside the scope of UK VAT (see limitations) |
 | Dunning | After a decline, retry 3, 5 and 7 days later (days 3, 8 and 15). Fourth failure: invoice `uncollectible`, subscription `canceled` with reason `payment_failed` |
 | Manual payment | `POST /invoices/{id}/pay` after a card update. A decline there returns 402 and leaves the retry schedule alone |
+| Cancellation | Cancelling (now, at period end, or after a final failed payment) stops automatic retries on any invoice still open. It stays `open`, counts as outstanding and can still be paid with `POST /invoices/{id}/pay` |
 | Plan changes | Same interval only; blocked while `past_due` (the old period is not paid for, so a credit would be wrong) |
 | Invoice numbers | Sequential per year: `INV-2026-000001` |
 

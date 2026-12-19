@@ -25,7 +25,7 @@ before cancelling. Every change is published as an HMAC-signed event that other 
 - **Reliability patterns.** Idempotency keys with request hashing, a billing run that is safe to repeat and catches up in date order, and partial unique indexes as race backstops.
 - **Business rules as a state machine.** Trial, active, past due and canceled, with dunning retries at days 3, 8 and 15 before an invoice is written off.
 - **Security.** API-key auth with constant-time comparison and HMAC-SHA256 webhook signatures that receivers can verify.
-- **Testing and clean architecture.** 41 pytest tests (99% coverage) through FastAPI's `TestClient`, with an injectable clock and a payment-gateway `Protocol` so time and card declines are deterministic.
+- **Testing and clean architecture.** 43 pytest tests (99% coverage) through FastAPI's `TestClient`, with an injectable clock and a payment-gateway `Protocol` so time and card declines are deterministic.
 
 ## Features
 
@@ -203,7 +203,7 @@ subscription-billing-api/
 │   ├── clock.py             # injectable clock
 │   ├── demo.py              # six-month simulation
 │   └── routers/             # catalogue, subscriptions, billing
-├── tests/                   # 41 pytest tests
+├── tests/                   # 43 pytest tests
 ├── docs/architecture.md     # state machine, rules, trade-offs
 ├── pyproject.toml
 ├── LICENSE
@@ -215,7 +215,7 @@ subscription-billing-api/
 ```bash
 pip install -e ".[dev]"
 ruff check . && ruff format --check .
-pytest                       # 41 tests, coverage report included
+pytest                       # 43 tests, coverage report included
 ```
 
 ## License
