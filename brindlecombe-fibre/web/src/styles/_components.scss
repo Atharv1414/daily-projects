@@ -1,0 +1,451 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.9rem;
+  padding: var(--space-2) var(--space-4);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+
+  &--strand {
+    background: var(--strand);
+    border-color: var(--strand);
+    color: var(--strand-ink);
+
+    &:hover {
+      filter: brightness(0.94);
+    }
+  }
+
+  &--quiet {
+    background: transparent;
+    color: var(--ink);
+
+    &:hover {
+      background: var(--surface-2);
+    }
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+}
+
+.notice {
+  padding: var(--space-3);
+  border-left: 5px solid var(--aqua);
+  background: var(--surface);
+  max-width: var(--measure);
+
+  &--error {
+    border-left-color: var(--danger);
+    background: var(--danger-soft);
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.field-error {
+  margin: var(--space-1) 0 0;
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.loading {
+  color: var(--muted);
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border: 2px solid currentcolor;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9rem;
+
+  &--live {
+    color: var(--live);
+  }
+
+  &--confirmed {
+    color: var(--aqua);
+  }
+}
+
+.tag {
+  display: inline-block;
+  padding: 0 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 0.85rem;
+
+  &--lit {
+    background: var(--strand);
+    border-color: var(--strand);
+    color: var(--strand-ink);
+    font-weight: 700;
+  }
+}
+
+.postcode {
+  max-width: 34rem;
+
+  &__label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: var(--space-2);
+  }
+
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+
+    input {
+      flex: 1 1 10rem;
+      text-transform: uppercase;
+    }
+  }
+
+  &__input::placeholder {
+    color: var(--muted);
+    text-transform: none;
+  }
+
+  &__hint {
+    margin-top: var(--space-1);
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+}
+
+.townmap {
+  margin: 0;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  &--loading {
+    aspect-ratio: 760 / 500;
+    background: var(--surface-2);
+  }
+
+  &__river {
+    fill: none;
+    stroke: var(--river);
+    stroke-width: 14;
+    stroke-linecap: round;
+  }
+
+  &__shape {
+    fill: var(--area-fill);
+    stroke: var(--area-stroke);
+    stroke-width: 2;
+    transition: fill 0.2s;
+  }
+
+  &__area a:hover .townmap__shape,
+  &__area a:focus-visible .townmap__shape {
+    fill: var(--aqua-soft);
+  }
+
+  &__area a:focus-visible {
+    outline: none;
+
+    .townmap__shape {
+      stroke: var(--focus);
+      stroke-width: 4;
+    }
+  }
+
+  &__area--live .townmap__shape {
+    fill: color-mix(in srgb, var(--live) 28%, var(--area-fill));
+  }
+
+  &__area--confirmed .townmap__shape {
+    fill: color-mix(in srgb, var(--strand) 30%, var(--area-fill));
+  }
+
+  &__area.is-current .townmap__shape {
+    stroke: var(--ink);
+    stroke-width: 4;
+  }
+
+  &__label {
+    fill: var(--ink);
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    paint-order: stroke;
+    stroke: var(--area-fill);
+    stroke-width: 4px;
+    pointer-events: none;
+  }
+
+  &__strand-dim {
+    stroke: var(--area-stroke);
+    stroke-width: 2;
+    stroke-dasharray: 3 5;
+    pointer-events: none;
+  }
+
+  &__strand {
+    stroke: var(--strand);
+    stroke-width: 5;
+    stroke-linecap: round;
+    pointer-events: none;
+  }
+
+  &__node {
+    fill: var(--strand);
+    stroke: var(--ink);
+    stroke-width: 2;
+    pointer-events: none;
+  }
+
+  &__street {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 3;
+    stroke-linecap: round;
+    opacity: 0.6;
+  }
+
+  &__headend {
+    fill: var(--ink);
+  }
+
+  &__headend-label {
+    fill: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    paint-order: stroke;
+    stroke: var(--area-fill);
+    stroke-width: 4px;
+  }
+
+  &__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
+    margin-top: var(--space-2);
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+}
+
+.legend::before {
+  content: '';
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.9rem;
+  margin-right: 0.35rem;
+  vertical-align: -0.1rem;
+  border: 1px solid var(--area-stroke);
+}
+
+.legend--live::before {
+  background: color-mix(in srgb, var(--live) 28%, var(--area-fill));
+}
+
+.legend--confirmed::before {
+  background: color-mix(in srgb, var(--strand) 30%, var(--area-fill));
+}
+
+.legend--gathering::before {
+  height: 0.3rem;
+  vertical-align: 0.2rem;
+  background: var(--strand);
+  border: 0;
+}
+
+.meter {
+  &__head {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+  }
+
+  &__value {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__track {
+    position: relative;
+    display: block;
+    height: 1.1rem;
+    margin: var(--space-2) 0;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+  }
+
+  &__fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    background: var(--area-stroke);
+  }
+
+  &--met &__fill {
+    background: var(--strand);
+  }
+
+  &__mark {
+    position: absolute;
+    top: -0.35rem;
+    bottom: -0.35rem;
+    width: 3px;
+    margin-left: -1px;
+    background: var(--ink);
+  }
+
+  &__detail {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+}
+
+.ribbons {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ribbon {
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--line);
+
+  &__head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-3);
+    align-items: baseline;
+  }
+
+  &__name {
+    font-weight: 700;
+  }
+
+  &__postcode {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  &__count {
+    margin-left: auto;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__pct {
+    color: var(--muted);
+  }
+
+  &__strand {
+    display: block;
+    width: 100%;
+    height: 0.8rem;
+    margin-top: var(--space-1);
+
+    rect {
+      fill: var(--area-fill);
+    }
+
+    .is-lit {
+      fill: var(--strand);
+    }
+  }
+}
+
+.chart {
+  margin: var(--space-3) 0 0;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+
+  &__grid {
+    stroke: var(--line);
+  }
+
+  &__tick {
+    fill: var(--muted);
+    font-size: 12px;
+  }
+
+  &__threshold {
+    stroke: var(--ink);
+    stroke-width: 2;
+    stroke-dasharray: 6 4;
+  }
+
+  &__threshold-label {
+    fill: var(--ink);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  &__area {
+    fill: var(--strand);
+    opacity: 0.3;
+  }
+
+  &__line {
+    fill: none;
+    stroke: var(--aqua);
+    stroke-width: 3;
+  }
+}
+
+.field {
+  margin-bottom: var(--space-3);
+
+  label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: var(--space-1);
+  }
+
+  &__hint {
+    margin: 0 0 var(--space-1);
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+}
+
+.check {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-2);
+  align-items: start;
+  margin-bottom: var(--space-4);
+
+  input {
+    width: 1.4rem;
+    height: 1.4rem;
+    margin-top: 0.15rem;
+    accent-color: var(--aqua);
+  }
+
+  .field-error {
+    grid-column: 2;
+  }
+}

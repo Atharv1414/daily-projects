@@ -1,0 +1,142 @@
+.skip {
+  position: absolute;
+  left: var(--space-3);
+  top: -4rem;
+  z-index: 10;
+  padding: var(--space-2) var(--space-3);
+  background: var(--strand);
+  color: var(--strand-ink);
+  font-weight: 700;
+
+  &:focus {
+    top: var(--space-3);
+  }
+}
+
+.masthead {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+
+  &__inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    align-items: center;
+    justify-content: space-between;
+    max-width: var(--page);
+    margin: 0 auto;
+    padding: var(--space-3);
+  }
+}
+
+.wordmark {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-stretch: 80%;
+
+  &__mark {
+    width: 2.3rem;
+    height: 2.3rem;
+  }
+
+  &__ring {
+    fill: var(--ink);
+  }
+
+  &__strand {
+    fill: none;
+    stroke: var(--strand);
+    stroke-width: 4.5;
+    stroke-linecap: round;
+  }
+
+  &__node {
+    fill: var(--strand);
+  }
+
+  strong {
+    font-weight: 800;
+  }
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__link {
+    display: inline-block;
+    padding: var(--space-1) 0;
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 3px solid transparent;
+
+    &:hover {
+      border-bottom-color: var(--line);
+    }
+
+    &[aria-current='page'] {
+      border-bottom-color: var(--strand);
+    }
+  }
+}
+
+.page {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-3) var(--space-6);
+}
+
+.footer {
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 0.95rem;
+
+  &__inner {
+    max-width: var(--page);
+    margin: 0 auto;
+    padding: var(--space-4) var(--space-3);
+  }
+
+  &__note {
+    color: var(--muted);
+  }
+}
+
+.band {
+  margin-top: var(--space-5);
+
+  &__intro {
+    color: var(--muted);
+  }
+}
+
+.page-head {
+  margin-bottom: var(--space-4);
+  border-left: 6px solid var(--strand);
+  padding-left: var(--space-3);
+}
+
+.eyebrow {
+  margin-bottom: var(--space-2);
+  color: var(--aqua);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.lede {
+  font-size: 1.15rem;
+  color: var(--muted);
+}

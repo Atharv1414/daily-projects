@@ -1,0 +1,1824 @@
+{
+ "business_case_examples": [
+  {
+   "expected": {
+    "funding": 0.544,
+    "funding_met": true,
+    "go": false,
+    "pledged_value_pence": 4896000,
+    "pledges_still_needed": 1,
+    "take_up": 0.3467,
+    "take_up_met": false,
+    "value_still_needed_pence": 0
+   },
+   "input": {
+    "build_cost_pence": 9000000,
+    "monthly_pence": 340000,
+    "pledged": 104,
+    "premises": 300,
+    "vouchers_pence": 0
+   }
+  },
+  {
+   "expected": {
+    "funding": 0.5493,
+    "funding_met": true,
+    "go": true,
+    "pledged_value_pence": 4943520,
+    "pledges_still_needed": 0,
+    "take_up": 0.35,
+    "take_up_met": true,
+    "value_still_needed_pence": 0
+   },
+   "input": {
+    "build_cost_pence": 9000000,
+    "monthly_pence": 343300,
+    "pledged": 105,
+    "premises": 300,
+    "vouchers_pence": 0
+   }
+  },
+  {
+   "expected": {
+    "funding": 0.5065,
+    "funding_met": true,
+    "go": true,
+    "pledged_value_pence": 11851200,
+    "pledges_still_needed": 0,
+    "take_up": 0.5,
+    "take_up_met": true,
+    "value_still_needed_pence": 0
+   },
+   "input": {
+    "build_cost_pence": 23400000,
+    "monthly_pence": 198000,
+    "pledged": 60,
+    "premises": 120,
+    "vouchers_pence": 9000000
+   }
+  },
+  {
+   "expected": {
+    "funding": 0.1029,
+    "funding_met": false,
+    "go": false,
+    "pledged_value_pence": 1975200,
+    "pledges_still_needed": 18,
+    "take_up": 0.125,
+    "take_up_met": false,
+    "value_still_needed_pence": 7624800
+   },
+   "input": {
+    "build_cost_pence": 19200000,
+    "monthly_pence": 33000,
+    "pledged": 10,
+    "premises": 80,
+    "vouchers_pence": 1500000
+   }
+  }
+ ],
+ "responses": {
+  "area_station_hill": {
+   "blurb": "Semis and the 1930s streets climbing up from the station.",
+   "build_cost_pence": 8460000,
+   "build_month": null,
+   "code": "BC-03",
+   "confirmed_on": null,
+   "funding": 0.5758,
+   "funding_met": true,
+   "label": [
+    532,
+    208
+   ],
+   "name": "Station Hill",
+   "pledged": 98,
+   "pledged_value_pence": 4871520,
+   "pledges_still_needed": 1,
+   "premises": 282,
+   "rural": false,
+   "shape": "420,180 560,120 640,200 590,280 470,260",
+   "status": "gathering",
+   "streets": [
+    {
+     "id": 13,
+     "name": "Signal Rise",
+     "path": "523,220 543,244",
+     "pledged": 18,
+     "postcode": "BC2 5SL",
+     "premises": 40,
+     "rank": 1,
+     "take_up": 0.45
+    },
+    {
+     "id": 16,
+     "name": "Linden Avenue",
+     "path": "549,169 519,191",
+     "pledged": 20,
+     "postcode": "BC2 3QQ",
+     "premises": 49,
+     "rank": 2,
+     "take_up": 0.4082
+    },
+    {
+     "id": 12,
+     "name": "Railway Cottages",
+     "path": "543,173 577,183",
+     "pledged": 12,
+     "postcode": "BC2 7PJ",
+     "premises": 35,
+     "rank": 3,
+     "take_up": 0.3429
+    },
+    {
+     "id": 14,
+     "name": "Goods Yard Road",
+     "path": "533,174 543,218",
+     "pledged": 15,
+     "postcode": "BC2 9ZJ",
+     "premises": 44,
+     "rank": 4,
+     "take_up": 0.3409
+    },
+    {
+     "id": 11,
+     "name": "Station Hill",
+     "path": "493,188 539,194",
+     "pledged": 17,
+     "postcode": "BC2 4HW",
+     "premises": 58,
+     "rank": 5,
+     "take_up": 0.2931
+    },
+    {
+     "id": 15,
+     "name": "Vale View",
+     "path": "523,211 515,237",
+     "pledged": 16,
+     "postcode": "BC2 1GF",
+     "premises": 56,
+     "rank": 6,
+     "take_up": 0.2857
+    }
+   ],
+   "take_up": 0.3475,
+   "take_up_met": false,
+   "value_still_needed_pence": 0
+  },
+  "area_station_hill_after": {
+   "blurb": "Semis and the 1930s streets climbing up from the station.",
+   "build_cost_pence": 8460000,
+   "build_month": "2027-01",
+   "code": "BC-03",
+   "confirmed_on": "2026-12-19",
+   "funding": 0.5814,
+   "funding_met": true,
+   "label": [
+    532,
+    208
+   ],
+   "name": "Station Hill",
+   "pledged": 99,
+   "pledged_value_pence": 4919040,
+   "pledges_still_needed": 0,
+   "premises": 282,
+   "rural": false,
+   "shape": "420,180 560,120 640,200 590,280 470,260",
+   "status": "confirmed",
+   "streets": [
+    {
+     "id": 13,
+     "name": "Signal Rise",
+     "path": "523,220 543,244",
+     "pledged": 19,
+     "postcode": "BC2 5SL",
+     "premises": 40,
+     "rank": 1,
+     "take_up": 0.475
+    },
+    {
+     "id": 16,
+     "name": "Linden Avenue",
+     "path": "549,169 519,191",
+     "pledged": 20,
+     "postcode": "BC2 3QQ",
+     "premises": 49,
+     "rank": 2,
+     "take_up": 0.4082
+    },
+    {
+     "id": 12,
+     "name": "Railway Cottages",
+     "path": "543,173 577,183",
+     "pledged": 12,
+     "postcode": "BC2 7PJ",
+     "premises": 35,
+     "rank": 3,
+     "take_up": 0.3429
+    },
+    {
+     "id": 14,
+     "name": "Goods Yard Road",
+     "path": "533,174 543,218",
+     "pledged": 15,
+     "postcode": "BC2 9ZJ",
+     "premises": 44,
+     "rank": 4,
+     "take_up": 0.3409
+    },
+    {
+     "id": 11,
+     "name": "Station Hill",
+     "path": "493,188 539,194",
+     "pledged": 17,
+     "postcode": "BC2 4HW",
+     "premises": 58,
+     "rank": 5,
+     "take_up": 0.2931
+    },
+    {
+     "id": 15,
+     "name": "Vale View",
+     "path": "523,211 515,237",
+     "pledged": 16,
+     "postcode": "BC2 1GF",
+     "premises": 56,
+     "rank": 6,
+     "take_up": 0.2857
+    }
+   ],
+   "take_up": 0.3511,
+   "take_up_met": true,
+   "value_still_needed_pence": 0
+  },
+  "area_upper_brindle": {
+   "blurb": "The hill village above the town, and its outlying farms.",
+   "build_cost_pence": 27105000,
+   "build_month": null,
+   "code": "BC-05",
+   "confirmed_on": null,
+   "funding": 0.4642,
+   "funding_met": false,
+   "label": [
+    365,
+    118
+   ],
+   "name": "Upper Brindle",
+   "pledged": 56,
+   "pledged_value_pence": 12582080,
+   "pledges_still_needed": 0,
+   "premises": 139,
+   "rural": true,
+   "shape": "170,190 230,60 420,40 560,120 420,180 300,200",
+   "status": "gathering",
+   "streets": [
+    {
+     "id": 28,
+     "name": "Well Close",
+     "path": "352,107 330,129",
+     "pledged": 13,
+     "postcode": "BC3 3ZA",
+     "premises": 23,
+     "rank": 1,
+     "take_up": 0.5652
+    },
+    {
+     "id": 24,
+     "name": "Church Lane",
+     "path": "376,131 414,143",
+     "pledged": 8,
+     "postcode": "BC3 6SY",
+     "premises": 18,
+     "rank": 2,
+     "take_up": 0.4444
+    },
+    {
+     "id": 23,
+     "name": "The Green",
+     "path": "355,129 395,135",
+     "pledged": 12,
+     "postcode": "BC3 4ZA",
+     "premises": 28,
+     "rank": 3,
+     "take_up": 0.4286
+    },
+    {
+     "id": 27,
+     "name": "Quarry Hill",
+     "path": "406,83 390,103",
+     "pledged": 8,
+     "postcode": "BC3 7WX",
+     "premises": 20,
+     "rank": 4,
+     "take_up": 0.4
+    },
+    {
+     "id": 25,
+     "name": "Top Road",
+     "path": "385,121 413,149",
+     "pledged": 7,
+     "postcode": "BC3 1YN",
+     "premises": 22,
+     "rank": 5,
+     "take_up": 0.3182
+    },
+    {
+     "id": 26,
+     "name": "Brindle Farm Lane",
+     "path": "387,90 385,122",
+     "pledged": 8,
+     "postcode": "BC3 8LB",
+     "premises": 28,
+     "rank": 6,
+     "take_up": 0.2857
+    }
+   ],
+   "take_up": 0.4029,
+   "take_up_met": true,
+   "value_still_needed_pence": 970420
+  },
+  "league": [
+   {
+    "code": "BC-01",
+    "name": "Market Square",
+    "pledged": 153,
+    "pledges_rank": 1,
+    "premises": 263,
+    "rank": 1,
+    "status": "live",
+    "take_up": 0.5817
+   },
+   {
+    "code": "BC-02",
+    "name": "Tannery Row",
+    "pledged": 107,
+    "pledges_rank": 2,
+    "premises": 261,
+    "rank": 2,
+    "status": "confirmed",
+    "take_up": 0.41
+   },
+   {
+    "code": "BC-05",
+    "name": "Upper Brindle",
+    "pledged": 56,
+    "pledges_rank": 6,
+    "premises": 139,
+    "rank": 3,
+    "status": "gathering",
+    "take_up": 0.4029
+   },
+   {
+    "code": "BC-03",
+    "name": "Station Hill",
+    "pledged": 98,
+    "pledges_rank": 3,
+    "premises": 282,
+    "rank": 4,
+    "status": "gathering",
+    "take_up": 0.3475
+   },
+   {
+    "code": "BC-06",
+    "name": "Coldharbour",
+    "pledged": 18,
+    "pledges_rank": 8,
+    "premises": 63,
+    "rank": 5,
+    "status": "gathering",
+    "take_up": 0.2857
+   },
+   {
+    "code": "BC-07",
+    "name": "Kingsmead",
+    "pledged": 88,
+    "pledges_rank": 4,
+    "premises": 325,
+    "rank": 6,
+    "status": "gathering",
+    "take_up": 0.2708
+   },
+   {
+    "code": "BC-08",
+    "name": "Wharf & Canal",
+    "pledged": 51,
+    "pledges_rank": 7,
+    "premises": 213,
+    "rank": 7,
+    "status": "gathering",
+    "take_up": 0.2394
+   },
+   {
+    "code": "BC-04",
+    "name": "Millbrook",
+    "pledged": 72,
+    "pledges_rank": 5,
+    "premises": 329,
+    "rank": 8,
+    "status": "gathering",
+    "take_up": 0.2188
+   }
+  ],
+  "plans": {
+   "plans": [
+    {
+     "business_only": false,
+     "code": "village-150",
+     "download_mbps": 150,
+     "monthly_pence": 2600,
+     "name": "Village 150",
+     "upload_mbps": 30
+    },
+    {
+     "business_only": false,
+     "code": "town-500",
+     "download_mbps": 500,
+     "monthly_pence": 3300,
+     "name": "Town 500",
+     "upload_mbps": 100
+    },
+    {
+     "business_only": false,
+     "code": "gigabit-900",
+     "download_mbps": 900,
+     "monthly_pence": 4200,
+     "name": "Gigabit 900",
+     "upload_mbps": 900
+    },
+    {
+     "business_only": true,
+     "code": "business-900",
+     "download_mbps": 900,
+     "monthly_pence": 5500,
+     "name": "Business 900",
+     "upload_mbps": 900
+    }
+   ],
+   "rules": {
+    "funding_threshold": 0.5,
+    "gross_margin": 0.6,
+    "months_counted": 24,
+    "rural_business_voucher_pence": 350000,
+    "rural_home_voucher_pence": 150000,
+    "take_up_threshold": 0.35
+   }
+  },
+  "pledge_created": {
+   "area": {
+    "blurb": "Semis and the 1930s streets climbing up from the station.",
+    "build_cost_pence": 8460000,
+    "build_month": "2027-01",
+    "code": "BC-03",
+    "confirmed_on": "2026-12-19",
+    "funding": 0.5814,
+    "funding_met": true,
+    "label": [
+     532,
+     208
+    ],
+    "name": "Station Hill",
+    "pledged": 99,
+    "pledged_value_pence": 4919040,
+    "pledges_still_needed": 0,
+    "premises": 282,
+    "rural": false,
+    "shape": "420,180 560,120 640,200 590,280 470,260",
+    "status": "confirmed",
+    "take_up": 0.3511,
+    "take_up_met": true,
+    "value_still_needed_pence": 0
+   },
+   "monthly_pence": 3300,
+   "plan": "town-500",
+   "reference": "BF-27CSPJ",
+   "triggered_build": {
+    "area": "BC-03",
+    "build_month": "2027-01",
+    "detail": "Station Hill met both thresholds; build booked for 2027-01"
+   },
+   "voucher_pence": 0,
+   "withdraw_code": "9G6GTM"
+  },
+  "pledge_duplicate": {
+   "error": "already_pledged",
+   "message": "Someone at this address has already pledged. One pledge per address is enough."
+  },
+  "pledge_invalid": {
+   "error": "invalid",
+   "message": "Tick the box to agree to be contacted about the build. Enter an email address like name@example.org."
+  },
+  "postcode_unknown": {
+   "error": "not_found",
+   "message": "BC9 9ZZ is not in the Brindlecombe build plan. Check it, or try a street name."
+  },
+  "premises_lookup": {
+   "postcode": "BC2 5SL",
+   "premises": [
+    {
+     "address": "1 Signal Rise",
+     "area": "BC-03",
+     "area_status": "gathering",
+     "id": 100023412582,
+     "kind": "home",
+     "plans": [
+      "village-150",
+      "town-500",
+      "gigabit-900"
+     ],
+     "pledged": false,
+     "street": "Signal Rise",
+     "voucher_pence": 0
+    },
+    {
+     "address": "2 Signal Rise",
+     "area": "BC-03",
+     "area_status": "gathering",
+     "id": 100023412597,
+     "kind": "home",
+     "plans": [
+      "village-150",
+      "town-500",
+      "gigabit-900"
+     ],
+     "pledged": true,
+     "street": "Signal Rise",
+     "voucher_pence": 0
+    },
+    {
+     "address": "3 Signal Rise",
+     "area": "BC-03",
+     "area_status": "gathering",
+     "id": 100023412613,
+     "kind": "home",
+     "plans": [
+      "village-150",
+      "town-500",
+      "gigabit-900"
+     ],
+     "pledged": true,
+     "street": "Signal Rise",
+     "voucher_pence": 0
+    },
+    {
+     "address": "4 Signal Rise",
+     "area": "BC-03",
+     "area_status": "gathering",
+     "id": 100023412651,
+     "kind": "home",
+     "plans": [
+      "village-150",
+      "town-500",
+      "gigabit-900"
+     ],
+     "pledged": true,
+     "street": "Signal Rise",
+     "voucher_pence": 0
+    },
+    {
+     "address": "5 Signal Rise",
+     "area": "BC-03",
+     "area_status": "gathering",
+     "id": 100023412671,
+     "kind": "home",
+     "plans": [
+      "village-150",
+      "town-500",
+      "gigabit-900"
+     ],
+     "pledged": true,
+     "street": "Signal Rise",
+     "voucher_pence": 0
+    },
+    {
+     "address": "6 Signal Rise",
+     "area": "BC-03",
+     "area_status": "gathering",
+     "id": 100023412703,
+     "kind": "home",
+     "plans": [
+      "village-150",
+      "town-500",
+      "gigabit-900"
+     ],
+     "pledged": true,
+     "street": "Signal Rise",
+     "voucher_pence": 0
+    },
+    {
+     "address": "7 Signal Rise",
+     "area": "BC-03",
+     "area_status": "gathering",
+     "id": 100023412726,
+     "kind": "home",
+     "plans": [
+      "village-150",
+      "town-500",
+      "gigabit-900"
+     ],
+     "pledged": false,
+     "street": "Signal Rise",
+     "voucher_pence": 0
+    },
+    {
+     "address": "Studio 8, Signal Rise",
+     "area": "BC-03",
+     "area_status": "gathering",
+     "id": 100023412737,
+     "kind": "business",
+     "plans": [
+      "village-150",
+      "town-500",
+      "gigabit-900",
+      "business-900"
+     ],
+     "pledged": false,
+     "street": "Signal Rise",
+     "voucher_pence": 0
+    },
+    {
+     "address": "Workshop 9, Signal Rise",
+     "area": "BC-03",
+     "area_status": "gathering",
+     "id": 100023412745,
+     "kind": "business",
+     "plans": [
+      "village-150",
+      "town-500",
+      "gigabit-900",
+      "business-900"
+     ],
+     "pledged": false,
+     "street": "Signal Rise",
+     "voucher_pence": 0
+    },
+    {
+     "address": "10 Signal Rise",
+     "area": "BC-03",
+     "area_status": "gathering",
+     "id": 100023412759,
+     "kind": "home",
+     "plans": [
+      "village-150",
+      "town-500",
+      "gigabit-900"
+     ],
+     "pledged": false,
+     "street": "Signal Rise",
+     "voucher_pence": 0
+    },
+    {
+     "address": "11 Signal Rise",
+     "area": "BC-03",
+     "area_status": "gathering",
+     "id": 100023412770,
+     "kind": "home",
+     "plans": [
+      "village-150",
+      "town-500",
+      "gigabit-900"
+     ],
+     "pledged": true,
+     "street": "Signal Rise",
+     "voucher_pence": 0
+    },
+    {
+     "address": "12 Signal Rise",
+     "area": "BC-03",
+     "area_status": "gathering",
+     "id": 100023412783,
+     "kind": "home",
+     "plans": [
+      "village-150",
+      "town-500",
+      "gigabit-900"
+     ],
+     "pledged": false,
+     "street": "Signal Rise",
+     "voucher_pence": 0
+    },
+    {
+     "address": "13 Signal Rise",
+     "area": "BC-03",
+     "area_status": "gathering",
+     "id": 100023412803,
+     "kind": "home",
+     "plans": [
+      "village-150",
+      "town-500",
+      "gigabit-900"
+     ],
+     "pledged": false,
+     "street": "Signal Rise",
+     "voucher_pence": 0
+    },
+    {
+     "address": "14 Signal Rise",
+     "area": "BC-03",
+     "area_status": "gathering",
+     "id": 100023412808,
+     "kind": "home",
+     "plans": [
+      "village-150",
+      "town-500",
+      "gigabit-900"
+     ],
+     "pledged": false,
+     "street": "Signal Rise",
+     "voucher_pence": 0
+    },
+    {
+     "address": "15 Signal Rise",
+     "area": "BC-03",
+     "area_status": "gathering",
+     "id": 100023412842,
+     "kind": "home",
+     "plans": [
+      "village-150",
+      "town-500",
+      "gigabit-900"
+     ],
+     "pledged": false,
+     "street": "Signal Rise",
+     "voucher_pence": 0
+    },
+    {
+     "address": "16 Signal Rise",
+     "area": "BC-03",
+     "area_status": "gathering",
+     "id": 100023412881,
+     "kind": "home",
+     "plans": [
+      "village-150",
+      "town-500",
+      "gigabit-900"
+     ],
+     "pledged": false,
+     "street": "Signal Rise",
+     "voucher_pence": 0
+    },
+    {
+     "address": "17 Signal Rise",
+     "area": "BC-03",
+     "area_status": "gathering",
+     "id": 100023412902,
+     "kind": "home",
+     "plans": [
+      "village-150",
+      "town-500",
+      "gigabit-900"
+     ],
+     "pledged": false,
+     "street": "Signal Rise",
+     "voucher_pence": 0
+    },
+    {
+     "address": "18 Signal Rise",
+     "area": "BC-03",
+     "area_status": "gathering",
+     "id": 100023412915,
+     "kind": "home",
+     "plans": [
+      "village-150",
+      "town-500",
+      "gigabit-900"
+     ],
+     "pledged": true,
+     "street": "Signal Rise",
+     "voucher_pence": 0
+    },
+    {
+     "address": "19 Signal Rise",
+     "area": "BC-03",
+     "area_status": "gathering",
+     "id": 100023412942,
+     "kind": "home",
+     "plans": [
+      "village-150",
+      "town-500",
+      "gigabit-900"
+     ],
+     "pledged": true,
+     "street": "Signal Rise",
+     "voucher_pence": 0
+    },
+    {
+     "address": "20 Signal Rise",
+     "area": "BC-03",
+     "area_status": "gathering",
+     "id": 100023412955,
+     "kind": "home",
+     "plans": [
+      "village-150",
+      "town-500",
+      "gigabit-900"
+     ],
+     "pledged": true,
+     "street": "Signal Rise",
+     "voucher_pence": 0
+    },
+    {
+     "address": "21 Signal Rise",
+     "area": "BC-03",
+     "area_status": "gathering",
+     "id": 100023412993,
+     "kind": "home",
+     "plans": [
+      "village-150",
+      "town-500",
+      "gigabit-900"
+     ],
+     "pledged": true,
+     "street": "Signal Rise",
+     "voucher_pence": 0
+    },
+    {
+     "address": "Workshop 22, Signal Rise",
+     "area": "BC-03",
+     "area_status": "gathering",
+     "id": 100023413013,
+     "kind": "business",
+     "plans": [
+      "village-150",
+      "town-500",
+      "gigabit-900",
+      "business-900"
+     ],
+     "pledged": true,
+     "street": "Signal Rise",
+     "voucher_pence": 0
+    },
+    {
+     "address": "23 Signal Rise",
+     "area": "BC-03",
+     "area_status": "gathering",
+     "id": 100023413039,
+     "kind": "home",
+     "plans": [
+      "village-150",
+      "town-500",
+      "gigabit-900"
+     ],
+     "pledged": true,
+     "street": "Signal Rise",
+     "voucher_pence": 0
+    },
+    {
+     "address": "24 Signal Rise",
+     "area": "BC-03",
+     "area_status": "gathering",
+     "id": 100023413046,
+     "kind": "home",
+     "plans": [
+      "village-150",
+      "town-500",
+      "gigabit-900"
+     ],
+     "pledged": true,
+     "street": "Signal Rise",
+     "voucher_pence": 0
+    },
+    {
+     "address": "25 Signal Rise",
+     "area": "BC-03",
+     "area_status": "gathering",
+     "id": 100023413067,
+     "kind": "home",
+     "plans": [
+      "village-150",
+      "town-500",
+      "gigabit-900"
+     ],
+     "pledged": true,
+     "street": "Signal Rise",
+     "voucher_pence": 0
+    },
+    {
+     "address": "26 Signal Rise",
+     "area": "BC-03",
+     "area_status": "gathering",
+     "id": 100023413098,
+     "kind": "home",
+     "plans": [
+      "village-150",
+      "town-500",
+      "gigabit-900"
+     ],
+     "pledged": true,
+     "street": "Signal Rise",
+     "voucher_pence": 0
+    },
+    {
+     "address": "27 Signal Rise",
+     "area": "BC-03",
+     "area_status": "gathering",
+     "id": 100023413105,
+     "kind": "home",
+     "plans": [
+      "village-150",
+      "town-500",
+      "gigabit-900"
+     ],
+     "pledged": false,
+     "street": "Signal Rise",
+     "voucher_pence": 0
+    },
+    {
+     "address": "28 Signal Rise",
+     "area": "BC-03",
+     "area_status": "gathering",
+     "id": 100023413114,
+     "kind": "home",
+     "plans": [
+      "village-150",
+      "town-500",
+      "gigabit-900"
+     ],
+     "pledged": false,
+     "street": "Signal Rise",
+     "voucher_pence": 0
+    },
+    {
+     "address": "29 Signal Rise",
+     "area": "BC-03",
+     "area_status": "gathering",
+     "id": 100023413134,
+     "kind": "home",
+     "plans": [
+      "village-150",
+      "town-500",
+      "gigabit-900"
+     ],
+     "pledged": false,
+     "street": "Signal Rise",
+     "voucher_pence": 0
+    },
+    {
+     "address": "30 Signal Rise",
+     "area": "BC-03",
+     "area_status": "gathering",
+     "id": 100023413144,
+     "kind": "home",
+     "plans": [
+      "village-150",
+      "town-500",
+      "gigabit-900"
+     ],
+     "pledged": false,
+     "street": "Signal Rise",
+     "voucher_pence": 0
+    },
+    {
+     "address": "Unit 31, Signal Rise",
+     "area": "BC-03",
+     "area_status": "gathering",
+     "id": 100023413152,
+     "kind": "business",
+     "plans": [
+      "village-150",
+      "town-500",
+      "gigabit-900",
+      "business-900"
+     ],
+     "pledged": true,
+     "street": "Signal Rise",
+     "voucher_pence": 0
+    },
+    {
+     "address": "32 Signal Rise",
+     "area": "BC-03",
+     "area_status": "gathering",
+     "id": 100023413191,
+     "kind": "home",
+     "plans": [
+      "village-150",
+      "town-500",
+      "gigabit-900"
+     ],
+     "pledged": false,
+     "street": "Signal Rise",
+     "voucher_pence": 0
+    },
+    {
+     "address": "33 Signal Rise",
+     "area": "BC-03",
+     "area_status": "gathering",
+     "id": 100023413213,
+     "kind": "home",
+     "plans": [
+      "village-150",
+      "town-500",
+      "gigabit-900"
+     ],
+     "pledged": false,
+     "street": "Signal Rise",
+     "voucher_pence": 0
+    },
+    {
+     "address": "34 Signal Rise",
+     "area": "BC-03",
+     "area_status": "gathering",
+     "id": 100023413248,
+     "kind": "home",
+     "plans": [
+      "village-150",
+      "town-500",
+      "gigabit-900"
+     ],
+     "pledged": false,
+     "street": "Signal Rise",
+     "voucher_pence": 0
+    },
+    {
+     "address": "35 Signal Rise",
+     "area": "BC-03",
+     "area_status": "gathering",
+     "id": 100023413282,
+     "kind": "home",
+     "plans": [
+      "village-150",
+      "town-500",
+      "gigabit-900"
+     ],
+     "pledged": true,
+     "street": "Signal Rise",
+     "voucher_pence": 0
+    },
+    {
+     "address": "36 Signal Rise",
+     "area": "BC-03",
+     "area_status": "gathering",
+     "id": 100023413305,
+     "kind": "home",
+     "plans": [
+      "village-150",
+      "town-500",
+      "gigabit-900"
+     ],
+     "pledged": false,
+     "street": "Signal Rise",
+     "voucher_pence": 0
+    },
+    {
+     "address": "37 Signal Rise",
+     "area": "BC-03",
+     "area_status": "gathering",
+     "id": 100023413339,
+     "kind": "home",
+     "plans": [
+      "village-150",
+      "town-500",
+      "gigabit-900"
+     ],
+     "pledged": false,
+     "street": "Signal Rise",
+     "voucher_pence": 0
+    },
+    {
+     "address": "38 Signal Rise",
+     "area": "BC-03",
+     "area_status": "gathering",
+     "id": 100023413375,
+     "kind": "home",
+     "plans": [
+      "village-150",
+      "town-500",
+      "gigabit-900"
+     ],
+     "pledged": false,
+     "street": "Signal Rise",
+     "voucher_pence": 0
+    },
+    {
+     "address": "39 Signal Rise",
+     "area": "BC-03",
+     "area_status": "gathering",
+     "id": 100023413396,
+     "kind": "home",
+     "plans": [
+      "village-150",
+      "town-500",
+      "gigabit-900"
+     ],
+     "pledged": false,
+     "street": "Signal Rise",
+     "voucher_pence": 0
+    },
+    {
+     "address": "40 Signal Rise",
+     "area": "BC-03",
+     "area_status": "gathering",
+     "id": 100023413413,
+     "kind": "home",
+     "plans": [
+      "village-150",
+      "town-500",
+      "gigabit-900"
+     ],
+     "pledged": true,
+     "street": "Signal Rise",
+     "voucher_pence": 0
+    }
+   ]
+  },
+  "schedule_after": [
+   {
+    "areas": [
+     {
+      "code": "BC-02",
+      "name": "Tannery Row"
+     },
+     {
+      "code": "BC-03",
+      "name": "Station Hill"
+     }
+    ],
+    "booked": 2,
+    "capacity": 2,
+    "month": "2027-01"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2027-02"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2027-03"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2027-04"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2027-05"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2027-06"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2027-07"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2027-08"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2027-09"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2027-10"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2027-11"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2027-12"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2028-01"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2028-02"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2028-03"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2028-04"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2028-05"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2028-06"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2028-07"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2028-08"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2028-09"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2028-10"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2028-11"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2028-12"
+   }
+  ],
+  "schedule_before": [
+   {
+    "areas": [
+     {
+      "code": "BC-02",
+      "name": "Tannery Row"
+     }
+    ],
+    "booked": 1,
+    "capacity": 2,
+    "month": "2027-01"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2027-02"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2027-03"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2027-04"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2027-05"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2027-06"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2027-07"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2027-08"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2027-09"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2027-10"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2027-11"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2027-12"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2028-01"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2028-02"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2028-03"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2028-04"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2028-05"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2028-06"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2028-07"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2028-08"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2028-09"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2028-10"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2028-11"
+   },
+   {
+    "areas": [],
+    "booked": 0,
+    "capacity": 2,
+    "month": "2028-12"
+   }
+  ],
+  "street_search": [
+   {
+    "area": "BC-05",
+    "postcode": "BC3 8LB",
+    "street": "Brindle Farm Lane"
+   },
+   {
+    "area": "BC-05",
+    "postcode": "BC3 6SY",
+    "street": "Church Lane"
+   },
+   {
+    "area": "BC-06",
+    "postcode": "BC3 4QL",
+    "street": "Coldharbour Lane"
+   },
+   {
+    "area": "BC-02",
+    "postcode": "BC1 5BS",
+    "street": "Hide Lane"
+   }
+  ],
+  "timeline": {
+   "series": {
+    "BC-01": [
+     1,
+     4,
+     10,
+     18,
+     28,
+     31,
+     41,
+     50,
+     63,
+     74,
+     84,
+     98,
+     113,
+     134,
+     145,
+     153
+    ],
+    "BC-02": [
+     0,
+     2,
+     8,
+     13,
+     18,
+     22,
+     32,
+     37,
+     42,
+     46,
+     54,
+     64,
+     76,
+     86,
+     99,
+     107
+    ],
+    "BC-03": [
+     0,
+     3,
+     5,
+     12,
+     20,
+     26,
+     31,
+     35,
+     42,
+     49,
+     55,
+     66,
+     78,
+     88,
+     93,
+     98
+    ],
+    "BC-04": [
+     1,
+     3,
+     5,
+     7,
+     11,
+     13,
+     18,
+     23,
+     30,
+     34,
+     38,
+     44,
+     50,
+     54,
+     62,
+     72
+    ],
+    "BC-05": [
+     1,
+     2,
+     3,
+     4,
+     8,
+     10,
+     13,
+     14,
+     18,
+     25,
+     31,
+     38,
+     40,
+     47,
+     54,
+     56
+    ],
+    "BC-06": [
+     0,
+     0,
+     0,
+     1,
+     2,
+     4,
+     6,
+     9,
+     9,
+     10,
+     11,
+     13,
+     14,
+     15,
+     16,
+     18
+    ],
+    "BC-07": [
+     0,
+     3,
+     4,
+     7,
+     8,
+     12,
+     18,
+     22,
+     27,
+     34,
+     39,
+     49,
+     60,
+     70,
+     76,
+     88
+    ],
+    "BC-08": [
+     0,
+     0,
+     3,
+     4,
+     5,
+     13,
+     15,
+     18,
+     22,
+     23,
+     28,
+     32,
+     38,
+     41,
+     48,
+     51
+    ]
+   },
+   "weeks": [
+    "2026-08-31",
+    "2026-09-07",
+    "2026-09-14",
+    "2026-09-21",
+    "2026-09-28",
+    "2026-10-05",
+    "2026-10-12",
+    "2026-10-19",
+    "2026-10-26",
+    "2026-11-02",
+    "2026-11-09",
+    "2026-11-16",
+    "2026-11-23",
+    "2026-11-30",
+    "2026-12-07",
+    "2026-12-14"
+   ]
+  },
+  "town": {
+   "areas": 8,
+   "areas_detail": [
+    {
+     "blurb": "The old centre: shops, flats over shops and the library.",
+     "build_cost_pence": 7627000,
+     "build_month": null,
+     "code": "BC-01",
+     "confirmed_on": "2026-03-02",
+     "funding": 1.053,
+     "funding_met": true,
+     "label": [
+      375,
+      262
+     ],
+     "name": "Market Square",
+     "pledged": 153,
+     "pledged_value_pence": 8030880,
+     "pledges_still_needed": 0,
+     "premises": 263,
+     "rural": false,
+     "shape": "300,200 420,180 470,260 430,330 320,340 280,270",
+     "status": "live",
+     "take_up": 0.5817,
+     "take_up_met": true,
+     "value_still_needed_pence": 0
+    },
+    {
+     "blurb": "Victorian terraces between the river and the old tannery.",
+     "build_cost_pence": 8091000,
+     "build_month": "2027-01",
+     "code": "BC-02",
+     "confirmed_on": "2026-11-28",
+     "funding": 0.6437,
+     "funding_met": true,
+     "label": [
+      232,
+      280
+     ],
+     "name": "Tannery Row",
+     "pledged": 107,
+     "pledged_value_pence": 5208480,
+     "pledges_still_needed": 0,
+     "premises": 261,
+     "rural": false,
+     "shape": "170,190 300,200 280,270 320,340 220,360 150,290",
+     "status": "confirmed",
+     "take_up": 0.41,
+     "take_up_met": true,
+     "value_still_needed_pence": 0
+    },
+    {
+     "blurb": "Semis and the 1930s streets climbing up from the station.",
+     "build_cost_pence": 8460000,
+     "build_month": null,
+     "code": "BC-03",
+     "confirmed_on": null,
+     "funding": 0.5758,
+     "funding_met": true,
+     "label": [
+      532,
+      208
+     ],
+     "name": "Station Hill",
+     "pledged": 98,
+     "pledged_value_pence": 4871520,
+     "pledges_still_needed": 1,
+     "premises": 282,
+     "rural": false,
+     "shape": "420,180 560,120 640,200 590,280 470,260",
+     "status": "gathering",
+     "take_up": 0.3475,
+     "take_up_met": false,
+     "value_still_needed_pence": 0
+    },
+    {
+     "blurb": "Post-war estate either side of the mill leat.",
+     "build_cost_pence": 11186000,
+     "build_month": null,
+     "code": "BC-04",
+     "confirmed_on": null,
+     "funding": 0.3068,
+     "funding_met": false,
+     "label": [
+      398,
+      415
+     ],
+     "name": "Millbrook",
+     "pledged": 72,
+     "pledged_value_pence": 3431520,
+     "pledges_still_needed": 44,
+     "premises": 329,
+     "rural": false,
+     "shape": "320,340 430,330 500,420 420,500 300,470",
+     "status": "gathering",
+     "take_up": 0.2188,
+     "take_up_met": false,
+     "value_still_needed_pence": 2161480
+    },
+    {
+     "blurb": "The hill village above the town, and its outlying farms.",
+     "build_cost_pence": 27105000,
+     "build_month": null,
+     "code": "BC-05",
+     "confirmed_on": null,
+     "funding": 0.4642,
+     "funding_met": false,
+     "label": [
+      365,
+      118
+     ],
+     "name": "Upper Brindle",
+     "pledged": 56,
+     "pledged_value_pence": 12582080,
+     "pledges_still_needed": 0,
+     "premises": 139,
+     "rural": true,
+     "shape": "170,190 230,60 420,40 560,120 420,180 300,200",
+     "status": "gathering",
+     "take_up": 0.4029,
+     "take_up_met": true,
+     "value_still_needed_pence": 970420
+    },
+    {
+     "blurb": "Scattered farms, holiday lets and a caravan park.",
+     "build_cost_pence": 15120000,
+     "build_month": null,
+     "code": "BC-06",
+     "confirmed_on": null,
+     "funding": 0.248,
+     "funding_met": false,
+     "label": [
+      118,
+      255
+     ],
+     "name": "Coldharbour",
+     "pledged": 18,
+     "pledged_value_pence": 3749600,
+     "pledges_still_needed": 5,
+     "premises": 63,
+     "rural": true,
+     "shape": "40,120 230,60 170,190 150,290 220,360 60,420",
+     "status": "gathering",
+     "take_up": 0.2857,
+     "take_up_met": false,
+     "value_still_needed_pence": 3810400
+    },
+    {
+     "blurb": "New-build estate on the Kingsmead fields, finished 2024.",
+     "build_cost_pence": 8450000,
+     "build_month": null,
+     "code": "BC-07",
+     "confirmed_on": null,
+     "funding": 0.5061,
+     "funding_met": true,
+     "label": [
+      600,
+      342
+     ],
+     "name": "Kingsmead",
+     "pledged": 88,
+     "pledged_value_pence": 4276800,
+     "pledges_still_needed": 26,
+     "premises": 325,
+     "rural": false,
+     "shape": "470,260 590,280 640,200 760,260 720,420 500,420 430,330",
+     "status": "gathering",
+     "take_up": 0.2708,
+     "take_up_met": false,
+     "value_still_needed_pence": 0
+    },
+    {
+     "blurb": "Canal-side workshops, the business park and boat moorings.",
+     "build_cost_pence": 8946000,
+     "build_month": null,
+     "code": "BC-08",
+     "confirmed_on": null,
+     "funding": 0.3474,
+     "funding_met": false,
+     "label": [
+      200,
+      442
+     ],
+     "name": "Wharf & Canal",
+     "pledged": 51,
+     "pledged_value_pence": 3107520,
+     "pledges_still_needed": 24,
+     "premises": 213,
+     "rural": false,
+     "shape": "60,420 220,360 320,340 300,470 160,520",
+     "status": "gathering",
+     "take_up": 0.2394,
+     "take_up_met": false,
+     "value_still_needed_pence": 1365480
+    }
+   ],
+   "confirmed": 1,
+   "live": 1,
+   "pledged": 643,
+   "premises": 1875
+  }
+ },
+ "samples": {
+  "free_premise": 100023412582,
+  "postcode": "BC2 5SL",
+  "taken_premise": 100023412597
+ },
+ "today": "2026-12-19"
+}

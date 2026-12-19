@@ -1,0 +1,55 @@
+// Design tokens. Palette from fibre-optic cable: single-mode yellow jacket, aqua OM3, navy duct.
+:root {
+  --ground: #eef1f4;
+  --surface: #fff;
+  --surface-2: #f6f8fa;
+  --ink: #0f2236;
+  --muted: #45566a;
+  --line: #c3cdd8;
+  --strand: #f2c300; // fills only: too light for text on the light ground
+  --strand-ink: #0f2236; // text placed on strand yellow
+  --aqua: #00737a;
+  --aqua-soft: #d4ecee;
+  --live: #1f7a3a;
+  --danger: #a5221a;
+  --danger-soft: #fbe9e7;
+  --area-fill: #dfe6ee;
+  --area-stroke: #8a9bb0;
+  --river: #b9d6e6;
+  --focus: #0b5cd5;
+  --font-display: 'Archivo Variable', 'Arial Narrow', sans-serif;
+  --font-body: 'Public Sans Variable', 'Helvetica Neue', arial, sans-serif;
+  --radius: 4px;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+  --measure: 66ch;
+  --page: 72rem;
+
+  color-scheme: light;
+
+  @media (prefers-color-scheme: dark) {
+    --ground: #0b1622;
+    --surface: #122133;
+    --surface-2: #172a40;
+    --ink: #e8eef5;
+    --muted: #a7b6c7;
+    --line: #2f4560;
+    --strand: #f5cc2a;
+    --strand-ink: #0b1622;
+    --aqua: #5fd3d8;
+    --aqua-soft: #12383d;
+    --live: #6fd18b;
+    --danger: #ff9a8f;
+    --danger-soft: #3a1714;
+    --area-fill: #1a2e45;
+    --area-stroke: #4b6380;
+    --river: #1d3d55;
+    --focus: #8ab8ff;
+
+    color-scheme: dark;
+  }
+}
