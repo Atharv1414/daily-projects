@@ -54,9 +54,7 @@ INSTANTIATE_TEST_SUITE_P(
                       BadRow{"A,B,C,1,1200,1000,1000,100,0,1", "expected 11 fields"},
                       BadRow{"A,B,\"C, D\",1,1200,1000,1000,100,0,,1", "quoted"},
                       BadRow{",B,C,1,1200,1000,1000,100,0,,1", "must not be empty"}),
-    [](const ::testing::TestParamInfo<BadRow>& info) {
-        return "case" + std::to_string(info.index);
-    });
+    [](const ::testing::TestParamInfo<BadRow>& row) { return "case" + std::to_string(row.index); });
 
 TEST(Manifest, RejectsWrongHeaderAndEmptyInput) {
     EXPECT_FALSE(parse_manifest("sku,qty\nA,1\n"));
