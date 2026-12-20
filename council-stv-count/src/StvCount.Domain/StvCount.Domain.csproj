@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Pure domain: counting rules only, no I/O, no packages. -->
+
+</Project>

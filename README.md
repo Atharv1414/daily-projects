@@ -110,6 +110,7 @@ Every project solves a realistic business problem, ships with tests and its own 
 | 098 | 2026-12-19 | [📦 Trailer Load Planner](trailer-load-planner/) | Software Engineer | C++20, CMake, GoogleTest, extreme-point 3D packing, axle-load statics, std::jthread multi-start search, ASan/UBSan |
 | 099 | 2026-12-19 | [📡 Brindlecombe Fibre: Street-by-Street Pledge Register](brindlecombe-fibre/) | Front-End Engineer | React 19, JavaScript, Vite, SCSS, SVG town map, React Bits CountUp, Vitest, Playwright + axe; FastAPI, SQLAlchemy, MySQL 8.4 (exactly-once build trigger, idempotency keys, window functions), pytest + Hypothesis |
 | 100 | 2026-12-19 | [💳 SaaS Subscription Billing API](subscription-billing-api/) | Software Engineer | Python, FastAPI, SQLAlchemy 2.0 + SQLite (CHECK constraints, partial unique indexes), Pydantic v2: trials, anchored billing periods, day-based proration with account credit, UK VAT to the penny, dunning retries (days 3/8/15) with write-off, idempotency keys, date-ordered idempotent billing run, HMAC-signed events, seeded six-month simulation (86% of failed invoices recovered); 43 tests, 99% coverage |
+| 101 | 2026-12-20 | [🗳 Council Election STV Count](council-stv-count/) | Software Engineer | C# / .NET 10, ASP.NET Core minimal APIs, SQLite (triggers, hash-chained audit log): Scottish STV rules in exact integer arithmetic, lots drawn by people, two-person adjudication, independent verifier, Meek comparison, Python cross-check |
 
 ## Portfolio projects
 
