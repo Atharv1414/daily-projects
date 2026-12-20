@@ -1,0 +1,29 @@
+version: 2
+
+seeds:
+  - name: lines
+    description: >
+      The six bottling lines. The last six columns drive the generator only and are never read
+      past the raw layer.
+    columns:
+      - name: line_id
+        data_tests: [unique, not_null]
+  - name: products
+    description: Products with their format, nominal fill and contribution per unit in pence.
+    columns:
+      - name: product_id
+        data_tests: [unique, not_null]
+      - name: contribution_pence
+        description: Selling price less variable cost for one unit.
+  - name: shift_patterns
+    description: Shift start and end in local (UK) hours. The night shift ends the next day.
+  - name: stop_reasons
+    description: Reason codes that operators choose on the line terminal, and the loss each one belongs to.
+    columns:
+      - name: reason_code
+        data_tests: [unique, not_null]
+  - name: ideal_rate_changes
+    description: Every ideal rate ever set, with the date it applies from. Source of the SCD2 dimension.
+    config:
+      column_types:
+        effective_from: date

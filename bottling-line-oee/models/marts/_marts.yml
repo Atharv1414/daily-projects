@@ -1,0 +1,181 @@
+version: 2
+
+models:
+  - name: dim_ideal_rate
+    description: Ideal rates as a type 2 dimension. A shift is always judged by the rate valid on its day.
+    columns:
+      - name: rate_key
+        data_tests: [unique, not_null]
+  - name: dim_line
+    description: The bottling lines.
+    columns:
+      - name: line_id
+        data_tests: [unique, not_null]
+  - name: fct_stop
+    description: One row per logged stop, joined up across shift changes.
+    columns:
+      - name: reason_code
+        data_tests:
+          - relationships:
+              arguments: {to: ref('stop_reasons'), field: reason_code}
+  - name: fct_shift_oee
+    description: >
+      One row per staffed shift, all in seconds. Planned time equals good time plus nine losses,
+      to the second, for every shift.
+    columns:
+      - name: shift_key
+        data_tests: [unique, not_null]
+      - name: rate_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_ideal_rate'), field: rate_key}
+      - name: planned_seconds
+        description: Staffed time less planned stops (meal breaks and the weekly deep clean).
+      - name: output_seconds
+        description: How long the units made would have taken at the ideal rate. Includes rejects.
+      - name: good_seconds
+        description: The same for good units only. Divided by planned time this is OEE.
+      - name: slow_running_seconds
+        description: Running time not explained by output or micro-stops. Can be slightly negative.
+  - name: fct_oee_loss
+    description: The nine losses as rows, with the units and contribution they cost.
+    columns:
+      - name: loss
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - Breakdowns
+                  - Changeovers
+                  - Waiting
+                  - Logged short stops
+                  - Not coded
+                  - Micro-stops
+                  - Slow running
+                  - Start-up rejects
+                  - Production rejects
+      - name: oee_factor
+        data_tests:
+          - accepted_values:
+              arguments: {values: [Availability, Performance, Quality]}
+  - name: mart_oee_summary
+    description: OEE and its three factors for the site, each line, week, shift, and line by week.
+    columns:
+      - name: level
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments: {values: ["site", "line", "week", "shift", "line and week"]}
+  - name: mart_loss_tree
+    description: Losses by line, largest first. Line 0 is the whole site.
+  - name: mart_downtime_pareto
+    description: Logged stop reasons by line with their running share of the hours.
+  - name: mart_reliability
+    description: MTBF in running hours and MTTR in minutes.
+    columns:
+      - name: line_id
+        data_tests: [unique, not_null]
+  - name: mart_changeover_matrix
+    description: Changeover times between formats, raw and adjusted for how slow each line is.
+  - name: mart_changeover_sequence
+    description: Every round trip through the formats, shortest first.
+    columns:
+      - name: route_rank
+        data_tests: [unique, not_null]
+  - name: mart_standard_change
+    description: Splits a rise in OEE after a change of ideal rate into real change and easier target.
+  - name: mart_speed_trend
+    description: Linear trend of weekly running speed by line.
+  - name: mart_fill_control
+    description: X-bar and R chart points with frozen limits and four Western Electric rules.
+  - name: mart_fill_episodes
+    description: Runs of control chart signals joined into episodes.
+
+unit_tests:
+  - name: oee_losses_add_up_for_one_shift
+    description: >
+      Ten hours planned. 1 unit per second ideal. 8 hours running, 25,200 units, 720 rejects.
+    model: fct_shift_oee
+    given:
+      - input: ref('int_shift_orders')
+        rows:
+          - {shift_key: s, line_id: 1, shift_date: "2026-09-02", shift_code: E, shift_seconds: 37800, ideal_units_per_second: 1.0}
+      - input: ref('int_state_intervals')
+        rows:
+          - {shift_key: s, state_code: RUN, seconds: 28800}
+          - {shift_key: s, state_code: MEAL, seconds: 1800}
+          - {shift_key: s, state_code: BRK_FILLER, seconds: 3600}
+          - {shift_key: s, state_code: CHANGEOVER, seconds: 3600}
+      - input: ref('stop_reasons')
+        rows:
+          - {reason_code: MEAL, loss_category: Planned stop, is_planned: true}
+          - {reason_code: BRK_FILLER, loss_category: Breakdown, is_planned: false}
+          - {reason_code: CHANGEOVER, loss_category: Changeover, is_planned: false}
+      - input: ref('int_running_minutes')
+        rows:
+          - {shift_key: s, units: 25200, rejects: 600, output_seconds: 25200, reject_seconds: 600, run_seconds: 27600, is_micro_stop: false, is_startup: false}
+          - {shift_key: s, units: 0, rejects: 120, output_seconds: 0, reject_seconds: 120, run_seconds: 1200, is_micro_stop: true, is_startup: true}
+    expect:
+      rows:
+        - {planned_seconds: 36000, run_seconds: 28800, output_seconds: 25200, good_seconds: 24480, breakdown_seconds: 3600, changeover_seconds: 3600, micro_stop_seconds: 1200, slow_running_seconds: 2400, startup_reject_seconds: 120, production_reject_seconds: 600, week_start: "2026-08-31"}
+  - name: an_easier_standard_is_not_an_improvement
+    model: mart_standard_change
+    given:
+      - input: ref('dim_ideal_rate')
+        rows:
+          - {line_id: 3, format: 330ml, version: 1, valid_from: "2025-01-01"}
+          - {line_id: 3, format: 330ml, version: 2, valid_from: "2026-10-12"}
+      - input: ref('fct_shift_oee')
+        rows:
+          - {line_id: 3, shift_date: "2026-10-01", good_seconds: 600, planned_seconds: 1000, ideal_units_per_second: 10.0, original_units_per_second: 10.0}
+          - {line_id: 3, shift_date: "2026-10-20", good_seconds: 750, planned_seconds: 1000, ideal_units_per_second: 8.0, original_units_per_second: 10.0}
+    expect:
+      rows:
+        - {line_id: 3, reported_before: 0.6, reported_after: 0.75, like_for_like_before: 0.6, like_for_like_after: 0.6}
+  - name: a_stop_across_a_handover_is_one_stop
+    model: fct_stop
+    given:
+      - input: ref('int_state_intervals')
+        rows:
+          - {shift_key: early, line_id: 1, state_code: BRK_FILLER, start_utc: "2026-09-01 12:30:00", end_utc: "2026-09-01 13:00:00", seconds: 1800}
+          - {shift_key: late, line_id: 1, state_code: BRK_FILLER, start_utc: "2026-09-01 13:00:00", end_utc: "2026-09-01 13:10:00", seconds: 600}
+          - {shift_key: late, line_id: 1, state_code: BRK_FILLER, start_utc: "2026-09-01 15:00:00", end_utc: "2026-09-01 15:05:00", seconds: 300}
+      - input: ref('stop_reasons')
+        rows:
+          - {reason_code: BRK_FILLER, reason_name: Filler breakdown, loss_category: Breakdown, is_planned: false}
+    expect:
+      rows:
+        - {stop_no: 1, shift_key: early, seconds: 2400}
+        - {stop_no: 2, shift_key: late, seconds: 300}
+  - name: signals_close_together_are_one_episode
+    model: mart_fill_episodes
+    given:
+      - input: ref('mart_fill_control')
+        rows:
+          - {line_id: 1, check_no: 3, mean_signal: true, mean_ml: 1.0, centre_ml: 2.0, rule_1: true}
+          - {line_id: 1, check_no: 5, mean_signal: false, mean_ml: 2.0, centre_ml: 2.0, rule_1: false}
+          - {line_id: 1, check_no: 7, mean_signal: true, mean_ml: 1.5, centre_ml: 2.0, rule_1: false}
+          - {line_id: 1, check_no: 12, mean_signal: true, mean_ml: 3.0, centre_ml: 2.0, rule_1: true}
+          - {line_id: 2, check_no: 13, mean_signal: true, mean_ml: 3.0, centre_ml: 2.0, rule_1: true}
+    expect:
+      rows:
+        - {line_id: 1, episode: 1, signals: 2, shift_ml: -0.75, beyond_limits: 1}
+        - {line_id: 1, episode: 2, signals: 1, shift_ml: 1.0, beyond_limits: 1}
+        - {line_id: 2, episode: 1, signals: 1, shift_ml: 1.0, beyond_limits: 1}
+  - name: the_shortest_round_trip_respects_direction
+    description: A to B to C is cheap, the other way round is dear.
+    model: mart_changeover_sequence
+    given:
+      - input: ref('mart_changeover_matrix')
+        rows:
+          - {from_format: a, to_format: b, adjusted_minutes: 10}
+          - {from_format: b, to_format: c, adjusted_minutes: 10}
+          - {from_format: c, to_format: a, adjusted_minutes: 10}
+          - {from_format: b, to_format: a, adjusted_minutes: 40}
+          - {from_format: c, to_format: b, adjusted_minutes: 40}
+          - {from_format: a, to_format: c, adjusted_minutes: 40}
+    expect:
+      rows:
+        - {route: a > b > c > a, minutes: 30, route_rank: 1, minutes_over_best: 0}
+        - {route: a > c > b > a, minutes: 120, route_rank: 2, minutes_over_best: 90}

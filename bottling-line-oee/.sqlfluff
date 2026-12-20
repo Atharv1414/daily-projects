@@ -1,0 +1,23 @@
+[sqlfluff]
+templater = dbt
+dialect = duckdb
+max_line_length = 100
+# column_count: the generators add a few repeated rows with "select * from versions union all ...".
+exclude_rules = structure.column_order, ambiguous.column_count
+
+[sqlfluff:templater:dbt]
+project_dir = .
+profiles_dir = .
+
+[sqlfluff:indentation]
+indent_unit = space
+tab_space_size = 4
+
+[sqlfluff:rules:capitalisation.keywords]
+capitalisation_policy = lower
+
+[sqlfluff:rules:capitalisation.functions]
+extended_capitalisation_policy = lower
+
+[sqlfluff:rules:references.keywords]
+ignore_words = format,level,version,minutes,days,loss,state,route,period,second,minute

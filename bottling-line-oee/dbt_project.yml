@@ -1,0 +1,50 @@
+name: bottling_line_oee
+version: "1.0.0"
+config-version: 2
+profile: bottling_line_oee
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+analysis-paths: ["analyses"]
+target-path: target
+clean-targets: ["target"]
+
+vars:
+  # The generated operation: 13 weeks from a Monday. The clocks go back inside them, on 25 October.
+  start_date: "2026-08-31"
+  days: 91
+  # Only readings that had arrived by this moment are visible. Used to rehearse incremental loads.
+  loaded_until: "2999-12-31 00:00:00"
+  # Incremental output model: how many days to work through again, to pick up late readings.
+  incremental_lookback_days: 2
+  # A running minute that makes less than this share of its ideal output counts as a micro-stop.
+  micro_stop_threshold: 0.5
+  # Rejects this soon after a changeover are start-up rejects, later ones are production rejects.
+  startup_minutes: 20
+  # The PLC counter is 16 bits wide and goes back to 0 after 65,535.
+  counter_modulus: 65536
+  # Faster than any line can go. Tells a counter that wrapped from one that restarted.
+  max_units_per_minute: 1000
+  # Control limits come from each line's first weeks, then stay frozen.
+  spc_baseline_days: 28
+
+seeds:
+  bottling_line_oee:
+    +schema: raw
+
+models:
+  bottling_line_oee:
+    generated:
+      +materialized: table
+      +schema: raw
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: table
+      +schema: intermediate
+    marts:
+      +materialized: table
+      +schema: marts

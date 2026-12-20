@@ -1,0 +1,13 @@
+reason_code,reason_name,loss_category,is_planned
+MEAL,Meal break,Planned stop,true
+CIP,Weekly deep clean,Planned stop,true
+CHANGEOVER,Product changeover,Changeover,false
+BRK_FILLER,Filler breakdown,Breakdown,false
+BRK_LABELLER,Labeller breakdown,Breakdown,false
+BRK_CONVEYOR,Conveyor breakdown,Breakdown,false
+BRK_CAPPER,Capper breakdown,Breakdown,false
+BRK_PALLETISER,Palletiser breakdown,Breakdown,false
+NO_MATERIAL,Waiting for material,Waiting,false
+NO_OPERATOR,Waiting for an operator,Waiting,false
+JAM,Short jam,Minor stop,false
+UNKNOWN,Not coded,Not coded,false

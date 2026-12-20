@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: raw_rota
+    description: Staffed shifts by line and local date.
+  - name: raw_orders
+    description: Production orders with the shift they start in.
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+  - name: sim_minutes
+    description: Generator only. The true state and output of every line in every minute.
+  - name: raw_machine_events
+    description: State-change messages, with repeats, later versions and missing OFF messages.
+  - name: raw_counter_readings
+    description: Minute readings of the 16-bit unit and reject counters, with gaps, repeats and late arrivals.
+  - name: raw_fill_checks
+    description: Individual fill volumes from half-hourly checks of five bottles.

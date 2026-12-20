@@ -1,0 +1,20 @@
+version: 2
+
+exposures:
+  - name: oee_dashboard
+    label: Bottling OEE dashboard
+    type: dashboard
+    maturity: high
+    description: >
+      One self-contained HTML page (docs/dashboard.html) built by scripts/build_dashboard.py. It holds
+      no logic beyond adding up rows of fct_oee_loss and fct_shift_oee for the chosen line and weeks.
+    depends_on:
+      - ref('fct_shift_oee')
+      - ref('fct_oee_loss')
+      - ref('mart_downtime_pareto')
+      - ref('mart_standard_change')
+      - ref('mart_fill_control')
+      - ref('dim_line')
+    owner:
+      name: Plant performance team
+      email: performance@ashmere-drinks.example

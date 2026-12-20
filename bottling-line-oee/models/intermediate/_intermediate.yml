@@ -1,0 +1,63 @@
+version: 2
+
+models:
+  - name: int_state_intervals
+    description: What each line was doing, as intervals that never overlap and never leave their shift.
+    columns:
+      - name: seconds
+        data_tests: [not_null]
+  - name: int_minute_output
+    description: Units and rejects since the previous reading, after wrap-round and restarts. Incremental.
+    columns:
+      - name: counter_event
+        data_tests:
+          - accepted_values:
+              arguments: {values: ["first", "normal", "wrapped", "rejects wrapped", "restarted"]}
+  - name: int_shift_orders
+    description: Order, product and ideal rate in force for each shift.
+    columns:
+      - name: shift_key
+        data_tests: [unique, not_null]
+  - name: int_running_minutes
+    description: Output and logged running time of each counter reading, with micro-stop and start-up flags.
+
+unit_tests:
+  - name: counter_wraps_restarts_and_skips_a_lost_reading
+    model: int_minute_output
+    overrides:
+      macros:
+        is_incremental: false
+    given:
+      - input: ref('stg_counter_readings')
+        rows:
+          - {line_id: 1, read_utc: "2026-09-01 10:01:00", unit_counter: 65000, reject_counter: 10}
+          - {line_id: 1, read_utc: "2026-09-01 10:02:00", unit_counter: 65500, reject_counter: 12}
+          - {line_id: 1, read_utc: "2026-09-01 10:03:00", unit_counter: 464, reject_counter: 13}
+          - {line_id: 1, read_utc: "2026-09-01 10:05:00", unit_counter: 1464, reject_counter: 13}
+          - {line_id: 1, read_utc: "2026-09-01 10:06:00", unit_counter: 300, reject_counter: 1}
+    expect:
+      rows:
+        - {read_utc: "2026-09-01 10:01:00", counter_event: first, units: 0, rejects: 0, minutes_covered: 1}
+        - {read_utc: "2026-09-01 10:02:00", counter_event: normal, units: 500, rejects: 2, minutes_covered: 1}
+        - {read_utc: "2026-09-01 10:03:00", counter_event: wrapped, units: 500, rejects: 1, minutes_covered: 1}
+        - {read_utc: "2026-09-01 10:05:00", counter_event: normal, units: 1000, rejects: 0, minutes_covered: 2}
+        - {read_utc: "2026-09-01 10:06:00", counter_event: restarted, units: 300, rejects: 1, minutes_covered: 1}
+  - name: intervals_are_clipped_split_and_joined
+    model: int_state_intervals
+    given:
+      - input: ref('stg_shifts')
+        rows:
+          - {shift_key: early, line_id: 1, start_utc: "2026-11-02 06:00:00", end_utc: "2026-11-02 14:00:00"}
+          - {shift_key: late, line_id: 1, start_utc: "2026-11-02 14:00:00", end_utc: "2026-11-02 22:00:00"}
+      - input: ref('stg_machine_events')
+        rows:
+          - {line_id: 1, event_utc: "2026-11-02 06:00:00", state_code: RUN}
+          - {line_id: 1, event_utc: "2026-11-02 08:00:00", state_code: RUN}
+          - {line_id: 1, event_utc: "2026-11-02 13:30:00", state_code: BRK_FILLER}
+          - {line_id: 1, event_utc: "2026-11-02 14:10:00", state_code: RUN}
+    expect:
+      rows:
+        - {shift_key: early, state_code: RUN, seconds: 27000}
+        - {shift_key: early, state_code: BRK_FILLER, seconds: 1800}
+        - {shift_key: late, state_code: BRK_FILLER, seconds: 600}
+        - {shift_key: late, state_code: RUN, seconds: 28200}

@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashmere Drinks: bottling OEE</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#f9f9f9, #0b0b0b);
+  --surface: light-dark(#ffffff, #191919);
+  --ink: light-dark(#191919, #efefef);
+  --ink-2: light-dark(#666666, #9c9c9c);
+  --grid: light-dark(#e7e7e7, #303030);
+  --axis: light-dark(#c2c2c2, #474747);
+  --ring: light-dark(rgb(11 11 11 / .1), rgb(255 255 255 / .1));
+  --s1: light-dark(#257de0, #338ced);
+  --s2: light-dark(#f47230, #e76624);
+  --s3: light-dark(#00b894, #00a888);
+  --critical: #dc3c3d;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1180px; margin: 0 auto; padding: 28px 20px 48px; }
+h1 { font-size: 26px; line-height: 1.2; margin: 0 0 4px; text-wrap: balance; }
+h2 { font-size: 16px; margin: 0; }
+p { margin: 0; }
+.sub { color: var(--ink-2); max-width: 75ch; }
+.filters { display: flex; flex-wrap: wrap; gap: 12px 16px; margin: 20px 0; }
+.filters label { display: grid; gap: 4px; font-size: 13px; color: var(--ink-2); }
+select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 7px 10px; min-height: 40px; }
+:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+.tiles { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.card { background: var(--surface); border: 1px solid var(--ring); border-radius: 8px; padding: 18px; min-width: 0; }
+.tile b { display: block; font-size: 30px; line-height: 1.2; font-weight: 600; }
+.tile:first-child b { font-size: 44px; }
+.tile span { color: var(--ink-2); font-size: 13px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.wide { grid-column: 1 / -1; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--ink-2); margin-top: 8px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+svg { display: block; width: 100%; height: auto; margin-top: 10px; overflow: visible; }
+svg text { font-size: 12px; fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+svg text.v { fill: var(--ink); }
+.hit { fill: transparent; }
+.hit:hover { fill: var(--ring); }
+details { margin-top: 12px; font-size: 13px; }
+summary { cursor: pointer; color: var(--ink-2); }
+.scroll { overflow-x: auto; max-height: 300px; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 5px 8px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+#tip { position: fixed; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--axis); border-radius: 6px; padding: 7px 10px; font-size: 13px; box-shadow: 0 4px 14px rgb(0 0 0 / .18); visibility: hidden; max-width: 260px; white-space: pre-line; }
+footer { margin-top: 24px; color: var(--ink-2); font-size: 13px; }
+@media (max-width: 760px) { .tiles { grid-template-columns: repeat(3, 1fr); } .card { padding: 14px; } .tile b { font-size: 24px; } .plot { overflow-x: auto; } .plot svg { min-width: 820px; } .tiles .tile:first-child { grid-column: 1 / -1; } .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Bottling OEE and where the rest of it went</h1>
+  <p class="sub">Ashmere Drinks, six lines, 31 August to 29 November 2026. OEE is good output as a share of what a line could make in its planned time.</p>
+  <div class="filters">
+    <label>Line <select id="line"></select></label>
+    <label>From week <select id="from"></select></label>
+    <label>To week <select id="to"></select></label>
+  </div>
+  <section class="tiles" id="tiles" aria-live="polite"></section>
+  <section class="grid">
+    <article class="card"><h2>Planned time lost, in points of OEE</h2><p class="sub">With OEE itself, these add up to 100.</p><div id="losses"></div></article>
+    <article class="card"><h2>Logged stops, hours by reason</h2><p class="sub">Slow running and micro-stops are not logged, so they are not here.</p><div id="stops"></div></article>
+    <article class="card wide"><h2>OEE by week</h2><p class="sub" id="trendnote"></p><div id="trend"></div></article>
+    <article class="card wide"><h2 id="filltitle"></h2><p class="sub">Mean of five bottles, in ml over the nominal fill. Limits come from the first four weeks.</p><div id="fill"></div></article>
+  </section>
+  <footer>Ashmere Drinks is fictional and all data is generated. Built from the dbt marts by scripts/build_dashboard.py.</footer>
+</main>
+<div id="tip" role="status"></div>
+<script>
+const D = /*DATA*/null;
+const $ = (id) => document.getElementById(id);
+const COLOUR = { Availability: 'var(--s1)', Performance: 'var(--s2)', Quality: 'var(--s3)' };
+const weeks = [...new Set(D.weekly.map((r) => r[1]))];
+const rows = D.weekly.map((r) => Object.fromEntries(D.columns.map((c, i) => [c, r[i]])));
+const pct = (x, d = 1) => `${(100 * x).toFixed(d)}%`;
+const day = (iso) => new Date(`${iso}T12:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+const sum = (list, key) => list.reduce((t, r) => t + r[key], 0);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+
+const state = { line: 0, from: weeks[0], to: weeks.at(-1) };
+for (const [key, value] of new URLSearchParams(location.hash.slice(1))) {
+  if (key === 'line' && D.lines.some(([id]) => id === +value)) state.line = +value;
+  if ((key === 'from' || key === 'to') && weeks.includes(value)) state[key] = value;
+}
+
+const options = (list, chosen) => list.map(([v, t]) => `<option value="${v}"${String(v) === String(chosen) ? ' selected' : ''}>${esc(t)}</option>`).join('');
+for (const key of ['line', 'from', 'to']) {
+  $(key).addEventListener('change', (e) => {
+    state[key] = key === 'line' ? +e.target.value : e.target.value;
+    if (state.from > state.to) state[key === 'from' ? 'to' : 'from'] = e.target.value;
+    history.replaceState(null, '', `#${new URLSearchParams(state)}`);
+    draw();
+  });
+}
+
+const tip = $('tip');
+document.addEventListener('pointermove', (e) => {
+  const text = e.target.closest?.('[data-tip]')?.dataset.tip;
+  tip.style.visibility = text ? 'visible' : 'hidden';
+  if (!text) return;
+  tip.textContent = text;
+  tip.style.left = `${Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8)}px`;
+  tip.style.top = `${Math.min(e.clientY + 14, innerHeight - tip.offsetHeight - 8)}px`;
+});
+
+const table = (head, body) => `<details><summary>Show as a table</summary><div class="scroll" tabindex="0"><table><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${body.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`;
+
+function bars(items, label, format) {
+  const W = 520, left = 150, right = 52, step = 30;
+  const top = Math.max(...items.map((i) => i.value), 1e-9);
+  const x = (v) => (Math.max(v, 0) / top) * (W - left - right);
+  const body = items.map((item, i) => {
+    const y = i * step, w = Math.max(x(item.value), 1), r = Math.min(4, w);
+    return `<text class="v" x="${left - 10}" y="${y + 19}" text-anchor="end">${esc(item.name)}</text>
+      <path d="M${left} ${y + 6}h${w - r}q${r} 0 ${r} ${r}v${18 - 2 * r}q0 ${r} ${-r} ${r}h${-(w - r)}z" fill="${item.colour}"/>
+      <text class="v" x="${left + w + 6}" y="${y + 19}">${format(item.value)}</text>
+      <rect class="hit" x="0" y="${y}" width="${W}" height="${step}" data-tip="${esc(item.tip)}"/>`;
+  }).join('');
+  return `<svg viewBox="0 0 ${W} ${items.length * step + 4}" role="img" aria-label="${esc(label)}"><line x1="${left}" x2="${left}" y1="0" y2="${items.length * step}" stroke="var(--axis)"/>${body}</svg>`;
+}
+
+function draw() {
+  $('line').innerHTML = options([[0, 'All lines'], ...D.lines], state.line);
+  $('from').innerHTML = options(weeks.map((w) => [w, day(w)]), state.from);
+  $('to').innerHTML = options(weeks.map((w) => [w, day(w)]), state.to);
+  const inScope = (line, week) => (!state.line || line === state.line) && week >= state.from && week <= state.to;
+  const chosen = rows.filter((r) => inScope(r.line_id, r.week));
+  const planned = sum(chosen, 'planned_seconds'), run = sum(chosen, 'run_seconds');
+  const output = sum(chosen, 'output_seconds'), good = sum(chosen, 'good_seconds');
+
+  $('tiles').innerHTML = [
+    ['OEE', good / planned, `${Math.round(planned / 3600).toLocaleString('en-GB')} planned hours`],
+    ['Availability', run / planned, 'time running'],
+    ['Performance', output / run, 'speed while running'],
+    ['Quality', good / output, 'units good first time'],
+  ].map(([name, v, note]) => `<div class="card tile">${name}<b>${pct(v)}</b><span>${note}</span></div>`).join('');
+
+  const losses = D.losses.map(([key, name, factor]) => ({ name, factor, value: sum(chosen, key) / planned, hours: sum(chosen, key) / 3600 }))
+    .sort((a, b) => b.value - a.value)
+    .map((l) => ({ ...l, colour: COLOUR[l.factor], tip: `${l.name} (${l.factor})\n${(100 * l.value).toFixed(2)} points, ${l.hours.toFixed(0)} hours` }));
+  $('losses').innerHTML = `<div class="legend">${Object.entries(COLOUR).map(([n, c]) => `<span><i style="background:${c}"></i>${n}</span>`).join('')}</div>`
+    + bars(losses, 'Losses in points of OEE', (v) => (100 * v).toFixed(1))
+    + table(['Loss', 'Factor', 'Points', 'Hours'], losses.map((l) => [l.name, l.factor, (100 * l.value).toFixed(2), l.hours.toFixed(1)]));
+
+  const reasons = new Map();
+  for (const [line, week, reason, count, hours] of D.stops) {
+    if (!inScope(line, week)) continue;
+    const r = reasons.get(reason) ?? { count: 0, hours: 0 };
+    reasons.set(reason, { count: r.count + count, hours: r.hours + hours });
+  }
+  const stops = [...reasons].map(([name, r]) => ({ name, value: r.hours, count: r.count, colour: 'var(--s1)', tip: `${name}\n${r.hours.toFixed(1)} hours in ${r.count} stops\n${(60 * r.hours / r.count).toFixed(1)} minutes each` }))
+    .sort((a, b) => b.value - a.value);
+  $('stops').innerHTML = bars(stops, 'Hours stopped by reason', (v) => v.toFixed(0))
+    + table(['Reason', 'Stops', 'Hours'], stops.map((s) => [s.name, s.count, s.value.toFixed(1)]));
+
+  drawTrend(inScope);
+  drawFill(inScope);
+}
+
+function drawTrend(inScope) {
+  const shown = weeks.filter((w) => w >= state.from && w <= state.to);
+  const points = shown.map((week) => {
+    const r = rows.filter((x) => inScope(x.line_id, x.week) && x.week === week);
+    return { week, oee: sum(r, 'good_seconds') / sum(r, 'planned_seconds'), same: sum(r, 'like_for_like_seconds') / sum(r, 'planned_seconds') };
+  });
+  const changed = D.standard_changes.find(([l, d]) => (!state.line || l === state.line) && d > state.from && d <= state.to);
+  const W = 1100, H = 260, L = 44, R = 130, T = 12, B = 26;
+  const values = points.flatMap((p) => [p.oee, p.same]);
+  const lo = Math.floor(Math.min(...values) * 20) / 20, hi = Math.max(lo + 0.05, Math.ceil(Math.max(...values) * 20) / 20);
+  const x = (i) => L + (points.length === 1 ? 0.5 : i / (points.length - 1)) * (W - L - R);
+  const y = (v) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
+  const path = (key) => points.map((p, i) => `${i ? 'L' : 'M'}${x(i)} ${y(p[key])}`).join('');
+  const ticks = []; for (let v = lo; v <= hi + 1e-9; v += 0.05) ticks.push(v);
+  const end = points.length - 1, last = points[end];
+  const apart = changed && Math.abs(y(last.oee) - y(last.same)) > 16;
+  const slot = (W - L - R) / Math.max(points.length - 1, 1);
+  const changeAt = changed ? shown.indexOf(changed[1]) : -1;
+  $('trendnote').textContent = changed
+    ? `Line ${changed[0]}'s ideal rates were lowered on ${day(changed[1])}. The orange line keeps the old rates.`
+    : 'The scale does not start at zero.';
+  $('trend').innerHTML = `<div class="plot" tabindex="0" role="group" aria-label="Weekly OEE chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Weekly OEE">
+    ${ticks.map((v) => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${pct(v, 0)}</text>`).join('')}
+    ${points.map((p, i) => `<text x="${x(i)}" y="${H - 6}" text-anchor="middle">${day(p.week)}</text>`).join('')}
+    ${changeAt > -1 ? `<line x1="${x(changeAt)}" x2="${x(changeAt)}" y1="${T}" y2="${H - B}" stroke="var(--ink-2)" stroke-width="1.5" stroke-dasharray="6 4"/>` : ''}
+    ${changed ? `<path d="${path('same')}" fill="none" stroke="var(--s2)" stroke-width="2" stroke-linejoin="round"/><circle cx="${x(end)}" cy="${y(last.same)}" r="4.5" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/>` : ''}
+    <path d="${path('oee')}" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="${x(end)}" cy="${y(last.oee)}" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/>
+    <text class="v" x="${x(end) + 10}" y="${y(last.oee) + 4}">${changed && apart ? 'Reported ' : ''}${pct(last.oee)}</text>
+    ${apart ? `<text class="v" x="${x(end) + 10}" y="${y(last.same) + 4}">Old rates ${pct(last.same)}</text>` : ''}
+    ${points.map((p, i) => `<rect class="hit" x="${x(i) - slot / 2}" y="${T}" width="${slot}" height="${H - T - B}" data-tip="${esc(`Week of ${day(p.week)}\nOEE ${pct(p.oee)}${changed ? `\nAt the old rates ${pct(p.same)}` : ''}`)}"/>`).join('')}
+  </svg></div>${changed ? '<div class="legend"><span><i style="background:var(--s1)"></i>OEE as reported</span><span><i style="background:var(--s2)"></i>OEE at the old ideal rates</span></div>' : ''}`
+    + table(['Week', 'OEE', 'At the old ideal rates'], points.map((p) => [day(p.week), pct(p.oee), pct(p.same)]));
+}
+
+function drawFill(inScope) {
+  const line = state.line || 1;
+  const checks = D.fill[line].filter(([, , , week]) => inScope(state.line ? line : 0, week) || (!state.line && week >= state.from && week <= state.to));
+  const [centre, low, high] = D.limits[line];
+  $('filltitle').textContent = `Fill control chart, ${D.lines.find(([id]) => id === line)[1]}${state.line ? '' : ' (choose a line to see another)'}`;
+  if (!checks.length) { $('fill').innerHTML = '<p class="sub">No checks in these weeks.</p>'; return; }
+  const W = 1100, H = 260, L = 44, R = 130, T = 12, B = 26;
+  const values = checks.map((c) => c[1]);
+  const lo = Math.floor(Math.min(low, ...values) - 0.3), hi = Math.ceil(Math.max(high, ...values) + 0.3);
+  const x = (i) => L + ((i + 0.5) / checks.length) * (W - L - R);
+  const y = (v) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
+  const ticks = []; for (let v = lo; v <= hi; v += 1) ticks.push(v);
+  const limit = (v, name, dash) => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--ink-2)" stroke-width="1.5"${dash ? ' stroke-dasharray="6 4"' : ''}/><text x="${W - R + 8}" y="${y(v) + 4}">${name} ${v.toFixed(2)}</text>`;
+  const firsts = checks.map((c, i) => [c[3], i]).filter(([w], i) => i === 0 || w !== checks[i - 1][3]);
+  const every = Math.ceil(firsts.length / 13);
+  const bins = 110, size = Math.max(1, Math.ceil(checks.length / bins));
+  const hits = []; for (let i = 0; i < checks.length; i += size) {
+    const part = checks.slice(i, i + size), signals = part.filter((c) => c[2]).length;
+    hits.push(`<rect class="hit" x="${x(i - 0.5)}" y="${T}" width="${(part.length / checks.length) * (W - L - R)}" height="${H - T - B}" data-tip="${esc(`${new Date(part[0][0]).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' })} onwards\nMean ${(part.reduce((t, c) => t + c[1], 0) / part.length).toFixed(2)} ml over ${part.length} checks\n${signals} signals`)}"/>`);
+  }
+  const flagged = checks.filter((c) => c[2]).length;
+  $('fill').innerHTML = `<div class="plot" tabindex="0" role="group" aria-label="Fill chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Fill control chart">
+    ${ticks.map((v) => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join('')}
+    ${firsts.filter((_, i) => i % every === 0).map(([w, i]) => `<text x="${x(i)}" y="${H - 6}">${day(w)}</text>`).join('')}
+    <path d="${checks.map((c, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(c[1]).toFixed(1)}`).join('')}" fill="none" stroke="var(--s1)" stroke-width="${checks.length > 600 ? 0.7 : 1.5}" opacity="${checks.length > 600 ? 0.75 : 1}"/>
+    ${checks.map((c, i) => (c[2] ? `<circle cx="${x(i).toFixed(1)}" cy="${y(c[1]).toFixed(1)}" r="2.6" fill="var(--critical)"/>` : '')).join('')}
+    ${limit(high, 'Upper limit', true)}${limit(centre, 'Centre', false)}${limit(low, 'Lower limit', true)}
+    ${hits.join('')}
+  </svg></div><div class="legend"><span><i style="background:var(--s1)"></i>Mean of five bottles</span><span><i style="background:var(--critical);border-radius:50%"></i>Signal: breaks a control rule (${flagged} of ${checks.length.toLocaleString('en-GB')} checks)</span></div>`
+    + table(['Checked (UTC)', 'Mean, ml over nominal', 'Signal'], checks.filter((c) => c[2]).slice(0, 200).map((c) => [c[0].replace('T', ' ').replace('Z', ''), c[1].toFixed(2), 'yes']));
+}
+
+draw();
+</script>
+</body>
+</html>

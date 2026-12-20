@@ -1,0 +1,13 @@
+product_id,product_name,format,fill_ml,flavour_rank,contribution_pence
+1,Spring Water 330,330ml,330,1,4.1
+2,Spring Water 500,500ml,500,1,4.8
+3,Cloudy Lemonade 330,330ml,330,2,7.2
+4,Cloudy Lemonade 500,500ml,500,2,8.4
+5,Cloudy Lemonade 750,750ml,750,2,11.9
+6,Elderflower Press 330,330ml,330,3,8.8
+7,Elderflower Press 750,750ml,750,3,14.2
+8,Ginger Beer 330,330ml,330,4,8.1
+9,Ginger Beer 500,500ml,500,4,9.3
+10,Blackcurrant 1000,1000ml,1000,5,12.6
+11,Blackcurrant 500,500ml,500,5,9.0
+12,Spring Water 1000,1000ml,1000,1,6.2

@@ -1,0 +1,29 @@
+line_id,format,units_per_minute,effective_from,note
+1,330ml,620,2025-01-01,Commissioning trial
+1,500ml,540,2025-01-01,Commissioning trial
+1,750ml,400,2025-01-01,Commissioning trial
+1,1000ml,320,2025-01-01,Commissioning trial
+2,330ml,600,2025-01-01,Commissioning trial
+2,500ml,520,2025-01-01,Commissioning trial
+2,750ml,390,2025-01-01,Commissioning trial
+2,1000ml,310,2025-01-01,Commissioning trial
+3,330ml,640,2025-01-01,Commissioning trial
+3,500ml,560,2025-01-01,Commissioning trial
+3,750ml,420,2025-01-01,Commissioning trial
+3,1000ml,330,2025-01-01,Commissioning trial
+3,330ml,582,2026-10-12,Standard revised by the line team
+3,500ml,510,2026-10-12,Standard revised by the line team
+3,750ml,382,2026-10-12,Standard revised by the line team
+3,1000ml,300,2026-10-12,Standard revised by the line team
+4,330ml,700,2025-01-01,Commissioning trial
+4,500ml,640,2025-01-01,Commissioning trial
+4,750ml,470,2025-01-01,Commissioning trial
+4,1000ml,380,2025-01-01,Commissioning trial
+5,330ml,690,2025-01-01,Commissioning trial
+5,500ml,620,2025-01-01,Commissioning trial
+5,750ml,460,2025-01-01,Commissioning trial
+5,1000ml,370,2025-01-01,Commissioning trial
+6,330ml,800,2025-01-01,Commissioning trial
+6,500ml,710,2025-01-01,Commissioning trial
+6,750ml,520,2025-01-01,Commissioning trial
+6,1000ml,400,2025-01-01,Commissioning trial

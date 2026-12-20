@@ -1,0 +1,4 @@
+shift_code,shift_name,start_hour,end_hour,sort_order
+E,Early,6,14,1
+L,Late,14,22,2
+N,Night,22,6,3

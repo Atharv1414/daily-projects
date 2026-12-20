@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: stg_shifts
+    description: Staffed shifts with start and end in UTC.
+    columns:
+      - name: shift_key
+        data_tests: [unique, not_null]
+      - name: shift_seconds
+        description: 28,800 for a normal shift and 32,400 for the night the clocks go back.
+        data_tests:
+          - accepted_values:
+              arguments: {values: [28800, 32400], quote: false}
+  - name: stg_machine_events
+    description: State changes, one row per event, with the newest reason code.
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]
+  - name: stg_counter_readings
+    description: Counter readings without repeats.
+  - name: stg_orders
+    description: Orders with their start in UTC.
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: product_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('products'), field: product_id}
+  - name: stg_fill_checks
+    description: Subgroup mean and range of fill, relative to nominal.
+    columns:
+      - name: bottles
+        data_tests:
+          - accepted_values:
+              arguments: {values: [5], quote: false}
+
+unit_tests:
+  - name: night_shift_is_nine_hours_when_the_clocks_go_back
+    model: stg_shifts
+    given:
+      - input: ref('raw_rota')
+        rows:
+          - {line_id: 1, shift_date: "2026-10-23", shift_code: N}
+          - {line_id: 1, shift_date: "2026-10-24", shift_code: N}
+          - {line_id: 1, shift_date: "2026-10-25", shift_code: E}
+      - input: ref('shift_patterns')
+        rows:
+          - {shift_code: E, start_hour: 6, end_hour: 14}
+          - {shift_code: N, start_hour: 22, end_hour: 6}
+    expect:
+      rows:
+        - {shift_date: "2026-10-23", start_utc: "2026-10-23 21:00:00", end_utc: "2026-10-24 05:00:00", shift_seconds: 28800}
+        - {shift_date: "2026-10-24", start_utc: "2026-10-24 21:00:00", end_utc: "2026-10-25 06:00:00", shift_seconds: 32400}
+        - {shift_date: "2026-10-25", start_utc: "2026-10-25 06:00:00", end_utc: "2026-10-25 14:00:00", shift_seconds: 28800}
+  - name: newest_version_of_an_event_wins_and_repeats_go
+    model: stg_machine_events
+    given:
+      - input: ref('raw_machine_events')
+        rows:
+          - {event_id: a, version: 1, line_id: 1, event_utc: "2026-09-01 10:00:00", state_code: UNKNOWN, received_utc: "2026-09-01 10:00:05"}
+          - {event_id: a, version: 1, line_id: 1, event_utc: "2026-09-01 10:00:00", state_code: UNKNOWN, received_utc: "2026-09-01 10:00:12"}
+          - {event_id: a, version: 2, line_id: 1, event_utc: "2026-09-01 10:00:00", state_code: JAM, received_utc: "2026-09-01 13:00:00"}
+          - {event_id: b, version: 1, line_id: 1, event_utc: "2026-09-01 10:04:00", state_code: RUN, received_utc: "2026-09-01 10:04:05"}
+    expect:
+      rows:
+        - {event_id: a, state_code: JAM, was_recoded: true}
+        - {event_id: b, state_code: RUN, was_recoded: false}
