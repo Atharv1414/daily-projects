@@ -8,7 +8,7 @@ New starters wait a median **22 days** from accepting an offer to their first da
 
 The cost of the delay shows up in two places. The chance a waiting candidate withdraws rises **1.52×** in odds for every extra week (95% CI 1.42–1.62). Starters who are not ready on day one are **1.72×** as likely, in odds, to leave within 90 days (95% CI 1.37–2.15, adjusting for role and region): 28.1% against 19.3%.
 
-A simulation of the proposed digital process, calibrated to the mined log, cuts the median to **14 days** and raises day-one readiness to **84%**. Over five years at a 8% discount rate this is worth an **NPV of £998k** (IRR 97%, payback 15 months) on a year-0 outlay of £251k. Counting cash benefits only, leaving out released HR time, the NPV is **£690k**. Across 5,000 Monte Carlo draws the NPV is positive in **100%** of them (5th–95th percentile £284k to £1.02m).
+A simulation of the proposed digital process, calibrated to the mined log, cuts the median to **14 days** and raises day-one readiness to **84%**. Over five years at a 8% discount rate this is worth an **NPV of £1.01m** (IRR 98%, payback 15 months) on a year-0 outlay of £251k. Counting cash benefits only, leaving out released HR time, the NPV is **£705k**. Across 5,000 Monte Carlo draws the NPV is positive in **100%** of them (5th–95th percentile £290k to £1.03m).
 
 **Recommendation: approve phase 1 (stories ONB-01 to ONB-04) for an October go-live, ahead of the January peak, and measure benefits against the baseline in this document at 6 and 12 months.**
 
@@ -97,9 +97,9 @@ A discrete-event simulation runs a year of hires through each design, with HR ad
 | Measure | Observed | Simulated current | Simulated future |
 |---|---:|---:|---:|
 | Median days to start | 22 | 22 | 14 |
-| 90th percentile | 34 | 41 | 20 |
-| Started within 14 days | 16% | 21% | 75% |
-| Ready on day one | 52% | 61% | 84% |
+| 90th percentile | 34 | 40 | 20 |
+| Started within 14 days | 16% | 22% | 75% |
+| Ready on day one | 52% | 60% | 84% |
 
 The current-state model's median is equal to the log's; its readiness is higher than the log's and its 90th percentile higher than it. Where the model has more people ready than reality, the readiness benefit (the difference between the two designs) is if anything understated.
 
@@ -107,24 +107,24 @@ The current-state model's median is equal to the log's; its readiness is higher 
 
 ## 3. Financial case
 
-Per hire, the future design avoids 7.9 withdrawals per 100 offers and 1.7 early leavers per 100 starters, recovers 0.38 billable days and releases 167 minutes of HR administrator time.
+Per hire, the future design avoids 7.3 withdrawals per 100 offers and 1.9 early leavers per 100 starters, recovers 0.41 billable days and releases 168 minutes of HR administrator time.
 
 | Annual benefit at full adoption | £ |
 |---|---:|
-| Fewer candidates withdrawing | £151k |
-| Fewer 90-day leavers | £84k |
-| Billable days recovered | £103k |
-| HR admin time released | £89k |
-| **Total** | **£427k** |
+| Fewer candidates withdrawing | £139k |
+| Fewer 90-day leavers | £92k |
+| Billable days recovered | £111k |
+| HR admin time released | £90k |
+| **Total** | **£432k** |
 
 | Year | Benefit | Cost | Net | Discounted | Cumulative |
 |---:|---:|---:|---:|---:|---:|
 | 0 | £0 | £251k | £-251k | £-251k | £-251k |
-| 1 | £214k | £56k | £158k | £146k | £-93k |
-| 2 | £384k | £56k | £329k | £282k | £236k |
-| 3 | £427k | £56k | £371k | £295k | £607k |
-| 4 | £427k | £56k | £371k | £273k | £979k |
-| 5 | £427k | £56k | £371k | £253k | £1.35m |
+| 1 | £216k | £56k | £160k | £148k | £-91k |
+| 2 | £389k | £56k | £333k | £286k | £242k |
+| 3 | £432k | £56k | £376k | £299k | £619k |
+| 4 | £432k | £56k | £376k | £277k | £995k |
+| 5 | £432k | £56k | £376k | £256k | £1.37m |
 
 ![Cumulative cash](charts/cumulative_cash.png)
 
@@ -132,9 +132,9 @@ Per hire, the future design avoids 7.9 withdrawals per 100 offers and 1.7 early 
 
 | Scenario | NPV | IRR | Payback |
 |---|---:|---:|---:|
-| Pessimistic | £139k | 21% | 38 months |
-| Base | £998k | 97% | 15 months |
-| Optimistic | £1.35m | 137% | 10 months |
+| Pessimistic | £147k | 22% | 38 months |
+| Base | £1.01m | 98% | 15 months |
+| Optimistic | £1.37m | 139% | 10 months |
 
 ### Sensitivity and uncertainty
 

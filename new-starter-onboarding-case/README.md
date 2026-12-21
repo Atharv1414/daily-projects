@@ -63,32 +63,32 @@ Distinct variants: 2,182; conformance 74%
 Simulation (days to start / ready on day one):
              observed  simulated current  simulated future
 median_days    22.000             22.000            14.000
-p90_days       34.000             41.000            20.000
-on_time         0.156              0.213             0.747
-ready           0.516              0.608             0.835
+p90_days       34.000             40.000            20.000
+on_time         0.156              0.222             0.747
+ready           0.516              0.598             0.835
 
 Annual benefit at full adoption:
-  Fewer candidates withdrawing        £151k
-  Fewer 90-day leavers                 £84k
-  Billable days recovered             £103k
-  HR admin time released               £89k
+  Fewer candidates withdrawing        £139k
+  Fewer 90-day leavers                 £92k
+  Billable days recovered             £111k
+  HR admin time released               £90k
 
-NPV £998k (cash only £690k), IRR 97%, payback 15 months
-Monte Carlo: P(NPV > 0) = 100%, P5 £284k, P50 £649k, P95 £1.02m
+NPV £1.01m (cash only £705k), IRR 98%, payback 15 months
+Monte Carlo: P(NPV > 0) = 100%, P5 £290k, P50 £657k, P95 £1.03m
 
 Scenarios:
    scenario         npv   irr  payback_months
-Pessimistic  139363.169 0.212          38.067
-       Base  997767.746 0.969          15.398
- Optimistic 1350451.774 1.371          10.466
+Pessimistic  146810.600 0.219          37.644
+       Base 1014468.060 0.981          15.266
+ Optimistic 1371195.196 1.388          10.326
 ```
 
 - **Only 16% of starters arrive within the 14-day standard; the median is 22 days.** The ten most common paths cover only 8% of cases, out of 2,182 in total. This isn't one slow step: it's parallel checks finishing in a different order every time.
 - **The DBS sets the start date for 46% of starters, and references for 39%.** The right-to-work branch visit is the critical path for only 15%. A plan that only digitised right-to-work would disappoint. Starting references and DBS earlier, in parallel, is what moves the date.
 - **Waiting costs candidates.** The weekly odds of withdrawing rise 1.52× for every week a candidate waits (95% CI 1.42–1.62). By week six, 8% of those still waiting drop out that week.
 - **Arriving unready costs starters.** 28.1% of starters with no kit, pay or access on day one leave within 90 days, against 19.3% of those who were ready (adjusted OR 1.72, 95% CI 1.37–2.15). Once readiness is controlled for, the length of the wait has no clear separate effect on attrition. So the readiness checklist (ONB-04) matters as much as speed.
-- **The simulated future state starts the median hire on day 14 and has 84% ready on day one,** against 22 days and 61% in the calibrated current-state model.
-- **The case:** NPV £998k over five years at 8% (cash-only £690k, leaving out released HR time), IRR 97%, payback in 15 months. The pessimistic scenario (60% of benefits realised, slow adoption, implementation 30% over budget) is still positive at £139k with a 38-month payback. The Monte Carlo median (£649k) is below the base case because the base assumes full realisation, and the Monte Carlo draws it from 45–100%. Every draw is positive.
+- **The simulated future state starts the median hire on day 14 and has 84% ready on day one,** against 22 days and 60% in the calibrated current-state model.
+- **The case:** NPV £1.01m over five years at 8% (cash-only £705k, leaving out released HR time), IRR 98%, payback in 15 months. The pessimistic scenario (60% of benefits realised, slow adoption, implementation 30% over budget) is still positive at £147k with a 38-month payback. The Monte Carlo median (£657k) is below the base case because the base assumes full realisation, and the Monte Carlo draws it from 45–100%. Every draw is positive.
 - **Benefit realisation and hiring volume dominate the tornado,** so the benefits plan measures both from month one.
 
 ![Where the waiting goes](docs/charts/stage_waits.png)
