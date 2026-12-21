@@ -30,9 +30,13 @@ def test_nobody_starts_before_the_standard_or_before_clearance():
 
 
 def test_fewer_administrators_means_longer_waits():
-    slow = sim.summarise(sim.simulate(sim.with_admins(sim.CURRENT, 1), hires=600, seed=3))
-    fast = sim.summarise(sim.simulate(sim.with_admins(sim.CURRENT, 4), hires=600, seed=3))
-    assert slow["median_days"] > fast["median_days"]
+    # The median is a whole number of days and often ties, so compare the share who start on time.
+    def on_time(admins: int) -> float:
+        design = sim.with_admins(sim.CURRENT, admins)
+        runs = [sim.summarise(sim.simulate(design, hires=600, seed=s)) for s in (3, 4, 5)]
+        return float(np.mean([r["on_time"] for r in runs]))
+
+    assert on_time(1) < on_time(4)
 
 
 def test_role_specific_steps_only_run_when_needed():
