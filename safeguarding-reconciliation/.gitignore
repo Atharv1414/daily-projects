@@ -6,3 +6,4 @@ TestResults/
 .idea/
 *.db
 .DS_Store
+samples/

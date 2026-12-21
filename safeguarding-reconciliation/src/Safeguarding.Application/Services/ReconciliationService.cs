@@ -54,7 +54,7 @@ public sealed partial class ReconciliationService(
 
         var id = Save(connection, day, digest, position, result, person);
         SaveBreaks(connection, id, day, result);
-        LogRun(day.Iso(), result.Groups.Count, result.OpenCash.Count + result.OpenBank.Count, position.Surplus);
+        LogRun(day, result.Groups.Count, result.OpenCash.Count + result.OpenBank.Count, position.Surplus);
         return Find(connection, day)!;
     });
 
@@ -297,6 +297,6 @@ public sealed partial class ReconciliationService(
 
     [LoggerMessage(
         Level = LogLevel.Information,
-        Message = "Reconciled {Day}: {Matches} matches, {Open} open items, surplus {SurplusPence}p")]
-    private partial void LogRun(string day, int matches, int open, long surplusPence);
+        Message = "Reconciled {Day:yyyy-MM-dd}: {Matches} matches, {Open} open items, surplus {SurplusPence}p")]
+    private partial void LogRun(DateOnly day, int matches, int open, long surplusPence);
 }

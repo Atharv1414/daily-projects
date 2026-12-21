@@ -44,7 +44,7 @@ When you top up a payment app, the firm must keep your money apart from its own.
 * **Four eyes.** One analyst proposes a manual match and another approves it. A database trigger refuses self-approval, and the two sides must still agree to the penny.
 * **Nothing is overwritten.** A late file produces version 2 of a day beside version 1. Asking again with nothing new returns the same run.
 * **Careful with files from outside:** no XML entities, statements must add up and follow on from the last one, CSV files are refused whole with every bad line listed.
-* **A simulated firm and bank** with ten kinds of fault and a private answer key, so accuracy is measured and not assumed.
+* **A simulated firm and bank** with nine kinds of fault and a private answer key, so accuracy is measured and not assumed.
 
 ## 🚀 Quick start
 

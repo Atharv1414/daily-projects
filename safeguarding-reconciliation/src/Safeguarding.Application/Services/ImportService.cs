@@ -125,7 +125,7 @@ public sealed partial class ImportService(Database database, TimeProvider clock,
                     ("$k", kind), ("$a", account), ("$d", day.Iso()), ("$s", sourceId), ("$h", sha), ("$l", lines),
                     ("$c", closing), ("$p", person), ("$t", clock.GetUtcNow().ToString("O")));
                 store(connection, connection.Scalar<long>("SELECT last_insert_rowid()"));
-                LogImported(kind, sourceId, day.Iso(), lines);
+                LogImported(kind, sourceId, day, lines);
                 return new ImportReceipt(kind, day, lines, sha, AlreadyHeld: false);
             });
         }
@@ -136,6 +136,6 @@ public sealed partial class ImportService(Database database, TimeProvider clock,
         }
     }
 
-    [LoggerMessage(Level = LogLevel.Information, Message = "Imported {Kind} {Source} for {Day}: {Lines} lines")]
-    private partial void LogImported(string kind, string source, string day, int lines);
+    [LoggerMessage(Level = LogLevel.Information, Message = "Imported {Kind} {Source} for {Day:yyyy-MM-dd}: {Lines} lines")]
+    private partial void LogImported(string kind, string source, DateOnly day, int lines);
 }
