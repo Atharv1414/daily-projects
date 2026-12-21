@@ -1,0 +1,46 @@
+:root {
+  --ground: #dde3e6;
+  --surface: #f2f5f6;
+  --ink: #131c2c;
+  --muted: #434f63;
+  --rule: #131c2c;
+  --link: #17399a;
+  --action: #17399a;
+  --action-ink: #fff;
+  --yellow: #ffc914;
+  --blue: #17399a;
+  --on-yellow: #131c2c;
+  --bed: #aab4bb;
+  --metal: #55616c;
+  --metal-low: #7d8993;
+  --metal-edge: #38424b;
+  --face: #f7fafb;
+  --good: #0f5a43;
+  --bad: #a4201a;
+  --focus: #c8281e;
+  --display: "Besley Variable", "Clarendon", georgia, serif;
+  --body: "Schibsted Grotesk Variable", "Helvetica Neue", arial, sans-serif;
+  --gutter: clamp(1rem, 4vw, 3.5rem);
+
+  color-scheme: light;
+
+  @media (prefers-color-scheme: dark) {
+    --ground: #0f1521;
+    --surface: #1a2232;
+    --ink: #e6ebf1;
+    --muted: #a9b4c4;
+    --rule: #55627a;
+    --link: #adc0ff;
+    --action: #ffc914;
+    --action-ink: #131c2c;
+    --bed: #28313f;
+    --metal: #6d7a86;
+    --metal-low: #434e5b;
+    --metal-edge: #1b222c;
+    --good: #6fd3ab;
+    --bad: #ff9d94;
+    --focus: #ff8f86;
+
+    color-scheme: dark;
+  }
+}

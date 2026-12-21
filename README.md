@@ -114,6 +114,7 @@ Every project solves a realistic business problem, ships with tests and its own 
 | 102 | 2026-12-20 | [🍾 Bottling Line OEE](bottling-line-oee/) | BI Developer | SQL, dbt, DuckDB: nine-loss OEE model in additive seconds, 16-bit counter repair checked against a known truth, micro-stop detection, SCD2 ideal rates, SPC control charts, recursive changeover sequencing, static dashboard; 59 dbt tests |
 | 103 | 2026-12-20 | [🧹 Loyalty Data Erasure](loyalty-data-erasure/) | Data Engineer | Python, PyArrow/Parquet, DuckDB, SQLite, AES-GCM: UK GDPR right to erasure in a data lake, with crypto-shredding per person, batched file rewrites, time-aware tombstones, restore reconciliation, fail-closed verification and signed certificates; pytest + Hypothesis |
 | 104 | 2026-12-21 | [🏦 Safeguarding Reconciliation](safeguarding-reconciliation/) | Software Engineer | C# / .NET 10, ASP.NET Core minimal APIs, SQLite (append-only triggers, versioned runs, CHECK-enforced proof), ISO 20022 camt.053: eight matching rules, meet-in-the-middle subset sum with a coincidence estimate that refuses lucky matches (1.3% wrong vs 10.4%), four-eyes approval, xUnit |
+| 105 | 2026-12-21 | [🔤 Quoin Street Type School](quoin-street-type-school/) | Front-End Engineer | React 19, JavaScript, SCSS, SVG composing bench (real font widths, finite letters, exact change-making justification, reducer with undo, whole job in the URL), two-ink overprinting, React Bits (CountUp, FadeContent), Vitest, Playwright + axe |
 
 ## Portfolio projects
 

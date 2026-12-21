@@ -1,0 +1,105 @@
+.skip {
+  position: absolute;
+  left: 0.5rem;
+  top: -5rem;
+  z-index: 5;
+  padding: 0.6rem 1rem;
+  background: var(--ink);
+  color: var(--ground);
+
+  &:focus { top: 0.5rem; }
+}
+
+// The header is a row of compartments, like the case.
+.top {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 2px solid var(--rule);
+  background: var(--surface);
+
+  &__name {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem var(--gutter);
+    padding-right: 1.5rem;
+    margin-right: auto;
+    color: var(--ink);
+    font: 500 1.05rem/1.1 var(--display);
+    text-decoration: none;
+
+    b { display: block; font-weight: 800; }
+
+    svg {
+      width: 2.75rem;
+
+      rect { fill: var(--yellow); }
+      text { fill: var(--blue); font: 800 40px var(--display); }
+    }
+  }
+
+  &__menu {
+    display: none;
+    padding: 0 1.25rem;
+    border: 0;
+    border-left: 2px solid var(--rule);
+    background: none;
+    font-weight: 600;
+  }
+}
+
+.nav {
+  display: flex;
+
+  a {
+    display: flex;
+    align-items: flex-end;
+    padding: 0.7rem clamp(0.9rem, 2vw, 1.6rem);
+    border-left: 2px solid var(--rule);
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover { background: var(--ground); }
+
+    &[aria-current] { background: var(--yellow); color: var(--on-yellow); }
+  }
+}
+
+main { min-height: 70vh; }
+
+.foot {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 5rem;
+  padding: 2.5rem var(--gutter) 3rem;
+  border-top: 2px solid var(--rule);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.95rem;
+
+  &__line { color: var(--ink); font: 500 1.15rem/1.35 var(--display); }
+}
+
+.page-head {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  padding: clamp(2rem, 5vw, 4rem) var(--gutter) 1.75rem;
+
+  > p { font-size: 1.15rem; }
+}
+
+@media (width < 46rem) {
+  .top { flex-wrap: wrap; }
+  .top__menu { display: block; }
+
+  .nav {
+    display: none;
+    flex-basis: 100%;
+    flex-direction: column;
+
+    &.is-open { display: flex; }
+    a { border: 0; border-top: 2px solid var(--rule); padding: 0.9rem var(--gutter); }
+  }
+}

@@ -1,0 +1,176 @@
+.button {
+  display: inline-block;
+  padding: 0.75rem 1.3rem;
+  border: 2px solid var(--action);
+  background: var(--action);
+  color: var(--action-ink);
+  font-weight: 650;
+  text-align: center;
+  text-decoration: none;
+
+  &:hover { box-shadow: inset 0 -4px 0 rgb(0 0 0 / 28%); }
+  &:active { transform: translateY(2px); }
+
+  &--plain { border-color: var(--rule); background: transparent; color: var(--ink); }
+  &--small { padding: 0.4rem 0.8rem; font-size: 0.95rem; }
+}
+
+.link { padding: 0; border: 0; background: none; color: var(--link); text-decoration: underline; text-underline-offset: 0.18em; }
+
+.switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 2px solid var(--rule);
+
+  button {
+    padding: 0.5rem 0.95rem;
+    border: 0;
+    background: var(--surface);
+    font-weight: 600;
+
+    & + button { border-left: 2px solid var(--rule); }
+    &[aria-pressed="true"] { background: var(--ink); color: var(--ground); }
+  }
+}
+
+.say {
+  min-height: 1.6em;
+  font: 500 1.1rem/1.4 var(--display);
+
+  &--pie { color: var(--bad); }
+}
+
+// Metal type
+.metal {
+  width: 100%;
+  overflow: visible;
+
+  text { fill: var(--face); font: 600 110px var(--display); }
+  &__bed { fill: var(--bed); }
+  &__line.is-at &__bed { stroke: var(--focus); stroke-width: 5; }
+  &__caret { fill: var(--focus); }
+  &--one { width: auto; height: 11rem; max-width: 100%; }
+}
+
+.sort__body { fill: var(--metal); stroke: var(--metal-edge); stroke-width: 2; }
+.sort__space { fill: var(--metal-low); stroke: var(--metal-edge); stroke-width: 1.5; }
+
+.sort.is-pied {
+  transform: translate(var(--dx), var(--dy)) rotate(var(--turn));
+  transform-box: fill-box;
+  transform-origin: center;
+
+  @media (prefers-reduced-motion: no-preference) { animation: pie 0.7s cubic-bezier(0.5, 0, 0.9, 0.6); }
+}
+
+@keyframes pie {
+  from { transform: none; }
+}
+
+.print {
+  width: 100%;
+
+  text { font: 600 110px var(--display); }
+  &__second { font-size: inherit; }
+  &__second text { font-size: inherit; font-weight: 800; }
+  &__type { mix-blend-mode: multiply; }
+}
+
+// The case
+.cases { display: grid; gap: 1rem; }
+
+.case {
+  display: grid;
+  gap: 3px;
+  padding: 3px;
+  background: var(--ink);
+
+  @media (prefers-color-scheme: dark) { background: #05080e; }
+
+  &--upper { grid-template-columns: repeat(18, 1fr); }
+  &--lower { grid-template-columns: repeat(16, 1fr); grid-auto-rows: 3.1rem; }
+}
+
+.box {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 2.6rem;
+  padding: 0;
+  border: 0;
+  background: var(--surface);
+  font: 600 1.35rem/1 var(--display);
+
+  .case--lower & {
+    grid-area: var(--row) / var(--column) / span var(--rows) / span var(--columns);
+  }
+
+  &--space { background: var(--ground); font: 500 0.8rem/1 var(--body); }
+  &:hover { background: var(--yellow); color: var(--on-yellow); }
+  &:hover &__count { color: var(--on-yellow); }
+  &:focus-visible { z-index: 1; outline-offset: -1px; }
+  &:active &__face { transform: translateY(2px); }
+
+  &__count {
+    position: absolute;
+    right: 0.25rem;
+    bottom: 0.2rem;
+    color: var(--muted);
+    font: 500 0.7rem/1 var(--body);
+  }
+
+  &.is-empty { background: repeating-linear-gradient(135deg, var(--ground) 0 5px, var(--surface) 5px 10px); }
+  &.is-empty &__face { opacity: 0.45; }
+  &.is-right { background: var(--good); color: var(--ground); }
+  &.is-wrong { background: var(--bad); color: var(--ground); }
+}
+
+// On a phone the two halves of the lower case sit one above the other, so every box stays big enough to hit.
+@media (width < 46rem) {
+  .case--upper { grid-template-columns: repeat(9, 1fr); }
+
+  .case--lower {
+    grid-template-columns: repeat(8, 1fr);
+
+    .box { grid-area: var(--low-row) / var(--low-column) / span var(--rows) / span var(--columns); }
+  }
+}
+
+// Forms
+.field {
+  display: grid;
+  gap: 0.35rem;
+
+  label { font-weight: 650; }
+  &__hint { color: var(--muted); }
+  &__error { color: var(--bad); font-weight: 650; }
+
+  input:not([type="checkbox"]),
+  select,
+  textarea {
+    width: 100%;
+    max-width: 30rem;
+    padding: 0.65rem 0.75rem;
+    border: 2px solid var(--rule);
+    background: var(--surface);
+  }
+
+  &--error { padding-left: 0.9rem; border-left: 5px solid var(--bad); }
+}
+
+.tick {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+
+  input { flex: none; width: 1.5rem; height: 1.5rem; margin: 0; accent-color: var(--action); }
+}
+
+.summary {
+  padding: 1.1rem 1.3rem;
+  border: 3px solid var(--bad);
+
+  h2 { margin-bottom: 0.5rem; font-size: 1.3rem; }
+  a { color: var(--bad); font-weight: 650; }
+}
