@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Pure domain: matching and money rules only, no I/O, no packages. -->
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Safeguarding.Tests" />
+  </ItemGroup>
+
+</Project>

@@ -113,6 +113,7 @@ Every project solves a realistic business problem, ships with tests and its own 
 | 101 | 2026-12-20 | [🗳 Council Election STV Count](council-stv-count/) | Software Engineer | C# / .NET 10, ASP.NET Core minimal APIs, SQLite (triggers, hash-chained audit log): Scottish STV rules in exact integer arithmetic, lots drawn by people, two-person adjudication, independent verifier, Meek comparison, Python cross-check |
 | 102 | 2026-12-20 | [🍾 Bottling Line OEE](bottling-line-oee/) | BI Developer | SQL, dbt, DuckDB: nine-loss OEE model in additive seconds, 16-bit counter repair checked against a known truth, micro-stop detection, SCD2 ideal rates, SPC control charts, recursive changeover sequencing, static dashboard; 59 dbt tests |
 | 103 | 2026-12-20 | [🧹 Loyalty Data Erasure](loyalty-data-erasure/) | Data Engineer | Python, PyArrow/Parquet, DuckDB, SQLite, AES-GCM: UK GDPR right to erasure in a data lake, with crypto-shredding per person, batched file rewrites, time-aware tombstones, restore reconciliation, fail-closed verification and signed certificates; pytest + Hypothesis |
+| 104 | 2026-12-21 | [🏦 Safeguarding Reconciliation](safeguarding-reconciliation/) | Software Engineer | C# / .NET 10, ASP.NET Core minimal APIs, SQLite (append-only triggers, versioned runs, CHECK-enforced proof), ISO 20022 camt.053: eight matching rules, meet-in-the-middle subset sum with a coincidence estimate that refuses lucky matches (1.3% wrong vs 10.4%), four-eyes approval, xUnit |
 
 ## Portfolio projects
 

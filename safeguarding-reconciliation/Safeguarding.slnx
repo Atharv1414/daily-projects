@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Safeguarding.Domain/Safeguarding.Domain.csproj" />
+    <Project Path="src/Safeguarding.Application/Safeguarding.Application.csproj" />
+    <Project Path="src/Safeguarding.Api/Safeguarding.Api.csproj" />
+    <Project Path="src/Safeguarding.Cli/Safeguarding.Cli.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Safeguarding.Tests/Safeguarding.Tests.csproj" />
+  </Folder>
+</Solution>
