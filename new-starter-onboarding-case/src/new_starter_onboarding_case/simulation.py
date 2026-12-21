@@ -136,6 +136,7 @@ def simulate(
     queue: list[tuple[float, int, int, Step]] = []  # FIFO by ready time
     free_admins = design.admins
     by_name = {s.name: s for s in design.steps}
+    order = {s.name: n for n, s in enumerate(design.steps)}  # breaks ties the same way every run
 
     def push(t: float, kind: str, case: int, payload=None) -> None:
         nonlocal seq
@@ -174,7 +175,7 @@ def simulate(
         c = cases[i]
         c["started"].add(s.name)
         if s.kind == "admin":
-            heapq.heappush(queue, (t, i, id(s), s))
+            heapq.heappush(queue, (t, i, order[s.name], s))
         else:
             delay = s.median * math.exp(s.sigma * rng.standard_normal())
             if s.name == "Request IT" and rng.random() < design.late_it_request:
