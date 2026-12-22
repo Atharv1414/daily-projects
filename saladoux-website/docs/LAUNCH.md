@@ -14,9 +14,12 @@ The site uses Saladoux's name, so until they say yes it stays a demo. When they 
 
 ## 2. Put the demo online
 
+This is done: the demo is at https://saladoux-demo.fly.dev. Skip to step 3 unless you're setting it up again, such as on the café's own account.
+
 These steps use [Fly.io](https://docs.fly.io/flyctl/install), and [fly.toml](../fly.toml) has the settings for it. In London that comes to [about $4.34 a month](https://docs.fly.io/about/pricing) with the disk, which its [free plan](https://docs.fly.io/about/free-plan) covers while nothing else runs on the account. Add a card first, because without one Fly stops the site after five minutes. Any host will do if it runs a container, keeps a disk and stays on. [Another host](#another-host) says what to set. Run the commands in this project's folder.
 
 ```bash
+fly auth signup
 fly apps create saladoux-demo
 fly secrets import --stage
 fly deploy --ha=false
