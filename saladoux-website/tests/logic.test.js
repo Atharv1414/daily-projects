@@ -1,209 +1,161 @@
 import { describe, expect, it } from 'vitest'
-import { EMPTY, longDate, preorderMessage, reduce, totals, validateCheckout } from '../src/lib/basket.js'
-import { bowlDiets, bowlPrice, describeBowl, EMPTY_BOWL, setSize, suits, toggleIn, toggleSalad, validateBowl } from '../src/lib/bowl.js'
-import { pieces, speckles, wedge } from '../src/lib/bowlArt.js'
-import { CAFE, DRINKS, PROTEINS, SALADS, SIDES, SIZES, UNOFFICIAL } from '../src/lib/cafe.js'
-import { clock, hoursOn, londonParts, status } from '../src/lib/hours.js'
+import { platter, share } from '../src/art/arrange.js'
+import { PIECE_NAMES } from '../src/art/produce.jsx'
+import { RECIPES } from '../src/art/recipes.js'
+import { EMPTY_BASKET, isLine, priceBasket, reduce } from '../src/lib/basket.js'
+import { bowlPrice, bowlProblem, EMPTY_BOWL, nextSize, setSize, toggleSalad, toggleTopping } from '../src/lib/bowl.js'
+import { CAFE, SEED_MENU } from '../src/lib/cafe.js'
+import { hoursOn, inSentence, status, WEEK } from '../src/lib/hours.js'
+import { launchChecks } from '../src/lib/launch.js'
+import { sharedAllergens, sharedDiets } from '../src/lib/menu.js'
 import { money } from '../src/lib/money.js'
-import { planPrice, schedule, validatePlan } from '../src/lib/plans.js'
-import { pickupDays, slotsOn } from '../src/lib/slots.js'
+import { canMove, checkoutProblems, STATUSES } from '../src/lib/order.js'
+import { resolve } from '../src/lib/pages.js'
+import { collectionDays, firstSlot, sayTime, slotsOn } from '../src/lib/slots.js'
 
-const bowl3 = { ...EMPTY_BOWL, salads: ['sumac-tomatoes', 'peas-beans', 'squash-orzo'] }
-const FRI_NOON = new Date('2026-12-18T12:07:00Z')
-
-describe('facts confirmed by Saladoux', () => {
-  it('keeps the address and services', () => {
-    expect(CAFE).toMatchObject({ street: '27 Paris Street', postcode: 'EX1 2JB', services: ['Dine-in', 'Takeaway'], tagline: 'Mediterranean Kitchen' })
-  })
-
-  it('uses placeholder contact details, so no order can reach the real café', () => {
-    expect(CAFE.phone).toMatch(/^07700 900\d{3}$/)
-    expect(CAFE.whatsapp).toBe('https://wa.me/447700900123')
-    expect(UNOFFICIAL).toBe(true)
-  })
-  it('opens Tuesday to Saturday, 11am to 3pm', () => {
-    expect(hoursOn('2026-12-21')).toBeNull() // Monday
-    for (const d of ['2026-12-22', '2026-12-23', '2026-12-24', '2026-12-19']) expect(hoursOn(d), d).toEqual([660, 900])
-    expect(hoursOn('2026-12-20')).toBeNull() // Sunday
-  })
-  it('sells bowls of 2, 3 or 5 salads, as on the counter chalkboard', () => {
-    expect(SIZES.map((s) => [s.name, s.salads])).toEqual([['Small', 2], ['Medium', 3], ['Large', 5]])
-  })
-  it('uses the labels from the menu post', () => {
-    const tagged = (id) => SALADS.find((s) => s.id === id).diet
-    expect(tagged('sumac-tomatoes')).toEqual(['vegan', 'gluten-free'])
-    expect(tagged('cous-cous')).toEqual(['vegan'])
-    expect(tagged('leeks-feta')).toEqual(['gluten-free'])
-    expect(tagged('carrots')).toEqual([])
-  })
-})
-
-describe('menu data', () => {
-  it('has unique ids and real prices everywhere', () => {
-    const all = [...SALADS, ...PROTEINS, ...SIDES, ...DRINKS]
-    expect(new Set(all.map((x) => x.id)).size).toBe(all.length)
-    for (const x of [...PROTEINS, ...SIDES, ...DRINKS]) expect(Number.isInteger(x.price) && x.price > 0, x.id).toBe(true)
-    for (const s of SALADS) expect(s.colour, s.id).toMatch(/^#[0-9a-f]{6}$/)
-  })
-})
+const MENU = SEED_MENU.map((i) => ({ price: null, diet: [], allergens: null, status: 'on', ...i }))
+const change = (id, changes) => MENU.map((i) => (i.id === id ? { ...i, ...changes } : i))
+const at = (iso) => new Date(iso)
 
 describe('bowls', () => {
-  it('only counts the labels a dish actually carries', () => {
-    expect(suits(SALADS[1], 'vegan')).toBe(true)
-    expect(suits(SALADS[0], 'vegan')).toBe(false)
-    expect(suits({}, '')).toBe(true)
+  it('fill up to their size and no further', () => {
+    let bowl = { ...EMPTY_BOWL, size: 'small' }
+    for (const id of ['carrots', 'beetroot', 'sprout-slaw']) bowl = toggleSalad(MENU, bowl, id)
+    expect(bowl.salads).toEqual(['carrots', 'beetroot'])
+    expect(toggleSalad(MENU, bowl, 'carrots').salads).toEqual(['beetroot'])
+    expect(setSize(MENU, { ...bowl, size: 'large' }, 'small').salads).toHaveLength(2)
+    expect(nextSize(MENU, bowl).id).toBe('medium')
+    expect(nextSize(MENU, { ...bowl, size: 'large' })).toBeNull()
   })
-  it('stops at the size limit and trims when the size shrinks', () => {
-    let b = EMPTY_BOWL
-    for (const s of SALADS.slice(0, 6)) b = toggleSalad(b, s.id)
-    expect(b.salads).toHaveLength(3)
-    b = toggleSalad(b, b.salads[0])
-    expect(b.salads).toHaveLength(2)
-    expect(setSize(bowl3, 'small').salads).toEqual(bowl3.salads.slice(0, 2))
-    expect(setSize(bowl3, 'large').salads).toEqual(bowl3.salads)
+  it('cost the size plus toppings', () => {
+    expect(bowlPrice(MENU, toggleTopping(toggleTopping(EMPTY_BOWL, 'tofu'), 'harissa-chicken'))).toBe(1050 + 300 + 350)
   })
-  it('prices a bowl with extras', () => {
-    const b = toggleIn(toggleIn(bowl3, 'proteins', 'harissa-chicken'), 'sides', 'pitta')
-    expect(bowlPrice(bowl3)).toBe(1050)
-    expect(bowlPrice(b)).toBe(1050 + 350 + 250)
-    expect(toggleIn(b, 'proteins', 'harissa-chicken').proteins).toEqual([])
+  it('explain what is wrong in a sentence', () => {
+    const bowl = { size: 'small', salads: ['carrots', 'beetroot'], toppings: [] }
+    expect(bowlProblem(MENU, bowl)).toBeNull()
+    expect(bowlProblem(MENU, { ...bowl, salads: [] })).toBe('Pick 2 more salads to fill your small bowl.')
+    expect(bowlProblem(change('carrots', { status: 'sold-out' }), bowl)).toMatch(/has sold out/)
+    expect(bowlProblem(MENU, { ...bowl, size: 'coffee' })).toBe('Choose a bowl size.')
   })
-  it('works out the labels the whole bowl carries', () => {
-    expect(bowlDiets(bowl3)).toEqual(['vegan'])
-    expect(bowlDiets({ ...bowl3, salads: ['sumac-tomatoes', 'peas-beans'] })).toEqual(['vegan', 'gluten-free'])
-    expect(bowlDiets(toggleIn(bowl3, 'proteins', 'harissa-chicken'))).toEqual([])
-    expect(bowlDiets(EMPTY_BOWL)).toEqual([])
+  it('carry a label only when everything in them does', () => {
+    const items = (...ids) => ids.map((id) => MENU.find((i) => i.id === id))
+    expect(sharedDiets(items('sumac-tomatoes', 'peas-beans'))).toEqual(['vegan', 'gluten-free'])
+    expect(sharedDiets(items('sumac-tomatoes', 'harissa-chicken'))).toEqual(['gluten-free'])
+    expect(sharedDiets(items('sumac-tomatoes', 'carrots'))).toEqual([])
   })
-  it('explains what is missing', () => {
-    expect(validateBowl(EMPTY_BOWL)).toEqual(['Pick 3 more salads for a medium bowl.'])
-    expect(validateBowl({ ...bowl3, salads: bowl3.salads.slice(0, 2) })).toEqual(['Pick 1 more salad for a medium bowl.'])
-    expect(validateBowl(bowl3)).toEqual([])
-    expect(validateBowl({ ...bowl3, size: 'huge' })).toEqual(['Choose a bowl size.'])
-  })
-  it('describes a bowl in words', () => {
-    expect(describeBowl(toggleIn(bowl3, 'proteins', 'tofu'))).toBe(
-      'sumac tomatoes; peas and green beans with tarragon and seeds; squash and kale orzo with pumpkin seeds; with tofu',
-    )
+  it('never give a partial allergen list', () => {
+    expect(sharedAllergens([{ allergens: ['nuts'] }, { allergens: ['milk', 'nuts'] }])).toEqual(['milk', 'nuts'])
+    expect(sharedAllergens([{ allergens: ['nuts'] }, { allergens: null }])).toBeNull()
   })
 })
 
-describe('drawing the bowl', () => {
-  it('draws closed wedges and a full circle for one salad', () => {
-    expect(wedge(0, 4)).toMatch(/^M .* A 72 72 0 0 1 .* Z$/)
-    expect(wedge(0, 1)).toContain('a 72 72')
+describe('the basket', () => {
+  const add = (state, ...actions) => actions.reduce(reduce, state)
+  it('merges extras, limits quantities and removes at zero', () => {
+    const b = add(EMPTY_BASKET, { type: 'addExtra', id: 'coffee' }, { type: 'addExtra', id: 'coffee' })
+    expect(b.items).toEqual([{ key: 'x-coffee', id: 'coffee', qty: 2 }])
+    expect(reduce(b, { type: 'setQty', key: 'x-coffee', qty: 99 }).items[0].qty).toBe(10)
+    expect(reduce(b, { type: 'setQty', key: 'x-coffee', qty: 0 }).items).toEqual([])
   })
-  it('keeps speckles and toppings inside the bowl, the same every time', () => {
-    for (const p of [...speckles('cous-cous', 2, 5), ...pieces('chicken', 0)]) {
-      expect(Math.hypot(p.x - 100, p.y - 100)).toBeLessThan(72)
-    }
-    expect(speckles('beetroot', 1, 4)).toEqual(speckles('beetroot', 1, 4))
+  it('flags things that sold out after they were added', () => {
+    const { items } = add(EMPTY_BASKET, { type: 'addExtra', id: 'coffee' })
+    expect(priceBasket(MENU, items)).toMatchObject({ total: 320, count: 1, bowls: 0, problem: null })
+    expect(priceBasket(change('coffee', { status: 'sold-out' }), items).problem).toBe('Coffee has sold out.')
+    expect(priceBasket([], items)).toMatchObject({ total: 0, problem: 'This is no longer on the menu.' })
+  })
+  it('spots lines of the wrong shape', () => {
+    expect(isLine({ qty: 1, id: 'coffee' })).toBe(true)
+    for (const bad of [null, {}, { qty: 1 }, { qty: 1.5, id: 'coffee' }, { qty: 1, bowl: { size: 'small' } }, { qty: 1, bowl: { size: 'small', salads: [1], toppings: [] } }]) expect(isLine(bad)).toBe(false)
   })
 })
 
-describe('opening hours', () => {
-  it('reads Exeter time, including summer time', () => {
-    expect(londonParts(new Date('2027-07-01T10:30:00Z'))).toEqual({ date: '2027-07-01', weekday: 4, minutes: 690 })
+describe('Exeter time', () => {
+  it('is right in winter, in summer and for visitors elsewhere', () => {
+    expect(status(at('2027-01-05T11:00:00Z'))).toEqual({ open: true, label: 'Open until 3pm' })
+    expect(status(at('2027-07-06T10:00:00Z')).open).toBe(true) // 11am BST
+    expect(status(at('2027-07-06T14:00:00Z')).open).toBe(false) // 3pm BST
+    expect(status(at('2027-01-05T14:45:00Z')).label).toBe('Closing soon: open until 3pm')
   })
-  it('says when it opens and closes', () => {
-    expect(status(FRI_NOON)).toEqual({ open: true, label: 'Open until 3pm' })
-    expect(status(new Date('2026-12-18T14:45:00Z')).label).toBe('Closing soon: open until 3pm')
-    expect(status(new Date('2026-12-18T09:00:00Z')).label).toBe('Closed. Opens today at 11am')
-    expect(status(new Date('2026-12-19T16:00:00Z')).label).toBe('Closed. Opens Tuesday 22 December at 11am')
-  })
-  it('skips the sample bank-holiday closures', () => {
+  it('looks past closed days to the next opening', () => {
+    expect(status(at('2027-01-05T09:00:00Z')).label).toBe('Closed. Opens today at 11am')
+    expect(status(at('2027-01-09T16:00:00Z')).label).toBe('Closed. Opens Tuesday at 11am')
+    expect(status(at('2026-12-24T16:00:00Z')).label).toBe('Closed. Opens Tuesday at 11am') // over Christmas
     expect(hoursOn('2026-12-25')).toBeNull()
-    expect(status(new Date('2026-12-24T16:00:00Z')).label).toBe('Closed. Opens Tuesday 29 December at 11am')
+    expect(Object.values(WEEK).filter(Boolean)).toHaveLength(5) // what HOURS_LINE says in words
   })
-  it('formats times', () => {
-    expect(clock(660)).toBe('11am')
-    expect(clock(810)).toBe('1.30pm')
-  })
-})
-
-describe('pre-order days and times', () => {
-  it('gives same-day times from 20 minutes ahead, ending 15 minutes before closing', () => {
-    const slots = slotsOn('2026-12-18', FRI_NOON)
-    expect(slots[0]).toBe('12:30')
-    expect(slots.at(-1)).toBe('14:45')
-    expect(slotsOn('2026-12-19', FRI_NOON)[0]).toBe('11:00')
-    expect(slotsOn('2026-12-17', FRI_NOON)).toEqual([])
-  })
-  it('lists the open days in the next week', () => {
-    expect(pickupDays(FRI_NOON).map((d) => d.date)).toEqual(['2026-12-18', '2026-12-19', '2026-12-22', '2026-12-23', '2026-12-24'])
-    expect(pickupDays(new Date('2026-12-18T15:30:00Z'))[0].date).toBe('2026-12-19')
+  it('says times and dates the way people do', () => {
+    expect(['11:00', '12:15', '13:00', '14:45'].map(sayTime)).toEqual(['11am', '12.15pm', '1pm', '2.45pm'])
+    expect(inSentence('2027-01-05', '2027-01-05')).toBe('today')
+    expect(inSentence('2027-01-08', '2027-01-05')).toBe('on Friday 8 January')
+    expect([money(800), money(1050)]).toEqual(['£8', '£10.50'])
   })
 })
 
-describe('lunch plans', () => {
-  it('prices plans with a discount for longer ones', () => {
-    expect(planPrice('three', 2)).toMatchObject({ full: 5700, total: 5700, saving: 0, lunches: 6 })
-    expect(planPrice('five', 4)).toMatchObject({ full: 18000, total: 17100, saving: 900, perLunch: 855 })
-    expect(() => planPrice('seven', 4)).toThrow()
+describe('collection times', () => {
+  const now = at('2027-01-05T12:02:00Z')
+  it('give the kitchen 20 minutes and stop before closing', () => {
+    expect(slotsOn('2027-01-05', now)[0]).toBe('12:30')
+    expect(slotsOn('2027-01-06', now)).toHaveLength(16)
+    expect(slotsOn('2027-01-06', now).at(-1)).toBe('14:45')
+    expect(slotsOn('2027-01-04', now)).toEqual([])
   })
-  it('starts two days ahead on a chosen day and skips closed days', () => {
-    const dates = schedule('2026-12-18', [2, 4, 6], 2).map((d) => d.date)
-    expect(dates).toEqual(['2026-12-22', '2026-12-24', '2026-12-29', '2026-12-31', '2027-01-02', '2027-01-05'])
-  })
-  it('moves a skipped week to the end without losing lunches', () => {
-    const dates = schedule('2027-01-08', [2, 4], 2, [1]).map((d) => d.date)
-    expect(dates).toEqual(['2027-01-19', '2027-01-21', '2027-01-26', '2027-01-28'])
-  })
-  it('needs the right number of days', () => {
-    expect(validatePlan({ plan: 'three', days: [2, 3] })).toEqual(['Choose 3 days for your lunches (2 chosen).'])
-    expect(validatePlan({ plan: 'three', days: [2, 3, 6] })).toEqual([])
-    expect(schedule('2026-12-18', [], 2)).toEqual([])
+  it('count what is left, and find the first with room', () => {
+    const days = collectionDays(now, { '2027-01-05 12:30': 5 }, 6)
+    expect(days[0].times[0]).toEqual({ time: '12:30', left: 1 })
+    expect(firstSlot(days, 2)).toEqual({ date: '2027-01-05', time: '12:45' })
+    expect(firstSlot([], 1)).toBeNull()
+    expect(days.map((d) => d.date)).toEqual(['2027-01-05', '2027-01-06', '2027-01-07', '2027-01-08', '2027-01-09', '2027-01-12'])
   })
 })
 
-describe('order', () => {
-  it('adds bowls separately and merges extras', () => {
-    let s = reduce(EMPTY, { type: 'addBowl', bowl: bowl3 })
-    s = reduce(s, { type: 'addBowl', bowl: bowl3 })
-    s = reduce(s, { type: 'addExtra', id: 'pitta' })
-    s = reduce(s, { type: 'addExtra', id: 'pitta' })
-    s = reduce(s, { type: 'addExtra', id: 'caviar' })
-    expect(s.items.map((i) => [i.key, i.qty])).toEqual([['b1', 1], ['b2', 1], ['x:pitta', 2]])
-    expect(totals(s)).toMatchObject({ total: 1050 * 2 + 500, count: 4, needsSlot: true, hasPlan: false })
-    s = reduce(s, { type: 'setQty', key: 'x:pitta', qty: 0 })
-    expect(s.items).toHaveLength(2)
-    expect(reduce(s, { type: 'nonsense' })).toBe(s)
-    expect(reduce(s, { type: 'clear' })).toEqual(EMPTY)
+describe('checkout', () => {
+  const days = [{ date: '2027-01-05', times: [{ time: '12:30', left: 2 }] }]
+  const good = { date: '2027-01-05', time: '12:30', name: 'Priya', phone: '+44 7700 900456', notes: '' }
+  it('accepts UK numbers however they are typed', () => {
+    for (const phone of ['07700900456', '07700 900 456', '+447700900456', '(01392) 000000']) expect(checkoutProblems({ ...good, phone }, days), phone).toEqual({})
+    for (const phone of ['', '12345', 'call me', '+1 202 555 0100']) expect(checkoutProblems({ ...good, phone }, days).phone, phone).toBeTruthy()
   })
-  it('keeps one plan, which needs no collection time', () => {
-    let s = reduce(EMPTY, { type: 'setPlan', plan: 'three', weeks: 2, days: [2, 4, 6], dates: ['2026-12-22'] })
-    s = reduce(s, { type: 'setPlan', plan: 'five', weeks: 4, days: [2, 3, 4, 5, 6], dates: ['2026-12-22'] })
-    expect(s.items).toHaveLength(1)
-    expect(totals(s)).toMatchObject({ total: 17100, needsSlot: false, hasPlan: true })
+  it('checks there is room for the whole order', () => {
+    expect(checkoutProblems(good, days, 3).time).toBe('Only 2 more bowls fit at that time. Choose another.')
   })
-  it('checks the pre-order details', () => {
-    const s = reduce(EMPTY, { type: 'addExtra', id: 'coffee' })
-    const days = pickupDays(FRI_NOON)
-    const good = { name: 'Sam', phone: '07700 900123', day: '2026-12-19', slot: '12:30', notes: '' }
-    expect(validateCheckout(good, s, days)).toEqual({})
-    expect(Object.keys(validateCheckout({}, s, days)).sort()).toEqual(['day', 'name', 'phone'])
-    expect(validateCheckout({ ...good, slot: '09:00' }, s, days)).toEqual({ slot: 'Choose a collection time.' })
-    expect(validateCheckout(good, s, [])).toHaveProperty('day')
+  it('never lets a finished order move again', () => {
+    for (const to of STATUSES) for (const from of ['collected', 'cancelled']) expect(canMove(from, to)).toBe(false)
   })
-  it('writes the WhatsApp pre-order message', () => {
-    let s = reduce(EMPTY, { type: 'addBowl', bowl: toggleIn(bowl3, 'proteins', 'harissa-chicken') })
-    s = reduce(s, { type: 'addExtra', id: 'coffee' })
-    const msg = preorderMessage({ name: ' Sam Rowe ', phone: '07700 900123', day: '2026-12-22', slot: '12:30', notes: 'No nuts please' }, s)
-    expect(msg.split('\n')).toEqual([
-      "Hello Saladoux! I'd like to pre-order, please.",
-      '',
-      '• 1 × Medium bowl: sumac tomatoes; peas and green beans with tarragon and seeds; squash and kale orzo with pumpkin seeds; with harissa roasted chicken thighs (£14)',
-      '• 1 × Coffee (£3.20)',
-      '',
-      'Total: £17.20',
-      'Collection: Tuesday 22 December at 12:30',
-      'Name: Sam Rowe',
-      'Phone: 07700 900123',
-      'Notes: No nuts please',
-    ])
+})
+
+describe('going live', () => {
+  const ready = {
+    cafe: { ...CAFE, phone: '01392 000000', legalName: 'A Company Ltd', email: 'a@b.test', policiesConfirmed: true, closuresConfirmed: true },
+    menu: MENU.map((i) => ({ ...i, allergens: [], priceConfirmed: true })),
+    env: { livePayments: true },
+  }
+  const open = (changes) => launchChecks({ ...ready, ...changes }).filter((c) => !c.done).map((c) => c.id)
+  it('needs everything the café has not confirmed', () => {
+    expect(launchChecks({ cafe: CAFE, menu: MENU, env: {} }).every((c) => !c.done)).toBe(true)
+    expect(open()).toEqual([])
   })
-  it('formats money and dates', () => {
-    expect(money(1050)).toBe('£10.50')
-    expect(money(900)).toBe('£9')
-    expect(longDate('2026-11-10')).toBe('Tuesday 10 November')
+  it('is stopped by a single dish without allergens, unless it is off the menu', () => {
+    const one = (status) => ready.menu.map((i) => (i.id === 'carrots' ? { ...i, allergens: null, status } : i))
+    expect(open({ menu: one('on') })).toEqual(['allergens'])
+    expect(open({ menu: one('off') })).toEqual([])
+  })
+  it('still uses a placeholder phone number, so the demo reaches nobody', () => {
+    expect(open({ cafe: { ...ready.cafe, phone: CAFE.phone } })).toEqual(['phone'])
+  })
+})
+
+describe('pages and pictures', () => {
+  it('match addresses to pages', () => {
+    expect(resolve('/order/abc')).toMatchObject({ page: { id: 'status' }, params: { token: 'abc' } })
+    expect(resolve('/menu/').page.id).toBe('menu')
+    for (const path of ['/order/', '/order/a/b', '/nope']) expect(['build', 'missing']).toContain(resolve(path).page.id)
+  })
+  it('have a recipe for every salad and topping, using only pieces that exist', () => {
+    for (const { id } of MENU.filter((i) => ['salad', 'topping'].includes(i.kind))) expect(RECIPES[id], id).toBeDefined()
+    for (const { pieces } of Object.values(RECIPES)) for (const [name] of pieces) expect(PIECE_NAMES).toContain(name)
+  })
+  it('draw the same dish every time, and something for a dish added later', () => {
+    expect(platter('carrots', 98, 62)).toEqual(platter('carrots', 98, 62))
+    expect(share('fennel-1a2b', 0, 3, 96).pieces.length).toBeGreaterThan(5)
   })
 })

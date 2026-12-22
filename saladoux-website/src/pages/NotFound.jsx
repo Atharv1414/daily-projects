@@ -1,11 +1,13 @@
-import Bowl from '../components/Bowl.jsx'
+import { Bowl } from '../art/Dishes.jsx'
+import { Link } from '../router.jsx'
 
 export default function NotFound() {
   return (
-    <div className="page page--narrow not-found">
-      <Bowl salads={[]} slots={4} className="not-found__bowl" />
-      <h1 tabIndex={-1}>This bowl is empty</h1>
-      <p>That page doesn&rsquo;t exist. Try the <a href="#/">home page</a>, the <a href="#/menu">menu</a> or <a href="#/build">build a bowl</a>.</p>
+    <div className="wrap page page--narrow missing">
+      <Bowl salads={[]} size={3} />
+      <h1 tabIndex={-1}>Nothing in this one</h1>
+      <p>That page or order doesn’t exist. If you followed a link to an order, check that you have all of it.</p>
+      <p className="actions"><Link className="button" to="/order">Build a bowl</Link><Link className="button button--quiet" to="/">Home</Link></p>
     </div>
   )
 }

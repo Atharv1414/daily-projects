@@ -13,13 +13,14 @@ export const WEEK = {
   6: [660, 900],
   7: null,
 }
+/** The same week in words. */
+export const HOURS_LINE = 'Tuesday to Saturday, 11am to 3pm'
 
 export const DAY_NAMES = ['', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
 
-/** Whole days the studio is shut, inclusive ranges of Exeter dates. */
-// SAMPLE: the usual bank-holiday closures, until the café confirms its own.
+/** Whole days the café is shut, inclusive. SAMPLE: the usual bank holidays, until the café confirms. */
 export const CLOSURES = [
-  { from: '2026-12-25', to: '2026-12-26', reason: 'Christmas Day and Boxing Day' },
+  { from: '2026-12-25', to: '2026-12-26', reason: 'Christmas' },
   { from: '2027-01-01', to: '2027-01-01', reason: "New Year's Day" },
 ]
 
@@ -66,9 +67,30 @@ export function addDays(date, n) {
   return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10)
 }
 
+/** "Tuesday 22 December" for an Exeter date string. */
+export function longDate(iso) {
+  const [y, m, d] = iso.split('-').map(Number)
+  const parts = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).formatToParts(new Date(Date.UTC(y, m - 1, d)))
+  const get = (t) => parts.find((p) => p.type === t).value
+  return `${get('weekday')} ${get('day')} ${get('month')}`
+}
+
+/** "Today", "Tomorrow" or "Tuesday 22 December", as seen from another Exeter date. */
+export function relativeDate(iso, today) {
+  if (iso === today) return 'Today'
+  if (iso === addDays(today, 1)) return 'Tomorrow'
+  return longDate(iso)
+}
+
+/** The same, for the middle of a sentence: "today", "tomorrow" or "on Tuesday 22 December". */
+export function inSentence(iso, today) {
+  const day = relativeDate(iso, today)
+  return day === 'Today' || day === 'Tomorrow' ? day.toLowerCase() : `on ${day}`
+}
+
 /**
- * Is the studio open at this instant, and what happens next?
- * Returns { open, label } where label is a short sentence such as "Open until 5pm".
+ * Is the café open at this instant, and what happens next?
+ * Returns { open, label } where label is a short sentence such as "Open until 3pm".
  */
 export function status(instant = new Date(), closures = CLOSURES) {
   const { date, minutes } = londonParts(instant)
@@ -82,8 +104,7 @@ export function status(instant = new Date(), closures = CLOSURES) {
     const next = addDays(date, i)
     const h = hoursOn(next, closures)
     if (h) {
-      const [y, m, d] = next.split('-').map(Number)
-      const when = i === 1 ? 'tomorrow' : new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' })
+      const when = i === 1 ? 'tomorrow' : i < 7 ? longDate(next).split(' ')[0] : longDate(next)
       return { open: false, label: `Closed. Opens ${when} at ${clock(h[0])}` }
     }
   }
