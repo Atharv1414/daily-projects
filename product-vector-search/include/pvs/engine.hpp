@@ -95,8 +95,8 @@ struct EngineStats {
 
 /// The parts of an index that a snapshot stores.
 struct IndexState {
-    explicit IndexState(const EngineConfig& config)
-        : config(config), vectors(config.dim), graph(config.graph) {}
+    explicit IndexState(const EngineConfig& settings)
+        : config(settings), vectors(settings.dim), graph(settings.graph) {}
 
     EngineConfig config;
     VectorSet vectors;
