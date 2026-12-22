@@ -25,7 +25,7 @@ export function DietFilter({ value, onChange }) {
 export function Allergens({ list, className = '' }) {
   return (
     <p className={`allergens ${className}`}>
-      {list === null ? 'Allergens not confirmed yet' : list.length ? <><b>Contains</b> {list.join(', ')}</> : 'None of the 14 allergens'}
+      {list === null ? 'Allergens not confirmed yet' : list.length ? <><b>Contains</b> {list.join(', ')}</> : 'None of the 14 allergens in the ingredients'}
     </p>
   )
 }

@@ -74,7 +74,7 @@ export default function Counter({ call }) {
     show(status)
     if (!(await save(`/menu/${item.id}`, 'PATCH', { status }))) show(item.status)
   }
-  return KINDS.map(([kind, title]) => (
+  const lists = KINDS.map(([kind, title]) => (
     <section key={kind} aria-labelledby={`kind-${kind}`}>
       <h2 id={`kind-${kind}`}>{title}</h2>
       <ul className="dishes">
@@ -84,7 +84,7 @@ export default function Counter({ call }) {
               <b>{i.name}</b>
               <span>
                 {i.price === null ? '' : `£${pounds(i.price)}${i.priceConfirmed ? '' : ' (sample)'}. `}
-                {kind === 'size' ? `${i.salads} salads` : i.allergens === null ? <span className="bad">Allergens not set</span> : i.allergens.length ? `Contains ${i.allergens.join(', ')}` : 'None of the 14 allergens'}
+                {kind === 'size' ? `${i.salads} salads` : i.allergens === null ? <span className="bad">Allergens not set</span> : i.allergens.length ? `Contains ${i.allergens.join(', ')}` : 'None of the 14 allergens in the ingredients'}
               </span>
             </div>
             <fieldset className="pick">
@@ -104,4 +104,10 @@ export default function Counter({ call }) {
       ) : null}
     </section>
   ))
+  return (
+    <>
+      <p>Sold-out dishes come back by themselves the next day. Off hides a dish until you turn it back on.</p>
+      {lists}
+    </>
+  )
 }

@@ -4,18 +4,20 @@ import { PIECE_NAMES } from '../src/art/produce.jsx'
 import { RECIPES } from '../src/art/recipes.js'
 import { EMPTY_BASKET, isLine, priceBasket, reduce } from '../src/lib/basket.js'
 import { bowlPrice, bowlProblem, EMPTY_BOWL, nextSize, setSize, toggleSalad, toggleTopping } from '../src/lib/bowl.js'
-import { CAFE, SEED_MENU } from '../src/lib/cafe.js'
+import { SAMPLE_DETAILS, SEED_MENU } from '../src/lib/cafe.js'
+import { businessLines, detailsProblems } from '../src/lib/details.js'
 import { hoursOn, inSentence, status, WEEK } from '../src/lib/hours.js'
 import { launchChecks } from '../src/lib/launch.js'
 import { sharedAllergens, sharedDiets } from '../src/lib/menu.js'
 import { money } from '../src/lib/money.js'
-import { canMove, checkoutProblems, STATUSES } from '../src/lib/order.js'
+import { canMove, checkoutProblems, isEmail, STATUSES } from '../src/lib/order.js'
 import { resolve } from '../src/lib/pages.js'
 import { collectionDays, firstSlot, sayTime, slotsOn } from '../src/lib/slots.js'
 
 const MENU = SEED_MENU.map((i) => ({ price: null, diet: [], allergens: null, status: 'on', ...i }))
 const change = (id, changes) => MENU.map((i) => (i.id === id ? { ...i, ...changes } : i))
 const at = (iso) => new Date(iso)
+const CLOSED = SAMPLE_DETAILS.closures
 
 describe('bowls', () => {
   it('fill up to their size and no further', () => {
@@ -71,16 +73,17 @@ describe('the basket', () => {
 
 describe('Exeter time', () => {
   it('is right in winter, in summer and for visitors elsewhere', () => {
-    expect(status(at('2027-01-05T11:00:00Z'))).toEqual({ open: true, label: 'Open until 3pm' })
-    expect(status(at('2027-07-06T10:00:00Z')).open).toBe(true) // 11am BST
-    expect(status(at('2027-07-06T14:00:00Z')).open).toBe(false) // 3pm BST
-    expect(status(at('2027-01-05T14:45:00Z')).label).toBe('Closing soon: open until 3pm')
+    expect(status(at('2027-01-05T11:00:00Z'), CLOSED)).toEqual({ open: true, label: 'Open until 3pm' })
+    expect(status(at('2027-07-06T10:00:00Z'), CLOSED).open).toBe(true) // 11am BST
+    expect(status(at('2027-07-06T14:00:00Z'), CLOSED).open).toBe(false) // 3pm BST
+    expect(status(at('2027-01-05T14:45:00Z'), CLOSED).label).toBe('Closing soon: open until 3pm')
   })
   it('looks past closed days to the next opening', () => {
-    expect(status(at('2027-01-05T09:00:00Z')).label).toBe('Closed. Opens today at 11am')
-    expect(status(at('2027-01-09T16:00:00Z')).label).toBe('Closed. Opens Tuesday at 11am')
-    expect(status(at('2026-12-24T16:00:00Z')).label).toBe('Closed. Opens Tuesday at 11am') // over Christmas
-    expect(hoursOn('2026-12-25')).toBeNull()
+    expect(status(at('2027-01-05T09:00:00Z'), CLOSED).label).toBe('Closed. Opens today at 11am')
+    expect(status(at('2027-01-09T16:00:00Z'), CLOSED).label).toBe('Closed. Opens Tuesday at 11am')
+    expect(status(at('2026-12-24T16:00:00Z'), CLOSED).label).toBe('Closed. Opens Tuesday at 11am') // over Christmas
+    expect(hoursOn('2026-12-25', CLOSED)).toBeNull()
+    expect(hoursOn('2026-12-29', CLOSED)).toEqual([660, 900])
     expect(Object.values(WEEK).filter(Boolean)).toHaveLength(5) // what HOURS_LINE says in words
   })
   it('says times and dates the way people do', () => {
@@ -93,14 +96,21 @@ describe('Exeter time', () => {
 
 describe('collection times', () => {
   const now = at('2027-01-05T12:02:00Z')
-  it('give the kitchen 20 minutes and stop before closing', () => {
-    expect(slotsOn('2027-01-05', now)[0]).toBe('12:30')
-    expect(slotsOn('2027-01-06', now)).toHaveLength(16)
-    expect(slotsOn('2027-01-06', now).at(-1)).toBe('14:45')
-    expect(slotsOn('2027-01-04', now)).toEqual([])
+  const rules = { ...SAMPLE_DETAILS, closures: [] }
+  it('give the kitchen its notice and stop before closing', () => {
+    expect(slotsOn('2027-01-05', now, rules)[0]).toBe('12:30')
+    expect(slotsOn('2027-01-05', now, { ...rules, noticeMinutes: 45 })[0]).toBe('13:00')
+    expect(slotsOn('2027-01-06', now, rules)).toHaveLength(16)
+    expect(slotsOn('2027-01-06', now, rules).at(-1)).toBe('14:45')
+    expect(slotsOn('2027-01-04', now, rules)).toEqual([])
+  })
+  it('follow the limits and closing dates the café sets', () => {
+    const days = collectionDays(now, {}, { ...rules, bowlsPerTime: 2, daysAhead: 3, closures: [{ from: '2027-01-06', to: '2027-01-07', reason: 'Holiday' }] })
+    expect(days.map((d) => d.date)).toEqual(['2027-01-05', '2027-01-08'])
+    expect(days[0].times[0].left).toBe(2)
   })
   it('count what is left, and find the first with room', () => {
-    const days = collectionDays(now, { '2027-01-05 12:30': 5 }, 6)
+    const days = collectionDays(now, { '2027-01-05 12:30': 5 }, rules)
     expect(days[0].times[0]).toEqual({ time: '12:30', left: 1 })
     expect(firstSlot(days, 2)).toEqual({ date: '2027-01-05', time: '12:45' })
     expect(firstSlot([], 1)).toBeNull()
@@ -110,10 +120,14 @@ describe('collection times', () => {
 
 describe('checkout', () => {
   const days = [{ date: '2027-01-05', times: [{ time: '12:30', left: 2 }] }]
-  const good = { date: '2027-01-05', time: '12:30', name: 'Priya', phone: '+44 7700 900456', notes: '' }
+  const good = { date: '2027-01-05', time: '12:30', name: 'Priya', email: 'priya@example.com', phone: '+44 7700 900456', notes: '' }
   it('accepts UK numbers however they are typed', () => {
     for (const phone of ['07700900456', '07700 900 456', '+447700900456', '(01392) 000000']) expect(checkoutProblems({ ...good, phone }, days), phone).toEqual({})
     for (const phone of ['', '12345', 'call me', '+1 202 555 0100']) expect(checkoutProblems({ ...good, phone }, days).phone, phone).toBeTruthy()
+  })
+  it('catches slips in an email address, and anything that is more than one', () => {
+    for (const email of ['a@b.co', 'priya.shah+lunch@mail.example.co.uk', ' priya@example.com ', 'o’neil@example.ie', 'jörg@bücher.de']) expect(isEmail(email), email).toBe(true)
+    for (const email of ['', 'priya', 'priya@example', 'priya@example..com', 'priya @example.com', '@example.com', 'a@b.com, c@d.com', 'a@b.com;c@d.com', 'Priya <a@b.com>', '"a"@b.com', 'a@b@c.com', 'a@b.com\nBcc: c@d.com', `${'a'.repeat(250)}@b.com`]) expect(isEmail(email), email).toBe(false)
   })
   it('checks there is room for the whole order', () => {
     expect(checkoutProblems(good, days, 3).time).toBe('Only 2 more bowls fit at that time. Choose another.')
@@ -124,14 +138,11 @@ describe('checkout', () => {
 })
 
 describe('going live', () => {
-  const ready = {
-    cafe: { ...CAFE, phone: '01392 000000', legalName: 'A Company Ltd', email: 'a@b.test', policiesConfirmed: true, closuresConfirmed: true },
-    menu: MENU.map((i) => ({ ...i, allergens: [], priceConfirmed: true })),
-    env: { livePayments: true },
-  }
+  const details = { ...SAMPLE_DETAILS, phone: '01392 000000', legalName: 'A Company Ltd', email: 'a@b.test', limitsConfirmed: true, closuresConfirmed: true, policiesAgreed: '2027-01-05' }
+  const ready = { details, menu: MENU.map((i) => ({ ...i, allergens: [], priceConfirmed: true })), env: { livePayments: true, mail: true } }
   const open = (changes) => launchChecks({ ...ready, ...changes }).filter((c) => !c.done).map((c) => c.id)
   it('needs everything the café has not confirmed', () => {
-    expect(launchChecks({ cafe: CAFE, menu: MENU, env: {} }).every((c) => !c.done)).toBe(true)
+    expect(launchChecks({ details: SAMPLE_DETAILS, menu: MENU, env: {} }).every((c) => !c.done)).toBe(true)
     expect(open()).toEqual([])
   })
   it('is stopped by a single dish without allergens, unless it is off the menu', () => {
@@ -139,8 +150,24 @@ describe('going live', () => {
     expect(open({ menu: one('on') })).toEqual(['allergens'])
     expect(open({ menu: one('off') })).toEqual([])
   })
-  it('still uses a placeholder phone number, so the demo reaches nobody', () => {
-    expect(open({ cafe: { ...ready.cafe, phone: CAFE.phone } })).toEqual(['phone'])
+  it('is stopped by the made-up phone number, however it is typed', () => {
+    for (const phone of [SAMPLE_DETAILS.phone, '+44 7700 900123']) expect(open({ details: { ...details, phone } })).toEqual(['contact'])
+  })
+})
+
+describe('the café’s own details', () => {
+  const problems = (changes, options) => Object.keys(detailsProblems({ ...SAMPLE_DETAILS, ...changes }, options))
+  it('can be left for later until the site is live', () => {
+    expect(problems({})).toEqual([])
+    expect(problems({}, { live: true })).toEqual(['phone', 'email', 'legalName'])
+  })
+  it('are checked one by one', () => {
+    expect(problems({ phone: '12', email: 'x', companyNumber: '123', vatNumber: 'GB1', bowlsPerTime: 0, noticeMinutes: 2.5, daysAhead: null })).toEqual(['phone', 'email', 'companyNumber', 'registeredOffice', 'vatNumber', 'bowlsPerTime', 'noticeMinutes', 'daysAhead'])
+    for (const c of [{ from: '2027-02-30', to: '2027-03-01', reason: 'Holiday' }, { from: '2027-03-02', to: '2027-03-01', reason: 'Holiday' }, { from: '2027-03-01', to: '2027-03-01', reason: ' ' }, {}, null]) expect(problems({ closures: [c] }), JSON.stringify(c)).toEqual(['closures'])
+  })
+  it('say what a company has to show, and nothing for a sole trader', () => {
+    expect(businessLines(SAMPLE_DETAILS)).toEqual([])
+    expect(businessLines({ companyNumber: 'SC123456', registeredOffice: '1 High Street, Glasgow', vatNumber: '123456789' })).toEqual(['Registered in Scotland, company number SC123456. Registered office: 1 High Street, Glasgow.', 'VAT number 123456789.'])
   })
 })
 

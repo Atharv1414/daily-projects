@@ -29,13 +29,14 @@ function assets(root, vite) {
 }
 
 /** Tells search engines and maps about the café. Only sent once the café runs the site. */
-function businessData(publicUrl) {
+function businessData(publicUrl, { phone, closures }) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Restaurant',
     name: CAFE.name,
     url: publicUrl,
-    telephone: CAFE.phone,
+    telephone: phone,
+    image: `${publicUrl}/share.png`,
     servesCuisine: 'Mediterranean',
     hasMenu: `${publicUrl}/menu`,
     acceptsReservations: false,
@@ -47,6 +48,8 @@ function businessData(publicUrl) {
       closes: `${close / 60}:00`,
       description: `${clock(open)} to ${clock(close)}`,
     })),
+    // Search engines read midnight to midnight as closed all day.
+    specialOpeningHoursSpecification: closures.map((c) => ({ '@type': 'OpeningHoursSpecification', opens: '00:00', closes: '00:00', validFrom: c.from, validThrough: c.to })),
     sameAs: [CAFE.instagram],
   }
 }
@@ -83,7 +86,7 @@ ${extra}</head>`
       `<meta name="twitter:card" content="summary_large_image">`,
     ].join('\n')
     const robots = page.private || !live ? '<meta name="robots" content="noindex">' : ''
-    const ld = live && !page.private ? `<script type="application/ld+json">${data(businessData(publicUrl))}</script>` : ''
+    const ld = live && !page.private ? `<script type="application/ld+json">${data(businessData(publicUrl, state.cafe))}</script>` : ''
     return `${head({ ...page, extra: `${robots}${share}${ld}${tags('src/entry-client.jsx')}` })}
 <body><div id="root">${render({ url, search, state })}</div><script type="application/json" id="state">${data(state)}</script></body></html>`
   }

@@ -3,9 +3,12 @@ import { createHash, randomBytes, timingSafeEqual } from 'node:crypto'
 const SESSION_MS = 14 * 60 * 60_000 // one long working day
 const sha = (s) => createHash('sha256').update(String(s)).digest()
 
-/** One shared staff password and server-side sessions. Only a hash of each session token is stored. */
+/**
+ * One shared staff password and server-side sessions. Only a hash of each session token is stored,
+ * mixed with the password, so changing the password signs everyone out.
+ */
 export function createStaff({ db, password, now = () => Date.now() }) {
-  const key = (token) => sha(token).toString('hex')
+  const key = (token) => sha(`${token}\n${password}`).toString('hex')
   return {
     maxAge: SESSION_MS / 1000,
     signIn(attempt) {

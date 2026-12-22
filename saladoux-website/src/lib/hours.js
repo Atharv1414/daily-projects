@@ -18,12 +18,6 @@ export const HOURS_LINE = 'Tuesday to Saturday, 11am to 3pm'
 
 export const DAY_NAMES = ['', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
 
-/** Whole days the café is shut, inclusive. SAMPLE: the usual bank holidays, until the café confirms. */
-export const CLOSURES = [
-  { from: '2026-12-25', to: '2026-12-26', reason: 'Christmas' },
-  { from: '2027-01-01', to: '2027-01-01', reason: "New Year's Day" },
-]
-
 const fmt = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'Europe/London',
   year: 'numeric',
@@ -42,13 +36,9 @@ export function londonParts(instant) {
   return { date: `${p.year}-${p.month}-${p.day}`, weekday: ISO_DAY[p.weekday], minutes: Number(p.hour) * 60 + Number(p.minute) }
 }
 
-export function closureOn(date, closures = CLOSURES) {
-  return closures.find((c) => date >= c.from && date <= c.to) ?? null
-}
-
-/** Opening hours for an Exeter date string, or null when shut all day. */
-export function hoursOn(date, closures = CLOSURES) {
-  if (closureOn(date, closures)) return null
+/** Opening hours for an Exeter date string, or null when shut all day. `closures` are the café's own closing dates. */
+export function hoursOn(date, closures) {
+  if (closures.some((c) => date >= c.from && date <= c.to)) return null
   const [y, m, d] = date.split('-').map(Number)
   const weekday = ((new Date(Date.UTC(y, m - 1, d)).getUTCDay() + 6) % 7) + 1
   return WEEK[weekday]
@@ -92,7 +82,7 @@ export function inSentence(iso, today) {
  * Is the café open at this instant, and what happens next?
  * Returns { open, label } where label is a short sentence such as "Open until 3pm".
  */
-export function status(instant = new Date(), closures = CLOSURES) {
+export function status(instant, closures) {
   const { date, minutes } = londonParts(instant)
   const today = hoursOn(date, closures)
   if (today && minutes >= today[0] && minutes < today[1]) {

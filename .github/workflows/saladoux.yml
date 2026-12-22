@@ -1,0 +1,82 @@
+name: saladoux
+
+# What the shared tests workflow leaves out: the Docker image, Stripe's own rules for its API, and
+# Safari and Firefox. Only runs when this project changes.
+on:
+  push:
+    branches: [main]
+    paths: ["saladoux-website/**", ".github/workflows/saladoux.yml"]
+  pull_request:
+    paths: ["saladoux-website/**", ".github/workflows/saladoux.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: saladoux-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: saladoux-website
+
+jobs:
+  image:
+    name: Docker image
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: docker build -t saladoux .
+      - run: node tests/image.js
+
+  stripe:
+    name: Stripe's rules
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      stripe:
+        image: stripe/stripe-mock:latest
+        ports: ["12111:12111"]
+    env:
+      STRIPE_MOCK: http://localhost:12111
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: saladoux-website/package-lock.json
+      - run: npm ci
+      - run: npx vitest run tests/stripe-mock.test.js
+
+  browsers:
+    name: Safari and Firefox
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [iphone, ipad, firefox]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: saladoux-website/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.project == 'firefox' && 'firefox' || 'webkit' }}
+      - run: npm run build
+      - run: npx playwright test --project=${{ matrix.project }}
+        env:
+          E2E_BROWSERS: all
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: ${{ matrix.project }}-results
+          path: saladoux-website/test-results
+          retention-days: 7

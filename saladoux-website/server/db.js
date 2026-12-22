@@ -2,9 +2,10 @@ import { mkdirSync } from 'node:fs'
 import { dirname } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import { SEED_MENU } from '../src/lib/cafe.js'
+import { backUp, restoreIfAsked } from './backup.js'
 
 /** Each entry runs once, in order; the database remembers how many it has had (user_version). */
-const MIGRATIONS = [
+export const MIGRATIONS = [
   `CREATE TABLE menu_items (
      id TEXT PRIMARY KEY,
      kind TEXT NOT NULL CHECK (kind IN ('size', 'salad', 'topping', 'extra')),
@@ -44,13 +45,33 @@ const MIGRATIONS = [
    CREATE INDEX orders_by_hold ON orders (status, held_until);
    CREATE TABLE sessions (token_hash TEXT PRIMARY KEY, expires_at INTEGER NOT NULL) STRICT;
    CREATE TABLE settings (key TEXT PRIMARY KEY, value TEXT NOT NULL) STRICT;`,
+
+  // A sold-out dish comes back the next day, orders carry an email address, and emails wait here until they are sent.
+  `ALTER TABLE menu_items ADD COLUMN sold_out_on TEXT NOT NULL DEFAULT '';
+   ALTER TABLE orders ADD COLUMN email TEXT NOT NULL DEFAULT '';
+   CREATE INDEX orders_by_intent ON orders (payment_intent);
+   CREATE TABLE emails (
+     id INTEGER PRIMARY KEY,
+     order_id TEXT NOT NULL REFERENCES orders (id) ON DELETE CASCADE,
+     kind TEXT NOT NULL,
+     tries INTEGER NOT NULL DEFAULT 0,
+     next_try_at INTEGER,
+     sent_at INTEGER,
+     UNIQUE (order_id, kind)
+   ) STRICT;
+   CREATE INDEX emails_by_time ON emails (next_try_at);`,
 ]
 
-export function openDatabase(path) {
+export function openDatabase(path, log = console) {
   if (path !== ':memory:') mkdirSync(dirname(path), { recursive: true })
+  restoreIfAsked(path, log)
   const db = new DatabaseSync(path)
-  db.exec('PRAGMA journal_mode = WAL; PRAGMA busy_timeout = 5000; PRAGMA foreign_keys = ON;')
+  // secure_delete overwrites what is wiped, so old names and phone numbers do not linger in the file.
+  db.exec('PRAGMA journal_mode = WAL; PRAGMA busy_timeout = 5000; PRAGMA foreign_keys = ON; PRAGMA secure_delete = ON;')
   const { user_version: version } = db.prepare('PRAGMA user_version').get()
+  // Going back to an older version of the site has to work on the day it is needed. Migrations only ever add things, so it can carry on.
+  if (version > MIGRATIONS.length) log.error(`The database was last used by a newer version of the site (${version}, this is ${MIGRATIONS.length}).`)
+  if (version > 0 && version < MIGRATIONS.length) backUp(db, path, `before-version-${MIGRATIONS.length}`)
   for (let v = version; v < MIGRATIONS.length; v += 1) {
     transaction(db, () => {
       db.exec(MIGRATIONS[v])

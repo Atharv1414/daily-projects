@@ -2,7 +2,8 @@ import { clock, DAY_NAMES, londonParts, status, WEEK } from '../lib/hours.js'
 import { useShop } from '../shop.jsx'
 
 export function OpenStatus() {
-  const { open, label } = status(useShop().now)
+  const { now, cafe } = useShop()
+  const { open, label } = status(now, cafe.closures)
   return <p className={`open${open ? ' open--yes' : ''}`}><span className="open__dot" aria-hidden="true" />{label}</p>
 }
 

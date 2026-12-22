@@ -1,3 +1,4 @@
+// @ts-check
 import Stripe from 'stripe'
 
 /**
@@ -6,6 +7,9 @@ import Stripe from 'stripe'
  *   check(order)   -> { paid, intent } according to the provider
  *   close(order)   -> true once the customer can no longer pay
  *   refund(order)
+ *
+ * `npm run lint` checks this file against Stripe's own definitions, because Stripe drops fields
+ * between versions and a request with an unknown field is refused.
  */
 
 /** Stands in for a card payment when there is no Stripe key, so the whole journey can be shown. */
@@ -14,11 +18,18 @@ export const demoPayments = {
   start: async (order) => ({ ref: `demo_${order.id}`, url: `/pay/${order.token}` }),
   check: async () => ({ paid: false }),
   close: async () => true,
-  refund: async () => {},
+  refund: async (order) => {
+    if (!order.payment_ref?.startsWith('demo_')) throw new Error('This order was paid through Stripe, which is not connected.')
+  },
 }
 
-export function stripePayments({ key, webhookSecret, publicUrl, live }, stripe = new Stripe(key, { maxNetworkRetries: 2, timeout: 15_000 })) {
-  const outcome = (session) => ({ paid: session.payment_status === 'paid', intent: typeof session.payment_intent === 'string' ? session.payment_intent : session.payment_intent?.id })
+export const stripeClient = (key, options = {}) => new Stripe(key, { maxNetworkRetries: 2, timeout: 15_000, ...options })
+
+const idOf = (thing) => (typeof thing === 'string' ? thing : thing?.id)
+
+/** @param {Stripe} stripe */
+export function stripePayments(stripe, { webhookSecret, publicUrl, live }) {
+  const outcome = (session) => ({ paid: session.payment_status === 'paid', intent: idOf(session.payment_intent) })
   return {
     mode: live ? 'live' : 'test',
     async start(order) {
@@ -26,8 +37,9 @@ export function stripePayments({ key, webhookSecret, publicUrl, live }, stripe =
         {
           mode: 'payment',
           // Cards, Apple Pay and Google Pay settle at once. Slower methods could be paid after lunch.
-          payment_method_types: ['card'],
+          allowed_payment_method_types: ['card'],
           client_reference_id: order.id,
+          customer_email: order.email,
           line_items: order.lines.map((l) => ({
             quantity: l.qty,
             price_data: {
@@ -36,6 +48,8 @@ export function stripePayments({ key, webhookSecret, publicUrl, live }, stripe =
               product_data: { name: l.name, ...(l.salads.length ? { description: [...l.salads, ...l.toppings].join(', ').slice(0, 500) } : {}) },
             },
           })),
+          // What the café sees beside the payment in Stripe, to match it to an order.
+          payment_intent_data: { description: `Saladoux order to collect ${order.collect_date} at ${order.collect_time}`, metadata: { order: order.id } },
           // Stripe's minimum is 30 minutes. close() ends the session sooner, when our hold runs out.
           expires_at: Math.floor(Date.now() / 1000) + 31 * 60,
           success_url: `${publicUrl}/order/${order.token}`,
@@ -55,13 +69,31 @@ export function stripePayments({ key, webhookSecret, publicUrl, live }, stripe =
         return (await stripe.checkout.sessions.retrieve(order.payment_ref)).status === 'expired'
       }
     },
-    refund: (order) => stripe.refunds.create({ payment_intent: order.payment_intent }, { idempotencyKey: `refund-${order.id}` }),
-    /** Reads a signed webhook. Returns { orderId, paid, intent }, or null for events we ignore. */
+    /**
+     * Gives the whole payment back. Stripe refuses to refund the same payment twice, so that counts
+     * as done. No idempotency key: Stripe would repeat a failed answer for a day, and "try again" never could work.
+     */
+    async refund(order) {
+      try {
+        await stripe.refunds.create({ payment_intent: order.payment_intent })
+      } catch (error) {
+        if (error.code !== 'charge_already_refunded') throw error
+      }
+    },
+    /** Reads a signed webhook. Returns { type, orderId } or { type, intent }, or null for events we ignore. */
     readWebhook(rawBody, signature) {
       const event = stripe.webhooks.constructEvent(rawBody, signature, webhookSecret)
-      if (!['checkout.session.completed', 'checkout.session.expired'].includes(event.type)) return null
-      const session = event.data.object
-      return { orderId: session.client_reference_id, expired: event.type === 'checkout.session.expired', ...outcome(session) }
+      switch (event.type) {
+        case 'checkout.session.completed': return { type: 'completed', orderId: event.data.object.client_reference_id, ...outcome(event.data.object) }
+        case 'checkout.session.expired': return { type: 'expired', orderId: event.data.object.client_reference_id }
+        // Also sent for part refunds, which leave the order standing.
+        // The order id is on the payment too, which finds the order if this arrives before we hear it was paid.
+        case 'charge.refunded': return event.data.object.refunded ? { type: 'refunded', intent: idOf(event.data.object.payment_intent), orderId: event.data.object.metadata?.order } : null
+        case 'refund.failed': return { type: 'refund failed', intent: idOf(event.data.object.payment_intent) }
+        default: return null
+      }
     },
   }
 }
+/** What the webhook endpoint in Stripe has to be set to send. */
+export const WEBHOOK_EVENTS = ['checkout.session.completed', 'checkout.session.expired', 'charge.refunded', 'refund.failed']

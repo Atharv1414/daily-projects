@@ -69,6 +69,6 @@ export function wedge(i, n, r) {
   const steps = [0.2, 0.4, 0.6, 0.8, 1].map((k) => k * r)
   const at = (k, d) => `${round(Math.cos(edge(k, n) + bend(d, r)) * d)} ${round(Math.sin(edge(k, n) + bend(d, r)) * d)}`
   const out = steps.map((d) => `L${at(i, d)}`).join('')
-  const back = steps.toReversed().map((d) => `L${at(i + 1, d)}`).join('')
+  const back = [...steps].reverse().map((d) => `L${at(i + 1, d)}`).join('')
   return `M0 0${out}A${r} ${r} 0 0 1 ${back.slice(1)}z`
 }

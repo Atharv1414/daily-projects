@@ -4,7 +4,9 @@ import '@fontsource-variable/bricolage-grotesque/wdth.css'
 import '@fontsource-variable/playwrite-fr-moderne'
 import './styles/site.scss'
 import App from './App.jsx'
+import { reportFaults } from './report.js'
 
+reportFaults()
 const state = JSON.parse(document.getElementById('state').textContent)
 const missing = document.querySelector('[data-page="missing"]')
 hydrateRoot(

@@ -1,10 +1,10 @@
-import { BOWLS_PER_SLOT, PREP_MINUTES, SLOT_MINUTES } from '../lib/slots.js'
+import { SLOT_MINUTES } from '../lib/slots.js'
 import { Link } from '../router.jsx'
 import { useShop } from '../shop.jsx'
 
 /** For the café's owner: what the demo does, what is known about the café and what is still a guess. */
 export default function Owner() {
-  const { checks } = useShop()
+  const { checks, cafe } = useShop()
   const left = checks.filter((c) => !c.done)
   return (
     <div className="wrap page owner">
@@ -18,13 +18,14 @@ export default function Owner() {
         <ol className="owner__try">
           <li><b>Order lunch.</b> <Link to="/order">Build a bowl</Link>, choose a time and pretend to pay.</li>
           <li><b>See it arrive.</b> Open the <a href="/staff">staff screen</a> on a tablet or another tab, with the password I’ve given you. Mark the order as being made, then ready, and watch the customer’s page change.</li>
+          <li><b>See what customers are sent.</b> After you pretend to pay, the order page has a link to the email they’d get.</li>
           <li><b>Run out of something.</b> On the staff screen, mark a salad as sold out. It stops being available straight away.</li>
         </ol>
       </section>
 
       <section aria-labelledby="needs">
         <h2 id="needs">What it needs from you to go live</h2>
-        <p>{left.length ? `${left.length} of ${checks.length} things are left. The site won’t switch to live until they’re all done.` : 'Everything is ready.'}</p>
+        <p>{left.length ? `${left.length} of ${checks.length} things are left. The site won’t switch to live until they’re all done.` : 'Everything is ready.'} You fill in most of it yourself on the <a href="/staff">staff screen</a>, under Counter and Café. I set up the last two with you.</p>
         <ul className="checks">
           {checks.map((c) => <li key={c.id} className={c.done ? 'checks__done' : undefined}><h3>{c.label} <span className="checks__state">{c.done ? 'Done' : 'Needed'}</span></h3>{c.done ? null : <p>{c.detail}</p>}</li>)}
         </ul>
@@ -44,7 +45,7 @@ export default function Owner() {
           <h2>What I guessed</h2>
           <ul>
             <li>Every price, and which teas and coffees you sell</li>
-            <li>Up to {BOWLS_PER_SLOT} bowls every {SLOT_MINUTES} minutes, with {PREP_MINUTES} minutes’ notice</li>
+            <li>How much your kitchen can take: {cafe.bowlsPerTime} bowls every {SLOT_MINUTES} minutes, with {cafe.noticeMinutes} minutes’ notice</li>
             <li>Your Christmas closing dates</li>
             <li>How the bowls look: the pictures are drawings, not photos of your food</li>
           </ul>

@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Bowl } from '../art/Dishes.jsx'
 import { finishPaying } from '../basket.js'
+import { forgetContact } from '../contact.js'
 import { tel } from '../components/Layout.jsx'
 import { Allergens } from '../components/Diet.jsx'
 import { CAFE } from '../lib/cafe.js'
@@ -23,16 +24,19 @@ const HEADLINE = {
 }
 
 export default function OrderStatus({ token }) {
-  const { now } = useShop()
+  const { now, live, cafe } = useShop()
   const { order, error } = useLiveOrder(token)
   const paid = order && !['pending', 'expired'].includes(order.status)
   useEffect(() => {
-    if (paid) finishPaying(token)
+    if (!paid) return
+    finishPaying(token)
+    forgetContact()
   }, [paid, token])
 
   if (!order) return <div className="wrap page page--narrow"><h1 tabIndex={-1}>{error || 'Finding your order…'}</h1></div>
   const when = `${inSentence(order.date, londonParts(now).date)} at ${sayTime(order.time)}`
   const at = STEPS.findIndex(([s]) => s === order.status)
+  const phone = <a href={tel(cafe.phone)}>{cafe.phone}</a>
   return (
     <div className="wrap page status">
       <div>
@@ -44,10 +48,13 @@ export default function OrderStatus({ token }) {
           </ol>
         ) : null}
         {order.status === 'pending' ? <p>This usually takes a few seconds. The page updates by itself.</p> : null}
-        {order.status === 'expired' ? <><p>Nothing was charged and the collection time has been released.</p><p className="actions"><Link className="button" to="/checkout">Go back to your order</Link></p></> : null}
-        {order.status === 'cancelled' ? <p>{order.refunded ? `We’ve refunded ${money(order.total)} to your card. It can take a few days to show.` : ''} Call us on <a href={tel(CAFE.phone)}>{CAFE.phone}</a> if you weren’t expecting this.</p> : null}
-        {['paid', 'preparing', 'ready'].includes(order.status) ? <p>Collect {when} from {CAFE.street}. Give your name{order.number ? ` or order number ${order.number}` : ''}. This page updates by itself, so keep it open or bookmark it.</p> : null}
-        {['paid', 'preparing'].includes(order.status) ? <p className="small">Need to change something? Call us on <a href={tel(CAFE.phone)}>{CAFE.phone}</a>.</p> : null}
+        {order.refunded ? <p>We’ve refunded {money(order.total)} to your card. It can take a few days to show.</p> : null}
+        {order.status === 'expired' ? <><p>{order.refunded ? 'Your' : 'Nothing was charged, and your'} collection time has been released.</p><p className="actions"><Link className="button" to="/checkout">Go back to your order</Link></p></> : null}
+        {order.status === 'cancelled' ? <p>{order.refunded ? <>Call us on {phone} if you weren’t expecting this.</> : <>Your bank turned down the refund. Call us on {phone} and we’ll pay you back another way.</>}</p> : null}
+        {['paid', 'preparing', 'ready'].includes(order.status) ? <p>Collect {when} from {CAFE.street}. Give your name{order.number ? ` or order number ${order.number}` : ''}. This page updates by itself.</p> : null}
+        {!live && order.number ? <p>On the real site you’d also get this by email. <a href={`/api/orders/${token}/email`}>See the email</a></p> : null}
+        {live && at >= 0 && at < 3 ? <p>We’ve sent a copy to your email address, with a link back to this page.</p> : null}
+        {['paid', 'preparing'].includes(order.status) ? <p className="small">Need to change something? Call us on {phone}.</p> : null}
       </div>
       <section className="summary" aria-labelledby="ordered">
         <h2 id="ordered" className="summary__title">What you ordered</h2>

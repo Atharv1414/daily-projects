@@ -4,6 +4,7 @@ import { Bowl } from '../art/Dishes.jsx'
 import { dispatch, setPaying, useOrder } from '../basket.js'
 import { Allergens } from '../components/Diet.jsx'
 import Stepper from '../components/Stepper.jsx'
+import { savedContact, saveContact } from '../contact.js'
 import { orderLoad, priceBasket } from '../lib/basket.js'
 import { longDate, londonParts, relativeDate } from '../lib/hours.js'
 import { isOn, ofKind } from '../lib/menu.js'
@@ -13,21 +14,6 @@ import { firstSlot, sayTime } from '../lib/slots.js'
 import { Link, useRouter } from '../router.jsx'
 import { useShop } from '../shop.jsx'
 
-const DETAILS = 'saladoux-details'
-const readDetails = () => {
-  try {
-    return JSON.parse(window.sessionStorage.getItem(DETAILS)) ?? {}
-  } catch {
-    return {}
-  }
-}
-const saveDetails = (form) => {
-  try {
-    window.sessionStorage.setItem(DETAILS, JSON.stringify(form))
-  } catch {
-    // Only a convenience for people who come back from the payment page.
-  }
-}
 const newRequestId = () => Array.from(window.crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join('')
 
 function Line({ line }) {
@@ -57,12 +43,12 @@ function Field({ id, label, hint, error, children }) {
 }
 
 export default function Checkout() {
-  const { menu, days, now, paused, payments, refresh } = useShop()
+  const { menu, days, now, paused, payments, cafe, refresh } = useShop()
   const { query, go } = useRouter()
   const { basket, paying } = useOrder()
   const priced = priceBasket(menu, basket.items)
   const load = orderLoad(priced)
-  const [form, setForm] = useState({ date: query.date ?? '', time: query.time ?? '', name: '', phone: '', notes: '' })
+  const [form, setForm] = useState({ date: query.date ?? '', time: query.time ?? '', name: '', email: '', phone: '', notes: '' })
   const [errors, setErrors] = useState({})
   const [failure, setFailure] = useState('')
   const [sending, setSending] = useState(false)
@@ -70,8 +56,7 @@ export default function Checkout() {
   const requestId = useRef(null)
 
   useEffect(() => {
-    const { name = '', phone = '', notes = '' } = readDetails()
-    setForm((f) => ({ ...f, name: f.name || name, phone: f.phone || phone, notes: f.notes || notes }))
+    setForm((f) => ({ ...f, ...Object.fromEntries(Object.entries(savedContact()).map(([k, v]) => [k, f[k] || v])) }))
     refresh()
   }, [refresh])
 
@@ -115,12 +100,12 @@ export default function Checkout() {
     value: form[id],
     onChange: (e) => set({ [id]: e.target.value }),
     'aria-invalid': errors[id] ? true : undefined,
-    'aria-describedby': [id === 'notes' || id === 'phone' ? `${id}-hint` : '', errors[id] ? `${id}-error` : ''].filter(Boolean).join(' ') || undefined,
+    'aria-describedby': [id === 'name' ? '' : `${id}-hint`, errors[id] ? `${id}-error` : ''].filter(Boolean).join(' ') || undefined,
   })
   const show = (fields, message = '') => {
     setErrors(fields)
     setFailure(message)
-    const first = ['date', 'time', 'name', 'phone', 'notes'].find((k) => fields[k])
+    const first = ['date', 'time', 'name', 'email', 'phone', 'notes'].find((k) => fields[k])
     requestAnimationFrame(() => (first ? document.getElementById(first === 'date' ? 'time' : first) : document.getElementById('failure'))?.focus())
   }
 
@@ -133,7 +118,7 @@ export default function Checkout() {
     if (priced.problem) return show({}, priced.problem)
     setSending(true)
     setFailure('')
-    saveDetails(form)
+    saveContact(form)
     requestId.current ??= newRequestId()
     try {
       // If they left an earlier payment half done, let that time go. If it went through after all, show it instead of charging twice.
@@ -144,7 +129,7 @@ export default function Checkout() {
         if (earlier && !['expired', 'cancelled'].includes(earlier.status)) return go(`/order/${paying}`)
         setPaying(null)
       }
-      const { token, url } = await api('/orders', { method: 'POST', body: { ...order, items: basket.items, requestId: requestId.current } })
+      const { token, url } = await api('/orders', { method: 'POST', body: { ...order, items: basket.items, total: priced.total, allergens: priced.allergens, requestId: requestId.current } })
       setPaying(token)
       if (url.startsWith('/')) go(url)
       else window.location.assign(url)
@@ -203,14 +188,15 @@ export default function Checkout() {
               </fieldset>
               {errors.time || errors.date ? <p id="time-error" className="field__error">{errors.time ?? errors.date}</p> : null}
             </>
-          ) : <p className="message">There are no collection times in the next week.</p>}
+          ) : <p className="message">There are no collection times to choose at the moment. <Link to="/visit">See when we’re open</Link></p>}
         </section>
 
         <section aria-labelledby="who-heading">
           <h2 id="who-heading">Who’s it for?</h2>
           <Field id="name" label="Name" error={errors.name}><input autoComplete="name" {...input('name')} /></Field>
+          <Field id="email" label="Email" hint="For your order confirmation." error={errors.email}><input type="email" autoComplete="email" {...input('email')} /></Field>
           <Field id="phone" label="Phone" hint="Only used if there’s a problem with your order." error={errors.phone}><input type="tel" autoComplete="tel" {...input('phone')} /></Field>
-          <Field id="notes" label="Allergies or notes (optional)" hint="If an allergy is serious, please call before you order." error={errors.notes}><textarea rows={3} maxLength={NOTES_MAX} {...input('notes')} /></Field>
+          <Field id="notes" label="Allergies or notes (optional)" hint={`Everything is made in one small kitchen, so traces of any allergen are possible. If yours is serious, call ${cafe.phone} before you order.`} error={errors.notes}><textarea rows={3} maxLength={NOTES_MAX} {...input('notes')} /></Field>
         </section>
       </div>
 

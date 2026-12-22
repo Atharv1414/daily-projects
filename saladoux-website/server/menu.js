@@ -25,20 +25,26 @@ function check(item, live) {
   if (!listOf(item.diet, Object.keys(DIETS))) throw new Refusal(422, 'That diet label is not one Saladoux uses.')
   if (item.allergens !== null && !listOf(item.allergens, ALLERGENS)) throw new Refusal(422, 'That allergen is not one of the 14.')
   if (!['on', 'sold-out', 'off'].includes(item.status)) throw new Refusal(422, 'Choose on, sold out or off.')
-  if (live && item.status === 'on' && item.kind !== 'size' && item.allergens === null) throw new Refusal(422, `Set the allergens for ${name} before serving it.`)
+  if (live && item.status !== 'off') {
+    if (item.kind !== 'size' && item.allergens === null) throw new Refusal(422, `Set the allergens for ${name} before serving it.`)
+    if (item.price !== null && !item.priceConfirmed) throw new Refusal(422, `Set the price of ${name} before serving it.`)
+  }
   return { ...item, name }
 }
 
+/** Sold out means sold out today, so whatever ran out yesterday goes back on. "Off" stays off until someone turns it on. */
+export const resetSoldOut = (db, today) => db.prepare("UPDATE menu_items SET status = 'on' WHERE status = 'sold-out' AND sold_out_on < ?").run(today)
+
 /** Changes a dish. Only the fields sent are touched; saving a price marks it as confirmed. */
-export function updateItem(db, id, changes, { live }) {
+export function updateItem(db, id, changes, { live, today }) {
   const row = db.prepare('SELECT * FROM menu_items WHERE id = ?').get(id)
   if (!row) throw new Refusal(404, 'That dish is not on the menu.')
   const now = fromRow(row)
   const pick = Object.fromEntries(['name', 'price', 'diet', 'allergens', 'status'].filter((k) => k in changes).map((k) => [k, changes[k]]))
-  const next = check({ ...now, ...pick }, live)
-  db.prepare('UPDATE menu_items SET name = ?, price = ?, price_confirmed = ?, diet = ?, allergens = ?, status = ? WHERE id = ?').run(
-    next.name, next.price, now.priceConfirmed || 'price' in pick ? 1 : 0, JSON.stringify(next.diet),
-    next.allergens === null ? null : JSON.stringify(next.allergens), next.status, id,
+  const next = check({ ...now, ...pick, priceConfirmed: now.priceConfirmed || 'price' in pick }, live)
+  db.prepare('UPDATE menu_items SET name = ?, price = ?, price_confirmed = ?, diet = ?, allergens = ?, status = ?, sold_out_on = ? WHERE id = ?').run(
+    next.name, next.price, next.priceConfirmed ? 1 : 0, JSON.stringify(next.diet),
+    next.allergens === null ? null : JSON.stringify(next.allergens), next.status, 'status' in pick ? today : row.sold_out_on, id,
   )
   return readMenu(db)
 }

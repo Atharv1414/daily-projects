@@ -46,5 +46,5 @@ const subscribe = (l) => {
 }
 export const useOrder = () => useSyncExternalStore(subscribe, read, () => EMPTY)
 
-/** For tests. */
+/** Forgets the whole order. */
 export const reset = () => write(EMPTY)

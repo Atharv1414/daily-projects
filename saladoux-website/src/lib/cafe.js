@@ -1,24 +1,41 @@
 /**
- * What is known about the café. CONFIRMED values come from Saladoux's own Instagram
- * (@saladoux_exeter) or its public Google listing. SAMPLE values are placeholders until the café
- * supplies its own; launch.js lists them and the server will not go live while any remain.
+ * What is known about the café, all CONFIRMED by Saladoux's own Instagram (@saladoux_exeter) or its
+ * public Google listing. These only change with the code.
  */
 export const CAFE = {
   name: 'Saladoux',
-  tagline: 'Mediterranean Kitchen', // CONFIRMED (logo)
-  street: '27 Paris Street', // CONFIRMED
+  street: '27 Paris Street',
   town: 'Exeter',
-  postcode: 'EX1 2JB', // CONFIRMED (Google listing)
-  phone: '07700 900123', // SAMPLE: from Ofcom's range reserved for fiction, so it reaches nobody
-  legalName: null, // the trading company or sole trader, needed before taking payments
-  email: null, // for privacy requests, needed before storing customer details
+  postcode: 'EX1 2JB',
   instagram: 'https://www.instagram.com/saladoux_exeter',
   instagramHandle: '@saladoux_exeter',
-  policiesConfirmed: false, // ordering terms and privacy notice read and agreed by the café
-  closuresConfirmed: false, // the dates in hours.js
 }
 
-export const isSamplePhone = (phone) => phone.replace(/\s/g, '').startsWith('07700900')
+/**
+ * What the café sets for itself on the staff screen, as a new database starts. Everything here is
+ * SAMPLE or missing: launch.js lists it and the server will not go live while any of it remains.
+ */
+export const SAMPLE_DETAILS = {
+  phone: '07700 900123', // from Ofcom's range reserved for fiction, so it reaches nobody
+  email: '',
+  legalName: '', // the company, or the owner's own name for a sole trader
+  companyNumber: '',
+  registeredOffice: '',
+  vatNumber: '',
+  bowlsPerTime: 6, // how many bowls the kitchen will take on for each collection time
+  noticeMinutes: 20,
+  daysAhead: 7,
+  limitsConfirmed: false,
+  // Whole days the café is shut, inclusive. The usual bank holidays, as a guess.
+  closures: [
+    { from: '2026-12-25', to: '2026-12-26', reason: 'Christmas' },
+    { from: '2027-01-01', to: '2027-01-01', reason: 'New Year’s Day' },
+  ],
+  closuresConfirmed: false,
+  policiesAgreed: '', // the date the café agreed the ordering terms and privacy notice
+}
+
+export const isSamplePhone = (phone) => phone.replace(/\s/g, '').replace(/^\+44/, '0').startsWith('07700900')
 
 /** The two labels Saladoux writes on its counter. */
 export const DIETS = { vegan: 'Vegan', 'gluten-free': 'Gluten-free' }

@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Bowl, Platter } from '../art/Dishes.jsx'
 import { dispatch, setDraft, useOrder } from '../basket.js'
 import { Allergens, DietFilter, DietTags } from '../components/Diet.jsx'
+import { CAFE } from '../lib/cafe.js'
 import { bowlParts, bowlPrice, bowlProblem, EMPTY_BOWL, isFull, nextSize, setSize, toggleSalad, toggleTopping } from '../lib/bowl.js'
 import { find, isOn, ofKind, sharedAllergens, sharedDiets, suits } from '../lib/menu.js'
 import { money } from '../lib/money.js'
@@ -19,7 +20,9 @@ function fromLink(menu, draft, { size, add }) {
 export default function Build() {
   const { menu, paused } = useShop()
   const { query, go } = useRouter()
-  const { draft } = useOrder()
+  const { draft: saved } = useOrder()
+  // A size that no longer exists would leave nothing to fill, so go back to the usual one.
+  const draft = useMemo(() => (find(menu, saved.size)?.kind === 'size' ? saved : EMPTY_BOWL), [menu, saved])
   const [diet, setDiet] = useState('')
   const [tried, setTried] = useState(false)
 
@@ -57,7 +60,10 @@ export default function Build() {
   return (
     <div className="wrap page build">
       <div className="build__main">
-        <header className="page__head"><h1 tabIndex={-1}>Build a bowl</h1></header>
+        <header className="page__head">
+          <h1 tabIndex={-1}>Build a bowl</h1>
+          <p>Order it here, pay by card and collect it from {CAFE.street}. We don’t deliver.</p>
+        </header>
 
         <fieldset className="build__sizes">
           <legend>How hungry are you?</legend>

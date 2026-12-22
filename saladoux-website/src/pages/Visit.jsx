@@ -1,15 +1,15 @@
 import { Hours, OpenStatus } from '../components/Hours.jsx'
 import { tel } from '../components/Layout.jsx'
 import { CAFE } from '../lib/cafe.js'
-import { CLOSURES, longDate, londonParts } from '../lib/hours.js'
-import { BOWLS_PER_SLOT } from '../lib/slots.js'
+import { longDate, londonParts } from '../lib/hours.js'
 import { useShop } from '../shop.jsx'
 
 export const DIRECTIONS = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${CAFE.name}, ${CAFE.street}, ${CAFE.town} ${CAFE.postcode}`)}`
 
 export default function Visit() {
-  const today = londonParts(useShop().now).date
-  const closures = CLOSURES.filter((c) => c.to >= today)
+  const { now, cafe } = useShop()
+  const today = londonParts(now).date
+  const closures = cafe.closures.filter((c) => c.to >= today)
   return (
     <div className="wrap page">
       <header className="page__head">
@@ -23,7 +23,7 @@ export default function Visit() {
           <p>In the city centre, a few minutes’ walk from the High Street and the bus station.</p>
           <p className="actions">
             <a className="button" href={DIRECTIONS}>Get directions</a>
-            <a className="button button--quiet" href={tel(CAFE.phone)}>Call {CAFE.phone}</a>
+            <a className="button button--quiet" href={tel(cafe.phone)}>Call {cafe.phone}</a>
           </p>
         </section>
         <section aria-labelledby="hours">
@@ -42,7 +42,7 @@ export default function Visit() {
             <div><dt>Eating in</dt><dd>There are a few tables inside. It’s a small place, so lunchtimes get busy.</dd></div>
             <div><dt>Vegan and gluten-free</dt><dd>Salads are marked (vg) and (gf) on the counter, and the same way here.</dd></div>
             <div><dt>Allergies</dt><dd>Tell us before you order. Everything is made in one small kitchen, so we can’t promise that any dish is free from traces.</dd></div>
-            <div><dt>Big orders</dt><dd>You can order up to {BOWLS_PER_SLOT} bowls for one time online. For more, call and we’ll plan it with you.</dd></div>
+            <div><dt>Big orders</dt><dd>You can order up to {cafe.bowlsPerTime} bowls for one time online. For more, call and we’ll plan it with you.</dd></div>
           </dl>
         </section>
       </div>

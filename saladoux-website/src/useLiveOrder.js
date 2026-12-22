@@ -15,6 +15,8 @@ export function useLiveOrder(token) {
     let timer
     let stopped = false
     const load = async () => {
+      clearTimeout(timer)
+      if (document.visibilityState === 'hidden') return // picked up again when the page is looked at
       try {
         const latest = await api(`/orders/${encodeURIComponent(token)}`)
         if (stopped) return
@@ -28,9 +30,11 @@ export function useLiveOrder(token) {
       timer = setTimeout(load, status === 'pending' ? 3000 : 10_000)
     }
     timer = setTimeout(load, status ? 3000 : 0)
+    document.addEventListener('visibilitychange', load)
     return () => {
       stopped = true
       clearTimeout(timer)
+      document.removeEventListener('visibilitychange', load)
     }
   }, [token, status])
   return { order, error }

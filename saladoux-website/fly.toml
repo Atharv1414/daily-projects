@@ -1,0 +1,43 @@
+# Runs the site on Fly.io: one machine in London that is always on, with a disk for the database.
+# docs/LAUNCH.md has the steps. Passwords and keys are set with `fly secrets`, never here.
+app = "saladoux"
+primary_region = "lhr"
+kill_signal = "SIGTERM"
+kill_timeout = 10
+
+[env]
+  SITE_STATUS = "concept"
+  PUBLIC_URL = "https://saladoux.fly.dev"
+  CLIENT_IP_HEADER = "Fly-Client-IP"
+  # Once the site has an address of its own, list the others that lead to it here:
+  # REDIRECT_FROM = "www.example.co.uk, saladoux.fly.dev"
+
+# Tries the settings, Stripe and the mail server before a new version replaces the running one, and
+# stops the update if any of them is wrong. `fly deploy --skip-release-command` skips it.
+[deploy]
+  release_command = "node /app/server/preflight.js --quick"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # The kitchen's screen and the order emails need it running all the time.
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    grace_period = "15s"
+    interval = "30s"
+    method = "GET"
+    timeout = "5s"
+    path = "/healthz"
+
+[mounts]
+  source = "saladoux_data"
+  destination = "/data"
+  initial_size = "1gb"
+  snapshot_retention = 14
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

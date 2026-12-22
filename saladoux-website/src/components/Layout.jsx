@@ -1,6 +1,7 @@
 import { ProduceSheet } from '../art/produce.jsx'
 import { useOrder } from '../basket.js'
 import { CAFE } from '../lib/cafe.js'
+import { businessLines } from '../lib/details.js'
 import { HOURS_LINE } from '../lib/hours.js'
 import { Link } from '../router.jsx'
 import { useShop } from '../shop.jsx'
@@ -8,10 +9,10 @@ import { OpenStatus } from './Hours.jsx'
 
 const NAV = [['/menu', 'Menu'], ['/order', 'Build a bowl'], ['/visit', 'Find us']]
 
-export const tel = (phone) => `tel:+44${phone.replace(/\s/g, '').slice(1)}`
+export const tel = (phone) => `tel:${phone.replace(/[\s()-]/g, '').replace(/^0/, '+44')}`
 
 export default function Layout({ page, children }) {
-  const { live, paused } = useShop()
+  const { live, paused, cafe } = useShop()
   const count = useOrder().basket.items.reduce((n, i) => n + i.qty, 0)
   return (
     <div className="site" data-page={page}>
@@ -33,6 +34,7 @@ export default function Layout({ page, children }) {
           </Link>
         </div>
       </header>
+      <noscript><p className="paused">Ordering online needs JavaScript, which is switched off in this browser. You can still see the menu, or call us on {cafe.phone}.</p></noscript>
       {paused ? <p className="paused" role="status">Online orders are paused at the moment. You can still order at the counter.</p> : null}
       <main id="main" tabIndex={-1}>{children}</main>
       <footer className="footer">
@@ -42,7 +44,8 @@ export default function Layout({ page, children }) {
             <div>
               <h2>Where</h2>
               <address>{CAFE.street}<br />{CAFE.town} {CAFE.postcode}</address>
-              <p><a href={tel(CAFE.phone)}>{CAFE.phone}</a></p>
+              <p><a href={tel(cafe.phone)}>{cafe.phone}</a></p>
+              {cafe.email ? <p><a href={`mailto:${cafe.email}`}>{cafe.email}</a></p> : null}
               <p><a href={CAFE.instagram}>Instagram {CAFE.instagramHandle}</a></p>
             </div>
             <div>
@@ -58,7 +61,7 @@ export default function Layout({ page, children }) {
               </ul>
             </div>
           </div>
-          {live ? <p className="footer__small">© {CAFE.legalName}</p> : <p className="footer__small">An unofficial demo. Not affiliated with Saladoux. Prices, phone number and collection limits are placeholders.</p>}
+          {live ? <p className="footer__small">{[`© ${cafe.legalName}, trading as ${CAFE.name}.`, ...businessLines(cafe)].join(' ')}</p> : <p className="footer__small">An unofficial demo. Not affiliated with Saladoux. Prices, phone number and collection limits are placeholders.</p>}
         </div>
       </footer>
     </div>

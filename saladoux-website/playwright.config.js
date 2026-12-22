@@ -10,5 +10,13 @@ export default defineConfig({
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
     { name: 'phone', use: { ...devices['Pixel 7'] } },
+    // Safari's engine and Firefox: npx playwright install webkit firefox && E2E_BROWSERS=all npm run e2e
+    ...(process.env.E2E_BROWSERS === 'all'
+      ? [
+          { name: 'iphone', use: { ...devices['iPhone 15'] } },
+          { name: 'ipad', use: { ...devices['iPad (gen 7)'] } },
+          { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
+        ]
+      : []),
   ],
 })
