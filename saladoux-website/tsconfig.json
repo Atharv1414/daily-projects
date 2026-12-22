@@ -1,0 +1,15 @@
+{
+  "//": "Checks the files marked @ts-check, which talk to Stripe and the mail server, against those libraries' own definitions, so a field they drop fails here and not at checkout. Nothing is compiled.",
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": false,
+    "noEmit": true,
+    "strict": false,
+    "skipLibCheck": true,
+    "target": "es2023",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "types": ["node"]
+  },
+  "files": ["server/payments.js", "server/outbox.js", "server/preflight.js"]
+}

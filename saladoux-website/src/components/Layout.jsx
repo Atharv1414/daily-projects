@@ -1,120 +1,69 @@
-import { useEffect, useState } from 'react'
-import { totals } from '../lib/basket.js'
-import { CAFE, SAMPLE_CONTENT, UNOFFICIAL } from '../lib/cafe.js'
-import { clock, DAY_NAMES, status, WEEK } from '../lib/hours.js'
-import { useBasket } from '../lib/store.js'
-import ClickSpark from './bits/ClickSpark.jsx'
-import Logo from './Logo.jsx'
+import { ProduceSheet } from '../art/produce.jsx'
+import { useOrder } from '../basket.js'
+import { CAFE } from '../lib/cafe.js'
+import { businessLines } from '../lib/details.js'
+import { HOURS_LINE } from '../lib/hours.js'
+import { Link } from '../router.jsx'
+import { useShop } from '../shop.jsx'
+import { OpenStatus } from './Hours.jsx'
 
-export const NAV = [
-  ['/menu', 'Menu'],
-  ['/build', 'Build a bowl'],
-  ['/lunch-plans', 'Lunch plans'],
-  ['/visit', 'Find us'],
-  ['/about', 'About'],
-]
+const NAV = [['/menu', 'Menu'], ['/order', 'Build a bowl'], ['/visit', 'Find us']]
 
-export const tel = (phone) => `tel:+44${phone.replace(/\s/g, '').slice(1)}`
+export const tel = (phone) => `tel:${phone.replace(/[\s()-]/g, '').replace(/^0/, '+44')}`
 
-export function useOpenStatus() {
-  const [s, setS] = useState(() => status())
-  useEffect(() => {
-    const t = setInterval(() => setS(status()), 60_000)
-    return () => clearInterval(t)
-  }, [])
-  return s
-}
-
-export function OpenStatus() {
-  const open = useOpenStatus()
+export default function Layout({ page, children }) {
+  const { live, paused, cafe } = useShop()
+  const count = useOrder().basket.items.reduce((n, i) => n + i.qty, 0)
   return (
-    <p className={`status status--${open.open ? 'open' : 'closed'}`}>
-      <span className="status__dot" aria-hidden="true" />
-      {open.label}
-    </p>
-  )
-}
-
-export default function Layout({ path, children }) {
-  const count = totals(useBasket()).count
-  const [menu, setMenu] = useState(false)
-  const section = `/${path.split('/')[1]}`
-
-  useEffect(() => setMenu(false), [path])
-
-  return (
-    <>
+    <div className="site" data-page={page}>
+      <ProduceSheet />
       <a className="skip" href="#main">Skip to content</a>
-      {UNOFFICIAL || SAMPLE_CONTENT ? (
-        <aside className="concept" aria-label="About this website">
-          <p>Unofficial concept website, not run by Saladoux. Prices are samples and the phone and WhatsApp details are placeholders, so please don&rsquo;t order here.</p>
+      {live ? null : (
+        <aside className="notice" aria-label="About this website">
+          <p>A demo made to show Saladoux. The café doesn’t run it, and no real orders or payments are taken. <Link to="/for-saladoux">What it needs to go live</Link></p>
         </aside>
-      ) : null}
-      <header className="site-header">
-        <div className="site-header__inner">
-          <a className="brand" href="#/">
-            <Logo />
-            <span className="brand__text">
-              <span className="brand__name">Saladoux</span>
-              <span className="brand__sub">{CAFE.tagline}</span>
-            </span>
-          </a>
-          <button type="button" className="menu-toggle" aria-expanded={menu} aria-controls="site-nav" onClick={() => setMenu((m) => !m)}>
-            <span className="menu-toggle__bars" aria-hidden="true" />
-            Menu
-          </button>
-          <nav id="site-nav" className={`site-nav${menu ? ' site-nav--open' : ''}`} aria-label="Main">
-            <ul>
-              {NAV.map(([href, label]) => (
-                <li key={href}>
-                  <a href={`#${href}`} aria-current={section === href ? 'page' : undefined}>{label}</a>
-                </li>
-              ))}
-            </ul>
+      )}
+      <header className="header">
+        <div className="header__inner">
+          <Link className="wordmark" to="/" aria-label="Saladoux, home">Saladoux</Link>
+          <nav aria-label="Main">
+            <ul className="nav">{NAV.map(([to, label]) => <li key={to}><Link to={to}>{label}</Link></li>)}</ul>
           </nav>
-          <a className="basket-link" href="#/basket" aria-current={path === '/basket' ? 'page' : undefined}>
-            <span className="basket-link__label">Order</span>
-            <span className="basket-link__count" aria-label={`${count} ${count === 1 ? 'item' : 'items'}`}>{count}</span>
-          </a>
+          <Link className="basket-link" to="/checkout">
+            Your order <span className="basket-link__count" aria-label={`${count} ${count === 1 ? 'item' : 'items'}`}>{count}</span>
+          </Link>
         </div>
       </header>
-      <main id="main" tabIndex={-1}>
-        <ClickSpark>{children}</ClickSpark>
-      </main>
-      <footer className="site-footer">
-        <div className="site-footer__inner">
-          <div>
-            <Logo />
-            <p className="site-footer__name">Saladoux</p>
-            <p className="site-footer__tagline">{CAFE.tagline}</p>
-            <address>
-              {CAFE.street}<br />{CAFE.town} {CAFE.postcode}<br />
-              <a href={tel(CAFE.phone)}>{CAFE.phone}</a>
-            </address>
-            <p className="site-footer__services">{CAFE.services.join(' · ')}</p>
-            <ul className="site-footer__social">
-              <li><a href={CAFE.whatsapp}>WhatsApp for pre-orders</a></li>
-              <li><a href={CAFE.instagram}>Instagram {CAFE.instagramHandle}</a></li>
-            </ul>
+      <noscript><p className="paused">Ordering online needs JavaScript, which is switched off in this browser. You can still see the menu, or call us on {cafe.phone}.</p></noscript>
+      {paused ? <p className="paused" role="status">Online orders are paused at the moment. You can still order at the counter.</p> : null}
+      <main id="main" tabIndex={-1}>{children}</main>
+      <footer className="footer">
+        <div className="footer__inner">
+          <p className="footer__saying">Salads aren’t just for summer.</p>
+          <div className="footer__cols">
+            <div>
+              <h2>Where</h2>
+              <address>{CAFE.street}<br />{CAFE.town} {CAFE.postcode}</address>
+              <p><a href={tel(cafe.phone)}>{cafe.phone}</a></p>
+              {cafe.email ? <p><a href={`mailto:${cafe.email}`}>{cafe.email}</a></p> : null}
+              <p><a href={CAFE.instagram}>Instagram {CAFE.instagramHandle}</a></p>
+            </div>
+            <div>
+              <h2>When</h2>
+              <p>{HOURS_LINE}</p>
+              <OpenStatus />
+            </div>
+            <div>
+              <h2>What</h2>
+              <ul>
+                {NAV.map(([to, label]) => <li key={to}><Link to={to}>{label}</Link></li>)}
+                <li><Link to="/policies">Ordering terms and privacy</Link></li>
+              </ul>
+            </div>
           </div>
-          <div>
-            <h2 className="site-footer__heading">Opening hours</h2>
-            <OpenStatus />
-            <dl className="hours-mini">
-              {[1, 2, 3, 4, 5, 6, 7].map((d) => (
-                <div key={d}><dt>{DAY_NAMES[d].slice(0, 3)}</dt><dd>{WEEK[d] ? `${clock(WEEK[d][0])} to ${clock(WEEK[d][1])}` : 'Closed'}</dd></div>
-              ))}
-            </dl>
-          </div>
-          <div>
-            <h2 className="site-footer__heading">Explore</h2>
-            <ul className="site-footer__links">
-              {NAV.map(([href, label]) => <li key={href}><a href={`#${href}`}>{label}</a></li>)}
-            </ul>
-          </div>
+          {live ? <p className="footer__small">{[`© ${cafe.legalName}, trading as ${CAFE.name}.`, ...businessLines(cafe)].join(' ')}</p> : <p className="footer__small">An unofficial demo. Not affiliated with Saladoux. Prices, phone number and collection limits are placeholders.</p>}
         </div>
-        <p className="site-footer__small">Unofficial concept website, not made by or for Saladoux, 27 Paris Street, Exeter. Contact details are placeholders, nothing you enter leaves your browser, and no payment is taken.</p>
       </footer>
-    </>
+    </div>
   )
 }

@@ -1,123 +1,116 @@
-import Bowl from '../components/Bowl.jsx'
-import Ornament from '../components/Ornament.jsx'
-import { OpenStatus } from '../components/Layout.jsx'
-import SpotlightCard from '../components/bits/SpotlightCard.jsx'
-import CountUp from '../components/bits/CountUp.jsx'
-import FadeContent from '../components/bits/FadeContent.jsx'
-import Magnet from '../components/bits/Magnet.jsx'
-import ScrollVelocity from '../components/bits/ScrollVelocity.jsx'
-import SplitText from '../components/bits/SplitText.jsx'
-import BlurText from '../components/bits/BlurText.jsx'
-import CircularText from '../components/bits/CircularText.jsx'
-import ScrollReveal from '../components/bits/ScrollReveal.jsx'
-import ShinyText from '../components/bits/ShinyText.jsx'
-import TiltedCard from '../components/bits/TiltedCard.jsx'
-import { suits } from '../lib/bowl.js'
-import { CAFE, PROTEINS, SALADS, SIDES, SIZES } from '../lib/cafe.js'
+import { useRef } from 'react'
+import { Bowl, Platter } from '../art/Dishes.jsx'
+import { DietTags } from '../components/Diet.jsx'
+import { Hours, OpenStatus } from '../components/Hours.jsx'
+import { CAFE } from '../lib/cafe.js'
+import { inSentence, londonParts } from '../lib/hours.js'
+import { isOn, ofKind } from '../lib/menu.js'
 import { money } from '../lib/money.js'
-import { dispatch } from '../lib/store.js'
-import { useState } from 'react'
+import { firstSlot, sayTime } from '../lib/slots.js'
+import { Link } from '../router.jsx'
+import { useShop } from '../shop.jsx'
+import { DIRECTIONS } from './Visit.jsx'
 
-const HERO = ['carrots', 'beetroot', 'peas-beans', 'squash-orzo', 'sumac-tomatoes']
-const STEPS = [
-  ['Choose your size', `Small, medium or large: ${SIZES.map((s) => s.salads).join(', ')} salads from the counter.`],
-  ['Pick your salads', 'Whatever is on the counter today, from sumac tomatoes to harissa aubergines.'],
-  ['Add extras', 'Harissa roasted chicken thighs, tofu or a sourdough pitta.'],
-]
+/** Every salad being served, in a row you can slide along like the real counter. */
+function Counter({ salads }) {
+  const row = useRef(null)
+  const slide = (way) => row.current.scrollBy({ left: way * row.current.clientWidth * 0.7, behavior: 'smooth' })
+  return (
+    <section className="counter" aria-labelledby="counter-heading">
+      <div className="counter__head">
+        <h2 id="counter-heading">On the counter</h2>
+        <div className="counter__arrows">
+          <button type="button" onClick={() => slide(-1)} aria-label="Back along the counter">←</button>
+          <button type="button" onClick={() => slide(1)} aria-label="Further along the counter">→</button>
+        </div>
+      </div>
+      <ul className="counter__row" ref={row}>
+        {salads.map((s) => (
+          <li key={s.id}>
+            <Link to={`/order?add=${s.id}`} className="dish">
+              <Platter id={s.id} />
+              <span className="ticket">{s.name} <DietTags diet={s.diet} /></span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
 
 export default function Home() {
-  const [added, setAdded] = useState('')
-  const popular = [...SIDES, ...PROTEINS].filter((x) => x.popular)
-  const add = (item) => {
-    dispatch({ type: 'addExtra', id: item.id })
-    setAdded(`${item.name} added to your order.`)
-  }
+  const { menu, days, now, paused } = useShop()
+  const salads = ofKind(menu, 'salad').filter(isOn)
+  const sizes = ofKind(menu, 'size')
+  const extras = [...ofKind(menu, 'topping'), ...ofKind(menu, 'extra')]
+  const next = firstSlot(days)
+  const today = londonParts(now).date
+  const times = next ? days.find((d) => d.date === next.date).times.filter((t) => t.left > 0).slice(0, 6) : []
   return (
     <>
       <section className="hero">
-        <div className="hero__inner">
-        <div className="hero__text">
-          <ShinyText as="p" className="hero__kicker" text={`${CAFE.sayings[1]}.`} />
-          <SplitText text="Mediterranean salads, piled your way, on Paris Street." className="hero__title" />
-          <p className="hero__lede">
-            Saladoux is a Mediterranean kitchen and salad bar in the middle of Exeter. Choose a bowl, fill it from
-            today&rsquo;s counter, add harissa chicken or a sourdough pitta, then eat in or take it away.
+        <h1 tabIndex={-1}>We’ll do the&nbsp;veg.</h1>
+        <div className="hero__side">
+          <p>Mediterranean salads, made at {CAFE.street}, {CAFE.town}. Fill a bowl with two, three or five of them, to eat in or take away.</p>
+          <p className="actions">
+            <Link className="button" to="/order">Build a bowl</Link>
+            <Link className="button button--quiet" to="/menu">See the menu</Link>
           </p>
-          <div className="hero__actions">
-            <Magnet><a className="button button--primary" href="#/build">Build a bowl</a></Magnet>
-            <Magnet><a className="button" href="#/menu">See the menu</a></Magnet>
-          </div>
-          <div className="hero__meta">
-            <OpenStatus />
-            <span>{CAFE.services.join(' · ')}</span>
-          </div>
+          <OpenStatus />
         </div>
-        <TiltedCard className="hero__art">
-          <CircularText text={`${CAFE.sayings[1]} · ${CAFE.sayings[0]} · ${CAFE.tagline} · `} className="hero__ring" />
-          <Bowl salads={HERO} toppings={['chicken']} className="hero__bowl" />
-        </TiltedCard>
+      </section>
+      <Counter salads={salads} />
+
+      <section className="sizes wrap" aria-labelledby="sizes-heading">
+        <h2 id="sizes-heading" className="big">Two, three or five&nbsp;salads</h2>
+        <ul className="sizes__row">
+          {sizes.map((s) => (
+            <li key={s.id} style={{ '--salads': s.salads }}>
+              <Link to={`/order?size=${s.id}`} className="size">
+                <Bowl size={s.salads} salads={salads.slice(0, s.salads).map((x) => x.id)} />
+                <span className="size__name">{s.name}</span>
+                <span className="size__meta">{s.salads} salads, {money(s.price)}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="extras" aria-labelledby="extras-heading">
+        <div className="wrap extras__inner">
+          <div>
+            <h2 id="extras-heading" className="big">Go on, add something</h2>
+            <dl className="prices">
+              {extras.map((e) => <div key={e.id}><dt>{e.name} <DietTags diet={e.diet} /></dt><dd>{money(e.price)}</dd></div>)}
+            </dl>
+          </div>
+          <Platter id="harissa-chicken" className="extras__art" />
         </div>
       </section>
 
-      <ScrollVelocity label="On the counter" items={SALADS.map((s) => s.name)} />
-
-      <section className="band">
-        <dl className="stats">
-          <div><dt>salads on a recent counter</dt><dd><CountUp to={SALADS.length} /></dd></div>
-          <div><dt>labelled vegan</dt><dd><CountUp to={SALADS.filter((s) => suits(s, 'vegan')).length} /></dd></div>
-          <div><dt>bowl sizes, from {money(SIZES[0].price)}</dt><dd><CountUp to={SIZES.length} /></dd></div>
-          <div><dt>days a week, Tue to Sat</dt><dd><CountUp to={5} /></dd></div>
-        </dl>
+      <section className="ahead wrap" aria-labelledby="ahead-heading">
+        <div>
+          <h2 id="ahead-heading" className="big">Order ahead, skip the&nbsp;queue</h2>
+          <p>Build your bowl, choose a time and pay online. It’ll be on the counter with your name on it.</p>
+        </div>
+        {next && !paused ? (
+          <div>
+            <h3>Collect {inSentence(next.date, today)}</h3>
+            <ul className="times">{times.map((t) => <li key={t.time}><Link className="time" to={`/order?date=${next.date}&time=${t.time}`}>{sayTime(t.time)}</Link></li>)}</ul>
+          </div>
+        ) : null}
       </section>
 
-      <FadeContent as="section" className="section" aria-labelledby="how-heading">
-        <div className="section__title">
-          <Ornament />
-          <BlurText id="how-heading" text="How a bowl works" />
+      <section className="where" aria-labelledby="where-heading">
+        <div className="wrap where__inner">
+          <div>
+            <h2 id="where-heading" className="big">{CAFE.street}, {CAFE.town}</h2>
+            <p>A few minutes’ walk from the High Street and the bus station. There are a few tables inside, and everything can be taken away.</p>
+            <p className="actions"><a className="button" href={DIRECTIONS}>Get directions</a></p>
+          </div>
+          <Hours />
         </div>
-        <ol className="steps">
-          {STEPS.map(([t, d]) => (
-            <li key={t}><h3>{t}</h3><p>{d}</p></li>
-          ))}
-        </ol>
-        <p className="section__cta"><a className="button button--primary" href="#/build">Start your bowl</a></p>
-      </FadeContent>
-
-      <FadeContent as="section" className="section section--tint" aria-labelledby="popular-heading">
-        <div className="section__title">
-          <Ornament />
-          <BlurText id="popular-heading" text="Popular at Saladoux" />
-          <a href="#/menu">See the full menu</a>
-        </div>
-        <div className="grid grid--2">
-          {popular.map((p) => (
-            <SpotlightCard key={p.id} className="popular-card">
-              <p className="eyebrow">Popular</p>
-              <h3>{p.name}</h3>
-              <p className="price">{money(p.price)}</p>
-              <button type="button" className="button button--small" onClick={() => add(p)}>Add{' '}<span className="sr-only">{p.name}</span>{' '}to order</button>
-            </SpotlightCard>
-          ))}
-        </div>
-        <p role="status" className="added">{added ? <>{added} <a href="#/basket">View your order</a></> : null}</p>
-      </FadeContent>
-
-      <FadeContent as="section" className="section quote-band" aria-label="Saladoux says">
-        <ScrollReveal className="quote-band__text" text={`${CAFE.sayings[0]}…`} />
-      </FadeContent>
-
-      <FadeContent as="section" className="section split-panel">
-        <div>
-          <h2>Pre-order on WhatsApp</h2>
-          <p>Build your order here and this site writes the WhatsApp message for you, with your collection time. Send it to Saladoux and skip the queue.</p>
-          <a className="button" href="#/build">Start a pre-order</a>
-        </div>
-        <div>
-          <h2>Find Saladoux</h2>
-          <p>{CAFE.street}, a few minutes&rsquo; walk from Exeter bus station and the High Street. Open Tuesday to Saturday, 11am to 3pm. It&rsquo;s a small space, so lunchtimes get busy.</p>
-          <a className="button" href="#/visit">Opening hours and directions</a>
-        </div>
-      </FadeContent>
+      </section>
     </>
   )
 }

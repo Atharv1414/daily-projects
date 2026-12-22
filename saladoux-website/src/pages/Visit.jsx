@@ -1,81 +1,49 @@
-import AllergyNote from '../components/AllergyNote.jsx'
-import { OpenStatus, tel } from '../components/Layout.jsx'
+import { Hours, OpenStatus } from '../components/Hours.jsx'
+import { tel } from '../components/Layout.jsx'
 import { CAFE } from '../lib/cafe.js'
-import { clock, CLOSURES, DAY_NAMES, londonParts, WEEK } from '../lib/hours.js'
+import { longDate, londonParts } from '../lib/hours.js'
+import { useShop } from '../shop.jsx'
 
-const FAQ = [
-  ['Can I pre-order?', 'Yes, on WhatsApp. Build your order on this site and it writes the message for you, or message Saladoux directly.'],
-  ['Can I eat in?', 'Yes. There are a few tables inside, and everything is also available to take away.'],
-  ['Is there much for vegans?', 'Plenty. Salads are labelled (vg) for vegan and (gf) for gluten-free on the counter and on the menu here.'],
-  ['Can I book a table?', 'It is a small space, so call or message before you come with a group.'],
-]
-
-export function formatDate(iso) {
-  const [y, m, d] = iso.split('-').map(Number)
-  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
-}
+export const DIRECTIONS = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${CAFE.name}, ${CAFE.street}, ${CAFE.town} ${CAFE.postcode}`)}`
 
 export default function Visit() {
-  const today = londonParts(new Date()).weekday
+  const { now, cafe } = useShop()
+  const today = londonParts(now).date
+  const closures = cafe.closures.filter((c) => c.to >= today)
   return (
-    <div className="page">
+    <div className="wrap page">
       <header className="page__head">
         <h1 tabIndex={-1}>Find us</h1>
-        <p>{CAFE.street}, in Exeter city centre, a few minutes&rsquo; walk from the bus station and the High Street.</p>
+        <OpenStatus />
       </header>
-      <div className="detail">
-        <div>
-          <section className="card" aria-labelledby="hours-heading">
-            <h2 id="hours-heading">Opening hours</h2>
-            <OpenStatus />
-            <table className="hours">
-              <caption className="sr-only">Opening hours by day</caption>
-              <tbody>
-                {[1, 2, 3, 4, 5, 6, 7].map((d) => (
-                  <tr key={d} className={d === today ? 'hours__today' : undefined}>
-                    <th scope="row">{DAY_NAMES[d]}{d === today ? <span className="sr-only"> (today)</span> : null}</th>
-                    <td>{WEEK[d] ? `${clock(WEEK[d][0])} to ${clock(WEEK[d][1])}` : 'Closed'}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <h3>Bank holidays</h3>
-            <ul className="ticks ticks--plain">
-              {CLOSURES.map((c) => <li key={c.from}>{c.from === c.to ? formatDate(c.from) : `${formatDate(c.from)} to ${formatDate(c.to)}`}: closed for {c.reason}</li>)}
-            </ul>
-          </section>
-          <section className="faq" aria-labelledby="faq-heading">
-            <h2 id="faq-heading">Questions</h2>
-            {FAQ.map(([q, a]) => (
-              <details key={q}><summary>{q}</summary><p>{a}</p></details>
-            ))}
-          </section>
-        </div>
-        <section className="card" aria-labelledby="find-heading">
-          <h2 id="find-heading">Address</h2>
-          <address className="address-block">Saladoux<br />{CAFE.street}<br />{CAFE.town} {CAFE.postcode}</address>
-          <p className="button-row">
-            <a className="button button--primary" href={CAFE.whatsapp}>WhatsApp for pre-orders</a>
-            <a className="button" href={tel(CAFE.phone)}>Call {CAFE.phone}</a>
+      <div className="visit">
+        <section aria-labelledby="address">
+          <h2 id="address">Address</h2>
+          <address className="visit__address">{CAFE.street}<br />{CAFE.town}<br />{CAFE.postcode}</address>
+          <p>In the city centre, a few minutes’ walk from the High Street and the bus station.</p>
+          <p className="actions">
+            <a className="button" href={DIRECTIONS}>Get directions</a>
+            <a className="button button--quiet" href={tel(cafe.phone)}>Call {cafe.phone}</a>
           </p>
-          <figure className="map">
-            <svg viewBox="0 0 320 220" role="img" aria-labelledby="map-title map-desc">
-              <title id="map-title">Sketch map</title>
-              <desc id="map-desc">Saladoux is on Paris Street, which runs between Sidwell Street and the High Street area, close to Exeter bus station.</desc>
-              <path d="M10 60 L 310 40" className="map__road" />
-              <path d="M40 210 L 200 20" className="map__road map__road--main" />
-              <path d="M70 175 L 300 150" className="map__road" />
-              <rect x="210" y="88" width="70" height="34" rx="6" className="map__place" />
-              <text x="245" y="110" textAnchor="middle" className="map__label">Bus station</text>
-              <circle cx="128" cy="112" r="11" className="map__pin" />
-              <text x="142" y="132" className="map__label">Saladoux</text>
-              <text x="64" y="100" className="map__label map__label--small" transform="rotate(-50 64 100)">Paris Street</text>
-              <text x="200" y="38" className="map__label map__label--small">Sidwell Street</text>
-              <text x="170" y="172" className="map__label map__label--small">High Street side</text>
-            </svg>
-            <figcaption>A sketch, not to scale. Search &ldquo;Saladoux Exeter&rdquo; in your maps app for directions.</figcaption>
-          </figure>
-          <AllergyNote />
+        </section>
+        <section aria-labelledby="hours">
+          <h2 id="hours">Opening hours</h2>
+          <Hours />
+          {closures.length ? (
+            <>
+              <h3>Holidays</h3>
+              <ul className="plain">{closures.map((c) => <li key={c.from}>Closed {longDate(c.from)}{c.to === c.from ? '' : ` to ${longDate(c.to)}`} ({c.reason})</li>)}</ul>
+            </>
+          ) : null}
+        </section>
+        <section className="visit__faq" aria-labelledby="faq">
+          <h2 id="faq">Good to know</h2>
+          <dl className="faq">
+            <div><dt>Eating in</dt><dd>There are a few tables inside. It’s a small place, so lunchtimes get busy.</dd></div>
+            <div><dt>Vegan and gluten-free</dt><dd>Salads are marked (vg) and (gf) on the counter, and the same way here.</dd></div>
+            <div><dt>Allergies</dt><dd>Tell us before you order. Everything is made in one small kitchen, so we can’t promise that any dish is free from traces.</dd></div>
+            <div><dt>Big orders</dt><dd>You can order up to {cafe.bowlsPerTime} bowls for one time online. For more, call and we’ll plan it with you.</dd></div>
+          </dl>
         </section>
       </div>
     </div>

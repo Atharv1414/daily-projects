@@ -1,51 +1,58 @@
 # Architecture
 
-## Layers
-
-```mermaid
-flowchart TB
-    subgraph lib["src/lib (no React, unit-tested)"]
-        cafe[cafe.js: content]
-        bowl --> cafe
-        plans --> hours
-        slots --> hours
-        basket --> bowl
-        basket --> plans
-        bowlArt
-    end
-    subgraph react["React"]
-        store[store.js: useSyncExternalStore] --> basket
-        pages[pages/*] --> store
-        pages --> lib
-        Bowl[components/Bowl] --> bowlArt
-        bits[components/bits/*]
-    end
-    router[router.js: hash + query] --> App --> pages
-```
-
-Every rule a customer could argue with (what a bowl costs, which diets it suits, which collection times are possible, which dates a plan covers) is a plain function in `src/lib`. Pages only display what those functions return, so the builder, the order page and the confirmation cannot disagree, and most tests need no browser.
+One Node process serves the pages, the API and the kitchen's screen, and keeps everything in one SQLite file. That suits a single café: there is one thing to host, one thing to back up and nothing to pay for beyond the server.
 
 ## Decisions
 
-**Content separate from code, with its source marked.** This is a concept for a real café, so it must never pass off a guess as fact. `cafe.js` marks each value `CONFIRMED` (from Saladoux's Instagram or Google listing) or `SAMPLE`. Diet labels are exactly the café's own (vg) and (gf): the site never infers "vegetarian" or "dairy-free" from a dish's name. The notice at the top of every page is driven by an `UNOFFICIAL` flag as well as `SAMPLE_CONTENT`, so it cannot be switched off by confirming prices alone. Because the site is not run by the café, its phone number and WhatsApp link are placeholders from Ofcom's drama range, and a unit test fails if real-looking contact details come back.
+**The same rules run in the browser and on the server.** Prices, bowl limits, collection times and form checks are plain functions in `src/lib`. The browser uses them to respond at once. The server runs them again on its own menu, and never reads a price sent to it.
 
-**Pre-orders go where the café already takes them.** Saladoux's Instagram says "WhatsApp for pre-orders". Rather than invent an ordering backend, the site validates the order and writes one clear message (items, total, collection day and time, name, phone, notes) for the customer to copy and send through the café's own WhatsApp link. The café gets structured orders with no new system to run.
+**A collection time is held before payment.** Placing an order checks it and takes its place in one write transaction, so two people cannot take the last one. The hold lasts 12 minutes. When it lapses, the server closes the Stripe session *first* and only then frees the time. If Stripe says the session was already paid, the order is confirmed instead.
 
-**The bowl is the product.** A bowl is `{ size, salads, proteins, sides }`; the salads come dressed, so there is no dressing step. `toggleSalad` refuses a salad past the size's limit, and `setSize` keeps the first salads that still fit when someone downsizes. A bowl carries a label only if every part carries it: adding harissa chicken visibly removes (vg).
+**Payment is confirmed three ways, and counted once.** The signed webhook is the main route. The customer's order page also asks Stripe directly, in case the webhook is late. The sweep that frees lapsed holds checks too. Whichever arrives first moves the order from pending to paid, and the others then do nothing. Money that arrives after a hold was released is honoured, even though that time may then be one order over.
 
-**Drawn, not photographed.** The bowl is SVG, drawn as one of Saladoux's kraft takeaway bowls: one wedge per slot, filled in the salad's colour with seeded speckles for texture, empty slots dashed, and proteins as scattered pieces. It costs no image downloads, redraws instantly on every choice, and works in dark mode. The same component draws the hero, the order lines, the About page and the 404 page.
+**Nobody pays twice.** Each checkout attempt carries an id, so a retry after a dropped connection returns the same order. If someone paid but lost the page, their next attempt shows the paid order.
 
-**Exeter time everywhere.** `hours.js` reads the date and minute in `Europe/London` with `Intl.DateTimeFormat`. The open-now label, the collection days (open days in the next week) and times (every 15 minutes, starting 20 minutes ahead on the day, last one 15 minutes before closing) and lunch-plan dates (two days' notice, chosen days, Tuesday to Saturday only) all use it, so a visitor in another time zone, or on the day the clocks change, sees the café's real times.
+**Refund first, then cancel.** If the refund fails the order stays as it was and staff are told, so an order is never marked refunded when it wasn't.
 
-**Skipped weeks do not cost lunches.** `schedule()` walks forward day by day, collecting chosen weekdays and passing over skipped weeks and closed days until the paid number of lunches is reached.
+**Unknown allergens are shown as unknown.** Allergens start as `null`, which is different from an empty list. If anything in an order is unknown, the whole order says so, because a partial list reads as a complete one. Staff have to tick "none" on purpose.
 
-**One order store outside React.** The order is a reducer wrapped in a small store that React reads through `useSyncExternalStore`, so every page shares it without a provider. It is saved to `localStorage` inside `try` blocks, because private windows and embedded previews can refuse storage.
+**Customers agree to what they saw.** An order carries the total and allergens its page was showing. If the café has changed either since, the server refuses it and says what changed, so nobody pays a new price or gets a new ingredient without knowing.
 
-**React Bits, adapted rather than copied.** Twelve components, each changed to respect `prefers-reduced-motion` with no hidden first frame, to keep one accessible name for split or circular text, and to avoid React state on pointer moves. `ClickSpark` uses one fixed canvas for the whole page and sparks from the middle of a button pressed by keyboard. `TiltedCard` only moves for a mouse, never for touch.
+**Orders are confirmed in writing.** UK law asks for that by the time an online order is collected, and a page can be closed. Emails are queued in the same transaction as the change they describe, sent by a loop that keeps trying for about four hours, and sent once. Any SMTP server works. Until the site is live they all go to the person looking after it, so a public demo can't be used to email strangers.
 
-## Limitations
+**The kitchen can't miss an order quietly.** A tablet can lose its sound, its wi-fi or its battery. The screen says when it has lost either of the first two, repeats the chime while an order is overdue, and tells the server whenever it is showing. If it hasn't shown for five minutes and an order is nearly due, the café is emailed the order.
 
-- There is no server. The customer sends the WhatsApp message, slots are not capacity-checked, and nothing is paid online.
-- The counter changes daily; the site shows a recent one, not today's.
-- Allergen information is a general notice, not a per-dish list. That must come from the kitchen.
-- The map is a sketch, to avoid loading a third-party map service.
+**The café's status is enforced, not remembered.** `src/lib/launch.js` lists what is outstanding. The owner's page and the staff screen show it, and the server refuses `SITE_STATUS=live` until it is empty. In `concept`, live Stripe keys are refused, the café's own details stay private and every response asks search engines not to index it.
+
+**The café's facts live in the database, not the code.** Its phone number, limits, closing days and prices are set on the staff screen. Once live, none of them can be blanked, so a site that has started can always start again.
+
+**The launch is rehearsed, then checked for real.** `e2e/launch.spec.js` takes the site from demo to live behind a stand-in host, Stripe and mail server, then orders, emails and refunds. What stand-ins can't show, such as a wrong key or a webhook with an event missing, `server/preflight.js` checks on the real accounts. On Fly.io a short version runs before each update and stops it if anything is wrong.
+
+**Pages are rendered on the server.** The menu, hours and prices are in the HTML, so they appear quickly and can be read without JavaScript. The page also carries the data it was drawn from, so the browser starts from the same state.
+
+**The food is drawn in code.** About 40 cut-paper pieces are defined once as SVG and stamped with `<use>`. A recipe lists what is in each dish, and a seeded generator arranges it the same way every time. There are no images to load, and a salad added on the staff screen gets a plain green heap until it has a recipe.
+
+**`node:sqlite` instead of a package.** It needs no compiling and nothing extra to install. Node still marks it as experimental, so its use is limited to `server/` and the start scripts silence only that warning.
+
+## Security and privacy
+
+- Staff share one password. Sessions are random tokens in an `HttpOnly`, `SameSite=Strict` cookie, stored only as hashes and ended after 14 hours. Sign-in and ordering are rate limited.
+- Changes need a JSON content type, which other websites cannot send here. A strict content security policy allows only the site's own scripts.
+- Order pages are reached by a random 128-bit link and never show the phone number.
+- Names, email addresses, phone numbers and notes are wiped 30 days after collection, and overwritten in the file rather than only unlinked. `server/person.js` shows or wipes one person's sooner, if they ask. Card details never touch this server.
+- Logs leave out names and shorten order links, because a link is all it takes to see an order.
+- The container starts as root only to take over the data disk, then runs the site as an ordinary user.
+
+## Backups
+
+SQLite writes a whole copy of the database once a day, kept for a week, and one before any change to its structure. The host copies the disk as well. Putting a copy back means placing it beside the database as `restore.db` and restarting. A damaged one is set aside and the site carries on. An older version of the code can run on a newer database, so an update can be undone.
+
+## Limits
+
+- One instance only, because of the file database and in-memory rate limits.
+- An update takes the site down for a moment, for the same reason.
+- One shared staff password, so there is no record of who changed what.
+- An order can be cancelled but not changed. The kitchen agrees changes by phone.
+- Cards, Apple Pay and Google Pay only. Slower ways to pay could settle after lunch.
+- Opening hours are set in code, in `src/lib/hours.js`.
+- The tests use stand-ins for Stripe, the mail server and the host, and CI checks the requests against Stripe's own mock. `npm run preflight` is what tries the real ones.
