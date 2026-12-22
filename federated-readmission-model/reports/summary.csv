@@ -1,0 +1,16 @@
+member,method,auroc,capture,calibration_error,calibration_error_adjusted,auroc_sd
+True,"Private, epsilon 0.1",0.6146,0.17609,0.0931,0.04893,0.00926
+True,Points score,0.64232,0.20827,,,0.00738
+True,"Private, epsilon 0.3",0.65532,0.21547,0.08099,0.04356,0.01223
+True,Each trust alone,0.66448,0.21744,0.04161,0.04334,0.00911
+True,"Private, epsilon 1",0.67379,0.2324,0.08048,0.04399,0.00965
+True,"Private, epsilon 3",0.6776,0.23305,0.07804,0.04381,0.0098
+True,Pooled records,0.67917,0.23531,0.05058,0.04248,0.01011
+True,Federated,0.6798,0.23502,0.0507,0.04175,0.00935
+False,"Private, epsilon 0.1",0.61877,0.17503,0.08735,0.05164,0.02024
+False,Points score,0.64264,0.21071,,,0.02391
+False,"Private, epsilon 0.3",0.666,0.21887,0.0782,0.04186,0.02071
+False,"Private, epsilon 1",0.68616,0.2374,0.08257,0.04739,0.01974
+False,"Private, epsilon 3",0.68771,0.23083,0.07822,0.04792,0.02385
+False,Federated,0.68782,0.23385,0.05544,0.04474,0.02247
+False,Pooled records,0.68846,0.23182,0.05606,0.04536,0.02512
