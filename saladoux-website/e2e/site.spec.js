@@ -214,6 +214,7 @@ test('the kitchen hears about new orders on any tab, and is told when it could m
       window.notes += 1
       return createOscillator.call(this)
     }
+    if (navigator.wakeLock) navigator.wakeLock.request = () => new Promise(() => {}) // keeping the screen on must not hold up the sound
   })
   const staff = await staffScreen(context)
   const notes = () => staff.evaluate(() => window.notes)

@@ -24,7 +24,7 @@ fly deploy --ha=false
 
 - If the name is taken, choose another and change `app` and `PUBLIC_URL` in `fly.toml`.
 - `fly secrets import` waits for you to type. Enter `STAFF_PASSWORD=` and a password of 12 or more characters, such as four random words joined by hyphens, then press Return and Ctrl-D. Typing it here keeps it out of your shell's history.
-- `--ha=false` matters. Without it Fly may start a second machine with a separate database, and half the orders would go missing.
+- Keep it to **one machine**, which `--ha=false` makes sure of. A second one would have a separate database, and half the orders would go missing.
 
 Check that it's all there:
 

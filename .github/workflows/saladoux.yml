@@ -70,6 +70,13 @@ jobs:
           cache-dependency-path: saladoux-website/package-lock.json
       - run: npm ci
       - run: npx playwright install --with-deps ${{ matrix.project == 'firefox' && 'firefox' || 'webkit' }}
+      # Firefox only plays a page's sound when there is somewhere to play it, and these machines have
+      # no sound card. This gives it a pretend one, so the kitchen's chime is tested there too.
+      - if: matrix.project == 'firefox'
+        run: |
+          sudo apt-get install -y pulseaudio
+          pulseaudio --start --exit-idle-time=-1
+          pactl list short sinks
       - run: npm run build
       - run: npx playwright test --project=${{ matrix.project }}
         env:

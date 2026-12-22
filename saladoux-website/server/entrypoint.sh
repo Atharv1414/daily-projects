@@ -3,7 +3,7 @@
 # becomes that user, so the site itself never runs with more rights than it needs.
 set -e
 if [ "$(id -u)" = 0 ]; then
-  folder=$(dirname "$DATABASE")
+  folder=$(dirname "${DATABASE:?has to say where the database is}")
   mkdir -p "$folder"
   chown -R node:node "$folder"
   exec setpriv --reuid=node --regid=node --init-groups "$@"

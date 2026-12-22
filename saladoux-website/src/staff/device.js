@@ -57,7 +57,8 @@ export function chime() {
   }
 }
 
+/** Waits for the sound and nothing else, because a tablet may never answer about keeping its screen on. */
 export async function testSound() {
-  await wake()
+  await startSound()
   chime()
 }
