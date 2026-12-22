@@ -14,15 +14,15 @@ The site uses Saladoux's name, so until they say yes it stays a demo. When they 
 
 ## 2. Put the demo online
 
-These steps use [Fly.io](https://docs.fly.io/flyctl/install), and [fly.toml](../fly.toml) has the settings for it. Its smallest suitable machine is [about $4 a month](https://docs.fly.io/about/pricing) in its cheapest regions, plus the disk, so check the price for London. Any host will do if it runs a container, keeps a disk and stays on. [Another host](#another-host) says what to set. Run the commands in this project's folder.
+These steps use [Fly.io](https://docs.fly.io/flyctl/install), and [fly.toml](../fly.toml) has the settings for it. In London that comes to [about $4.34 a month](https://docs.fly.io/about/pricing) with the disk, which its [free plan](https://docs.fly.io/about/free-plan) covers while nothing else runs on the account. Add a card first, because without one Fly stops the site after five minutes. Any host will do if it runs a container, keeps a disk and stays on. [Another host](#another-host) says what to set. Run the commands in this project's folder.
 
 ```bash
-fly apps create saladoux
+fly apps create saladoux-demo
 fly secrets import --stage
 fly deploy --ha=false
 ```
 
-- If the name is taken, choose another and change `app` and `PUBLIC_URL` in `fly.toml`.
+- The name says it's a demo because the café hasn't agreed to it yet. Customers never see it once the site has its own address. If it's taken, choose another and change `app` and `PUBLIC_URL` in `fly.toml`.
 - `fly secrets import` waits for you to type. Enter `STAFF_PASSWORD=` and a password of 12 or more characters, such as four random words joined by hyphens, then press Return and Ctrl-D. Typing it here keeps it out of your shell's history.
 - Keep it to **one machine**, which `--ha=false` makes sure of. A second one would have a separate database, and half the orders would go missing.
 
@@ -57,7 +57,7 @@ Each prints the DNS records to add where the address is registered. `fly certs c
 
 ```toml
 PUBLIC_URL = "https://example.co.uk"
-REDIRECT_FROM = "www.example.co.uk, saladoux.fly.dev"
+REDIRECT_FROM = "www.example.co.uk, saladoux-demo.fly.dev"
 ```
 
 ## 5. Connect email and Stripe, with test payments
@@ -113,7 +113,7 @@ The site copies its database into `/data/backups` every day and keeps a week of 
 ```bash
 fly ssh console -C "ls /data/backups"
 fly ssh console -C "cp /data/backups/2027-01-05.db /data/restore.db"
-fly apps restart saladoux
+fly apps restart saladoux-demo
 ```
 
 What was replaced is kept in the same folder. Orders placed since the copy won't be in it, but Stripe has their payments. **Try this once on the demo**, so the first time isn't an emergency.

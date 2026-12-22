@@ -1,16 +1,16 @@
 # Runs the site on Fly.io: one machine in London that is always on, with a disk for the database.
 # docs/LAUNCH.md has the steps. Passwords and keys are set with `fly secrets`, never here.
-app = "saladoux"
+app = "saladoux-demo"
 primary_region = "lhr"
 kill_signal = "SIGTERM"
 kill_timeout = 10
 
 [env]
   SITE_STATUS = "concept"
-  PUBLIC_URL = "https://saladoux.fly.dev"
+  PUBLIC_URL = "https://saladoux-demo.fly.dev"
   CLIENT_IP_HEADER = "Fly-Client-IP"
   # Once the site has an address of its own, list the others that lead to it here:
-  # REDIRECT_FROM = "www.example.co.uk, saladoux.fly.dev"
+  # REDIRECT_FROM = "www.example.co.uk, saladoux-demo.fly.dev"
 
 # Tries the settings, Stripe and the mail server before a new version replaces the running one, and
 # stops the update if any of them is wrong. `fly deploy --skip-release-command` skips it.
