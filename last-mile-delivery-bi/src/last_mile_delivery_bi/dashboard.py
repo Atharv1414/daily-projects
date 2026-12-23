@@ -61,7 +61,8 @@ main { max-width:1280px; margin:0 auto; padding:20px 16px 40px; }
         margin-top:16px; }
 .card h2 { font-size:15px; margin:0 0 6px; }
 .card p.note { color:var(--muted); margin:0 0 8px; font-size:12px; }
-.grid2 { display:grid; grid-template-columns:repeat(auto-fit, minmax(420px, 1fr)); gap:0 16px; }
+/* auto-fill, not auto-fit: a chart measures its card as soon as it is read, before the next card exists. */
+.grid2 { display:grid; grid-template-columns:repeat(auto-fill, minmax(420px, 1fr)); gap:0 16px; }
 table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; }
 th, td { padding:7px 8px; border-bottom:1px solid var(--line); text-align:right; white-space:nowrap; }
 th:first-child, td:first-child { text-align:left; }

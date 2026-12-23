@@ -1,7 +1,7 @@
 from datetime import date
 
 from last_mile_delivery_bi.charts import build_charts
-from last_mile_delivery_bi.dashboard import build_dashboard, latest_period, scorecard_table, trend_figure
+from last_mile_delivery_bi.dashboard import CSS, build_dashboard, latest_period, scorecard_table, trend_figure
 
 
 def test_latest_period_is_month_to_date(con):
@@ -37,6 +37,12 @@ def test_dashboard_site_is_complete_and_offline(con, tmp_path):
     assert 'src="http' not in index  # no CDN dependency
     bhm = (tmp_path / "depot-BHM.html").read_text(encoding="utf-8")
     assert "BHM-R01" in bhm and "index.html" in bhm
+
+
+def test_charts_do_not_start_wider_than_their_card():
+    # A chart measures its card while the page is still loading. With auto-fit, the first card fills the row
+    # until the second one arrives, so its chart ends up covering the one beside it.
+    assert "repeat(auto-fit" not in CSS
 
 
 def test_png_charts_are_written(con, tmp_path):
