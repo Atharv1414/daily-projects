@@ -1,0 +1,1864 @@
+{
+ "bench_token": "PATCH-BENCH-2027",
+ "ticket_code": "WREN-7K2M",
+ "home": {
+  "today": "2027-01-09",
+  "sessions": [
+   {
+    "date": "2027-01-09",
+    "opens": "10:00",
+    "closes": "13:00",
+    "free": {
+     "electrics": 5,
+     "electronics": 4,
+     "textiles": 2,
+     "wood": 3
+    }
+   },
+   {
+    "date": "2027-01-23",
+    "opens": "10:00",
+    "closes": "13:00",
+    "free": {
+     "electrics": 6,
+     "electronics": 9,
+     "textiles": 3,
+     "wood": 11
+    }
+   },
+   {
+    "date": "2027-02-06",
+    "opens": "10:00",
+    "closes": "13:00",
+    "free": {
+     "electrics": 12,
+     "electronics": 12,
+     "textiles": 6,
+     "wood": 6
+    }
+   }
+  ],
+  "totals": {
+   "fixed": 1266,
+   "advice": 128,
+   "beyond": 224,
+   "tried": 1618,
+   "kg_kept": 2133,
+   "carbon_kept": 19091,
+   "since": "2024-01-13"
+  },
+  "latest": [
+   {
+    "id": "2026-12-26:15",
+    "date": "2026-12-26",
+    "item": "kettle",
+    "part": "lid",
+    "outcome": "fixed",
+    "repairer": "Ifeoma",
+    "note": "Glued the hinge pin, left it to cure on the windowsill"
+   },
+   {
+    "id": "2026-12-26:14",
+    "date": "2026-12-26",
+    "item": "toaster",
+    "part": "tray",
+    "outcome": "fixed",
+    "repairer": "Ifeoma",
+    "note": "Emptied about a loaf's worth of crumbs. Wiring checked, all fine"
+   },
+   {
+    "id": "2026-12-26:13",
+    "date": "2026-12-26",
+    "item": "kettle",
+    "part": "base",
+    "outcome": "fixed",
+    "repairer": "Sunil",
+    "note": "Re-tensioned the ring contact"
+   },
+   {
+    "id": "2026-12-26:12",
+    "date": "2026-12-26",
+    "item": "jumper",
+    "part": "elbow",
+    "outcome": "fixed",
+    "repairer": "Jo",
+    "note": "Woven patch on the elbow, second one booked for next month"
+   }
+  ],
+  "not_today": [
+   {
+    "what": "Microwaves",
+    "why": "The capacitor can hold a lethal charge after it's unplugged."
+   },
+   {
+    "what": "Gas appliances",
+    "why": "By law these need a Gas Safe registered engineer."
+   },
+   {
+    "what": "Anything petrol",
+    "why": "We share the hall with a playgroup."
+   }
+  ]
+ },
+ "items": {
+  "items": [
+   {
+    "id": "toaster",
+    "name": "Toaster",
+    "a_name": "a toaster",
+    "skill": "electrics",
+    "mains": true,
+    "tried": 359,
+    "fixed": 270,
+    "parts": [
+     {
+      "id": "case",
+      "name": "Case",
+      "symptom": "It rattles, or a panel has come loose",
+      "mend": "New screws, and a spacer cut to fit",
+      "bring": "Any screws that fell out",
+      "odds": {
+       "tried": 29,
+       "fixed": 28,
+       "chance": 0.919,
+       "low": 0.842,
+       "high": 0.96,
+       "out_of_ten": 9
+      }
+     },
+     {
+      "id": "element",
+      "name": "Heating element",
+      "symptom": "One side stays cold",
+      "mend": "Rejoin a broken wire, if it broke near the end",
+      "bring": "Nothing extra",
+      "odds": {
+       "tried": 65,
+       "fixed": 26,
+       "chance": 0.438,
+       "low": 0.366,
+       "high": 0.513,
+       "out_of_ten": 4
+      }
+     },
+     {
+      "id": "lever",
+      "name": "Lever and latch",
+      "symptom": "The bread won't stay down",
+      "mend": "Clean the electromagnet and straighten the latch",
+      "bring": "Nothing extra",
+      "odds": {
+       "tried": 145,
+       "fixed": 116,
+       "chance": 0.797,
+       "low": 0.753,
+       "high": 0.836,
+       "out_of_ten": 8
+      }
+     },
+     {
+      "id": "dial",
+      "name": "Browning dial",
+      "symptom": "It burns everything, whatever the setting",
+      "mend": "Clean or replace the timer control",
+      "bring": "The model number, from underneath",
+      "odds": {
+       "tried": 57,
+       "fixed": 39,
+       "chance": 0.692,
+       "low": 0.615,
+       "high": 0.76,
+       "out_of_ten": 7
+      }
+     },
+     {
+      "id": "tray",
+      "name": "Crumb tray",
+      "symptom": "It smells of burning",
+      "mend": "A proper clean, and a check for scorched wire",
+      "bring": "The tray, even if it's bent",
+      "odds": {
+       "tried": 38,
+       "fixed": 38,
+       "chance": 0.957,
+       "low": 0.9,
+       "high": 0.982,
+       "out_of_ten": 9
+      }
+     },
+     {
+      "id": "lead",
+      "name": "Lead and plug",
+      "symptom": "It's completely dead",
+      "mend": "New fuse, or a new plug on a shortened lead",
+      "bring": "Nothing extra",
+      "odds": {
+       "tried": 25,
+       "fixed": 23,
+       "chance": 0.879,
+       "low": 0.788,
+       "high": 0.934,
+       "out_of_ten": 9
+      }
+     }
+    ]
+   },
+   {
+    "id": "kettle",
+    "name": "Kettle",
+    "a_name": "a kettle",
+    "skill": "electrics",
+    "mains": true,
+    "tried": 226,
+    "fixed": 100,
+    "parts": [
+     {
+      "id": "lid",
+      "name": "Lid and catch",
+      "symptom": "The lid won't stay shut",
+      "mend": "Reset the spring, or glue the hinge pin",
+      "bring": "The hinge pin, if you have it",
+      "odds": {
+       "tried": 38,
+       "fixed": 24,
+       "chance": 0.599,
+       "low": 0.504,
+       "high": 0.686,
+       "out_of_ten": 6
+      }
+     },
+     {
+      "id": "switch",
+      "name": "Steam switch",
+      "symptom": "It doesn't turn itself off, or won't stay on",
+      "mend": "Clear the scale from the steam pipe",
+      "bring": "Nothing extra. Descaling it first may do the job",
+      "odds": {
+       "tried": 66,
+       "fixed": 42,
+       "chance": 0.615,
+       "low": 0.541,
+       "high": 0.685,
+       "out_of_ten": 6
+      }
+     },
+     {
+      "id": "window",
+      "name": "Water gauge",
+      "symptom": "It leaks down the side",
+      "mend": "Rarely worth it: the joint must be food-safe and take boiling water",
+      "bring": "Nothing extra",
+      "odds": {
+       "tried": 49,
+       "fixed": 3,
+       "chance": 0.115,
+       "low": 0.071,
+       "high": 0.18,
+       "out_of_ten": 1
+      }
+     },
+     {
+      "id": "element",
+      "name": "Sealed element",
+      "symptom": "It hums but never boils",
+      "mend": "Almost never. The element is welded into the base",
+      "bring": "Nothing extra",
+      "odds": {
+       "tried": 32,
+       "fixed": 2,
+       "chance": 0.139,
+       "low": 0.083,
+       "high": 0.223,
+       "out_of_ten": 1
+      }
+     },
+     {
+      "id": "base",
+      "name": "Power base",
+      "symptom": "It only works if you wiggle it",
+      "mend": "Clean and re-tension the contacts",
+      "bring": "The base as well as the kettle",
+      "odds": {
+       "tried": 41,
+       "fixed": 29,
+       "chance": 0.664,
+       "low": 0.574,
+       "high": 0.744,
+       "out_of_ten": 7
+      }
+     }
+    ]
+   },
+   {
+    "id": "lamp",
+    "name": "Desk lamp",
+    "a_name": "a desk lamp",
+    "skill": "electrics",
+    "mains": true,
+    "tried": 265,
+    "fixed": 239,
+    "parts": [
+     {
+      "id": "shade",
+      "name": "Shade",
+      "symptom": "It's loose, cracked or hangs down",
+      "mend": "New shade ring, or a patch from inside",
+      "bring": "All the pieces",
+      "odds": {
+       "tried": 44,
+       "fixed": 32,
+       "chance": 0.754,
+       "low": 0.67,
+       "high": 0.822,
+       "out_of_ten": 8
+      }
+     },
+     {
+      "id": "holder",
+      "name": "Bulb holder",
+      "symptom": "It flickers, or eats bulbs",
+      "mend": "Replace the holder. It's a standard part",
+      "bring": "A bulb that you know works",
+      "odds": {
+       "tried": 70,
+       "fixed": 70,
+       "chance": 0.99,
+       "low": 0.962,
+       "high": 0.997,
+       "out_of_ten": 9
+      }
+     },
+     {
+      "id": "springs",
+      "name": "Springs and arm",
+      "symptom": "It droops",
+      "mend": "Swap or re-hook a spring, tighten the joints",
+      "bring": "Any springs that came off",
+      "odds": {
+       "tried": 69,
+       "fixed": 61,
+       "chance": 0.886,
+       "low": 0.831,
+       "high": 0.924,
+       "out_of_ten": 9
+      }
+     },
+     {
+      "id": "switch",
+      "name": "Switch",
+      "symptom": "It works only if you hold the switch",
+      "mend": "Replace the switch in the lead or base",
+      "bring": "Nothing extra",
+      "odds": {
+       "tried": 47,
+       "fixed": 42,
+       "chance": 0.894,
+       "low": 0.829,
+       "high": 0.937,
+       "out_of_ten": 9
+      }
+     },
+     {
+      "id": "weight",
+      "name": "Base",
+      "symptom": "It falls over, or scratches the desk",
+      "mend": "Refix the weight and add new felt",
+      "bring": "Nothing extra",
+      "odds": {
+       "tried": 35,
+       "fixed": 34,
+       "chance": 0.958,
+       "low": 0.899,
+       "high": 0.983,
+       "out_of_ten": 9
+      }
+     }
+    ]
+   },
+   {
+    "id": "radio",
+    "name": "Portable radio",
+    "a_name": "a portable radio",
+    "skill": "electronics",
+    "mains": false,
+    "tried": 142,
+    "fixed": 113,
+    "parts": [
+     {
+      "id": "aerial",
+      "name": "Aerial",
+      "symptom": "The aerial snapped, or stations fade in and out",
+      "mend": "New telescopic aerial, or resolder the wire",
+      "bring": "The broken piece",
+      "odds": {
+       "tried": 38,
+       "fixed": 32,
+       "chance": 0.833,
+       "low": 0.752,
+       "high": 0.892,
+       "out_of_ten": 8
+      }
+     },
+     {
+      "id": "dial",
+      "name": "Tuning dial",
+      "symptom": "The dial turns but the needle doesn't",
+      "mend": "Restring the dial cord",
+      "bring": "Patience. This one takes a while",
+      "odds": {
+       "tried": 16,
+       "fixed": 8,
+       "chance": 0.597,
+       "low": 0.467,
+       "high": 0.715,
+       "out_of_ten": 6
+      }
+     },
+     {
+      "id": "volume",
+      "name": "Volume knob",
+      "symptom": "It crackles when you turn it",
+      "mend": "Clean the track inside the control",
+      "bring": "Nothing extra",
+      "odds": {
+       "tried": 26,
+       "fixed": 25,
+       "chance": 0.922,
+       "low": 0.841,
+       "high": 0.963,
+       "out_of_ten": 9
+      }
+     },
+     {
+      "id": "speaker",
+      "name": "Speaker",
+      "symptom": "It buzzes, or there's no sound",
+      "mend": "Reglue the cone, or fit a salvaged speaker",
+      "bring": "Nothing extra",
+      "odds": {
+       "tried": 27,
+       "fixed": 24,
+       "chance": 0.867,
+       "low": 0.776,
+       "high": 0.924,
+       "out_of_ten": 9
+      }
+     },
+     {
+      "id": "contacts",
+      "name": "Battery contacts",
+      "symptom": "It's dead, and a battery has leaked",
+      "mend": "Clean off the corrosion and re-tin the springs",
+      "bring": "Fresh batteries",
+      "odds": {
+       "tried": 35,
+       "fixed": 24,
+       "chance": 0.705,
+       "low": 0.61,
+       "high": 0.786,
+       "out_of_ten": 7
+      }
+     }
+    ]
+   },
+   {
+    "id": "chair",
+    "name": "Dining chair",
+    "a_name": "a dining chair",
+    "skill": "wood",
+    "mains": false,
+    "tried": 205,
+    "fixed": 161,
+    "parts": [
+     {
+      "id": "rail",
+      "name": "Top rail",
+      "symptom": "The top has come away or split",
+      "mend": "Glue and cramp. It needs a day to set",
+      "bring": "Any splinters, however small",
+      "odds": {
+       "tried": 34,
+       "fixed": 23,
+       "chance": 0.697,
+       "low": 0.6,
+       "high": 0.779,
+       "out_of_ten": 7
+      }
+     },
+     {
+      "id": "spindles",
+      "name": "Back spindles",
+      "symptom": "A spindle is loose, broken or missing",
+      "mend": "Reglue it, or turn a new one",
+      "bring": "A matching chair to copy from",
+      "odds": {
+       "tried": 46,
+       "fixed": 29,
+       "chance": 0.653,
+       "low": 0.567,
+       "high": 0.73,
+       "out_of_ten": 7
+      }
+     },
+     {
+      "id": "seat",
+      "name": "Seat",
+      "symptom": "The seat sags, or has cracked",
+      "mend": "New webbing, or a batten underneath",
+      "bring": "Your own cover fabric, if you want it changed",
+      "odds": {
+       "tried": 31,
+       "fixed": 20,
+       "chance": 0.673,
+       "low": 0.572,
+       "high": 0.761,
+       "out_of_ten": 7
+      }
+     },
+     {
+      "id": "legs",
+      "name": "Leg joints",
+      "symptom": "It wobbles",
+      "mend": "Take the joint apart, clean out the old glue, start again",
+      "bring": "Nothing extra",
+      "odds": {
+       "tried": 94,
+       "fixed": 89,
+       "chance": 0.934,
+       "low": 0.895,
+       "high": 0.959,
+       "out_of_ten": 9
+      }
+     }
+    ]
+   },
+   {
+    "id": "jumper",
+    "name": "Jumper",
+    "a_name": "a jumper",
+    "skill": "textiles",
+    "mains": false,
+    "tried": 421,
+    "fixed": 383,
+    "parts": [
+     {
+      "id": "collar",
+      "name": "Neckline",
+      "symptom": "The neck has stretched or come undone",
+      "mend": "Pick up the stitches and knit a new band",
+      "bring": "Matching wool, if you can find any",
+      "odds": {
+       "tried": 74,
+       "fixed": 57,
+       "chance": 0.784,
+       "low": 0.72,
+       "high": 0.836,
+       "out_of_ten": 8
+      }
+     },
+     {
+      "id": "body",
+      "name": "Body",
+      "symptom": "Moths",
+      "mend": "Darn it. In a colour that hides it, or one that shows it off",
+      "bring": "It must be washed, and frozen for two weeks first",
+      "odds": {
+       "tried": 137,
+       "fixed": 132,
+       "chance": 0.96,
+       "low": 0.934,
+       "high": 0.977,
+       "out_of_ten": 9
+      }
+     },
+     {
+      "id": "seam",
+      "name": "Underarm seam",
+      "symptom": "The seam has gone under the arm",
+      "mend": "Mattress stitch, ten minutes",
+      "bring": "Nothing extra",
+      "odds": {
+       "tried": 67,
+       "fixed": 65,
+       "chance": 0.963,
+       "low": 0.924,
+       "high": 0.983,
+       "out_of_ten": 9
+      }
+     },
+     {
+      "id": "elbow",
+      "name": "Elbow",
+      "symptom": "The elbow has worn through",
+      "mend": "A patch, or a woven darn",
+      "bring": "Patches, if you want your own",
+      "odds": {
+       "tried": 104,
+       "fixed": 97,
+       "chance": 0.931,
+       "low": 0.894,
+       "high": 0.956,
+       "out_of_ten": 9
+      }
+     },
+     {
+      "id": "cuff",
+      "name": "Cuff",
+      "symptom": "The cuff is fraying",
+      "mend": "Unpick it to sound knitting and work a new cuff",
+      "bring": "Matching wool, if you can find any",
+      "odds": {
+       "tried": 39,
+       "fixed": 32,
+       "chance": 0.835,
+       "low": 0.755,
+       "high": 0.893,
+       "out_of_ten": 8
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "times": {
+  "2027-01-09": {
+   "toaster": {
+    "session": "2027-01-09",
+    "times": [
+     {
+      "start": "10:00",
+      "free": 0
+     },
+     {
+      "start": "10:30",
+      "free": 0
+     },
+     {
+      "start": "11:00",
+      "free": 1
+     },
+     {
+      "start": "11:30",
+      "free": 2
+     },
+     {
+      "start": "12:00",
+      "free": 0
+     },
+     {
+      "start": "12:30",
+      "free": 2
+     }
+    ]
+   },
+   "kettle": {
+    "session": "2027-01-09",
+    "times": [
+     {
+      "start": "10:00",
+      "free": 0
+     },
+     {
+      "start": "10:30",
+      "free": 0
+     },
+     {
+      "start": "11:00",
+      "free": 1
+     },
+     {
+      "start": "11:30",
+      "free": 2
+     },
+     {
+      "start": "12:00",
+      "free": 0
+     },
+     {
+      "start": "12:30",
+      "free": 2
+     }
+    ]
+   },
+   "lamp": {
+    "session": "2027-01-09",
+    "times": [
+     {
+      "start": "10:00",
+      "free": 0
+     },
+     {
+      "start": "10:30",
+      "free": 0
+     },
+     {
+      "start": "11:00",
+      "free": 1
+     },
+     {
+      "start": "11:30",
+      "free": 2
+     },
+     {
+      "start": "12:00",
+      "free": 0
+     },
+     {
+      "start": "12:30",
+      "free": 2
+     }
+    ]
+   },
+   "radio": {
+    "session": "2027-01-09",
+    "times": [
+     {
+      "start": "10:00",
+      "free": 0
+     },
+     {
+      "start": "10:30",
+      "free": 0
+     },
+     {
+      "start": "11:00",
+      "free": 1
+     },
+     {
+      "start": "11:30",
+      "free": 1
+     },
+     {
+      "start": "12:00",
+      "free": 0
+     },
+     {
+      "start": "12:30",
+      "free": 2
+     }
+    ]
+   },
+   "chair": {
+    "session": "2027-01-09",
+    "times": [
+     {
+      "start": "10:00",
+      "free": 1
+     },
+     {
+      "start": "10:30",
+      "free": 0
+     },
+     {
+      "start": "11:00",
+      "free": 1
+     },
+     {
+      "start": "11:30",
+      "free": 0
+     },
+     {
+      "start": "12:00",
+      "free": 0
+     },
+     {
+      "start": "12:30",
+      "free": 1
+     }
+    ]
+   },
+   "jumper": {
+    "session": "2027-01-09",
+    "times": [
+     {
+      "start": "10:00",
+      "free": 1
+     },
+     {
+      "start": "10:30",
+      "free": 0
+     },
+     {
+      "start": "11:00",
+      "free": 0
+     },
+     {
+      "start": "11:30",
+      "free": 1
+     },
+     {
+      "start": "12:00",
+      "free": 0
+     },
+     {
+      "start": "12:30",
+      "free": 0
+     }
+    ]
+   }
+  },
+  "2027-01-23": {
+   "toaster": {
+    "session": "2027-01-23",
+    "times": [
+     {
+      "start": "10:00",
+      "free": 0
+     },
+     {
+      "start": "10:30",
+      "free": 1
+     },
+     {
+      "start": "11:00",
+      "free": 2
+     },
+     {
+      "start": "11:30",
+      "free": 2
+     },
+     {
+      "start": "12:00",
+      "free": 1
+     },
+     {
+      "start": "12:30",
+      "free": 0
+     }
+    ]
+   },
+   "kettle": {
+    "session": "2027-01-23",
+    "times": [
+     {
+      "start": "10:00",
+      "free": 0
+     },
+     {
+      "start": "10:30",
+      "free": 1
+     },
+     {
+      "start": "11:00",
+      "free": 2
+     },
+     {
+      "start": "11:30",
+      "free": 2
+     },
+     {
+      "start": "12:00",
+      "free": 1
+     },
+     {
+      "start": "12:30",
+      "free": 0
+     }
+    ]
+   },
+   "lamp": {
+    "session": "2027-01-23",
+    "times": [
+     {
+      "start": "10:00",
+      "free": 0
+     },
+     {
+      "start": "10:30",
+      "free": 1
+     },
+     {
+      "start": "11:00",
+      "free": 2
+     },
+     {
+      "start": "11:30",
+      "free": 2
+     },
+     {
+      "start": "12:00",
+      "free": 1
+     },
+     {
+      "start": "12:30",
+      "free": 0
+     }
+    ]
+   },
+   "radio": {
+    "session": "2027-01-23",
+    "times": [
+     {
+      "start": "10:00",
+      "free": 1
+     },
+     {
+      "start": "10:30",
+      "free": 1
+     },
+     {
+      "start": "11:00",
+      "free": 2
+     },
+     {
+      "start": "11:30",
+      "free": 2
+     },
+     {
+      "start": "12:00",
+      "free": 2
+     },
+     {
+      "start": "12:30",
+      "free": 1
+     }
+    ]
+   },
+   "chair": {
+    "session": "2027-01-23",
+    "times": [
+     {
+      "start": "10:00",
+      "free": 2
+     },
+     {
+      "start": "10:30",
+      "free": 1
+     },
+     {
+      "start": "11:00",
+      "free": 2
+     },
+     {
+      "start": "11:30",
+      "free": 2
+     },
+     {
+      "start": "12:00",
+      "free": 3
+     },
+     {
+      "start": "12:30",
+      "free": 1
+     }
+    ]
+   },
+   "jumper": {
+    "session": "2027-01-23",
+    "times": [
+     {
+      "start": "10:00",
+      "free": 1
+     },
+     {
+      "start": "10:30",
+      "free": 0
+     },
+     {
+      "start": "11:00",
+      "free": 1
+     },
+     {
+      "start": "11:30",
+      "free": 0
+     },
+     {
+      "start": "12:00",
+      "free": 1
+     },
+     {
+      "start": "12:30",
+      "free": 0
+     }
+    ]
+   }
+  },
+  "2027-02-06": {
+   "toaster": {
+    "session": "2027-02-06",
+    "times": [
+     {
+      "start": "10:00",
+      "free": 2
+     },
+     {
+      "start": "10:30",
+      "free": 2
+     },
+     {
+      "start": "11:00",
+      "free": 2
+     },
+     {
+      "start": "11:30",
+      "free": 2
+     },
+     {
+      "start": "12:00",
+      "free": 2
+     },
+     {
+      "start": "12:30",
+      "free": 2
+     }
+    ]
+   },
+   "kettle": {
+    "session": "2027-02-06",
+    "times": [
+     {
+      "start": "10:00",
+      "free": 2
+     },
+     {
+      "start": "10:30",
+      "free": 2
+     },
+     {
+      "start": "11:00",
+      "free": 2
+     },
+     {
+      "start": "11:30",
+      "free": 2
+     },
+     {
+      "start": "12:00",
+      "free": 2
+     },
+     {
+      "start": "12:30",
+      "free": 2
+     }
+    ]
+   },
+   "lamp": {
+    "session": "2027-02-06",
+    "times": [
+     {
+      "start": "10:00",
+      "free": 2
+     },
+     {
+      "start": "10:30",
+      "free": 2
+     },
+     {
+      "start": "11:00",
+      "free": 2
+     },
+     {
+      "start": "11:30",
+      "free": 2
+     },
+     {
+      "start": "12:00",
+      "free": 2
+     },
+     {
+      "start": "12:30",
+      "free": 2
+     }
+    ]
+   },
+   "radio": {
+    "session": "2027-02-06",
+    "times": [
+     {
+      "start": "10:00",
+      "free": 2
+     },
+     {
+      "start": "10:30",
+      "free": 2
+     },
+     {
+      "start": "11:00",
+      "free": 2
+     },
+     {
+      "start": "11:30",
+      "free": 2
+     },
+     {
+      "start": "12:00",
+      "free": 2
+     },
+     {
+      "start": "12:30",
+      "free": 2
+     }
+    ]
+   },
+   "chair": {
+    "session": "2027-02-06",
+    "times": [
+     {
+      "start": "10:00",
+      "free": 1
+     },
+     {
+      "start": "10:30",
+      "free": 1
+     },
+     {
+      "start": "11:00",
+      "free": 1
+     },
+     {
+      "start": "11:30",
+      "free": 1
+     },
+     {
+      "start": "12:00",
+      "free": 1
+     },
+     {
+      "start": "12:30",
+      "free": 1
+     }
+    ]
+   },
+   "jumper": {
+    "session": "2027-02-06",
+    "times": [
+     {
+      "start": "10:00",
+      "free": 1
+     },
+     {
+      "start": "10:30",
+      "free": 1
+     },
+     {
+      "start": "11:00",
+      "free": 1
+     },
+     {
+      "start": "11:30",
+      "free": 1
+     },
+     {
+      "start": "12:00",
+      "free": 1
+     },
+     {
+      "start": "12:30",
+      "free": 1
+     }
+    ]
+   }
+  }
+ },
+ "ledger": {
+  "total": 1618,
+  "page": 1,
+  "pages": 135,
+  "entries": [
+   {
+    "id": "2026-12-26:15",
+    "date": "2026-12-26",
+    "item": "kettle",
+    "part": "lid",
+    "outcome": "fixed",
+    "repairer": "Ifeoma",
+    "note": "Glued the hinge pin, left it to cure on the windowsill"
+   },
+   {
+    "id": "2026-12-26:14",
+    "date": "2026-12-26",
+    "item": "toaster",
+    "part": "tray",
+    "outcome": "fixed",
+    "repairer": "Ifeoma",
+    "note": "Emptied about a loaf's worth of crumbs. Wiring checked, all fine"
+   },
+   {
+    "id": "2026-12-26:13",
+    "date": "2026-12-26",
+    "item": "kettle",
+    "part": "base",
+    "outcome": "fixed",
+    "repairer": "Sunil",
+    "note": "Re-tensioned the ring contact"
+   },
+   {
+    "id": "2026-12-26:12",
+    "date": "2026-12-26",
+    "item": "jumper",
+    "part": "elbow",
+    "outcome": "fixed",
+    "repairer": "Jo",
+    "note": "Woven patch on the elbow, second one booked for next month"
+   },
+   {
+    "id": "2026-12-26:11",
+    "date": "2026-12-26",
+    "item": "kettle",
+    "part": "element",
+    "outcome": "beyond",
+    "repairer": "Ifeoma",
+    "note": "Sealed element has gone. Nothing to undo and nothing to solder"
+   },
+   {
+    "id": "2026-12-26:10",
+    "date": "2026-12-26",
+    "item": "chair",
+    "part": "legs",
+    "outcome": "fixed",
+    "repairer": "Walter",
+    "note": "One loose wedge. Tapped in and glued"
+   },
+   {
+    "id": "2026-12-26:09",
+    "date": "2026-12-26",
+    "item": "jumper",
+    "part": "cuff",
+    "outcome": "beyond",
+    "repairer": "Bettina",
+    "note": "Machine-cut knit. It runs as soon as you touch it"
+   },
+   {
+    "id": "2026-12-26:08",
+    "date": "2026-12-26",
+    "item": "toaster",
+    "part": "element",
+    "outcome": "fixed",
+    "repairer": "Des",
+    "note": "Cleaned a burnt joint, both sides glow now"
+   },
+   {
+    "id": "2026-12-26:07",
+    "date": "2026-12-26",
+    "item": "toaster",
+    "part": "element",
+    "outcome": "fixed",
+    "repairer": "Ifeoma",
+    "note": "Cleaned a burnt joint, both sides glow now"
+   },
+   {
+    "id": "2026-12-26:06",
+    "date": "2026-12-26",
+    "item": "toaster",
+    "part": "element",
+    "outcome": "fixed",
+    "repairer": "Des",
+    "note": "Wire had snapped at the terminal. Crimped it back on"
+   },
+   {
+    "id": "2026-12-26:05",
+    "date": "2026-12-26",
+    "item": "jumper",
+    "part": "elbow",
+    "outcome": "fixed",
+    "repairer": "Jo",
+    "note": "Swiss darned the thin elbow before it went"
+   },
+   {
+    "id": "2026-12-26:04",
+    "date": "2026-12-26",
+    "item": "kettle",
+    "part": "window",
+    "outcome": "beyond",
+    "repairer": "Ifeoma",
+    "note": "Leaks at the gauge, and there's no glue we would trust with boiling water"
+   }
+  ]
+ },
+ "ledger_moth": {
+  "total": 134,
+  "page": 1,
+  "pages": 12,
+  "entries": [
+   {
+    "id": "2026-12-12:15",
+    "date": "2026-12-12",
+    "item": "jumper",
+    "part": "body",
+    "outcome": "fixed",
+    "repairer": "Bettina",
+    "note": "Two moth holes, invisible unless you know"
+   },
+   {
+    "id": "2026-12-12:11",
+    "date": "2026-12-12",
+    "item": "jumper",
+    "part": "body",
+    "outcome": "fixed",
+    "repairer": "Bettina",
+    "note": "Two moth holes, invisible unless you know"
+   },
+   {
+    "id": "2026-11-28:08",
+    "date": "2026-11-28",
+    "item": "jumper",
+    "part": "body",
+    "outcome": "fixed",
+    "repairer": "Jo",
+    "note": "Seven moth holes darned in orange, on purpose"
+   },
+   {
+    "id": "2026-11-28:07",
+    "date": "2026-11-28",
+    "item": "jumper",
+    "part": "body",
+    "outcome": "fixed",
+    "repairer": "Jo",
+    "note": "Seven moth holes darned in orange, on purpose"
+   },
+   {
+    "id": "2026-11-14:01",
+    "date": "2026-11-14",
+    "item": "jumper",
+    "part": "body",
+    "outcome": "fixed",
+    "repairer": "Bettina",
+    "note": "Two moth holes, invisible unless you know"
+   },
+   {
+    "id": "2026-10-31:18",
+    "date": "2026-10-31",
+    "item": "jumper",
+    "part": "body",
+    "outcome": "fixed",
+    "repairer": "Jo",
+    "note": "Two moth holes, invisible unless you know"
+   },
+   {
+    "id": "2026-10-31:06",
+    "date": "2026-10-31",
+    "item": "jumper",
+    "part": "body",
+    "outcome": "fixed",
+    "repairer": "Jo",
+    "note": "Two moth holes, invisible unless you know"
+   },
+   {
+    "id": "2026-10-31:02",
+    "date": "2026-10-31",
+    "item": "jumper",
+    "part": "body",
+    "outcome": "fixed",
+    "repairer": "Jo",
+    "note": "Two moth holes, invisible unless you know"
+   },
+   {
+    "id": "2026-10-31:01",
+    "date": "2026-10-31",
+    "item": "jumper",
+    "part": "body",
+    "outcome": "fixed",
+    "repairer": "Bettina",
+    "note": "Seven moth holes darned in orange, on purpose"
+   },
+   {
+    "id": "2026-10-17:13",
+    "date": "2026-10-17",
+    "item": "jumper",
+    "part": "body",
+    "outcome": "fixed",
+    "repairer": "Bettina",
+    "note": "Two moth holes, invisible unless you know"
+   },
+   {
+    "id": "2026-10-17:09",
+    "date": "2026-10-17",
+    "item": "jumper",
+    "part": "body",
+    "outcome": "fixed",
+    "repairer": "Jo",
+    "note": "Seven moth holes darned in orange, on purpose"
+   },
+   {
+    "id": "2026-09-19:06",
+    "date": "2026-09-19",
+    "item": "jumper",
+    "part": "body",
+    "outcome": "fixed",
+    "repairer": "Bettina",
+    "note": "Two moth holes, invisible unless you know"
+   }
+  ]
+ },
+ "ticket": {
+  "ref": "PC-4417",
+  "session": "2027-01-09",
+  "start": "10:30",
+  "end": "11:00",
+  "repairer": "Des",
+  "item": "lamp",
+  "part": "springs",
+  "name": "Nate",
+  "note": "",
+  "status": "booked",
+  "outcome": null
+ },
+ "ticket_refused": {
+  "error": {
+   "code": "unauthorised",
+   "message": "That ticket number and code don't match a booking.",
+   "details": []
+  }
+ },
+ "board": {
+  "session": "2027-01-09",
+  "today": true,
+  "people": [
+   {
+    "repairer": "Bettina",
+    "skills": [
+     "textiles"
+    ],
+    "slots": [
+     {
+      "id": "2027-01-09:bettina:1000",
+      "start": "10:00",
+      "status": "booked",
+      "outcome": null,
+      "job": {
+       "ref": "PC-4336",
+       "item": "jumper",
+       "part": "body",
+       "name": "Rosa",
+       "note": ""
+      }
+     },
+     {
+      "id": "2027-01-09:bettina:1030",
+      "start": "10:30",
+      "status": "booked",
+      "outcome": null,
+      "job": {
+       "ref": "PC-2518",
+       "item": "jumper",
+       "part": "seam",
+       "name": "Priya",
+       "note": "The seam has gone under the arm"
+      }
+     },
+     {
+      "id": "2027-01-09:bettina:1100",
+      "start": "11:00",
+      "status": "booked",
+      "outcome": null,
+      "job": {
+       "ref": "PC-8881",
+       "item": "jumper",
+       "part": "elbow",
+       "name": "Hamish",
+       "note": ""
+      }
+     },
+     {
+      "id": "2027-01-09:bettina:1130",
+      "start": "11:30",
+      "status": "open",
+      "outcome": null,
+      "job": null
+     },
+     {
+      "id": "2027-01-09:bettina:1200",
+      "start": "12:00",
+      "status": "booked",
+      "outcome": null,
+      "job": {
+       "ref": "PC-6075",
+       "item": "jumper",
+       "part": "seam",
+       "name": "Jarek",
+       "note": "The seam has gone under the arm"
+      }
+     },
+     {
+      "id": "2027-01-09:bettina:1230",
+      "start": "12:30",
+      "status": "booked",
+      "outcome": null,
+      "job": {
+       "ref": "PC-6813",
+       "item": "jumper",
+       "part": "seam",
+       "name": "Tilly",
+       "note": "The seam has gone under the arm"
+      }
+     }
+    ]
+   },
+   {
+    "repairer": "Des",
+    "skills": [
+     "electrics"
+    ],
+    "slots": [
+     {
+      "id": "2027-01-09:des:1000",
+      "start": "10:00",
+      "status": "booked",
+      "outcome": null,
+      "job": {
+       "ref": "PC-8393",
+       "item": "lamp",
+       "part": "switch",
+       "name": "Morag",
+       "note": "It works only if you hold the switch"
+      }
+     },
+     {
+      "id": "2027-01-09:des:1030",
+      "start": "10:30",
+      "status": "booked",
+      "outcome": null,
+      "job": {
+       "ref": "PC-4417",
+       "item": "lamp",
+       "part": "springs",
+       "name": "Nate",
+       "note": ""
+      }
+     },
+     {
+      "id": "2027-01-09:des:1100",
+      "start": "11:00",
+      "status": "booked",
+      "outcome": null,
+      "job": {
+       "ref": "PC-5337",
+       "item": "kettle",
+       "part": "window",
+       "name": "Ada",
+       "note": "It leaks down the side"
+      }
+     },
+     {
+      "id": "2027-01-09:des:1130",
+      "start": "11:30",
+      "status": "open",
+      "outcome": null,
+      "job": null
+     },
+     {
+      "id": "2027-01-09:des:1200",
+      "start": "12:00",
+      "status": "booked",
+      "outcome": null,
+      "job": {
+       "ref": "PC-9001",
+       "item": "lamp",
+       "part": "holder",
+       "name": "Elsie",
+       "note": ""
+      }
+     },
+     {
+      "id": "2027-01-09:des:1230",
+      "start": "12:30",
+      "status": "booked",
+      "outcome": null,
+      "job": {
+       "ref": "PC-5470",
+       "item": "kettle",
+       "part": "element",
+       "name": "Femi",
+       "note": ""
+      }
+     }
+    ]
+   },
+   {
+    "repairer": "Ifeoma",
+    "skills": [
+     "electrics",
+     "electronics"
+    ],
+    "slots": [
+     {
+      "id": "2027-01-09:ifeoma:1000",
+      "start": "10:00",
+      "status": "booked",
+      "outcome": null,
+      "job": {
+       "ref": "PC-7058",
+       "item": "radio",
+       "part": "aerial",
+       "name": "Olwen",
+       "note": ""
+      }
+     },
+     {
+      "id": "2027-01-09:ifeoma:1030",
+      "start": "10:30",
+      "status": "booked",
+      "outcome": null,
+      "job": {
+       "ref": "PC-2217",
+       "item": "radio",
+       "part": "aerial",
+       "name": "Carys",
+       "note": "The aerial snapped, or stations fade in and out"
+      }
+     },
+     {
+      "id": "2027-01-09:ifeoma:1100",
+      "start": "11:00",
+      "status": "booked",
+      "outcome": null,
+      "job": {
+       "ref": "PC-9959",
+       "item": "kettle",
+       "part": "window",
+       "name": "Priya",
+       "note": "It leaks down the side"
+      }
+     },
+     {
+      "id": "2027-01-09:ifeoma:1130",
+      "start": "11:30",
+      "status": "open",
+      "outcome": null,
+      "job": null
+     },
+     {
+      "id": "2027-01-09:ifeoma:1200",
+      "start": "12:00",
+      "status": "booked",
+      "outcome": null,
+      "job": {
+       "ref": "PC-3357",
+       "item": "lamp",
+       "part": "switch",
+       "name": "Elsie",
+       "note": ""
+      }
+     },
+     {
+      "id": "2027-01-09:ifeoma:1230",
+      "start": "12:30",
+      "status": "open",
+      "outcome": null,
+      "job": null
+     }
+    ]
+   },
+   {
+    "repairer": "Jo",
+    "skills": [
+     "wood",
+     "textiles"
+    ],
+    "slots": [
+     {
+      "id": "2027-01-09:jo:1000",
+      "start": "10:00",
+      "status": "open",
+      "outcome": null,
+      "job": null
+     },
+     {
+      "id": "2027-01-09:jo:1030",
+      "start": "10:30",
+      "status": "booked",
+      "outcome": null,
+      "job": {
+       "ref": "PC-1672",
+       "item": "jumper",
+       "part": "body",
+       "name": "Tilly",
+       "note": "Moths"
+      }
+     },
+     {
+      "id": "2027-01-09:jo:1100",
+      "start": "11:00",
+      "status": "booked",
+      "outcome": null,
+      "job": {
+       "ref": "PC-7247",
+       "item": "chair",
+       "part": "spindles",
+       "name": "Quentin",
+       "note": "A spindle is loose, broken or missing"
+      }
+     },
+     {
+      "id": "2027-01-09:jo:1130",
+      "start": "11:30",
+      "status": "booked",
+      "outcome": null,
+      "job": {
+       "ref": "PC-7105",
+       "item": "chair",
+       "part": "seat",
+       "name": "Jarek",
+       "note": "The seat sags, or has cracked"
+      }
+     },
+     {
+      "id": "2027-01-09:jo:1200",
+      "start": "12:00",
+      "status": "booked",
+      "outcome": null,
+      "job": {
+       "ref": "PC-8532",
+       "item": "jumper",
+       "part": "elbow",
+       "name": "Femi",
+       "note": "The elbow has worn through"
+      }
+     },
+     {
+      "id": "2027-01-09:jo:1230",
+      "start": "12:30",
+      "status": "booked",
+      "outcome": null,
+      "job": {
+       "ref": "PC-2735",
+       "item": "jumper",
+       "part": "seam",
+       "name": "Kit",
+       "note": ""
+      }
+     }
+    ]
+   },
+   {
+    "repairer": "Sunil",
+    "skills": [
+     "electrics",
+     "electronics",
+     "wood"
+    ],
+    "slots": [
+     {
+      "id": "2027-01-09:sunil:1000",
+      "start": "10:00",
+      "status": "booked",
+      "outcome": null,
+      "job": {
+       "ref": "PC-3153",
+       "item": "chair",
+       "part": "legs",
+       "name": "Imogen",
+       "note": "It wobbles"
+      }
+     },
+     {
+      "id": "2027-01-09:sunil:1030",
+      "start": "10:30",
+      "status": "booked",
+      "outcome": null,
+      "job": {
+       "ref": "PC-9943",
+       "item": "lamp",
+       "part": "switch",
+       "name": "Priya",
+       "note": ""
+      }
+     },
+     {
+      "id": "2027-01-09:sunil:1100",
+      "start": "11:00",
+      "status": "open",
+      "outcome": null,
+      "job": null
+     },
+     {
+      "id": "2027-01-09:sunil:1130",
+      "start": "11:30",
+      "status": "booked",
+      "outcome": null,
+      "job": {
+       "ref": "PC-9631",
+       "item": "radio",
+       "part": "dial",
+       "name": "Nate",
+       "note": "The dial turns but the needle doesn't"
+      }
+     },
+     {
+      "id": "2027-01-09:sunil:1200",
+      "start": "12:00",
+      "status": "booked",
+      "outcome": null,
+      "job": {
+       "ref": "PC-3959",
+       "item": "lamp",
+       "part": "switch",
+       "name": "Tilly",
+       "note": ""
+      }
+     },
+     {
+      "id": "2027-01-09:sunil:1230",
+      "start": "12:30",
+      "status": "open",
+      "outcome": null,
+      "job": null
+     }
+    ]
+   }
+  ]
+ },
+ "board_refused": {
+  "error": {
+   "code": "unauthorised",
+   "message": "That bench code isn't right.",
+   "details": []
+  }
+ },
+ "booking": {
+  "request": {
+   "session": "2027-01-23",
+   "item": "toaster",
+   "part": "lever",
+   "start": "11:00",
+   "name": "Marguerite",
+   "note": "It was my gran's"
+  },
+  "response": {
+   "ref": "PC-2718",
+   "session": "2027-01-23",
+   "start": "11:00",
+   "end": "11:30",
+   "repairer": "Des",
+   "item": "toaster",
+   "part": "lever",
+   "name": "Marguerite",
+   "note": "It was my gran's",
+   "status": "booked",
+   "outcome": null,
+   "token": "DOVE-YVKB"
+  }
+ },
+ "slot_taken": {
+  "error": {
+   "code": "slot_taken",
+   "message": "That time has just gone. These are still free.",
+   "details": [
+    {
+     "start": "10:30",
+     "free": 1
+    },
+    {
+     "start": "11:30",
+     "free": 2
+    },
+    {
+     "start": "12:00",
+     "free": 1
+    }
+   ]
+  }
+ },
+ "invalid": {
+  "error": {
+   "code": "invalid",
+   "message": "Some of that needs another look.",
+   "details": [
+    {
+     "field": "name",
+     "message": "String should have at least 1 character"
+    }
+   ]
+  }
+ }
+}

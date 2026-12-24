@@ -1,0 +1,192 @@
+.exploded {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  stroke: var(--d-dark);
+  stroke-linejoin: round;
+  stroke-linecap: round;
+
+  g {
+    transition: transform 0.75s cubic-bezier(0.3, 1.25, 0.5, 1), opacity 0.3s;
+  }
+
+  &--quick g {
+    transition-duration: 0.09s;
+    transition-timing-function: linear;
+  }
+
+  &__axis line {
+    stroke: var(--ink);
+    stroke-width: 1.5;
+    stroke-dasharray: 12 5 2 5;
+  }
+}
+
+.part {
+  stroke-width: 2.5;
+
+  &--live {
+    cursor: pointer;
+
+    &:hover {
+      filter: brightness(1.06);
+    }
+  }
+
+  .has-picked &:not(.is-picked) {
+    opacity: 0.38;
+  }
+
+  .has-picked &--live:not(.is-picked):hover {
+    opacity: 0.8;
+  }
+}
+
+.pin {
+  cursor: pointer;
+
+  circle {
+    fill: var(--paper);
+    stroke: var(--ink);
+    stroke-width: 2;
+  }
+
+  text {
+    fill: var(--ink);
+    stroke: none;
+    font: 700 17px var(--text);
+    text-anchor: middle;
+  }
+
+  &.is-picked {
+    circle {
+      fill: var(--accent);
+    }
+
+    text {
+      fill: var(--on-accent);
+    }
+  }
+}
+
+.d-body { fill: var(--d-body); }
+.d-metal { fill: var(--d-metal); }
+.d-dark { fill: var(--d-dark); }
+.d-hole { fill: var(--d-dark); }
+.d-accent { fill: var(--d-accent); }
+.d-wood { fill: var(--d-wood); }
+.d-wood-dark { fill: var(--d-wood-dark); }
+.d-glass { fill: var(--d-glass); }
+.d-water { fill: var(--d-water); stroke: none; }
+.d-knit { fill: var(--d-knit); }
+.d-glow { fill: var(--d-glow); }
+.d-line, .d-rib, .d-pin { fill: none; }
+.d-shine { fill: none; stroke: #fff; stroke-width: 5; opacity: 0.8; }
+.d-hot { fill: none; stroke: var(--d-accent); stroke-width: 3.5; }
+.d-mark { fill: none; stroke: #fff; stroke-width: 3; }
+.d-mark-dark { fill: none; stroke-width: 3; }
+.d-needle { stroke: var(--d-accent); stroke-width: 3; }
+.d-cable { fill: none; stroke-width: 6; }
+.d-handle { fill: none; stroke-width: 15; }
+.d-arm { fill: none; stroke: var(--d-dark); stroke-width: 9; }
+.d-spring { fill: none; stroke: var(--d-accent); stroke-width: 3; }
+.d-rod { stroke: var(--d-dark); stroke-width: 7; }
+.d-rod-thin { stroke: var(--d-dark); stroke-width: 4; }
+.d-band { fill: none; stroke: var(--d-accent); stroke-width: 5; }
+.d-stitch { fill: none; stroke: #fff; stroke-width: 2; stroke-dasharray: 5 5; }
+.d-thread { fill: none; stroke: var(--d-accent); stroke-width: 4; stroke-dasharray: 10 7; }
+
+// On the dark theme a petrol outline would vanish into the page.
+@media (prefers-color-scheme: dark) {
+  .exploded { stroke: #061a22; }
+  .d-cable, .d-handle, .d-arm, .d-rod, .d-rod-thin { stroke: #7f9ca3; }
+  .d-pin { stroke: #b9c9c8; }
+}
+
+.buttons {
+  width: 100%;
+  max-width: 15rem;
+  height: auto;
+
+  circle {
+    fill: none;
+    stroke: var(--ink-soft);
+    stroke-width: 1.5;
+    stroke-dasharray: 3 3;
+  }
+
+  path {
+    stroke: var(--ink-soft);
+    stroke-width: 1.5;
+    opacity: 0.6;
+  }
+
+  .is-on {
+    circle {
+      fill: var(--accent);
+      stroke: none;
+    }
+
+    path {
+      stroke: var(--on-accent);
+      stroke-width: 2;
+      opacity: 1;
+    }
+  }
+}
+
+.pull {
+  --pull: 0px;
+
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.9rem;
+  align-items: center;
+  font-weight: 700;
+
+  input {
+    width: calc(100% + max(var(--pull), -1 * var(--pull)));
+    height: 2.75rem;
+    margin: 0 0 0 min(0px, var(--pull));
+    background: none;
+    cursor: grab;
+    appearance: none;
+
+    &:active {
+      cursor: grabbing;
+    }
+
+    &::-webkit-slider-runnable-track {
+      height: 0.5rem;
+      border-radius: 1rem;
+      background: linear-gradient(to right, var(--accent) var(--at), var(--paper) var(--at));
+      box-shadow: 0 0 0 2px var(--ink);
+    }
+
+    &::-moz-range-track {
+      height: 0.5rem;
+      border-radius: 1rem;
+      background: linear-gradient(to right, var(--accent) var(--at), var(--paper) var(--at));
+      box-shadow: 0 0 0 2px var(--ink);
+    }
+
+    &::-webkit-slider-thumb {
+      width: 2rem;
+      height: 2rem;
+      margin-top: -0.75rem;
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 50%, var(--ink) 0 0.16rem, var(--paper) 0.2rem);
+      appearance: none;
+    }
+
+    &::-moz-range-thumb {
+      width: 1.75rem;
+      height: 1.75rem;
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 50%, var(--ink) 0 0.16rem, var(--paper) 0.2rem);
+    }
+  }
+}

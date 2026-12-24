@@ -1,0 +1,56 @@
+// The colours of a 1960s appliance leaflet: powder pink, enamel green, petrol ink, a tomato dial.
+:root {
+  --ground: #f8d9d3;
+  --paper: #fff7f5;
+  --panel: #bfe2d5;
+  --ink: #0c3444;
+  --ink-soft: #3a5560;
+  --line: #0c3444;
+  --hair: #d9a79e;
+  --accent: #c8290f;
+  --on-accent: #fff;
+  --band: #0c3444;
+  --on-band: #f8d9d3;
+  --good: #0e5c46;
+  --focus: #0c3444;
+
+  // Drawings
+  --d-body: #fff7f5;
+  --d-metal: #dfe8e6;
+  --d-dark: #0c3444;
+  --d-accent: #e4573d;
+  --d-wood: #e9b27f;
+  --d-wood-dark: #cf8f5a;
+  --d-glass: #e4f4f8;
+  --d-water: #8ecbe0;
+  --d-glow: #ffe08a;
+  --d-knit: #f0a899;
+  --display: "League Spartan Variable", "Futura", "Century Gothic", sans-serif;
+  --text: "Commissioner Variable", "Segoe UI", sans-serif;
+  --gutter: clamp(1rem, 4vw, 4rem);
+  --gap: clamp(1.5rem, 4vw, 3.5rem);
+
+  color-scheme: light;
+
+  @media (prefers-color-scheme: dark) {
+    --ground: #0b2833;
+    --paper: #113644;
+    --panel: #174b4a;
+    --ink: #fbe4de;
+    --ink-soft: #d3bfbb;
+    --line: #fbe4de;
+    --hair: #3f6470;
+    --accent: #ff9480;
+    --on-accent: #2b0a04;
+    --band: #f8d9d3;
+    --on-band: #0c3444;
+    --good: #9be3c6;
+    --focus: #fbe4de;
+    --d-body: #f3e4e0;
+    --d-metal: #b9c9c8;
+    --d-dark: #061a22;
+    --d-accent: #ef6a50;
+
+    color-scheme: dark;
+  }
+}
