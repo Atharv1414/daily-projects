@@ -1,7 +1,10 @@
+from pathlib import Path
+
 import duckdb
 import pytest
 
-from pharma_sales_bi.warehouse import build_warehouse, row_counts, view_files
+import pharma_sales_bi
+from pharma_sales_bi.warehouse import SQL_DIR, build_warehouse, row_counts, view_files
 
 
 def test_all_tables_loaded(con, data):
@@ -31,3 +34,8 @@ def test_file_database(tmp_path, data):
     db = tmp_path / "wh" / "pharma.duckdb"
     build_warehouse(data, db).close()
     assert duckdb.connect(str(db)).execute("SELECT COUNT(*) FROM dim_region").fetchone()[0] == 10
+
+
+def test_sql_ships_inside_the_package():
+    assert SQL_DIR.parent == Path(pharma_sales_bi.__file__).resolve().parent
+    assert (SQL_DIR / "schema.sql").exists()

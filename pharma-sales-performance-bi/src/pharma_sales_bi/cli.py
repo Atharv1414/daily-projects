@@ -29,7 +29,7 @@ def _parser() -> argparse.ArgumentParser:
     e.add_argument("--out", default="output/kpi_pack.xlsx")
     c = sub.add_parser("charts", help="render the PNG charts")
     c.add_argument("--out-dir", default="docs/images")
-    a = sub.add_parser("all", help="dashboard, Excel pack and charts in one go")
+    a = sub.add_parser("all", help="write the dashboard and the Excel pack")
     a.add_argument("--out-dir", default="output")
     return p
 

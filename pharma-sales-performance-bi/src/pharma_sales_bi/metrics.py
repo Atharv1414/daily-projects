@@ -67,6 +67,14 @@ def national_kpis(con: duckdb.DuckDBPyConnection) -> NationalKpis:
     )
 
 
+def _change(before: float, after: float, fmt: str) -> str:
+    """Describe a move in words that match the printed figures: rose, fell or held."""
+    a, b = format(before, fmt), format(after, fmt)
+    if a == b:
+        return f"held at {a}"
+    return f"{'rose' if after > before else 'fell'} from {a} to {b}"
+
+
 def findings(con: duckdb.DuckDBPyConnection) -> list[str]:
     """Data-driven findings for the brand lead, each with its numbers."""
     k = national_kpis(con)
@@ -79,28 +87,30 @@ def findings(con: duckdb.DuckDBPyConnection) -> list[str]:
         f"penetration {k.penetration:.1%} of eligible patients."
     ]
     worst = r["target_attainment"].idxmin()
-    lon = monthly_trend(con, worst)
-    pre = lon[lon["month_key"].between(202601, 202603)]
-    post = lon[lon["month_key"] >= lon["month_key"].max() - 2]
+    trend = monthly_trend(con, worst)
+    year = trend["month_key"].max() // 100
+    q1 = trend[trend["month_key"].between(year * 100 + 1, year * 100 + 3)]
+    recent = trend.tail(3)
+    q1_share = q1["units"].sum() / q1["class_units"].sum()
+    recent_share = recent["units"].sum() / recent["class_units"].sum()
+    share = _change(q1_share, recent_share, ".1%")
+    starts = _change(q1["new_starts"].mean(), recent["new_starts"].mean(), ".0f")
     out.append(
         f"{worst} is the weakest region at {r.loc[worst, 'target_attainment']:.1%} of target: "
-        f"market share fell from {pre['units'].sum() / pre['class_units'].sum():.1%} in Q1 to "
-        f"{post['units'].sum() / post['class_units'].sum():.1%} in the last three months, and new starts "
-        f"per month dropped from {pre['new_starts'].mean():.0f} to {post['new_starts'].mean():.0f}."
+        f"between Q1 and the last three months, market share {share} and new starts per month {starts}."
     )
     best = r["target_attainment"].idxmax()
     top = a[a["region_name"] == best].sort_values("share_change_pts", ascending=False).iloc[0]
     out.append(
         f"{best} leads at {r.loc[best, 'target_attainment']:.1%} of target, driven by {top['account_name']}: "
-        f"share up {top['share_change_pts'] * 100:+.1f} points since Q1 with {int(top['new_starts_ytd'])} "
+        f"share {top['share_change_pts'] * 100:+.1f} points since Q1 with {int(top['new_starts_ytd'])} "
         "new starts year to date."
     )
     hi_calls = r["calls_per_eligible_patient"].idxmax()
     out.append(
         f"{hi_calls} has the most calls per eligible patient "
         f"({r.loc[hi_calls, 'calls_per_eligible_patient']:.2f} vs {k.calls_per_eligible_patient:.2f} UK) "
-        f"but penetration of only "
-        f"{r.loc[hi_calls, 'penetration']:.1%} (UK {k.penetration:.1%}) and "
+        f"with penetration of {r.loc[hi_calls, 'penetration']:.1%} (UK {k.penetration:.1%}) and "
         f"{r.loc[hi_calls, 'starts_per_10_calls']:.1f} starts per 10 calls."
     )
     dgh = s.loc["District general"]
@@ -111,9 +121,8 @@ def findings(con: duckdb.DuckDBPyConnection) -> list[str]:
     )
     churn = a.sort_values("net_patient_adds").iloc[0]
     out.append(
-        f"{churn['account_name']} ({churn['region_name']}) has lost the most patients: "
+        f"{churn['account_name']} ({churn['region_name']}) has the largest net patient loss: "
         f"{int(churn['stops_ytd'])} stops against {int(churn['new_starts_ytd'])} new starts YTD "
-        f"(net {int(churn['net_patient_adds']):+d}), "
-        "the worst persistence in the network."
+        f"(net {int(churn['net_patient_adds']):+d})."
     )
     return out

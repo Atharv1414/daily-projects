@@ -9,7 +9,7 @@ import pandas as pd
 
 from pharma_sales_bi.data_generator import SyntheticData, generate
 
-SQL_DIR = Path(__file__).resolve().parents[2] / "sql"
+SQL_DIR = Path(__file__).resolve().parent / "sql"
 
 # Load order respects the foreign keys.
 TABLES: tuple[tuple[str, str], ...] = (

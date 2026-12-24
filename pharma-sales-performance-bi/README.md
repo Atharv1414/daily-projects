@@ -41,7 +41,7 @@ KPI in SQL, and publishes the same numbers to a dashboard, an Excel pack and a w
 ## ✨ Features
 
 - Seeded patient-flow simulation: 60 hospital accounts, 10 UK regions, 3 segments, 23 months
-- DuckDB warehouse with 6 SQL views (`sql/views/`), buildable to a file with `pharma-bi build`
+- DuckDB warehouse with 6 SQL views (`src/pharma_sales_bi/sql/views/`), buildable to a file with `pharma-bi build`
 - Interactive dashboard (`pharma-bi dashboard`): 6 KPI tiles, sales vs target, market share, patient
   flow, account table; filter by region and segment, click a hospital to drill down; works offline
 - Excel KPI pack (`pharma-bi excel`): KPI summary with findings, region and account scorecards
@@ -145,11 +145,11 @@ pharma-sales-performance-bi/
 │   ├── dashboard.py        # standalone HTML dashboard
 │   ├── excel_export.py     # openpyxl KPI pack
 │   ├── charts.py           # matplotlib PNGs
-│   └── templates/dashboard.html
-├── sql/
-│   ├── schema.sql
-│   └── views/01_v_account_month.sql … 06_v_monthly_trend.sql
-├── tests/                  # 24 pytest tests
+│   ├── templates/dashboard.html
+│   └── sql/
+│       ├── schema.sql
+│       └── views/01_v_account_month.sql … 06_v_monthly_trend.sql
+├── tests/                  # 27 pytest tests
 ├── docs/
 │   ├── ARCHITECTURE.md
 │   ├── KPI_DEFINITIONS.md
@@ -165,7 +165,7 @@ pharma-sales-performance-bi/
 ```bash
 pip install -e ".[dev]"
 ruff check . && ruff format --check .
-pytest            # 24 tests, 99% coverage
+pytest            # 27 tests, 99% coverage
 ```
 
 ## License

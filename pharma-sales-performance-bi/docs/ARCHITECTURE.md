@@ -33,6 +33,8 @@ does not fan out (row count and unit total equal `fact_sales`). Targets live at 
 are joined only after aggregating to region, which is why the dashboard hides attainment for segment or
 account filters instead of allocating targets.
 
+The SQL files ship inside the package, in `src/pharma_sales_bi/sql/`.
+
 ## SQL features used
 
 `FILTER` aggregates for current vs prior year in one pass, `GROUPING SETS` for region + UK totals,

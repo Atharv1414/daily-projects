@@ -33,8 +33,8 @@ def attainment_chart(con: duckdb.DuckDBPyConnection, out: Path) -> Path:
     ax.barh(r["region_name"], r["target_attainment"] * 100, color=colors, height=0.6)
     ax.axvline(100, color=INK, linewidth=1)
     for y, v in enumerate(r["target_attainment"] * 100):
-        ax.text(v + 0.4, y, f"{v:.1f}%", va="center", fontsize=8, color=INK)
-    ax.set_xlim(80, max(110, r["target_attainment"].max() * 100 + 3))
+        ax.text(3, y, f"{v:.1f}%", va="center", fontsize=8, color="white" if v >= 100 else INK)
+    ax.set_xlim(0, max(110, r["target_attainment"].max() * 100 + 3))
     ax.set_xlabel("Net sales as % of target, year to date", color=MUTED, fontsize=9)
     ax.set_title("Target attainment by region (blue = on or above target)", loc="left", fontsize=11)
     _style(ax)
@@ -64,9 +64,12 @@ def calls_vs_penetration_chart(con: duckdb.DuckDBPyConnection, out: Path) -> Pat
     r = region_scorecard(con)
     fig, ax = plt.subplots(figsize=(8, 4), dpi=150)
     ax.scatter(r["calls_per_eligible_patient"], r["penetration"] * 100, s=60, color=BLUE, edgecolor="white")
-    for _, row in r.iterrows():
-        ax.annotate(row["region_name"], (row["calls_per_eligible_patient"], row["penetration"] * 100),
-                    xytext=(6, 3), textcoords="offset points", fontsize=8, color=INK)  # fmt: skip
+    points = list(zip(r["region_name"], r["calls_per_eligible_patient"], r["penetration"] * 100, strict=True))
+    for name, x, y in points:
+        # Drop the label below the dot when a close neighbour on the right would sit under it.
+        crowded = any(0 < x2 - x < 0.04 and abs(y2 - y) < 0.4 for _, x2, y2 in points)
+        ax.annotate(name, (x, y), xytext=(6, -11 if crowded else 3), textcoords="offset points",
+                    fontsize=8, color=INK)  # fmt: skip
     ax.set_xlabel("Calls per eligible patient, YTD", color=MUTED, fontsize=9)
     ax.set_ylabel("Penetration, %", color=MUTED, fontsize=9)
     ax.set_title("Field effort vs penetration by region", loc="left", fontsize=11)

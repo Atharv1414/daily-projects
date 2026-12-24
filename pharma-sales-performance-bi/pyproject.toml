@@ -22,7 +22,7 @@ pharma-bi = "pharma_sales_bi.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-pharma_sales_bi = ["templates/*.html"]
+pharma_sales_bi = ["templates/*.html", "sql/*.sql", "sql/views/*.sql"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

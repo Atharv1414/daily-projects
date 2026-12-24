@@ -1,6 +1,8 @@
 import pytest
 
 from pharma_sales_bi import metrics
+from pharma_sales_bi.data_generator import generate
+from pharma_sales_bi.warehouse import build_warehouse
 
 
 def _pandas_ytd(data):
@@ -72,3 +74,16 @@ def test_findings_mention_numbers(con):
     f = metrics.findings(con)
     assert len(f) == 6
     assert "London" in f[1] and "Midlands" in f[3]
+
+
+def test_change_wording_matches_the_figures():
+    assert metrics._change(0.385, 0.337, ".1%") == "fell from 38.5% to 33.7%"
+    assert metrics._change(4, 9, ".0f") == "rose from 4 to 9"
+    assert metrics._change(7.1, 6.9, ".0f") == "held at 7"
+
+
+def test_findings_follow_the_data_on_another_seed():
+    con = build_warehouse(generate(seed=7))
+    text = metrics.findings(con)[1]
+    con.close()
+    assert "new starts per month rose from 4 to 9" in text

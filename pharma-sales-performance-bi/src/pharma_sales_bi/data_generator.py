@@ -8,7 +8,7 @@ and every number. The generator simulates a patient-flow model per account and m
 * our brand wins a share of those new starts and loses a share of its active patients;
 * units (packs) follow active patients; net sales are units x a contract net price per account.
 
-Four commercial patterns are planted so the dashboard has something real to find (see the README).
+Four commercial patterns are planted so the dashboard has something real to find (see docs/ARCHITECTURE.md).
 """
 
 from __future__ import annotations

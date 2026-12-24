@@ -22,13 +22,13 @@ below 90% (London, Northern Ireland, North West) and one is well above (North Ea
 4. **District general hospitals are under-served.** They hold 25% of eligible patients but only 9% of new
    starts and 22% of calls; penetration is 6.3%.
 5. **One specialist centre is losing patients.** Elvmere Respiratory Institute (South West) had 69 stops
-   against 43 starts this year, with stops rising from June: the worst persistence in the network.
+   against 43 starts this year, the largest net loss of any account (−26). Stops jumped from 4 a month to 10 in July.
 
 ## Recommendations
 
 | # | Action | Owner | Measure of success |
 |---|---|---|---|
-| 1 | Build a London defence plan: refresh the comparative evidence story for the four London accounts with the biggest share loss, and track new-start share monthly | Brand lead, London RBM | New-start share back above 30% by Q2 |
+| 1 | Build a London defence plan: refresh the comparative evidence story for the four London accounts with the biggest share loss, and track unit share and new starts monthly | Brand lead, London RBM | Rolling 3-month unit share stops falling (33.7% now) and is rising by Q2 |
 | 2 | Package the Ilmthorpe protocol work as a playbook and take it to the specialist centres with the most untreated eligible patients (Lorrby, Lorrworth, Ormstead) | Medical + key account managers | One more protocol inclusion in H1 |
 | 3 | Rebalance Midlands call plans: fewer repeat calls at low-converting accounts, more time with prescribers at the specialist centre | Midlands RBM, sales ops | Starts per 10 calls from 0.7 to the UK level (1.8) |
 | 4 | Test a referral-pathway programme with district generals in two regions, measured against two control regions | Brand lead, market access | DGH share of starts above 15% in test regions |
