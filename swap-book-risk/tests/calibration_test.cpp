@@ -13,9 +13,9 @@ const Date kToday(2026, 12, 23);
 class Calibration : public testing::TestWithParam<Interpolation> {};
 INSTANTIATE_TEST_SUITE_P(Curves, Calibration,
                          testing::Values(Interpolation::LogLinear, Interpolation::MonotoneCubic),
-                         [](const auto& info) {
-                             return info.param == Interpolation::LogLinear ? "LogLinear"
-                                                                           : "MonotoneCubic";
+                         [](const auto& chosen) {
+                             return chosen.param == Interpolation::LogLinear ? "LogLinear"
+                                                                             : "MonotoneCubic";
                          });
 
 double par_rate(const Curve<double>& curve, const Tenor& tenor) {

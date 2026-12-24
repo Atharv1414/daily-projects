@@ -81,7 +81,9 @@ TEST(Schedule, PeriodsJoinUpOnBusinessDays) {
     ASSERT_GE(periods.size(), 30U);
     for (std::size_t i = 0; i < periods.size(); ++i) {
         EXPECT_TRUE(LondonCalendar::instance().is_business_day(periods[i].end));
-        if (i > 0) EXPECT_EQ(periods[i].start, periods[i - 1].end);
+        if (i > 0) {
+            EXPECT_EQ(periods[i].start, periods[i - 1].end);
+        }
     }
 }
 

@@ -29,9 +29,9 @@ class RiskByCurve : public testing::TestWithParam<Interpolation> {
 };
 INSTANTIATE_TEST_SUITE_P(Curves, RiskByCurve,
                          testing::Values(Interpolation::LogLinear, Interpolation::MonotoneCubic),
-                         [](const auto& info) {
-                             return info.param == Interpolation::LogLinear ? "LogLinear"
-                                                                           : "MonotoneCubic";
+                         [](const auto& chosen) {
+                             return chosen.param == Interpolation::LogLinear ? "LogLinear"
+                                                                             : "MonotoneCubic";
                          });
 
 TEST_P(RiskByCurve, AdjointMatchesBumping) {

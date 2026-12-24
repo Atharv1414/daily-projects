@@ -52,7 +52,7 @@ INSTANTIATE_TEST_SUITE_P(
                                 z -= y;
                                 return z;
                             }}),
-    [](const auto& info) { return info.param.name; });
+    [](const auto& chosen) { return chosen.param.name; });
 
 TEST(Tape, AnInputUsedTwiceAddsUpItsSlopes) {
     Tape tape;
