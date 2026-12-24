@@ -140,7 +140,7 @@ def test_queries_use_their_indexes(mongo_db):
         used = stages(plan.get("queryPlan", plan))
         assert "IXSCAN" in used
         assert "SORT" not in used, "the index should already be in order"
-    search = mongo_db.repairs.find({"words": {"$regex": "^moth"}}).explain("executionStats")
+    search = mongo_db.repairs.find({"words": {"$regex": "^moth"}}).explain()
     read = search["executionStats"]["totalDocsExamined"]
     assert read < mongo_db.repairs.count_documents({}) / 4
 
