@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Tooling
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Generated outputs (rebuild with `pharma-bi all` and `pharma-bi build`)
+output/
+*.db
+*.duckdb
+*.xlsx

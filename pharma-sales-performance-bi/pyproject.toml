@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pharma-sales-performance-bi"
+version = "1.0.0"
+description = "Commercial performance BI for a fictional UK hospital medicine: DuckDB star schema, SQL KPI views, offline HTML dashboard and Excel KPI pack"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Atharv" }]
+requires-python = ">=3.10"
+dependencies = ["duckdb>=1.1", "pandas>=2.2", "numpy>=1.26", "plotly>=5.20", "matplotlib>=3.8", "openpyxl>=3.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6"]
+
+[project.scripts]
+pharma-bi = "pharma_sales_bi.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pharma_sales_bi = ["templates/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=pharma_sales_bi --cov-report=term-missing"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
