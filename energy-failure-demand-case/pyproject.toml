@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "energy-failure-demand-case"
+version = "1.0.0"
+description = "Why customers of an invented UK energy supplier have to call twice, what it costs, and which of four options to fund: repeat-contact linkage, an Erlang A staffing model, a pilot evaluation and an options appraisal"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Atharv Patil" }]
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "scipy>=1.11",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5", "hypothesis>=6.100"]
+
+[project.scripts]
+failure-demand = "energy_failure_demand_case.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+# Report prose and the backlog wording read better unbroken.
+"src/energy_failure_demand_case/report.py" = ["E501"]
+"src/energy_failure_demand_case/charts.py" = ["E501"]
+"tests/*" = ["E501"]
+"src/energy_failure_demand_case/artefacts.py" = ["E501"]
