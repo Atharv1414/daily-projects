@@ -1,0 +1,401 @@
+spell_id,member_id,centre,tier,start_date,end_date,end_reason
+SP025107,124841,Corvane Central,Premium,06/01/2026,,
+SP021923,121619,Hollinsby,Concession,24/05/2025,,
+SP002710,112984,Wexcombe,Standard,06/12/2019,,
+SP024223,118228,Corvane Central,Off Peak,01/11/2025,,
+SP012316,103595,Hollinsby,Standard,11/03/2023,,
+SP003680,104176,Hollinsby,Standard,31/03/2020,31/07/2024,Left
+SP018115,117648,Corvane Central,Standard,24/09/2024,28/02/2025,Left
+SP001055,106672,Marrowfield,Premium,11/05/2019,,
+SP021116,120979,Stanbury Cross,Concession,30/03/2025,31/05/2026,Left
+SP020227,119899,Pennick Vale,Conc.,31/01/2025,,
+SP024550,124460,Wexcombe,Premium,21/11/2025,30/11/2025,Left
+SP003168,111962,Stanbury Cross,Off Peak,30/01/2020,30/11/2024,Left
+SP025542,125419,Wexcombe,Standard,22/01/2026,,
+SP014810,114889,Stanbury Cross,Off Peak,13/02/2024,31/08/2024,Left
+SP017218,117113,Stanbury Cross,Off Peak,27/07/2024,28/02/2026,Left
+SP007741,100807,Corvane Central ,Concession,17/08/2021,,
+SP020568,120488,Stanbury Cross,Standard,20/02/2025,,
+SP015964,115690,Hollinsby,Premium,27/04/2024,,
+SP020778,120770,Hollinsby,Conc.,05/03/2025,,
+SP001207,110046,Stanbury Cross,Standard,02/06/2019,,
+SP019426,119260,Marrowfield,Concession,27/12/2024,,
+SP014431,109491,Pennick Vale,Standard,14/11/2023,30/06/2026,Left
+SP012912,113347,Wexcombe,Standard,22/05/2023,,
+SP015443,115166,Hollinsby,Standard,26/03/2024,,
+SP010574,109715,Pennick Vale,Standard,04/08/2022,31/01/2025,Left
+SP019856,119557,Hollinsby,Off Peak,16/01/2025,30/09/2025,Left
+SP004371,112675,Wexcombe,Concession,24/06/2020,31/12/2024,Left
+SP003632,107981,Pennick Vale,Standard,24/03/2020,29/02/2024,Left
+SP024346,124073,Corvane Central,Standard,08/11/2025,,
+SP006914,110023,Stanbury Cross,Standard,07/05/2021,31/07/2024,Left
+SP010843,100903,Corvane Central,Premium,08/09/2022,,
+SP009320,101584,Corvane Central,Premium,26/02/2022,,
+SP001513,102689,Corvane Central,Standard,09/07/2019,31/10/2024,Left
+SP001555,112180,Stanbury Cross,Off Peak,15/07/2019,30/09/2024,Left
+SP007645,110244,Stanbury Cross,Standard,05/08/2021,31/05/2024,Left
+SP011526,103342,Hollinsby,Concession,01/12/2022,,
+SP015306,115172,Hollinsby,Standard,17/03/2024,30/04/2024,Left
+SP002929,114111,Wexcombe,Standard,31/12/2019,31/03/2025,Left
+SP024196,101084,Corvane Central,Off Peak,01/11/2025,28/02/2026,Left
+SP000372,110674,Stanbury Cross,Off Peak,16/02/2019,31/08/2025,Left
+SP003058,102667,Corvane Central,Standard,17/01/2020,31/12/2024,Left
+SP008184,107580,Marrowfield,Standard,10/10/2021,31/01/2025,Left
+SP002470,111147,Stanbury X,Off Peak,09/11/2019,31/01/2024,Left
+SP011951,109912,Pennick Vale,Standard,25/01/2023,,
+SP023557,123084,Corvane Central,Off Peak,19/09/2025,,
+SP003995,105400,Hollinsby,Standard,08/05/2020,30/06/2024,Left
+SP013730,103159,Corvane Central,Premium,25/08/2023,31/01/2024,Left
+SP014336,114045,Wexcombe,Concession,02/11/2023,31/03/2024,Left
+SP013022,101522,Corvane Central,Off Peak,04/06/2023,31/01/2025,Left
+SP005124,107247,Marrowfield,Standard,24/09/2020,29/02/2024,Left
+SP028077,127666,Stanbury Cross,Standard,25/06/2026,,
+SP006935,112221,Stanbury Cross,Off Peak,10/05/2021,,
+SP020765,120868,Pennick Vale,Standard,04/03/2025,,
+SP002427,100893,Corvane Central,Concession,05/11/2019,,
+SP004379,107162,Marrowfield,Standard,26/06/2020,31/03/2025,Left
+SP010284,101285,Corvane Central,Off Peak,27/06/2022,,
+SP011636,108257,Pennick Vale,Standard,16/12/2022,30/11/2025,Left
+SP024848,124532,Corvane Central,Concession,17/12/2025,,
+SP019638,119793,Pennick Vale,Off Peak,07/01/2025,30/09/2025,Left
+SP016955,117000,Hollinsby,Concession,06/07/2024,,
+SP005392,114359,Wexcombe,Standard,26/10/2020,31/01/2026,Left
+SP004797,113910,Wexcombe,Standard,15/08/2020,29/02/2024,Left
+SP014173,106144,Marrowfield,Standard,17/10/2023,30/11/2024,Left
+SP024804,124484,Corvane Central,Standard,11/12/2025,,
+SP001262,107929,Pennick Vale,Standard,10/06/2019,31/03/2025,Left
+SP026532,126328,Wexcombe,Off Peak,20/03/2026,,
+SP016721,116844,Wexcombe,Premium,17/06/2024,,
+SP011838,101488,Corvane Central,Standard,12/01/2023,,
+SP004699,104511,Hollinsby,Standard,06/08/2020,31/03/2025,Left
+SP003221,100789,Corvane Central,Concession,05/02/2020,,
+SP004843,112749,Wexcombe,Off Peak,21/08/2020,31/01/2025,Left
+SP000715,101215,Corvane Central,Standard,31/03/2019,,
+SP004402,103679,Hollinsby,Concession,30/06/2020,30/11/2025,Left
+SP008309,101478,corvane central,Standard,28/10/2021,30/06/2024,Left
+SP016397,116268,Pennick Vale,Premium,27/05/2024,31/08/2024,Left
+SP024016,123889,Stanbury Cross,Off Peak,18/10/2025,31/05/2026,Left
+SP000916,109805,Pennick  Vale,Off Peak,23/04/2019,31/08/2025,Left
+SP002591,108771,Pennick  Vale,Standard,23/11/2019,,
+SP013945,100206,Corvane Central,Premium,20/09/2023,31/03/2024,Left
+SP008023,105174,Hollinsby,Off Peak,20/09/2021,30/09/2025,Left
+SP001670,103073,Corvane Central,Standard,01/08/2019,31/01/2024,Left
+SP027943,127421,Hollinsby,Standard,17/06/2026,,
+SP001098,107573,Marrowfield,Off Peak,17/05/2019,31/03/2025,Left
+SP011586,102438,Corvane Central,Premium,10/12/2022,,
+SP016762,116656,Marrowfield,Concession,21/06/2024,31/03/2025,Left
+SP023400,123482,Stanbury Cross,Premium,10/09/2025,,
+SP027828,127752,Wexcombe,Standard,10/06/2026,,
+SP014292,112177,Stanbury X,Standard,29/10/2023,,
+SP016239,116146,Marrowfield,Off Peak,17/05/2024,30/04/2026,Left
+SP017783,118168,Wexcombe,Concession,07/09/2024,30/06/2025,Left
+SP004767,107284,Marrowfield,Premium,11/08/2020,,
+SP005389,112430,Stanbury Cross,standard ,26/10/2020,,
+SP016792,116710,Pennick Vale,Standard,23/06/2024,,
+SP011555,104293,Hollinsby,Off Peak,06/12/2022,,
+SP013264,102096,Corvane Central,Off Peak,02/07/2023,,
+SP018773,118796,Hollinsby,Standard,03/11/2024,,
+SP013053,106143,Marrowfield,Off Peak,07/06/2023,31/12/2025,Left
+SP025424,125464,Wexcombe,Standard,17/01/2026,,
+SP027540,127030,Marrowfield,Off Peak,23/05/2026,,
+SP014616,114635,corvane central,Standard,01/02/2024,,
+SP004323,112782,wexcombe,Premium,17/06/2020,,
+SP022231,122364,Wexcombe,Standard,13/06/2025,31/05/2026,Left
+SP000400,106567,Marrowfield,Off Peak,19/02/2019,30/06/2025,Left
+SP022980,122881,Marrowfield,Concession,11/08/2025,,
+SP016461,115260,Marrowfield,Off Peak,01/06/2024,31/01/2025,Left
+SP024259,124038,Corvane Central,Off Peak,03/11/2025,31/05/2026,Left
+SP003959,105136,Hollinsby,Off Peak,04/05/2020,31/08/2025,Left
+SP012137,104559,Hollinsby,Standard,19/02/2023,,
+SP027607,127045,Marrowfield,Standard,28/05/2026,,
+SP005811,108758,Pennick Vale,Standard,21/12/2020,,
+SP007656,112272,Stanbury Cross,Concession,06/08/2021,31/05/2025,Left
+SP012279,101450,Corvane Central,Standard,07/03/2023,,
+SP003607,109957,Pennick Vale,Standard,21/03/2020,31/03/2026,Left
+SP017126,117148,Stanbury Cross,Standard,19/07/2024,,
+SP010119,113614,Wexcombe,Off Peak,07/06/2022,31/03/2025,Left
+SP008099,114201,Wexcombe,Standard,29/09/2021,,
+SP011253,112589,Stanbury Cross,Standard,28/10/2022,,
+SP000469,113783,Wexcombe,Concession,27/02/2019,30/09/2025,Left
+SP008160,112103,Stanbury Cross,Standard,07/10/2021,31/08/2024,Left
+SP006481,106930,Marrowfield,Standard,14/03/2021,31/10/2025,Changed tier
+SP013457,113274,Wexcombe,Standard,25/07/2023,30/06/2025,Left
+SP003149,102617,Corvane Central,offpeak,28/01/2020,28/02/2026,Left
+SP014012,107610,Marrowfield,Concession,29/09/2023,,
+SP006761,102957,Corvane Central,Standard,19/04/2021,,
+SP003556,105385,Hollinsby,Off Peak,15/03/2020,,
+SP005330,110516,Stanbury Cross,Standard,19/10/2020,31/05/2026,Left
+SP014674,114777,Marrowfield,Standard,05/02/2024,30/04/2025,Left
+SP013359,109096,Pennick Vale,Standard,13/07/2023,,
+SP016620,116690,Pennick Vale,Standard,10/06/2024,,
+SP011321,107497,Marrowfield,Concession,07/11/2022,,
+SP001414,111887,Stanbury Cross,STANDARD,27/06/2019,31/07/2024,Changed tier
+SP004758,112776,Wexcombe,Standard,10/08/2020,28/02/2026,Left
+SP013296,105941,Marrowfield,Standard,05/07/2023,,
+SP018603,118182,Corvane Central,Off Peak,24/10/2024,,
+SP012345,107366,Marrowfield,Premium,14/03/2023,31/07/2025,Left
+SP012911,113213,Wexcombe,Off Peak,22/05/2023,,
+SP022923,122794,Hollinsby,Standard,07/08/2025,,
+SP008317,114209,Wexcombe,Standard,28/10/2021,31/08/2025,Left
+SP015790,115523,Corvane Central,Off Peak,17/04/2024,28/02/2025,Left
+SP003342,105865,Marrowfield,Standard,20/02/2020,31/01/2025,Left
+SP007742,100811,Corvane Central,Premium,17/08/2021,,
+SP025925,125696,Marrowfield,Standard,09/02/2026,,
+SP003431,108974,Pennick Vale,Standard,29/02/2020,30/04/2024,Left
+SP009020,105150,Hollinsby,Standard,21/01/2022,31/08/2025,Left
+SP020451,120463,Pennick Vale,Concession,13/02/2025,30/04/2025,Left
+SP004971,106870,Marrowfield,Concession,07/09/2020,31/12/2024,Left
+SP008896,114555,Wexcombe,Concession,04/01/2022,,
+SP003115,107597,Marrowfield,Premium,24/01/2020,31/10/2024,Left
+SP011172,111872,Stanbury Cross,Standard,19/10/2022,31/01/2024,Left
+SP006334,102514,Corvane Central,Concession,23/02/2021,30/09/2025,Left
+SP016464,116484,Corvane Central,Standard,01/06/2024,31/08/2024,Left
+SP014910,114857,Pennick Vale,Standard,20/02/2024,30/06/2026,Left
+SP017482,117470,Stanbury X,Off Peak,18/08/2024,,
+SP008534,103793,Hollinsby ,Standard,25/11/2021,,
+SP014288,104518,Hollinsby,Concession,29/10/2023,31/01/2026,Left
+SP007005,110148,Stanbury Cross,Standard,18/05/2021,30/04/2026,Left
+SP009711,109030,Pennick Vale,Standard,17/04/2022,30/09/2024,Left
+SP027049,126530,Hollinsby,Standard,21/04/2026,,
+SP008445,102854,Corvane Central,Standard,15/11/2021,,
+SP004715,101420,Corvane Central,Standard,08/08/2020,31/08/2024,Left
+SP019149,118812,Hollinsby,Premium,29/11/2024,,
+SP027322,126911,Corvane Central,Standard,07/05/2026,,
+SP027821,127518,Marrowfield,Standard,10/06/2026,,
+SP024071,123793,Marrowfield,Premium,22/10/2025,30/06/2026,Left
+SP022059,122124,Marrowfield,Standard,02/06/2025,,
+SP023764,122803,Hollinsby,Off Peak,01/10/2025,,
+SP026560,126284,Stanbury Cross,Standard,22/03/2026,,
+SP023046,122869,Marrowfield,Premium,17/08/2025,,
+SP019649,119478,Corvane Central,Standard,08/01/2025,,
+SP011497,112178,Stanbury Cross,Standard,27/11/2022,31/08/2024,Left
+SP013358,106498,Marrowfield,Premium,13/07/2023,31/07/2025,Left
+SP024344,124023,Corvane Central,Off Peak,08/11/2025,,
+SP000159,106927,Marrowfield,Off Peak,20/01/2019,29/02/2024,Left
+SP014116,108740,Pennick Vale,Standard,11/10/2023,31/07/2025,Left
+SP006185,113020,Wexcombe,Standard,04/02/2021,31/08/2025,Left
+SP015532,115456,Wexcombe,Off Peak,31/03/2024,30/11/2024,Left
+SP005300,102406,Corvane Central,Standard,15/10/2020,30/06/2025,Left
+SP000893,100723,Corvane Central,Standard,21/04/2019,30/09/2024,Left
+SP028110,127556,Pennick Vale,Off Peak,27/06/2026,,
+SP025028,125045,Marrowfield LC,Off Peak,02/01/2026,,
+SP015312,115270,Marrowfield LC,Standard,17/03/2024,,
+SP011954,114456,Wexcombe,Off Peak,25/01/2023,29/02/2024,Left
+SP011706,102742,Corvane Central,Premium,26/12/2022,,
+SP021052,120825,Marrowfield,Standard,25/03/2025,28/02/2026,Changed tier
+SP008448,108238,Pennick Vale,Premium,15/11/2021,,
+SP008692,114034,Wexcombe,Off Peak,11/12/2021,,
+SP024711,122672,Wexcombe,Off Peak,01/12/2025,,
+SP013525,100670,Corvane Central,Standard,02/08/2023,,
+SP015603,115840,Pennick Vale,Concession,04/04/2024,30/04/2026,Left
+SP010278,110215,Stanbury Cross,Standard,26/06/2022,,
+SP006588,108401,Pennick Vale,Premium,29/03/2021,31/10/2024,Left
+SP000075,105775,Marrowfield,Standard,09/01/2019,,
+SP027994,127366,Corvane Central,Concession,21/06/2026,,
+SP006628,110054,Stanbury Cross,Off Peak,03/04/2021,30/11/2025,Left
+SP002379,102259,Corvane Central,Off Peak,30/10/2019,,
+SP013782,101954,Corvane Central,Premium,31/08/2023,,
+SP021712,121838,Stanbury Cross,Premium,08/05/2025,31/08/2025,Left
+SP000418,108205,Pennick Vale,Premium,21/02/2019,31/12/2024,Left
+SP028025,127299,Corvane Central,Off Peak,23/06/2026,,
+SP021061,120806,Marrowfield,Standard,26/03/2025,,
+SP019802,119888,Pennick Vale,Premium,13/01/2025,,
+SP001564,101591,Corvane Central,standard ,17/07/2019,31/12/2025,Left
+SP013845,112303,Stanbury Cross,Standard,07/09/2023,31/01/2025,Left
+SP017217,116944,Corvane Central,Concession,27/07/2024,31/03/2025,Left
+SP008800,100027,Corvane Central,Concession,24/12/2021,31/01/2025,Left
+SP004550,109849,Pennick Vale,Standard,17/07/2020,31/03/2025,Left
+SP003156,101280,Corvane Central,Standard,29/01/2020,31/08/2025,Left
+SP017189,117099,Pennick Vale,Concession,24/07/2024,30/04/2025,Left
+SP020458,120220,Corvane Central,Premium,14/02/2025,31/03/2026,Left
+SP015031,114880,Stanbury Cross,Off Peak,29/02/2024,30/06/2025,Left
+SP003017,105607,Marrowfield,Concession,12/01/2020,30/09/2025,Left
+SP007882,103110,Corvane Central,Concession,03/09/2021,,
+SP010847,109351,Pennick Vale,Standard,08/09/2022,,
+SP001182,111296,Stanbury Cross,Off Peak,29/05/2019,30/06/2026,Left
+SP027612,127203,Stanbury Cross,Premium,28/05/2026,,
+SP020141,120136,Wexcombe,Premium,27/01/2025,31/05/2026,Left
+SP022429,122054,Hollinsby,Premium,26/06/2025,,
+SP007862,100330,Corvane Central,Off Peak,01/09/2021,31/03/2025,Left
+SP008498,108887,Pennick Vale,Concession,20/11/2021,30/06/2024,Left
+SP009143,105283,Hollinsby,Premium,05/02/2022,,
+SP022500,122166,Marrowfield,Concession,30/06/2025,,
+SP016016,111783,Stanbury Cross,Off Peak,01/05/2024,28/02/2025,Left
+SP000367,111384,Stanbury Cross,Standard,15/02/2019,30/04/2026,Left
+SP013701,107476,Marrowfield,Premium,21/08/2023,31/05/2026,Left
+SP004864,104517,Hollinsby,Standard,24/08/2020,,
+SP025081,124998,Hollinsby,Premium,05/01/2026,,
+SP026925,126457,Corvane Central,Premium,14/04/2026,,
+SP013106,113602,Wexcombe,Off Peak,12/06/2023,31/10/2025,Left
+SP026000,125644,Hollinsby,Standard,14/02/2026,,
+SP007812,104925,Hollinsby,Standard,26/08/2021,31/03/2024,Left
+SP007296,100395,Corvane Central,Standard,22/06/2021,31/01/2026,Left
+SP006895,108260,Pennick Vale,Premium,05/05/2021,,
+SP017732,118012,Stanbury Cross,Off Peak,05/09/2024,,
+SP021335,121471,Wexcombe,Standard,13/04/2025,31/10/2025,Left
+SP022064,122184,Pennick Vale,Off Peak,02/06/2025,,
+SP003438,113839,Wexcombe,Standard,01/03/2020,31/10/2025,Changed tier
+SP022225,121960,Corvane Central,Standard,13/06/2025,,
+SP001281,110544,Stanbury Cross,Standard,12/06/2019,,
+SP020605,120456,Pennick Vale,Concession,22/02/2025,,
+SP025277,124987,Hollinsby,Premium,12/01/2026,,
+SP026873,126835,Wexcombe,Standard,09/04/2026,30/04/2026,Left
+SP007819,103560,Hollinsby,Standard,27/08/2021,,
+SP014839,114676,Corvane Central,Premium,15/02/2024,31/08/2024,Left
+SP022920,122742,Corvane Central,Standard,07/08/2025,31/05/2026,Left
+SP019412,119390,Wexcombe,Premium,25/12/2024,,
+SP004608,106178,Marrowfield,Premium,24/07/2020,28/02/2026,Left
+SP016076,116373,Wexcombe,Standard,04/05/2024,,
+SP012280,103559,Hollinsby,Concession,07/03/2023,31/10/2024,Left
+SP027026,126438,Corvane Central,Standard,20/04/2026,,
+SP024981,120577,Wexcombe,Off Peak,01/01/2026,,
+SP021705,121631,Hollinsby,Concession,08/05/2025,30/11/2025,Left
+SP028168,127511,Marrowfield,Standard,30/06/2026,30/06/2026,Changed tier
+SP027927,127746,Wexcombe,Standard,16/06/2026,30/06/2026,Left
+SP014922,114692,Corvane Central,Concession,21/02/2024,30/06/2024,Left
+SP012612,101366,Corvane Central,Standard,17/04/2023,,
+SP015924,115927,Stanbury Cross,Concession,24/04/2024,,
+SP016737,116749,Stanbury Cross,Off Peak,19/06/2024,30/09/2025,Left
+SP022191,122179,Pennick Vale,Off Peak,11/06/2025,,
+SP019445,119207,Hollinsby,Concession,29/12/2024,31/01/2025,Left
+SP002784,106579,Marrowfield,Concession,15/12/2019,,
+SP026702,126268,Stanbury Cross,Standard,31/03/2026,,
+SP013627,109680,Pennick Vale,Standard,13/08/2023,31/05/2024,Left
+SP008377,104349,Hollinsby,Standard,06/11/2021,29/02/2024,Left
+SP027272,127254,Wexcombe,Standard,02/05/2026,,
+SP025539,125381,Stanbury Cross,Concession,22/01/2026,,
+SP008978,111311,Stanbury Cross,Concession,14/01/2022,30/06/2024,Left
+SP001451,110942,Stanbury Cross,Standard,02/07/2019,30/11/2025,Left
+SP006478,103600,Hollinsby,Standard,14/03/2021,31/07/2025,Left
+SP005790,111845,Stanbury Cross,Standard,18/12/2020,31/01/2024,Left
+SP015422,115027,Corvane Central,Off Peak,25/03/2024,31/03/2024,Left
+SP020511,120357,Marrowfield,Standard,17/02/2025,31/03/2026,Left
+SP009376,102386,Corvane Central,Premium,06/03/2022,31/03/2024,Left
+SP011823,102940,Corvane Central,Premium,10/01/2023,28/02/2025,Left
+SP006420,104514,Hollinsby,Off Peak,06/03/2021,31/01/2026,Left
+SP025779,112743,Wexcombe,Off Peak,01/02/2026,28/02/2026,Left
+SP007719,107185,Marrowfield,Concession,14/08/2021,,
+SP022862,122771,Hollinsby,Off Peak,02/08/2025,30/09/2025,Left
+SP005794,100938,Corvane Central,Standard,19/12/2020,29/02/2024,Left
+SP004442,112898,Wexcombe,Standard,05/07/2020,31/10/2024,Left
+SP020670,120539,Stanbury Cross,Concession,26/02/2025,30/04/2025,Left
+SP006279,106751,Marrowfield,Off Peak,16/02/2021,,
+SP000142,102834,Corvane Central,Standard,17/01/2019,31/10/2024,Left
+SP000652,103644,Hollinsby,Concession,24/03/2019,,
+SP024574,124260,Pennick Vale,Off Peak,23/11/2025,,
+SP026328,126180,Pennick Vale,Off Peak,06/03/2026,,
+SP024936,124662,Stanbury Cross,Off Peak,28/12/2025,,
+SP002468,110576,Stanbury Cross,Concession,09/11/2019,,
+SP009127,105684,Marrowfield,Standard,03/02/2022,30/04/2025,Left
+SP023568,123372,Pennick Vale,Standard,19/09/2025,,
+SP006691,113474,Wexcombe,Concession,11/04/2021,30/06/2026,Left
+SP003808,103995,Hollinsby,Off Peak,16/04/2020,31/01/2024,Left
+SP012997,108055,Pennick Vale,Standard,01/06/2023,,
+SP002460,102196,Corvane Central,Premium,09/11/2019,31/03/2024,Left
+SP026318,126225,Pennick Vale,Premium,05/03/2026,,
+SP010848,111843,Stanbury Cross,Standard,08/09/2022,31/03/2026,Left
+SP006737,100196,Corvane Central,Premium,16/04/2021,,
+SP014245,103181,Corvane Central,standard ,25/10/2023,,
+SP005430,110605,Stanbury Cross,Concession,31/10/2020,,
+SP004849,106479,Marrowfield,Premium,22/08/2020,,
+SP024143,123598,Corvane Central,Off Peak,28/10/2025,,
+SP002603,113829,Wexcombe,Standard,24/11/2019,31/07/2025,Left
+SP027373,127117,Pennick  Vale,Standard,10/05/2026,,
+SP004069,106349,Marrowfield,Standard,17/05/2020,,
+SP006437,102503,Corvane Central,Standard,08/03/2021,,
+SP004779,106717,Marrowfield,Premium,13/08/2020,31/12/2024,Left
+SP006213,107579,Marrowfield,Standard,08/02/2021,28/02/2025,Left
+SP012394,102457,Corvane Central,Off Peak,20/03/2023,31/05/2026,Left
+SP004889,101516,Corvane Central,Standard,27/08/2020,,
+SP013459,114115,Wexcombe,Standard,25/07/2023,,
+SP022214,122254,Stanbury Cross,Off Peak,12/06/2025,30/04/2026,Left
+SP005658,102172,Corvane Central,Off Peak,30/11/2020,,
+SP014565,112294,Stanbury Cross,Standard,30/11/2023,31/01/2025,Left
+SP026622,126357,Wexcombe,Standard,26/03/2026,,
+SP019442,119357,Wexcombe,Off Peak,28/12/2024,31/10/2025,Left
+SP024930,124718,Wexcombe,Concession,27/12/2025,31/03/2026,Left
+SP013644,110261,Stanbury Cross,Premium,15/08/2023,31/05/2024,Left
+SP003836,105126,Hollinsby,Concession,19/04/2020,,
+SP019133,118728,Corvane Central,Standard,28/11/2024,,
+SP004393,102409,Corvane Central,Off Peak,29/06/2020,30/09/2024,Left
+SP011333,106716,Marrowfield,Standard,08/11/2022,30/06/2025,Left
+SP026021,125699,Marrowfield,Standard,15/02/2026,30/06/2026,Left
+SP016899,112036,Stanbury Cross,Off Peak,01/07/2024,30/09/2024,Left
+SP007827,104668,Hollinsby,Concession,28/08/2021,,
+SP007082,112858,Wexcombe,Standard,26/05/2021,31/07/2025,Left
+SP022182,122036,Hollinsby ,Standard,11/06/2025,,
+SP023274,123374,Pennick Vale,Standard,04/09/2025,,
+SP018839,119038,Wexcombe,Off Peak,07/11/2024,30/11/2025,Left
+SP026690,126342,Wexcombe,Standard,30/03/2026,,
+SP008257,105362,Hollinsby,STANDARD,19/10/2021,30/09/2025,Left
+SP003939,109821,Pennick Vale,Off Peak,02/05/2020,31/12/2024,Left
+SP018861,118863,Marrowfield,Standard,09/11/2024,,
+SP010002,100429,Corvane Central,Premium+Classes,24/05/2022,,
+SP007559,113830,Wexcombe,Off Peak,25/07/2021,30/11/2025,Left
+SP017404,117505,Stanbury Cross,Standard,11/08/2024,30/04/2025,Left
+SP000892,113886,Wexcombe,Off Peak,20/04/2019,29/02/2024,Left
+SP020136,119977,Stanbury Cross,Standard,27/01/2025,,
+SP005301,104671,Hollinsby,Concession,15/10/2020,,
+SP025602,125450,Wexcombe,Standard,24/01/2026,30/06/2026,Left
+SP009515,104461,Hollinsby,Standard,24/03/2022,31/12/2024,Left
+SP001488,107936,Pennick Vale,Standard,06/07/2019,,
+SP023886,123675,Hollinsby,Off Peak,09/10/2025,,
+SP016120,116236,Pennick Vale,Standard,07/05/2024,,
+SP009340,106913,Marrowfield,Standard,28/02/2022,31/07/2024,Left
+SP013481,112882,Wexcombe,Premium,28/07/2023,31/12/2025,Left
+SP010177,112438,Stanbury Cross,Off Peak,13/06/2022,,
+SP021483,121273,Marrowfield,Concession,23/04/2025,,
+SP025849,125765,Pennick Vale,Standard,04/02/2026,,
+SP000897,107620,Marrowfield,Standard,21/04/2019,,
+SP002992,107383,Marrowfield,Standard,09/01/2020,30/11/2024,Left
+SP013563,107966,Pennick Vale,Premium,06/08/2023,30/04/2024,Left
+SP026473,126154,Marrowfield,Standard,16/03/2026,,
+SP026262,125947,Corvane Central,Off Peak,02/03/2026,30/04/2026,Left
+SP027311,127066,Marrowfield,Standard,06/05/2026,,
+SP025588,125102,Marrowfield,Premium,24/01/2026,,
+SP014184,107877,Marrowfield,Off Peak,18/10/2023,,
+SP007252,110599,Stanbury Cross,Off Peak,16/06/2021,30/06/2026,Left
+SP012679,106160,Marrowfield,Standard,25/04/2023,,
+SP008253,101906,Corvane Central,Standard,18/10/2021,,
+SP007086,106905,Marrowfield,Standard,27/05/2021,31/01/2025,Left
+SP003319,102586,Corvane Central,Off Peak,18/02/2020,,
+SP004876,101767,Corvane Central,Premium,25/08/2020,31/12/2024,Left
+SP025030,125096,Marrowfield,Standard,02/01/2026,,
+SP006366,111276,Stanbury Cross,Standard,26/02/2021,31/10/2024,Left
+SP025861,125795,Stanbury Cross,Off Peak,05/02/2026,,
+SP009844,100936,Corvane Central,Standard,03/05/2022,30/04/2026,Left
+SP005398,107000,Marrowfield,Standard,27/10/2020,31/12/2025,Left
+SP012197,103753,Hollinsby,standard ,25/02/2023,31/07/2024,Left
+SP005492,102387,Corvane Central,Premium,11/11/2020,31/08/2025,Left
+SP005088,101155,Corvane Central,Premium,20/09/2020,31/08/2024,Left
+SP004328,111722,Stanbury Cross,Premium+Classes,18/06/2020,,
+SP001853,113617,Wexcombe,Premium,24/08/2019,31/08/2025,Left
+SP001087,107032,Marrowfield,Premium,16/05/2019,,
+SP020986,120693,Corvane Central,Concession,20/03/2025,31/03/2025,Left
+SP007180,108921,Pennick Vale,Standard,07/06/2021,,
+SP005543,109967,Pennick Vale,Standard,16/11/2020,31/05/2025,Left
+SP019032,119004,Stanbury Cross,Premium,21/11/2024,31/05/2026,Left
+SP014680,114961,Stanbury Cross,Concession,05/02/2024,,
+SP028178,127681,Stanbury Cross,Standard,30/06/2026,,
+SP000337,104139,Hollinsby,Concession,11/02/2019,31/12/2025,Left
+SP025840,125889,Wexcombe,Off Peak,03/02/2026,31/03/2026,Left
+SP016294,116279,Pennick Vale,Concession,20/05/2024,28/02/2026,Left
+SP003456,110166,Stanbury Cross,Standard,03/03/2020,31/12/2025,Left
+SP002962,114455,Wexcombe,Off Peak,03/01/2020,30/04/2026,Left
+SP021842,121609,Hollinsby,Premium,18/05/2025,31/12/2025,Left
+SP011618,113255,Wexcombe,Concession,13/12/2022,31/12/2024,Left
+SP023859,123684,Hollinsby,Standard,07/10/2025,30/11/2025,Left
+SP018602,118649,Wexcombe,Standard,23/10/2024,30/04/2026,Left
+SP009177,106261,Marrowfield,Premium,09/02/2022,,
+SP021044,120883,Pennick Vale,Standard,24/03/2025,,
+SP024053,123714,Hollinsby,Premium,21/10/2025,,
+SP022713,122574,Pennick Vale,Standard,19/07/2025,30/09/2025,Left
+SP007900,112082,Stanbury Cross,Standard,05/09/2021,30/06/2025,Left
+SP025879,125854,Stanbury Cross,Standard,06/02/2026,,
+SP017156,117147,Stanbury Cross,Standard,21/07/2024,31/01/2025,Left
+SP000670,110379,Stanbury Cross,Standard,25/03/2019,31/12/2024,Left
+SP009630,114250,wexcombe,Premium,06/04/2022,,
+SP007664,107411,Marrowfield,Standard,07/08/2021,,
+SP023632,123109,Corvane Central,Standard,23/09/2025,31/03/2026,Changed tier
+SP015525,115380,Stanbury Cross,Off Peak,31/03/2024,,
+SP013249,113903,Wexcombe,Premium,30/06/2023,,

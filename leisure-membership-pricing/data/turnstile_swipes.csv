@@ -1,0 +1,769 @@
+centre,tier,day_type,hour,visits
+Corvane Central,concession,weekday,6,201
+Corvane Central,concession,weekday,7,271
+Corvane Central,concession,weekday,8,210
+Corvane Central,concession,weekday,9,162
+Corvane Central,concession,weekday,10,132
+Corvane Central,concession,weekday,11,141
+Corvane Central,concession,weekday,12,181
+Corvane Central,concession,weekday,13,126
+Corvane Central,concession,weekday,14,128
+Corvane Central,concession,weekday,15,194
+Corvane Central,concession,weekday,16,288
+Corvane Central,concession,weekday,17,420
+Corvane Central,concession,weekday,18,425
+Corvane Central,concession,weekday,19,312
+Corvane Central,concession,weekday,20,212
+Corvane Central,concession,weekday,21,176
+Corvane Central,concession,weekend,6,19
+Corvane Central,concession,weekend,7,62
+Corvane Central,concession,weekend,8,106
+Corvane Central,concession,weekend,9,128
+Corvane Central,concession,weekend,10,115
+Corvane Central,concession,weekend,11,129
+Corvane Central,concession,weekend,12,108
+Corvane Central,concession,weekend,13,92
+Corvane Central,concession,weekend,14,92
+Corvane Central,concession,weekend,15,58
+Corvane Central,concession,weekend,16,54
+Corvane Central,concession,weekend,17,31
+Corvane Central,concession,weekend,18,35
+Corvane Central,concession,weekend,19,20
+Corvane Central,concession,weekend,20,14
+Corvane Central,concession,weekend,21,4
+Corvane Central,off_peak,weekday,6,292
+Corvane Central,off_peak,weekday,7,436
+Corvane Central,off_peak,weekday,8,339
+Corvane Central,off_peak,weekday,9,213
+Corvane Central,off_peak,weekday,10,296
+Corvane Central,off_peak,weekday,11,341
+Corvane Central,off_peak,weekday,12,448
+Corvane Central,off_peak,weekday,13,354
+Corvane Central,off_peak,weekday,14,337
+Corvane Central,off_peak,weekday,15,294
+Corvane Central,off_peak,weekday,16,0
+Corvane Central,off_peak,weekday,17,0
+Corvane Central,off_peak,weekday,18,0
+Corvane Central,off_peak,weekday,19,0
+Corvane Central,off_peak,weekday,20,338
+Corvane Central,off_peak,weekday,21,252
+Corvane Central,off_peak,weekend,6,20
+Corvane Central,off_peak,weekend,7,41
+Corvane Central,off_peak,weekend,8,93
+Corvane Central,off_peak,weekend,9,96
+Corvane Central,off_peak,weekend,10,114
+Corvane Central,off_peak,weekend,11,152
+Corvane Central,off_peak,weekend,12,111
+Corvane Central,off_peak,weekend,13,89
+Corvane Central,off_peak,weekend,14,82
+Corvane Central,off_peak,weekend,15,83
+Corvane Central,off_peak,weekend,16,54
+Corvane Central,off_peak,weekend,17,43
+Corvane Central,off_peak,weekend,18,50
+Corvane Central,off_peak,weekend,19,22
+Corvane Central,off_peak,weekend,20,18
+Corvane Central,off_peak,weekend,21,3
+Corvane Central,premium,weekday,6,344
+Corvane Central,premium,weekday,7,484
+Corvane Central,premium,weekday,8,392
+Corvane Central,premium,weekday,9,269
+Corvane Central,premium,weekday,10,205
+Corvane Central,premium,weekday,11,240
+Corvane Central,premium,weekday,12,304
+Corvane Central,premium,weekday,13,226
+Corvane Central,premium,weekday,14,263
+Corvane Central,premium,weekday,15,305
+Corvane Central,premium,weekday,16,532
+Corvane Central,premium,weekday,17,713
+Corvane Central,premium,weekday,18,740
+Corvane Central,premium,weekday,19,586
+Corvane Central,premium,weekday,20,407
+Corvane Central,premium,weekday,21,318
+Corvane Central,premium,weekend,6,25
+Corvane Central,premium,weekend,7,81
+Corvane Central,premium,weekend,8,169
+Corvane Central,premium,weekend,9,214
+Corvane Central,premium,weekend,10,203
+Corvane Central,premium,weekend,11,203
+Corvane Central,premium,weekend,12,194
+Corvane Central,premium,weekend,13,171
+Corvane Central,premium,weekend,14,133
+Corvane Central,premium,weekend,15,129
+Corvane Central,premium,weekend,16,93
+Corvane Central,premium,weekend,17,63
+Corvane Central,premium,weekend,18,55
+Corvane Central,premium,weekend,19,31
+Corvane Central,premium,weekend,20,25
+Corvane Central,premium,weekend,21,9
+Corvane Central,standard,weekday,6,528
+Corvane Central,standard,weekday,7,786
+Corvane Central,standard,weekday,8,575
+Corvane Central,standard,weekday,9,372
+Corvane Central,standard,weekday,10,346
+Corvane Central,standard,weekday,11,409
+Corvane Central,standard,weekday,12,489
+Corvane Central,standard,weekday,13,379
+Corvane Central,standard,weekday,14,383
+Corvane Central,standard,weekday,15,486
+Corvane Central,standard,weekday,16,859
+Corvane Central,standard,weekday,17,1156
+Corvane Central,standard,weekday,18,1116
+Corvane Central,standard,weekday,19,865
+Corvane Central,standard,weekday,20,541
+Corvane Central,standard,weekday,21,454
+Corvane Central,standard,weekend,6,31
+Corvane Central,standard,weekend,7,149
+Corvane Central,standard,weekend,8,254
+Corvane Central,standard,weekend,9,314
+Corvane Central,standard,weekend,10,317
+Corvane Central,standard,weekend,11,310
+Corvane Central,standard,weekend,12,300
+Corvane Central,standard,weekend,13,236
+Corvane Central,standard,weekend,14,212
+Corvane Central,standard,weekend,15,234
+Corvane Central,standard,weekend,16,150
+Corvane Central,standard,weekend,17,86
+Corvane Central,standard,weekend,18,78
+Corvane Central,standard,weekend,19,47
+Corvane Central,standard,weekend,20,21
+Corvane Central,standard,weekend,21,12
+Hollinsby,concession,weekday,6,148
+Hollinsby,concession,weekday,7,219
+Hollinsby,concession,weekday,8,184
+Hollinsby,concession,weekday,9,103
+Hollinsby,concession,weekday,10,78
+Hollinsby,concession,weekday,11,100
+Hollinsby,concession,weekday,12,133
+Hollinsby,concession,weekday,13,134
+Hollinsby,concession,weekday,14,100
+Hollinsby,concession,weekday,15,121
+Hollinsby,concession,weekday,16,223
+Hollinsby,concession,weekday,17,308
+Hollinsby,concession,weekday,18,318
+Hollinsby,concession,weekday,19,255
+Hollinsby,concession,weekday,20,165
+Hollinsby,concession,weekday,21,104
+Hollinsby,concession,weekend,6,15
+Hollinsby,concession,weekend,7,38
+Hollinsby,concession,weekend,8,54
+Hollinsby,concession,weekend,9,79
+Hollinsby,concession,weekend,10,76
+Hollinsby,concession,weekend,11,83
+Hollinsby,concession,weekend,12,82
+Hollinsby,concession,weekend,13,72
+Hollinsby,concession,weekend,14,75
+Hollinsby,concession,weekend,15,47
+Hollinsby,concession,weekend,16,46
+Hollinsby,concession,weekend,17,33
+Hollinsby,concession,weekend,18,24
+Hollinsby,concession,weekend,19,11
+Hollinsby,concession,weekend,20,8
+Hollinsby,concession,weekend,21,3
+Hollinsby,off_peak,weekday,6,211
+Hollinsby,off_peak,weekday,7,314
+Hollinsby,off_peak,weekday,8,254
+Hollinsby,off_peak,weekday,9,179
+Hollinsby,off_peak,weekday,10,208
+Hollinsby,off_peak,weekday,11,248
+Hollinsby,off_peak,weekday,12,336
+Hollinsby,off_peak,weekday,13,239
+Hollinsby,off_peak,weekday,14,257
+Hollinsby,off_peak,weekday,15,194
+Hollinsby,off_peak,weekday,16,0
+Hollinsby,off_peak,weekday,17,0
+Hollinsby,off_peak,weekday,18,0
+Hollinsby,off_peak,weekday,19,0
+Hollinsby,off_peak,weekday,20,235
+Hollinsby,off_peak,weekday,21,169
+Hollinsby,off_peak,weekend,6,12
+Hollinsby,off_peak,weekend,7,35
+Hollinsby,off_peak,weekend,8,60
+Hollinsby,off_peak,weekend,9,80
+Hollinsby,off_peak,weekend,10,91
+Hollinsby,off_peak,weekend,11,86
+Hollinsby,off_peak,weekend,12,82
+Hollinsby,off_peak,weekend,13,69
+Hollinsby,off_peak,weekend,14,61
+Hollinsby,off_peak,weekend,15,54
+Hollinsby,off_peak,weekend,16,38
+Hollinsby,off_peak,weekend,17,34
+Hollinsby,off_peak,weekend,18,21
+Hollinsby,off_peak,weekend,19,22
+Hollinsby,off_peak,weekend,20,8
+Hollinsby,off_peak,weekend,21,3
+Hollinsby,premium,weekday,6,249
+Hollinsby,premium,weekday,7,364
+Hollinsby,premium,weekday,8,268
+Hollinsby,premium,weekday,9,159
+Hollinsby,premium,weekday,10,147
+Hollinsby,premium,weekday,11,181
+Hollinsby,premium,weekday,12,217
+Hollinsby,premium,weekday,13,173
+Hollinsby,premium,weekday,14,177
+Hollinsby,premium,weekday,15,227
+Hollinsby,premium,weekday,16,394
+Hollinsby,premium,weekday,17,524
+Hollinsby,premium,weekday,18,558
+Hollinsby,premium,weekday,19,415
+Hollinsby,premium,weekday,20,270
+Hollinsby,premium,weekday,21,188
+Hollinsby,premium,weekend,6,25
+Hollinsby,premium,weekend,7,64
+Hollinsby,premium,weekend,8,134
+Hollinsby,premium,weekend,9,131
+Hollinsby,premium,weekend,10,164
+Hollinsby,premium,weekend,11,154
+Hollinsby,premium,weekend,12,135
+Hollinsby,premium,weekend,13,100
+Hollinsby,premium,weekend,14,103
+Hollinsby,premium,weekend,15,94
+Hollinsby,premium,weekend,16,82
+Hollinsby,premium,weekend,17,50
+Hollinsby,premium,weekend,18,37
+Hollinsby,premium,weekend,19,25
+Hollinsby,premium,weekend,20,9
+Hollinsby,premium,weekend,21,9
+Hollinsby,standard,weekday,6,452
+Hollinsby,standard,weekday,7,618
+Hollinsby,standard,weekday,8,514
+Hollinsby,standard,weekday,9,344
+Hollinsby,standard,weekday,10,275
+Hollinsby,standard,weekday,11,307
+Hollinsby,standard,weekday,12,411
+Hollinsby,standard,weekday,13,310
+Hollinsby,standard,weekday,14,311
+Hollinsby,standard,weekday,15,406
+Hollinsby,standard,weekday,16,713
+Hollinsby,standard,weekday,17,890
+Hollinsby,standard,weekday,18,1002
+Hollinsby,standard,weekday,19,678
+Hollinsby,standard,weekday,20,512
+Hollinsby,standard,weekday,21,410
+Hollinsby,standard,weekend,6,42
+Hollinsby,standard,weekend,7,120
+Hollinsby,standard,weekend,8,210
+Hollinsby,standard,weekend,9,261
+Hollinsby,standard,weekend,10,305
+Hollinsby,standard,weekend,11,245
+Hollinsby,standard,weekend,12,222
+Hollinsby,standard,weekend,13,204
+Hollinsby,standard,weekend,14,201
+Hollinsby,standard,weekend,15,158
+Hollinsby,standard,weekend,16,133
+Hollinsby,standard,weekend,17,84
+Hollinsby,standard,weekend,18,81
+Hollinsby,standard,weekend,19,40
+Hollinsby,standard,weekend,20,27
+Hollinsby,standard,weekend,21,12
+Marrowfield,concession,weekday,6,155
+Marrowfield,concession,weekday,7,215
+Marrowfield,concession,weekday,8,168
+Marrowfield,concession,weekday,9,96
+Marrowfield,concession,weekday,10,91
+Marrowfield,concession,weekday,11,115
+Marrowfield,concession,weekday,12,144
+Marrowfield,concession,weekday,13,112
+Marrowfield,concession,weekday,14,104
+Marrowfield,concession,weekday,15,155
+Marrowfield,concession,weekday,16,257
+Marrowfield,concession,weekday,17,319
+Marrowfield,concession,weekday,18,363
+Marrowfield,concession,weekday,19,258
+Marrowfield,concession,weekday,20,160
+Marrowfield,concession,weekday,21,136
+Marrowfield,concession,weekend,6,19
+Marrowfield,concession,weekend,7,37
+Marrowfield,concession,weekend,8,88
+Marrowfield,concession,weekend,9,91
+Marrowfield,concession,weekend,10,123
+Marrowfield,concession,weekend,11,92
+Marrowfield,concession,weekend,12,74
+Marrowfield,concession,weekend,13,71
+Marrowfield,concession,weekend,14,62
+Marrowfield,concession,weekend,15,59
+Marrowfield,concession,weekend,16,49
+Marrowfield,concession,weekend,17,28
+Marrowfield,concession,weekend,18,27
+Marrowfield,concession,weekend,19,11
+Marrowfield,concession,weekend,20,7
+Marrowfield,concession,weekend,21,7
+Marrowfield,off_peak,weekday,6,275
+Marrowfield,off_peak,weekday,7,372
+Marrowfield,off_peak,weekday,8,307
+Marrowfield,off_peak,weekday,9,171
+Marrowfield,off_peak,weekday,10,257
+Marrowfield,off_peak,weekday,11,293
+Marrowfield,off_peak,weekday,12,369
+Marrowfield,off_peak,weekday,13,278
+Marrowfield,off_peak,weekday,14,260
+Marrowfield,off_peak,weekday,15,222
+Marrowfield,off_peak,weekday,16,0
+Marrowfield,off_peak,weekday,17,0
+Marrowfield,off_peak,weekday,18,0
+Marrowfield,off_peak,weekday,19,0
+Marrowfield,off_peak,weekday,20,283
+Marrowfield,off_peak,weekday,21,224
+Marrowfield,off_peak,weekend,6,21
+Marrowfield,off_peak,weekend,7,60
+Marrowfield,off_peak,weekend,8,99
+Marrowfield,off_peak,weekend,9,107
+Marrowfield,off_peak,weekend,10,106
+Marrowfield,off_peak,weekend,11,87
+Marrowfield,off_peak,weekend,12,97
+Marrowfield,off_peak,weekend,13,103
+Marrowfield,off_peak,weekend,14,74
+Marrowfield,off_peak,weekend,15,66
+Marrowfield,off_peak,weekend,16,46
+Marrowfield,off_peak,weekend,17,26
+Marrowfield,off_peak,weekend,18,26
+Marrowfield,off_peak,weekend,19,13
+Marrowfield,off_peak,weekend,20,11
+Marrowfield,off_peak,weekend,21,6
+Marrowfield,premium,weekday,6,222
+Marrowfield,premium,weekday,7,314
+Marrowfield,premium,weekday,8,298
+Marrowfield,premium,weekday,9,177
+Marrowfield,premium,weekday,10,152
+Marrowfield,premium,weekday,11,166
+Marrowfield,premium,weekday,12,206
+Marrowfield,premium,weekday,13,154
+Marrowfield,premium,weekday,14,186
+Marrowfield,premium,weekday,15,186
+Marrowfield,premium,weekday,16,391
+Marrowfield,premium,weekday,17,515
+Marrowfield,premium,weekday,18,506
+Marrowfield,premium,weekday,19,408
+Marrowfield,premium,weekday,20,259
+Marrowfield,premium,weekday,21,201
+Marrowfield,premium,weekend,6,20
+Marrowfield,premium,weekend,7,53
+Marrowfield,premium,weekend,8,103
+Marrowfield,premium,weekend,9,122
+Marrowfield,premium,weekend,10,142
+Marrowfield,premium,weekend,11,132
+Marrowfield,premium,weekend,12,119
+Marrowfield,premium,weekend,13,125
+Marrowfield,premium,weekend,14,99
+Marrowfield,premium,weekend,15,86
+Marrowfield,premium,weekend,16,79
+Marrowfield,premium,weekend,17,47
+Marrowfield,premium,weekend,18,41
+Marrowfield,premium,weekend,19,19
+Marrowfield,premium,weekend,20,13
+Marrowfield,premium,weekend,21,6
+Marrowfield,standard,weekday,6,382
+Marrowfield,standard,weekday,7,518
+Marrowfield,standard,weekday,8,408
+Marrowfield,standard,weekday,9,289
+Marrowfield,standard,weekday,10,225
+Marrowfield,standard,weekday,11,274
+Marrowfield,standard,weekday,12,335
+Marrowfield,standard,weekday,13,261
+Marrowfield,standard,weekday,14,256
+Marrowfield,standard,weekday,15,333
+Marrowfield,standard,weekday,16,573
+Marrowfield,standard,weekday,17,772
+Marrowfield,standard,weekday,18,783
+Marrowfield,standard,weekday,19,623
+Marrowfield,standard,weekday,20,402
+Marrowfield,standard,weekday,21,296
+Marrowfield,standard,weekend,6,35
+Marrowfield,standard,weekend,7,100
+Marrowfield,standard,weekend,8,167
+Marrowfield,standard,weekend,9,196
+Marrowfield,standard,weekend,10,227
+Marrowfield,standard,weekend,11,238
+Marrowfield,standard,weekend,12,176
+Marrowfield,standard,weekend,13,170
+Marrowfield,standard,weekend,14,146
+Marrowfield,standard,weekend,15,125
+Marrowfield,standard,weekend,16,97
+Marrowfield,standard,weekend,17,86
+Marrowfield,standard,weekend,18,55
+Marrowfield,standard,weekend,19,41
+Marrowfield,standard,weekend,20,22
+Marrowfield,standard,weekend,21,6
+Pennick Vale,concession,weekday,6,145
+Pennick Vale,concession,weekday,7,198
+Pennick Vale,concession,weekday,8,140
+Pennick Vale,concession,weekday,9,103
+Pennick Vale,concession,weekday,10,90
+Pennick Vale,concession,weekday,11,95
+Pennick Vale,concession,weekday,12,121
+Pennick Vale,concession,weekday,13,88
+Pennick Vale,concession,weekday,14,111
+Pennick Vale,concession,weekday,15,97
+Pennick Vale,concession,weekday,16,199
+Pennick Vale,concession,weekday,17,301
+Pennick Vale,concession,weekday,18,291
+Pennick Vale,concession,weekday,19,222
+Pennick Vale,concession,weekday,20,150
+Pennick Vale,concession,weekday,21,107
+Pennick Vale,concession,weekend,6,15
+Pennick Vale,concession,weekend,7,40
+Pennick Vale,concession,weekend,8,69
+Pennick Vale,concession,weekend,9,83
+Pennick Vale,concession,weekend,10,74
+Pennick Vale,concession,weekend,11,81
+Pennick Vale,concession,weekend,12,75
+Pennick Vale,concession,weekend,13,68
+Pennick Vale,concession,weekend,14,60
+Pennick Vale,concession,weekend,15,60
+Pennick Vale,concession,weekend,16,27
+Pennick Vale,concession,weekend,17,20
+Pennick Vale,concession,weekend,18,17
+Pennick Vale,concession,weekend,19,16
+Pennick Vale,concession,weekend,20,7
+Pennick Vale,concession,weekend,21,7
+Pennick Vale,off_peak,weekday,6,171
+Pennick Vale,off_peak,weekday,7,262
+Pennick Vale,off_peak,weekday,8,215
+Pennick Vale,off_peak,weekday,9,133
+Pennick Vale,off_peak,weekday,10,195
+Pennick Vale,off_peak,weekday,11,265
+Pennick Vale,off_peak,weekday,12,286
+Pennick Vale,off_peak,weekday,13,227
+Pennick Vale,off_peak,weekday,14,227
+Pennick Vale,off_peak,weekday,15,157
+Pennick Vale,off_peak,weekday,16,0
+Pennick Vale,off_peak,weekday,17,0
+Pennick Vale,off_peak,weekday,18,0
+Pennick Vale,off_peak,weekday,19,0
+Pennick Vale,off_peak,weekday,20,197
+Pennick Vale,off_peak,weekday,21,159
+Pennick Vale,off_peak,weekend,6,14
+Pennick Vale,off_peak,weekend,7,36
+Pennick Vale,off_peak,weekend,8,65
+Pennick Vale,off_peak,weekend,9,92
+Pennick Vale,off_peak,weekend,10,92
+Pennick Vale,off_peak,weekend,11,83
+Pennick Vale,off_peak,weekend,12,64
+Pennick Vale,off_peak,weekend,13,52
+Pennick Vale,off_peak,weekend,14,59
+Pennick Vale,off_peak,weekend,15,51
+Pennick Vale,off_peak,weekend,16,36
+Pennick Vale,off_peak,weekend,17,26
+Pennick Vale,off_peak,weekend,18,13
+Pennick Vale,off_peak,weekend,19,12
+Pennick Vale,off_peak,weekend,20,7
+Pennick Vale,off_peak,weekend,21,3
+Pennick Vale,premium,weekday,6,224
+Pennick Vale,premium,weekday,7,344
+Pennick Vale,premium,weekday,8,234
+Pennick Vale,premium,weekday,9,175
+Pennick Vale,premium,weekday,10,153
+Pennick Vale,premium,weekday,11,197
+Pennick Vale,premium,weekday,12,213
+Pennick Vale,premium,weekday,13,162
+Pennick Vale,premium,weekday,14,189
+Pennick Vale,premium,weekday,15,176
+Pennick Vale,premium,weekday,16,359
+Pennick Vale,premium,weekday,17,507
+Pennick Vale,premium,weekday,18,527
+Pennick Vale,premium,weekday,19,412
+Pennick Vale,premium,weekday,20,277
+Pennick Vale,premium,weekday,21,180
+Pennick Vale,premium,weekend,6,22
+Pennick Vale,premium,weekend,7,59
+Pennick Vale,premium,weekend,8,120
+Pennick Vale,premium,weekend,9,137
+Pennick Vale,premium,weekend,10,121
+Pennick Vale,premium,weekend,11,140
+Pennick Vale,premium,weekend,12,119
+Pennick Vale,premium,weekend,13,114
+Pennick Vale,premium,weekend,14,105
+Pennick Vale,premium,weekend,15,105
+Pennick Vale,premium,weekend,16,69
+Pennick Vale,premium,weekend,17,50
+Pennick Vale,premium,weekend,18,49
+Pennick Vale,premium,weekend,19,19
+Pennick Vale,premium,weekend,20,14
+Pennick Vale,premium,weekend,21,5
+Pennick Vale,standard,weekday,6,431
+Pennick Vale,standard,weekday,7,585
+Pennick Vale,standard,weekday,8,437
+Pennick Vale,standard,weekday,9,275
+Pennick Vale,standard,weekday,10,237
+Pennick Vale,standard,weekday,11,283
+Pennick Vale,standard,weekday,12,385
+Pennick Vale,standard,weekday,13,304
+Pennick Vale,standard,weekday,14,257
+Pennick Vale,standard,weekday,15,353
+Pennick Vale,standard,weekday,16,612
+Pennick Vale,standard,weekday,17,796
+Pennick Vale,standard,weekday,18,908
+Pennick Vale,standard,weekday,19,661
+Pennick Vale,standard,weekday,20,447
+Pennick Vale,standard,weekday,21,326
+Pennick Vale,standard,weekend,6,38
+Pennick Vale,standard,weekend,7,111
+Pennick Vale,standard,weekend,8,213
+Pennick Vale,standard,weekend,9,250
+Pennick Vale,standard,weekend,10,280
+Pennick Vale,standard,weekend,11,259
+Pennick Vale,standard,weekend,12,221
+Pennick Vale,standard,weekend,13,184
+Pennick Vale,standard,weekend,14,176
+Pennick Vale,standard,weekend,15,151
+Pennick Vale,standard,weekend,16,123
+Pennick Vale,standard,weekend,17,72
+Pennick Vale,standard,weekend,18,61
+Pennick Vale,standard,weekend,19,40
+Pennick Vale,standard,weekend,20,24
+Pennick Vale,standard,weekend,21,20
+Stanbury Cross,concession,weekday,6,155
+Stanbury Cross,concession,weekday,7,251
+Stanbury Cross,concession,weekday,8,174
+Stanbury Cross,concession,weekday,9,108
+Stanbury Cross,concession,weekday,10,100
+Stanbury Cross,concession,weekday,11,104
+Stanbury Cross,concession,weekday,12,156
+Stanbury Cross,concession,weekday,13,130
+Stanbury Cross,concession,weekday,14,127
+Stanbury Cross,concession,weekday,15,139
+Stanbury Cross,concession,weekday,16,253
+Stanbury Cross,concession,weekday,17,354
+Stanbury Cross,concession,weekday,18,349
+Stanbury Cross,concession,weekday,19,278
+Stanbury Cross,concession,weekday,20,187
+Stanbury Cross,concession,weekday,21,155
+Stanbury Cross,concession,weekend,6,14
+Stanbury Cross,concession,weekend,7,53
+Stanbury Cross,concession,weekend,8,81
+Stanbury Cross,concession,weekend,9,97
+Stanbury Cross,concession,weekend,10,97
+Stanbury Cross,concession,weekend,11,91
+Stanbury Cross,concession,weekend,12,79
+Stanbury Cross,concession,weekend,13,90
+Stanbury Cross,concession,weekend,14,62
+Stanbury Cross,concession,weekend,15,60
+Stanbury Cross,concession,weekend,16,51
+Stanbury Cross,concession,weekend,17,44
+Stanbury Cross,concession,weekend,18,29
+Stanbury Cross,concession,weekend,19,16
+Stanbury Cross,concession,weekend,20,6
+Stanbury Cross,concession,weekend,21,1
+Stanbury Cross,off_peak,weekday,6,274
+Stanbury Cross,off_peak,weekday,7,358
+Stanbury Cross,off_peak,weekday,8,296
+Stanbury Cross,off_peak,weekday,9,175
+Stanbury Cross,off_peak,weekday,10,274
+Stanbury Cross,off_peak,weekday,11,277
+Stanbury Cross,off_peak,weekday,12,367
+Stanbury Cross,off_peak,weekday,13,286
+Stanbury Cross,off_peak,weekday,14,318
+Stanbury Cross,off_peak,weekday,15,246
+Stanbury Cross,off_peak,weekday,16,0
+Stanbury Cross,off_peak,weekday,17,0
+Stanbury Cross,off_peak,weekday,18,0
+Stanbury Cross,off_peak,weekday,19,0
+Stanbury Cross,off_peak,weekday,20,298
+Stanbury Cross,off_peak,weekday,21,199
+Stanbury Cross,off_peak,weekend,6,13
+Stanbury Cross,off_peak,weekend,7,42
+Stanbury Cross,off_peak,weekend,8,102
+Stanbury Cross,off_peak,weekend,9,101
+Stanbury Cross,off_peak,weekend,10,106
+Stanbury Cross,off_peak,weekend,11,104
+Stanbury Cross,off_peak,weekend,12,102
+Stanbury Cross,off_peak,weekend,13,79
+Stanbury Cross,off_peak,weekend,14,68
+Stanbury Cross,off_peak,weekend,15,68
+Stanbury Cross,off_peak,weekend,16,63
+Stanbury Cross,off_peak,weekend,17,46
+Stanbury Cross,off_peak,weekend,18,33
+Stanbury Cross,off_peak,weekend,19,14
+Stanbury Cross,off_peak,weekend,20,7
+Stanbury Cross,off_peak,weekend,21,6
+Stanbury Cross,premium,weekday,6,306
+Stanbury Cross,premium,weekday,7,410
+Stanbury Cross,premium,weekday,8,332
+Stanbury Cross,premium,weekday,9,203
+Stanbury Cross,premium,weekday,10,209
+Stanbury Cross,premium,weekday,11,200
+Stanbury Cross,premium,weekday,12,247
+Stanbury Cross,premium,weekday,13,199
+Stanbury Cross,premium,weekday,14,188
+Stanbury Cross,premium,weekday,15,259
+Stanbury Cross,premium,weekday,16,436
+Stanbury Cross,premium,weekday,17,587
+Stanbury Cross,premium,weekday,18,632
+Stanbury Cross,premium,weekday,19,483
+Stanbury Cross,premium,weekday,20,315
+Stanbury Cross,premium,weekday,21,230
+Stanbury Cross,premium,weekend,6,24
+Stanbury Cross,premium,weekend,7,75
+Stanbury Cross,premium,weekend,8,124
+Stanbury Cross,premium,weekend,9,169
+Stanbury Cross,premium,weekend,10,185
+Stanbury Cross,premium,weekend,11,171
+Stanbury Cross,premium,weekend,12,149
+Stanbury Cross,premium,weekend,13,127
+Stanbury Cross,premium,weekend,14,112
+Stanbury Cross,premium,weekend,15,112
+Stanbury Cross,premium,weekend,16,82
+Stanbury Cross,premium,weekend,17,58
+Stanbury Cross,premium,weekend,18,42
+Stanbury Cross,premium,weekend,19,23
+Stanbury Cross,premium,weekend,20,20
+Stanbury Cross,premium,weekend,21,11
+Stanbury Cross,standard,weekday,6,550
+Stanbury Cross,standard,weekday,7,755
+Stanbury Cross,standard,weekday,8,555
+Stanbury Cross,standard,weekday,9,332
+Stanbury Cross,standard,weekday,10,311
+Stanbury Cross,standard,weekday,11,369
+Stanbury Cross,standard,weekday,12,456
+Stanbury Cross,standard,weekday,13,349
+Stanbury Cross,standard,weekday,14,335
+Stanbury Cross,standard,weekday,15,457
+Stanbury Cross,standard,weekday,16,800
+Stanbury Cross,standard,weekday,17,999
+Stanbury Cross,standard,weekday,18,1058
+Stanbury Cross,standard,weekday,19,850
+Stanbury Cross,standard,weekday,20,566
+Stanbury Cross,standard,weekday,21,375
+Stanbury Cross,standard,weekend,6,42
+Stanbury Cross,standard,weekend,7,117
+Stanbury Cross,standard,weekend,8,211
+Stanbury Cross,standard,weekend,9,291
+Stanbury Cross,standard,weekend,10,308
+Stanbury Cross,standard,weekend,11,324
+Stanbury Cross,standard,weekend,12,272
+Stanbury Cross,standard,weekend,13,263
+Stanbury Cross,standard,weekend,14,216
+Stanbury Cross,standard,weekend,15,186
+Stanbury Cross,standard,weekend,16,136
+Stanbury Cross,standard,weekend,17,109
+Stanbury Cross,standard,weekend,18,79
+Stanbury Cross,standard,weekend,19,50
+Stanbury Cross,standard,weekend,20,25
+Stanbury Cross,standard,weekend,21,11
+Wexcombe,concession,weekday,6,147
+Wexcombe,concession,weekday,7,163
+Wexcombe,concession,weekday,8,147
+Wexcombe,concession,weekday,9,91
+Wexcombe,concession,weekday,10,67
+Wexcombe,concession,weekday,11,99
+Wexcombe,concession,weekday,12,116
+Wexcombe,concession,weekday,13,97
+Wexcombe,concession,weekday,14,94
+Wexcombe,concession,weekday,15,109
+Wexcombe,concession,weekday,16,212
+Wexcombe,concession,weekday,17,276
+Wexcombe,concession,weekday,18,258
+Wexcombe,concession,weekday,19,211
+Wexcombe,concession,weekday,20,123
+Wexcombe,concession,weekday,21,114
+Wexcombe,concession,weekend,6,3
+Wexcombe,concession,weekend,7,38
+Wexcombe,concession,weekend,8,68
+Wexcombe,concession,weekend,9,78
+Wexcombe,concession,weekend,10,72
+Wexcombe,concession,weekend,11,70
+Wexcombe,concession,weekend,12,74
+Wexcombe,concession,weekend,13,61
+Wexcombe,concession,weekend,14,67
+Wexcombe,concession,weekend,15,50
+Wexcombe,concession,weekend,16,30
+Wexcombe,concession,weekend,17,30
+Wexcombe,concession,weekend,18,30
+Wexcombe,concession,weekend,19,10
+Wexcombe,concession,weekend,20,5
+Wexcombe,concession,weekend,21,5
+Wexcombe,off_peak,weekday,6,213
+Wexcombe,off_peak,weekday,7,280
+Wexcombe,off_peak,weekday,8,202
+Wexcombe,off_peak,weekday,9,132
+Wexcombe,off_peak,weekday,10,195
+Wexcombe,off_peak,weekday,11,183
+Wexcombe,off_peak,weekday,12,283
+Wexcombe,off_peak,weekday,13,228
+Wexcombe,off_peak,weekday,14,194
+Wexcombe,off_peak,weekday,15,181
+Wexcombe,off_peak,weekday,16,0
+Wexcombe,off_peak,weekday,17,0
+Wexcombe,off_peak,weekday,18,0
+Wexcombe,off_peak,weekday,19,0
+Wexcombe,off_peak,weekday,20,222
+Wexcombe,off_peak,weekday,21,167
+Wexcombe,off_peak,weekend,6,16
+Wexcombe,off_peak,weekend,7,39
+Wexcombe,off_peak,weekend,8,57
+Wexcombe,off_peak,weekend,9,86
+Wexcombe,off_peak,weekend,10,92
+Wexcombe,off_peak,weekend,11,85
+Wexcombe,off_peak,weekend,12,68
+Wexcombe,off_peak,weekend,13,67
+Wexcombe,off_peak,weekend,14,56
+Wexcombe,off_peak,weekend,15,53
+Wexcombe,off_peak,weekend,16,55
+Wexcombe,off_peak,weekend,17,28
+Wexcombe,off_peak,weekend,18,15
+Wexcombe,off_peak,weekend,19,21
+Wexcombe,off_peak,weekend,20,8
+Wexcombe,off_peak,weekend,21,5
+Wexcombe,premium,weekday,6,242
+Wexcombe,premium,weekday,7,299
+Wexcombe,premium,weekday,8,221
+Wexcombe,premium,weekday,9,152
+Wexcombe,premium,weekday,10,147
+Wexcombe,premium,weekday,11,170
+Wexcombe,premium,weekday,12,204
+Wexcombe,premium,weekday,13,144
+Wexcombe,premium,weekday,14,153
+Wexcombe,premium,weekday,15,179
+Wexcombe,premium,weekday,16,351
+Wexcombe,premium,weekday,17,499
+Wexcombe,premium,weekday,18,455
+Wexcombe,premium,weekday,19,391
+Wexcombe,premium,weekday,20,249
+Wexcombe,premium,weekday,21,171
+Wexcombe,premium,weekend,6,11
+Wexcombe,premium,weekend,7,52
+Wexcombe,premium,weekend,8,98
+Wexcombe,premium,weekend,9,119
+Wexcombe,premium,weekend,10,119
+Wexcombe,premium,weekend,11,125
+Wexcombe,premium,weekend,12,121
+Wexcombe,premium,weekend,13,117
+Wexcombe,premium,weekend,14,91
+Wexcombe,premium,weekend,15,70
+Wexcombe,premium,weekend,16,70
+Wexcombe,premium,weekend,17,48
+Wexcombe,premium,weekend,18,41
+Wexcombe,premium,weekend,19,22
+Wexcombe,premium,weekend,20,10
+Wexcombe,premium,weekend,21,6
+Wexcombe,standard,weekday,6,319
+Wexcombe,standard,weekday,7,472
+Wexcombe,standard,weekday,8,382
+Wexcombe,standard,weekday,9,282
+Wexcombe,standard,weekday,10,216
+Wexcombe,standard,weekday,11,246
+Wexcombe,standard,weekday,12,321
+Wexcombe,standard,weekday,13,242
+Wexcombe,standard,weekday,14,234
+Wexcombe,standard,weekday,15,303
+Wexcombe,standard,weekday,16,556
+Wexcombe,standard,weekday,17,725
+Wexcombe,standard,weekday,18,715
+Wexcombe,standard,weekday,19,566
+Wexcombe,standard,weekday,20,368
+Wexcombe,standard,weekday,21,277
+Wexcombe,standard,weekend,6,33
+Wexcombe,standard,weekend,7,93
+Wexcombe,standard,weekend,8,172
+Wexcombe,standard,weekend,9,201
+Wexcombe,standard,weekend,10,209
+Wexcombe,standard,weekend,11,222
+Wexcombe,standard,weekend,12,167
+Wexcombe,standard,weekend,13,140
+Wexcombe,standard,weekend,14,133
+Wexcombe,standard,weekend,15,149
+Wexcombe,standard,weekend,16,100
+Wexcombe,standard,weekend,17,79
+Wexcombe,standard,weekend,18,60
+Wexcombe,standard,weekend,19,38
+Wexcombe,standard,weekend,20,18
+Wexcombe,standard,weekend,21,5
