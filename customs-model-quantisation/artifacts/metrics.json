@@ -1,0 +1,790 @@
+{
+ "test_lines": 4000,
+ "calibration_lines": 512,
+ "threshold": 0.9560544107784427,
+ "shipped": "GPTQ, mixed, 2.5 bits on average",
+ "wrong_allowed": 0.005,
+ "models": [
+  {
+   "name": "Full, 32 bits",
+   "bits": 32.0,
+   "bytes": 2444800,
+   "loss": 0.004110178621905212,
+   "tidy": {
+    "exact": 0.9725,
+    "code": 0.973,
+    "origin": 0.9995,
+    "real_code": 0.9995,
+    "flips": 0.0,
+    "broken": 0.0,
+    "gap": 0.0084,
+    "kept": 0.92,
+    "kept_wrong": 0.00788,
+    "against_full": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "messy": {
+    "exact": 0.97425,
+    "code": 0.975,
+    "origin": 0.999,
+    "real_code": 1.0,
+    "flips": 0.0,
+    "broken": 0.0,
+    "gap": 0.00324,
+    "kept": 0.90075,
+    "kept_wrong": 0.00222,
+    "against_full": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "Rounded, 8 bits, one scale",
+   "bits": 8.0,
+   "bytes": 632612,
+   "loss": 0.004090675197656649,
+   "seconds": 0.0,
+   "tidy": {
+    "exact": 0.9725,
+    "code": 0.973,
+    "origin": 0.9995,
+    "real_code": 0.9995,
+    "flips": 0.0,
+    "broken": 0.0,
+    "gap": 0.00837,
+    "kept": 0.9205,
+    "kept_wrong": 0.00815,
+    "against_full": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "messy": {
+    "exact": 0.9745,
+    "code": 0.97525,
+    "origin": 0.999,
+    "real_code": 1.0,
+    "flips": 0.0025,
+    "broken": 0.00075,
+    "gap": 0.00282,
+    "kept": 0.89875,
+    "kept_wrong": 0.00195,
+    "against_full": [
+     0.00025,
+     -0.001,
+     0.0015
+    ]
+   }
+  },
+  {
+   "name": "Rounded, 4 bits, one scale",
+   "bits": 4.0,
+   "bytes": 337700,
+   "loss": 0.005438929313771553,
+   "seconds": 0.01,
+   "tidy": {
+    "exact": 0.9695,
+    "code": 0.97,
+    "origin": 0.9995,
+    "real_code": 0.99975,
+    "flips": 0.01,
+    "broken": 0.00575,
+    "gap": 0.00937,
+    "kept": 0.9035,
+    "kept_wrong": 0.00802,
+    "against_full": [
+     -0.003,
+     -0.00575,
+     -0.00025
+    ]
+   },
+   "messy": {
+    "exact": 0.97075,
+    "code": 0.972,
+    "origin": 0.9985,
+    "real_code": 1.0,
+    "flips": 0.0145,
+    "broken": 0.00775,
+    "gap": 0.00428,
+    "kept": 0.89,
+    "kept_wrong": 0.00309,
+    "against_full": [
+     -0.0035,
+     -0.00675,
+     -0.00025
+    ]
+   }
+  },
+  {
+   "name": "Rounded, 4 bits",
+   "bits": 4.75,
+   "bytes": 392960,
+   "loss": 0.0038433841787169306,
+   "seconds": 0.01,
+   "tidy": {
+    "exact": 0.97125,
+    "code": 0.972,
+    "origin": 0.999,
+    "real_code": 0.9995,
+    "flips": 0.004,
+    "broken": 0.00225,
+    "gap": 0.01026,
+    "kept": 0.91875,
+    "kept_wrong": 0.00789,
+    "against_full": [
+     -0.00125,
+     -0.003,
+     0.0005
+    ]
+   },
+   "messy": {
+    "exact": 0.972,
+    "code": 0.9735,
+    "origin": 0.99825,
+    "real_code": 1.0,
+    "flips": 0.00625,
+    "broken": 0.00375,
+    "gap": 0.00745,
+    "kept": 0.8985,
+    "kept_wrong": 0.00223,
+    "against_full": [
+     -0.00225,
+     -0.0045,
+     0.0
+    ]
+   }
+  },
+  {
+   "name": "GPTQ, 4 bits",
+   "bits": 4.75,
+   "bytes": 392960,
+   "loss": 0.004194239376797496,
+   "seconds": 9.8,
+   "tidy": {
+    "exact": 0.97375,
+    "code": 0.97425,
+    "origin": 0.9995,
+    "real_code": 0.9995,
+    "flips": 0.00225,
+    "broken": 0.00025,
+    "gap": 0.01079,
+    "kept": 0.9195,
+    "kept_wrong": 0.00843,
+    "against_full": [
+     0.00125,
+     0.0,
+     0.00275
+    ]
+   },
+   "messy": {
+    "exact": 0.973,
+    "code": 0.97375,
+    "origin": 0.999,
+    "real_code": 1.0,
+    "flips": 0.00375,
+    "broken": 0.00225,
+    "gap": 0.00463,
+    "kept": 0.9015,
+    "kept_wrong": 0.00194,
+    "against_full": [
+     -0.00125,
+     -0.003,
+     0.0005
+    ]
+   }
+  },
+  {
+   "name": "Rounded, 3 bits",
+   "bits": 3.75,
+   "bytes": 319232,
+   "loss": 0.006782286572853735,
+   "seconds": 0.01,
+   "tidy": {
+    "exact": 0.96975,
+    "code": 0.97025,
+    "origin": 0.9995,
+    "real_code": 0.9995,
+    "flips": 0.015,
+    "broken": 0.008,
+    "gap": 0.00918,
+    "kept": 0.90875,
+    "kept_wrong": 0.0077,
+    "against_full": [
+     -0.00275,
+     -0.0065,
+     0.00075
+    ]
+   },
+   "messy": {
+    "exact": 0.97025,
+    "code": 0.97175,
+    "origin": 0.99825,
+    "real_code": 1.0,
+    "flips": 0.01575,
+    "broken": 0.00775,
+    "gap": 0.00531,
+    "kept": 0.89,
+    "kept_wrong": 0.00337,
+    "against_full": [
+     -0.004,
+     -0.0075,
+     -0.0005
+    ]
+   }
+  },
+  {
+   "name": "Rounded, 3 bits, fitted range",
+   "bits": 3.75,
+   "bytes": 319232,
+   "loss": 0.006704304747363104,
+   "seconds": 0.06,
+   "tidy": {
+    "exact": 0.96625,
+    "code": 0.96675,
+    "origin": 0.9995,
+    "real_code": 0.99925,
+    "flips": 0.01275,
+    "broken": 0.00875,
+    "gap": 0.00997,
+    "kept": 0.89675,
+    "kept_wrong": 0.00948,
+    "against_full": [
+     -0.00625,
+     -0.0095,
+     -0.003
+    ]
+   },
+   "messy": {
+    "exact": 0.96925,
+    "code": 0.971,
+    "origin": 0.998,
+    "real_code": 1.0,
+    "flips": 0.01425,
+    "broken": 0.0085,
+    "gap": 0.0033,
+    "kept": 0.8775,
+    "kept_wrong": 0.00427,
+    "against_full": [
+     -0.005,
+     -0.0085,
+     -0.0015
+    ]
+   }
+  },
+  {
+   "name": "GPTQ, 3 bits",
+   "bits": 3.75,
+   "bytes": 319232,
+   "loss": 0.004400722895064014,
+   "seconds": 10.41,
+   "tidy": {
+    "exact": 0.97125,
+    "code": 0.97175,
+    "origin": 0.9995,
+    "real_code": 0.9995,
+    "flips": 0.006,
+    "broken": 0.0035,
+    "gap": 0.00941,
+    "kept": 0.917,
+    "kept_wrong": 0.00845,
+    "against_full": [
+     -0.00125,
+     -0.00375,
+     0.00125
+    ]
+   },
+   "messy": {
+    "exact": 0.97325,
+    "code": 0.97475,
+    "origin": 0.99825,
+    "real_code": 1.0,
+    "flips": 0.011,
+    "broken": 0.00525,
+    "gap": 0.00432,
+    "kept": 0.8995,
+    "kept_wrong": 0.0025,
+    "against_full": [
+     -0.001,
+     -0.004,
+     0.002
+    ]
+   }
+  },
+  {
+   "name": "Rounded, 2 bits",
+   "bits": 2.75,
+   "bytes": 245504,
+   "loss": 0.016185585183721492,
+   "seconds": 0.01,
+   "tidy": {
+    "exact": 0.94975,
+    "code": 0.9515,
+    "origin": 0.99825,
+    "real_code": 0.9995,
+    "flips": 0.03325,
+    "broken": 0.02675,
+    "gap": 0.00857,
+    "kept": 0.8025,
+    "kept_wrong": 0.0109,
+    "against_full": [
+     -0.02275,
+     -0.02825,
+     -0.01725
+    ]
+   },
+   "messy": {
+    "exact": 0.93,
+    "code": 0.9345,
+    "origin": 0.9955,
+    "real_code": 0.9985,
+    "flips": 0.06175,
+    "broken": 0.04975,
+    "gap": 0.00957,
+    "kept": 0.75275,
+    "kept_wrong": 0.00598,
+    "against_full": [
+     -0.04425,
+     -0.0515,
+     -0.037
+    ]
+   }
+  },
+  {
+   "name": "Rounded, 2 bits, fitted range",
+   "bits": 2.75,
+   "bytes": 245504,
+   "loss": 0.04853529094565673,
+   "seconds": 0.05,
+   "tidy": {
+    "exact": 0.87375,
+    "code": 0.8805,
+    "origin": 0.9925,
+    "real_code": 0.95675,
+    "flips": 0.11775,
+    "broken": 0.10625,
+    "gap": 0.03426,
+    "kept": 0.638,
+    "kept_wrong": 0.02469,
+    "against_full": [
+     -0.09875,
+     -0.10925,
+     -0.08875
+    ]
+   },
+   "messy": {
+    "exact": 0.849,
+    "code": 0.8605,
+    "origin": 0.987,
+    "real_code": 0.94675,
+    "flips": 0.1465,
+    "broken": 0.13125,
+    "gap": 0.04065,
+    "kept": 0.59825,
+    "kept_wrong": 0.02549,
+    "against_full": [
+     -0.12525,
+     -0.13575,
+     -0.1145
+    ]
+   }
+  },
+  {
+   "name": "GPTQ, 2 bits",
+   "bits": 2.75,
+   "bytes": 245504,
+   "loss": 0.006422658563133324,
+   "seconds": 9.76,
+   "tidy": {
+    "exact": 0.96575,
+    "code": 0.967,
+    "origin": 0.99875,
+    "real_code": 0.9995,
+    "flips": 0.02025,
+    "broken": 0.012,
+    "gap": 0.00942,
+    "kept": 0.886,
+    "kept_wrong": 0.00762,
+    "against_full": [
+     -0.00675,
+     -0.01075,
+     -0.00275
+    ]
+   },
+   "messy": {
+    "exact": 0.9665,
+    "code": 0.9675,
+    "origin": 0.999,
+    "real_code": 0.99975,
+    "flips": 0.0245,
+    "broken": 0.01475,
+    "gap": 0.00629,
+    "kept": 0.8665,
+    "kept_wrong": 0.00346,
+    "against_full": [
+     -0.00775,
+     -0.0125,
+     -0.00325
+    ]
+   }
+  },
+  {
+   "name": "GPTQ, 2 bits, fitted range",
+   "bits": 2.75,
+   "bytes": 245504,
+   "loss": 0.011035111665452004,
+   "seconds": 10.14,
+   "tidy": {
+    "exact": 0.9605,
+    "code": 0.961,
+    "origin": 0.9995,
+    "real_code": 0.99775,
+    "flips": 0.02475,
+    "broken": 0.0175,
+    "gap": 0.0084,
+    "kept": 0.855,
+    "kept_wrong": 0.00877,
+    "against_full": [
+     -0.012,
+     -0.017,
+     -0.0075
+    ]
+   },
+   "messy": {
+    "exact": 0.9505,
+    "code": 0.9515,
+    "origin": 0.999,
+    "real_code": 0.9975,
+    "flips": 0.038,
+    "broken": 0.02875,
+    "gap": 0.00991,
+    "kept": 0.8165,
+    "kept_wrong": 0.00276,
+    "against_full": [
+     -0.02375,
+     -0.02926,
+     -0.01825
+    ]
+   }
+  },
+  {
+   "name": "GPTQ, mixed, 3 bits on average",
+   "bits": 3.722,
+   "bytes": 317184,
+   "loss": 0.004666231875372382,
+   "seconds": 9.43,
+   "tidy": {
+    "exact": 0.97175,
+    "code": 0.97225,
+    "origin": 0.9995,
+    "real_code": 0.9995,
+    "flips": 0.0045,
+    "broken": 0.00225,
+    "gap": 0.00747,
+    "kept": 0.916,
+    "kept_wrong": 0.00764,
+    "against_full": [
+     -0.00075,
+     -0.00275,
+     0.00125
+    ]
+   },
+   "messy": {
+    "exact": 0.9745,
+    "code": 0.97525,
+    "origin": 0.999,
+    "real_code": 1.0,
+    "flips": 0.00775,
+    "broken": 0.003,
+    "gap": 0.0037,
+    "kept": 0.89775,
+    "kept_wrong": 0.00251,
+    "against_full": [
+     0.00025,
+     -0.00225,
+     0.00275
+    ]
+   }
+  },
+  {
+   "name": "GPTQ, mixed, 2.5 bits on average",
+   "bits": 3.25,
+   "bytes": 282368,
+   "loss": 0.004713437662652977,
+   "seconds": 9.42,
+   "tidy": {
+    "exact": 0.97225,
+    "code": 0.97275,
+    "origin": 0.9995,
+    "real_code": 0.9995,
+    "flips": 0.00725,
+    "broken": 0.0035,
+    "gap": 0.00722,
+    "kept": 0.91425,
+    "kept_wrong": 0.00766,
+    "against_full": [
+     -0.00025,
+     -0.00275,
+     0.0025
+    ]
+   },
+   "messy": {
+    "exact": 0.9755,
+    "code": 0.9765,
+    "origin": 0.99875,
+    "real_code": 1.0,
+    "flips": 0.01025,
+    "broken": 0.00325,
+    "gap": 0.00412,
+    "kept": 0.89625,
+    "kept_wrong": 0.00307,
+    "against_full": [
+     0.00125,
+     -0.00125,
+     0.004
+    ]
+   }
+  }
+ ],
+ "baselines": [
+  {
+   "name": "Letter runs, 20,000, 32 bits",
+   "bytes": 5920000,
+   "tidy": {
+    "exact": 0.99725,
+    "code": 0.99725,
+    "origin": 1.0,
+    "real_code": 1.0,
+    "flips": 0.02875,
+    "broken": 0.002,
+    "gap": 0.01134,
+    "kept": 1.0,
+    "kept_wrong": 0.00275,
+    "against_full": [
+     0.02475,
+     0.01975,
+     0.03025
+    ]
+   },
+   "messy": {
+    "exact": 0.994,
+    "code": 0.99475,
+    "origin": 0.99925,
+    "real_code": 1.0,
+    "flips": 0.02925,
+    "broken": 0.00475,
+    "gap": 0.02591,
+    "kept": 0.9985,
+    "kept_wrong": 0.00551,
+    "against_full": [
+     0.01975,
+     0.0145,
+     0.02525
+    ]
+   }
+  },
+  {
+   "name": "Letter runs, 5,000, 8 bits",
+   "bytes": 370000,
+   "tidy": {
+    "exact": 0.99775,
+    "code": 0.99775,
+    "origin": 1.0,
+    "real_code": 1.0,
+    "flips": 0.02875,
+    "broken": 0.00175,
+    "gap": 0.01257,
+    "kept": 0.99875,
+    "kept_wrong": 0.002,
+    "against_full": [
+     0.02525,
+     0.02025,
+     0.03075
+    ]
+   },
+   "messy": {
+    "exact": 0.99175,
+    "code": 0.993,
+    "origin": 0.99875,
+    "real_code": 1.0,
+    "flips": 0.0315,
+    "broken": 0.007,
+    "gap": 0.0237,
+    "kept": 0.994,
+    "kept_wrong": 0.00654,
+    "against_full": [
+     0.0175,
+     0.012,
+     0.023
+    ]
+   }
+  }
+ ],
+ "layer_drift": {
+  "b0.qkv": {
+   "6": 0.0,
+   "5": 1e-05,
+   "4": 5e-05,
+   "3": 0.00014,
+   "2": 0.00099
+  },
+  "b0.proj": {
+   "6": 0.0,
+   "5": 0.0,
+   "4": 0.0,
+   "3": 2e-05,
+   "2": 0.00017
+  },
+  "b0.fc1": {
+   "6": 0.0,
+   "5": 0.0,
+   "4": 2e-05,
+   "3": 4e-05,
+   "2": 0.00038
+  },
+  "b0.fc2": {
+   "6": 0.0,
+   "5": 0.0,
+   "4": 0.0,
+   "3": 3e-05,
+   "2": 0.00028
+  },
+  "b1.qkv": {
+   "6": 0.0,
+   "5": 0.0,
+   "4": 0.0,
+   "3": 1e-05,
+   "2": 0.00013
+  },
+  "b1.proj": {
+   "6": 0.0,
+   "5": 0.0,
+   "4": 0.0,
+   "3": 1e-05,
+   "2": 4e-05
+  },
+  "b1.fc1": {
+   "6": 0.0,
+   "5": 0.0,
+   "4": 0.0,
+   "3": 1e-05,
+   "2": 5e-05
+  },
+  "b1.fc2": {
+   "6": 0.0,
+   "5": 0.0,
+   "4": 0.0,
+   "3": 0.0,
+   "2": 2e-05
+  },
+  "b2.qkv": {
+   "6": 0.0,
+   "5": 0.0,
+   "4": 0.0,
+   "3": 1e-05,
+   "2": 0.00012
+  },
+  "b2.proj": {
+   "6": 0.0,
+   "5": 0.0,
+   "4": 0.0,
+   "3": 0.0,
+   "2": 1e-05
+  },
+  "b2.fc1": {
+   "6": 0.0,
+   "5": 0.0,
+   "4": 0.0,
+   "3": 1e-05,
+   "2": 3e-05
+  },
+  "b2.fc2": {
+   "6": 0.0,
+   "5": 0.0,
+   "4": 0.0,
+   "3": 0.0,
+   "2": 1e-05
+  }
+ },
+ "mixed_bits": {
+  "b0.qkv": 5,
+  "b0.proj": 4,
+  "b0.fc1": 3,
+  "b0.fc2": 3,
+  "b1.qkv": 3,
+  "b1.proj": 3,
+  "b1.fc1": 3,
+  "b1.fc2": 2,
+  "b2.qkv": 3,
+  "b2.proj": 3,
+  "b2.fc1": 3,
+  "b2.fc2": 2
+ },
+ "lean_bits": {
+  "b0.qkv": 3,
+  "b0.proj": 3,
+  "b0.fc1": 3,
+  "b0.fc2": 3,
+  "b1.qkv": 3,
+  "b1.proj": 2,
+  "b1.fc1": 2,
+  "b1.fc2": 2,
+  "b2.qkv": 3,
+  "b2.proj": 2,
+  "b2.fc1": 2,
+  "b2.fc2": 2
+ },
+ "calibration_study": [
+  {
+   "lines": 4,
+   "exact": [
+    0.973,
+    0.9725,
+    0.974
+   ]
+  },
+  {
+   "lines": 16,
+   "exact": [
+    0.973,
+    0.972,
+    0.973
+   ]
+  },
+  {
+   "lines": 64,
+   "exact": [
+    0.9725,
+    0.9715,
+    0.9745
+   ]
+  },
+  {
+   "lines": 256,
+   "exact": [
+    0.972,
+    0.974,
+    0.9725
+   ]
+  },
+  {
+   "lines": 1024,
+   "exact": [
+    0.974,
+    0.973,
+    0.975
+   ]
+  }
+ ],
+ "file_bytes": 296449,
+ "speed_ms": {
+  "full": 3.13,
+  "packed_unpacked_once": 3.13,
+  "packed_unpacked_each_time": 25.97
+ }
+}
