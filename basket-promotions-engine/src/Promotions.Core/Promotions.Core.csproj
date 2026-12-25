@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Pure domain: no I/O, no packages, no clock. -->
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Promotions.Tests" />
+  </ItemGroup>
+
+</Project>

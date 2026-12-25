@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Promotions.Core/Promotions.Core.csproj" />
+    <Project Path="src/Promotions.Api/Promotions.Api.csproj" />
+    <Project Path="src/Promotions.Cli/Promotions.Cli.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Promotions.Tests/Promotions.Tests.csproj" />
+  </Folder>
+</Solution>
