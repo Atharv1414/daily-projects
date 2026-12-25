@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harvest report, 24 Dec 2026</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink-2: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --edge: rgba(11,11,11,.10); --hover: rgba(11,11,11,.05);
+  --normal: #949494; --rise: #257de0; --drop: #f47230;
+  --good: #0aac23; --warning: #fbb315; --critical: #dc3c3d;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
+    --grid: #303030; --axis: #474747; --edge: rgba(255,255,255,.10); --hover: rgba(255,255,255,.07);
+    --normal: #787878; --rise: #338ced; --drop: #e76624;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--page); color: var(--ink);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+main { max-width: 1040px; margin: 0 auto; padding: 40px 24px 72px; }
+h1 { font-size: 34px; line-height: 1.15; letter-spacing: -.015em; margin: 0 0 8px; text-wrap: balance; }
+h1::first-letter { text-transform: uppercase; }
+h2 { font-size: 21px; line-height: 1.25; margin: 48px 0 4px; }
+h3 { font-size: 16px; margin: 0; }
+p { margin: 0; max-width: 68ch; }
+.quiet { color: var(--ink-2); }
+.small { font-size: 14px; }
+a { color: inherit; text-decoration-color: var(--axis); text-underline-offset: 3px; }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--rise); outline-offset: 2px; border-radius: 2px; }
+.note { background: var(--surface); border: 1px solid var(--edge); border-radius: 8px; padding: 10px 14px; margin-bottom: 28px; max-width: none; }
+.panel { background: var(--surface); border: 1px solid var(--edge); border-radius: 10px; padding: 20px; margin-top: 16px; }
+
+.icon { width: 16px; height: 16px; flex: none; vertical-align: -3px; }
+.sources { list-style: none; padding: 0; margin: 28px 0 0; border-top: 1px solid var(--axis); }
+.sources li { display: grid; grid-template-columns: 1fr 1.6fr 2fr; gap: 4px 24px; padding: 14px 0; border-bottom: 1px solid var(--grid); }
+.sources b { font-weight: 600; }
+
+/* Charts are HTML boxes, so they fit any width and text never shrinks. */
+.scroll { overflow-x: auto; }
+.chart { display: grid; grid-template-columns: 40px 1fr; column-gap: 8px; min-width: calc(64px + var(--days) * 8px); padding: 8px 16px 0 0; }
+.ticks { display: flex; flex-direction: column; justify-content: space-between; text-align: right; font-size: 12px; line-height: 1; color: var(--ink-2); font-variant-numeric: tabular-nums; margin: -6px 0; }
+.plot { position: relative; display: grid; grid-template-columns: repeat(var(--days), minmax(0, 1fr)); height: var(--height); border-bottom: 1px solid var(--axis); background: linear-gradient(var(--grid), var(--grid)) 0 0/100% 1px no-repeat, linear-gradient(var(--grid), var(--grid)) 0 50%/100% 1px no-repeat; }
+.day { position: relative; display: flex; align-items: flex-end; justify-content: center; border-radius: 2px; }
+.day.on, .day:focus-visible { background: var(--hover); }
+.bar { display: block; width: calc(100% - 2px); max-width: 24px; border-radius: 4px 4px 0 0; background: var(--normal); }
+.strip, .dates { grid-column: 2; display: grid; grid-template-columns: repeat(var(--days), minmax(0, 1fr)); }
+.strip { height: 22px; align-items: center; justify-items: center; margin-top: 2px; }
+.strip .icon { width: 12px; height: 12px; }
+.dates { font-size: 12px; color: var(--ink-2); height: 18px; }
+.dates span { width: 0; justify-self: center; display: flex; justify-content: center; white-space: nowrap; }
+
+.halves { display: grid; }
+.half { position: relative; display: grid; grid-template-columns: repeat(var(--days), minmax(0, 1fr)); }
+.half .day { align-items: flex-end; }
+.half.up { border-bottom: 1px solid var(--axis); background: linear-gradient(var(--grid), var(--grid)) 0 0/100% 1px no-repeat; }
+.half.down { border-bottom: 1px solid var(--grid); }
+.half.down .day { align-items: flex-start; }
+.up .bar { background: var(--rise); }
+.down .bar { background: var(--drop); border-radius: 0 0 4px 4px; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; color: var(--ink-2); margin-bottom: 20px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.key { width: 10px; height: 10px; border-radius: 2px; background: var(--normal); }
+.key.rise { background: var(--rise); } .key.drop { background: var(--drop); }
+.key.dot { border-radius: 50%; }
+.pair + .pair { margin-top: 28px; }
+.pair h3 { margin-bottom: 14px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; font-weight: 500; color: var(--ink-2); border-bottom: 1px solid var(--axis); padding: 0 16px 8px 0; white-space: nowrap; vertical-align: bottom; }
+td { padding: 10px 16px 10px 0; border-bottom: 1px solid var(--grid); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th:last-child, td:last-child { padding-right: 0; }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.nowrap { white-space: nowrap; }
+.message { min-width: 220px; overflow-wrap: anywhere; }
+.book { min-width: 170px; overflow-wrap: anywhere; }
+.range { width: 38%; }
+.also-day { display: none; }
+.scale { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; margin: 0 6px; }
+.span { position: relative; height: 21px; margin: 0 6px; }
+.span::before { content: ""; position: absolute; inset: 10px 0 auto; border-top: 1px solid var(--grid); }
+.span i { position: absolute; top: 9.5px; height: 2px; background: var(--rise); }
+.span s { position: absolute; top: 5.5px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--rise); box-shadow: 0 0 0 2px var(--surface); }
+.span.drop i, .span.drop s { background: var(--drop); }
+.span s.was { background: var(--normal); }
+details { margin-top: 16px; }
+summary { cursor: pointer; font-size: 14px; width: fit-content; }
+details .scroll { margin-top: 14px; }
+
+#tip { position: fixed; z-index: 1; pointer-events: none; background: var(--surface); border: 1px solid var(--edge); border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,.18); padding: 8px 12px; font-size: 14px; line-height: 1.4; max-width: 280px; }
+#tip b { display: block; font-weight: 600; }
+#tip span { display: block; color: var(--ink-2); }
+
+@media (max-width: 680px) {
+  main { padding: 28px 16px 56px; }
+  h1 { font-size: 27px; }
+  .panel { padding: 16px; }
+  .sources li { grid-template-columns: 1fr auto; }
+  .sources .detail { grid-column: 1 / -1; }
+  .range, .moves .nowrap { display: none; }
+  .moves .book { min-width: 110px; }
+  .moves th, .moves td { padding-right: 10px; }
+  .also-day { display: inline; }
+}
+@media print { .panel { break-inside: avoid; } #tip { display: none; } }
+@media (forced-colors: active) { .bar, .key, .span i, .span s { forced-color-adjust: none; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="good" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="var(--good)"/><path d="M4.5 8.3l2.4 2.4 4.6-5" fill="none" stroke="#fff" stroke-width="2"/></symbol>
+  <symbol id="warning" viewBox="0 0 16 16"><path d="M8 .8 15.6 15H.4z" fill="var(--warning)" stroke="var(--warning)" stroke-linejoin="round"/><path d="M8 5.6v4.6M8 11.4v2" stroke="#0b0b0b" stroke-width="1.8"/></symbol>
+  <symbol id="critical" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="var(--critical)"/><path d="M5 5l6 6M11 5l-6 6" stroke="#fff" stroke-width="2"/></symbol>
+  <symbol id="none" viewBox="0 0 16 16"><path d="M3 8h10" stroke="var(--ink-2)" stroke-width="2"/></symbol>
+</svg>
+
+
+
+
+
+
+<main>
+<p class="note">Simulated data. The shop, books, prices and faults were invented for this demo, then crawled by the real pipeline.</p><h1>Every source is up to date</h1>
+<p class="quiet">Harvest report for 25 Nov to 24 Dec 2026. Written 08:05 on 24 Dec. All times are UTC.</p>
+
+<ul class="sources">
+  <li>
+    <b>books</b>
+    <span><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Up to date</span>
+    <span class="quiet detail">Data is 2 hours old</span>
+  </li>
+  <li>
+    <b>quotes</b>
+    <span><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Up to date</span>
+    <span class="quiet detail">Data is 2 hours old</span>
+  </li>
+</ul>
+
+<section>
+<h2>Crawls</h2>
+<p class="quiet">56 crawls in 30 days.
+No crawl of books and quotes on 12 Dec and 13 Dec.</p>
+<div class="panel">
+  <div class="legend">
+    <span><i class="key"></i>Records loaded</span>
+    <span><svg class="icon" aria-hidden="true"><use href="#critical"/></svg>Nothing loaded</span>
+    <span><svg class="icon" aria-hidden="true"><use href="#warning"/></svg>Partial</span>
+    <span><svg class="icon" aria-hidden="true"><use href="#none"/></svg>No crawl</span>
+  </div>
+  <div class="pair">
+    <h3 id="crawls-1">books</h3>
+    <div class="scroll"><div class="chart" style="--days:30;--height:120px">
+      <div class="ticks" aria-hidden="true"><span>120</span><span>60</span><span>0</span></div>
+      <div class="plot" role="group" aria-labelledby="crawls-1" data-chart>
+<div class="day" role="img" tabindex="0" data-day="25 Nov" data-value="112 records" data-note="" aria-label="25 Nov: 112 records"><span class="bar" style="height:93.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="26 Nov" data-value="112 records" data-note="" aria-label="26 Nov: 112 records"><span class="bar" style="height:93.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="27 Nov" data-value="112 records" data-note="" aria-label="27 Nov: 112 records"><span class="bar" style="height:93.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="28 Nov" data-value="112 records" data-note="" aria-label="28 Nov: 112 records"><span class="bar" style="height:93.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="29 Nov" data-value="112 records" data-note="" aria-label="29 Nov: 112 records"><span class="bar" style="height:93.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="30 Nov" data-value="112 records" data-note="" aria-label="30 Nov: 112 records"><span class="bar" style="height:93.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="1 Dec" data-value="112 records" data-note="" aria-label="1 Dec: 112 records"><span class="bar" style="height:93.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="2 Dec" data-value="112 records" data-note="" aria-label="2 Dec: 112 records"><span class="bar" style="height:93.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="3 Dec" data-value="112 records" data-note="" aria-label="3 Dec: 112 records"><span class="bar" style="height:93.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="4 Dec" data-value="112 records" data-note="" aria-label="4 Dec: 112 records"><span class="bar" style="height:93.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="5 Dec" data-value="Nothing loaded" data-note="volume_drop is 32%, over the 30% limit" aria-label="5 Dec: Nothing loaded. volume_drop is 32%, over the 30% limit"></div>
+<div class="day" role="img" tabindex="-1" data-day="6 Dec" data-value="112 records" data-note="" aria-label="6 Dec: 112 records"><span class="bar" style="height:93.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="7 Dec" data-value="112 records" data-note="" aria-label="7 Dec: 112 records"><span class="bar" style="height:93.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="8 Dec" data-value="112 records" data-note="" aria-label="8 Dec: 112 records"><span class="bar" style="height:93.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="9 Dec" data-value="Nothing loaded" data-note="price_shift is 9,900%, over the 25% limit" aria-label="9 Dec: Nothing loaded. price_shift is 9,900%, over the 25% limit"></div>
+<div class="day" role="img" tabindex="-1" data-day="10 Dec" data-value="112 records" data-note="" aria-label="10 Dec: 112 records"><span class="bar" style="height:93.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="11 Dec" data-value="112 records" data-note="" aria-label="11 Dec: 112 records"><span class="bar" style="height:93.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="12 Dec" data-value="No crawl" data-note="" aria-label="12 Dec: No crawl"></div>
+<div class="day" role="img" tabindex="-1" data-day="13 Dec" data-value="No crawl" data-note="" aria-label="13 Dec: No crawl"></div>
+<div class="day" role="img" tabindex="-1" data-day="14 Dec" data-value="112 records" data-note="" aria-label="14 Dec: 112 records"><span class="bar" style="height:93.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="15 Dec" data-value="112 records" data-note="" aria-label="15 Dec: 112 records"><span class="bar" style="height:93.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="16 Dec" data-value="112 records" data-note="" aria-label="16 Dec: 112 records"><span class="bar" style="height:93.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="17 Dec" data-value="103 records" data-note="1 page could not be fetched" aria-label="17 Dec: 103 records. 1 page could not be fetched"><span class="bar" style="height:85.83%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="18 Dec" data-value="112 records" data-note="" aria-label="18 Dec: 112 records"><span class="bar" style="height:93.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="19 Dec" data-value="112 records" data-note="" aria-label="19 Dec: 112 records"><span class="bar" style="height:93.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="20 Dec" data-value="112 records" data-note="" aria-label="20 Dec: 112 records"><span class="bar" style="height:93.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="21 Dec" data-value="112 records" data-note="" aria-label="21 Dec: 112 records"><span class="bar" style="height:93.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="22 Dec" data-value="112 records" data-note="" aria-label="22 Dec: 112 records"><span class="bar" style="height:93.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="23 Dec" data-value="112 records" data-note="" aria-label="23 Dec: 112 records"><span class="bar" style="height:93.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="24 Dec" data-value="112 records" data-note="" aria-label="24 Dec: 112 records"><span class="bar" style="height:93.33%"></span></div>
+      </div>
+      <div class="strip" aria-hidden="true">
+<span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span><svg class="icon" aria-hidden="true"><use href="#critical"/></svg></span><span></span><span></span><span></span><span><svg class="icon" aria-hidden="true"><use href="#critical"/></svg></span><span></span><span></span><span><svg class="icon" aria-hidden="true"><use href="#none"/></svg></span><span><svg class="icon" aria-hidden="true"><use href="#none"/></svg></span><span></span><span></span><span></span><span><svg class="icon" aria-hidden="true"><use href="#warning"/></svg></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>      </div>
+      <div class="dates" aria-hidden="true">
+<span>25 Nov</span><span></span><span></span><span></span><span></span><span>30 Nov</span><span></span><span></span><span></span><span></span><span>5 Dec</span><span></span><span></span><span></span><span></span><span>10 Dec</span><span></span><span></span><span></span><span></span><span>15 Dec</span><span></span><span></span><span></span><span></span><span>20 Dec</span><span></span><span></span><span></span><span></span></div>
+
+    </div></div>
+  </div>
+  <div class="pair">
+    <h3 id="crawls-2">quotes</h3>
+    <div class="scroll"><div class="chart" style="--days:30;--height:120px">
+      <div class="ticks" aria-hidden="true"><span>60</span><span>30</span><span>0</span></div>
+      <div class="plot" role="group" aria-labelledby="crawls-2" data-chart>
+<div class="day" role="img" tabindex="0" data-day="25 Nov" data-value="50 records" data-note="" aria-label="25 Nov: 50 records"><span class="bar" style="height:83.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="26 Nov" data-value="50 records" data-note="" aria-label="26 Nov: 50 records"><span class="bar" style="height:83.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="27 Nov" data-value="50 records" data-note="" aria-label="27 Nov: 50 records"><span class="bar" style="height:83.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="28 Nov" data-value="50 records" data-note="" aria-label="28 Nov: 50 records"><span class="bar" style="height:83.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="29 Nov" data-value="50 records" data-note="" aria-label="29 Nov: 50 records"><span class="bar" style="height:83.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="30 Nov" data-value="50 records" data-note="" aria-label="30 Nov: 50 records"><span class="bar" style="height:83.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="1 Dec" data-value="50 records" data-note="" aria-label="1 Dec: 50 records"><span class="bar" style="height:83.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="2 Dec" data-value="50 records" data-note="" aria-label="2 Dec: 50 records"><span class="bar" style="height:83.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="3 Dec" data-value="30 records" data-note="1 page could not be fetched" aria-label="3 Dec: 30 records. 1 page could not be fetched"><span class="bar" style="height:50.00%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="4 Dec" data-value="50 records" data-note="" aria-label="4 Dec: 50 records"><span class="bar" style="height:83.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="5 Dec" data-value="50 records" data-note="" aria-label="5 Dec: 50 records"><span class="bar" style="height:83.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="6 Dec" data-value="50 records" data-note="" aria-label="6 Dec: 50 records"><span class="bar" style="height:83.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="7 Dec" data-value="50 records" data-note="" aria-label="7 Dec: 50 records"><span class="bar" style="height:83.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="8 Dec" data-value="50 records" data-note="" aria-label="8 Dec: 50 records"><span class="bar" style="height:83.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="9 Dec" data-value="50 records" data-note="" aria-label="9 Dec: 50 records"><span class="bar" style="height:83.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="10 Dec" data-value="50 records" data-note="" aria-label="10 Dec: 50 records"><span class="bar" style="height:83.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="11 Dec" data-value="50 records" data-note="" aria-label="11 Dec: 50 records"><span class="bar" style="height:83.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="12 Dec" data-value="No crawl" data-note="" aria-label="12 Dec: No crawl"></div>
+<div class="day" role="img" tabindex="-1" data-day="13 Dec" data-value="No crawl" data-note="" aria-label="13 Dec: No crawl"></div>
+<div class="day" role="img" tabindex="-1" data-day="14 Dec" data-value="50 records" data-note="" aria-label="14 Dec: 50 records"><span class="bar" style="height:83.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="15 Dec" data-value="50 records" data-note="" aria-label="15 Dec: 50 records"><span class="bar" style="height:83.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="16 Dec" data-value="50 records" data-note="" aria-label="16 Dec: 50 records"><span class="bar" style="height:83.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="17 Dec" data-value="50 records" data-note="" aria-label="17 Dec: 50 records"><span class="bar" style="height:83.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="18 Dec" data-value="50 records" data-note="" aria-label="18 Dec: 50 records"><span class="bar" style="height:83.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="19 Dec" data-value="50 records" data-note="" aria-label="19 Dec: 50 records"><span class="bar" style="height:83.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="20 Dec" data-value="50 records" data-note="" aria-label="20 Dec: 50 records"><span class="bar" style="height:83.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="21 Dec" data-value="50 records" data-note="" aria-label="21 Dec: 50 records"><span class="bar" style="height:83.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="22 Dec" data-value="50 records" data-note="" aria-label="22 Dec: 50 records"><span class="bar" style="height:83.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="23 Dec" data-value="50 records" data-note="" aria-label="23 Dec: 50 records"><span class="bar" style="height:83.33%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="24 Dec" data-value="50 records" data-note="" aria-label="24 Dec: 50 records"><span class="bar" style="height:83.33%"></span></div>
+      </div>
+      <div class="strip" aria-hidden="true">
+<span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span><svg class="icon" aria-hidden="true"><use href="#warning"/></svg></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span><svg class="icon" aria-hidden="true"><use href="#none"/></svg></span><span><svg class="icon" aria-hidden="true"><use href="#none"/></svg></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>      </div>
+      <div class="dates" aria-hidden="true">
+<span>25 Nov</span><span></span><span></span><span></span><span></span><span>30 Nov</span><span></span><span></span><span></span><span></span><span>5 Dec</span><span></span><span></span><span></span><span></span><span>10 Dec</span><span></span><span></span><span></span><span></span><span>15 Dec</span><span></span><span></span><span></span><span></span><span>20 Dec</span><span></span><span></span><span></span><span></span></div>
+
+    </div></div>
+  </div>
+</div>
+<div class="panel">
+  <h3 style="margin-bottom:14px">Runs that need explaining</h3>
+  <div class="scroll"><table>
+  <thead><tr><th>Crawled</th><th>Source</th><th>Result</th><th class="num">Records</th><th class="num">Rejected</th><th class="num">Pages</th><th class="num">Unchanged</th><th class="num">Time</th><th>Notes</th></tr></thead>
+  <tbody>
+  <tr>
+    <td class="nowrap">17 Dec, 06:15</td>
+    <td>books</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#warning"/></svg> Partial</td>
+    <td class="num">103</td>
+    <td class="num">0</td>
+    <td class="num">12</td>
+    <td class="num">7</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message">1 page could not be fetched</td>
+  </tr>
+  <tr>
+    <td class="nowrap">9 Dec, 06:15</td>
+    <td>books</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#critical"/></svg> Nothing loaded</td>
+    <td class="num">0</td>
+    <td class="num">0</td>
+    <td class="num">13</td>
+    <td class="num">0</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message">price_shift is 9,900%, over the 25% limit</td>
+  </tr>
+  <tr>
+    <td class="nowrap">5 Dec, 06:15</td>
+    <td>books</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#critical"/></svg> Nothing loaded</td>
+    <td class="num">0</td>
+    <td class="num">0</td>
+    <td class="num">9</td>
+    <td class="num">7</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message">volume_drop is 32%, over the 30% limit</td>
+  </tr>
+  <tr>
+    <td class="nowrap">3 Dec, 06:15</td>
+    <td>quotes</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#warning"/></svg> Partial</td>
+    <td class="num">30</td>
+    <td class="num">0</td>
+    <td class="num">3</td>
+    <td class="num">0</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message">1 page could not be fetched</td>
+  </tr>
+  </tbody>
+</table></div>
+
+</div>
+<details><summary>Every run, including replays (57)</summary><div class="scroll"><table>
+  <thead><tr><th>Crawled</th><th>Source</th><th>Result</th><th class="num">Records</th><th class="num">Rejected</th><th class="num">Pages</th><th class="num">Unchanged</th><th class="num">Time</th><th>Notes</th></tr></thead>
+  <tbody>
+  <tr>
+    <td class="nowrap">24 Dec, 06:15</td>
+    <td>quotes</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">50</td>
+    <td class="num">0</td>
+    <td class="num">5</td>
+    <td class="num">0</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">24 Dec, 06:15</td>
+    <td>books</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">112</td>
+    <td class="num">0</td>
+    <td class="num">13</td>
+    <td class="num">10</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">23 Dec, 06:15</td>
+    <td>quotes</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">50</td>
+    <td class="num">0</td>
+    <td class="num">5</td>
+    <td class="num">0</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">23 Dec, 06:15</td>
+    <td>books</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">112</td>
+    <td class="num">0</td>
+    <td class="num">13</td>
+    <td class="num">9</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">22 Dec, 06:15</td>
+    <td>quotes</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">50</td>
+    <td class="num">0</td>
+    <td class="num">5</td>
+    <td class="num">0</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">22 Dec, 06:15</td>
+    <td>books</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">112</td>
+    <td class="num">0</td>
+    <td class="num">13</td>
+    <td class="num">10</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">21 Dec, 06:15</td>
+    <td>quotes</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">50</td>
+    <td class="num">0</td>
+    <td class="num">5</td>
+    <td class="num">0</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">21 Dec, 06:15</td>
+    <td>books</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">112</td>
+    <td class="num">0</td>
+    <td class="num">13</td>
+    <td class="num">11</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">20 Dec, 06:15</td>
+    <td>quotes</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">50</td>
+    <td class="num">0</td>
+    <td class="num">5</td>
+    <td class="num">0</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">20 Dec, 06:15</td>
+    <td>books</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">112</td>
+    <td class="num">0</td>
+    <td class="num">13</td>
+    <td class="num">9</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">19 Dec, 06:15</td>
+    <td>quotes</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">50</td>
+    <td class="num">0</td>
+    <td class="num">5</td>
+    <td class="num">0</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">19 Dec, 06:15</td>
+    <td>books</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">112</td>
+    <td class="num">0</td>
+    <td class="num">13</td>
+    <td class="num">8</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">18 Dec, 06:15</td>
+    <td>quotes</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">50</td>
+    <td class="num">0</td>
+    <td class="num">5</td>
+    <td class="num">0</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">18 Dec, 06:15</td>
+    <td>books</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">112</td>
+    <td class="num">0</td>
+    <td class="num">13</td>
+    <td class="num">9</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">17 Dec, 06:15</td>
+    <td>quotes</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">50</td>
+    <td class="num">0</td>
+    <td class="num">5</td>
+    <td class="num">0</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message">Replayed from the archive. </td>
+  </tr>
+  <tr>
+    <td class="nowrap">17 Dec, 06:15</td>
+    <td>quotes</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">50</td>
+    <td class="num">0</td>
+    <td class="num">5</td>
+    <td class="num">0</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">17 Dec, 06:15</td>
+    <td>books</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#warning"/></svg> Partial</td>
+    <td class="num">103</td>
+    <td class="num">0</td>
+    <td class="num">12</td>
+    <td class="num">7</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message">1 page could not be fetched</td>
+  </tr>
+  <tr>
+    <td class="nowrap">16 Dec, 06:15</td>
+    <td>quotes</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">50</td>
+    <td class="num">0</td>
+    <td class="num">5</td>
+    <td class="num">0</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">16 Dec, 06:15</td>
+    <td>books</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">112</td>
+    <td class="num">0</td>
+    <td class="num">13</td>
+    <td class="num">6</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">15 Dec, 06:15</td>
+    <td>quotes</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">50</td>
+    <td class="num">0</td>
+    <td class="num">5</td>
+    <td class="num">0</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">15 Dec, 06:15</td>
+    <td>books</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">112</td>
+    <td class="num">0</td>
+    <td class="num">13</td>
+    <td class="num">9</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">14 Dec, 06:15</td>
+    <td>quotes</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">50</td>
+    <td class="num">0</td>
+    <td class="num">5</td>
+    <td class="num">0</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">14 Dec, 06:15</td>
+    <td>books</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">112</td>
+    <td class="num">0</td>
+    <td class="num">13</td>
+    <td class="num">4</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">11 Dec, 06:15</td>
+    <td>quotes</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">50</td>
+    <td class="num">0</td>
+    <td class="num">5</td>
+    <td class="num">0</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">11 Dec, 06:15</td>
+    <td>books</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">112</td>
+    <td class="num">0</td>
+    <td class="num">13</td>
+    <td class="num">7</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">10 Dec, 06:15</td>
+    <td>quotes</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">50</td>
+    <td class="num">0</td>
+    <td class="num">5</td>
+    <td class="num">0</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">10 Dec, 06:15</td>
+    <td>books</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">112</td>
+    <td class="num">0</td>
+    <td class="num">13</td>
+    <td class="num">0</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">9 Dec, 06:15</td>
+    <td>quotes</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">50</td>
+    <td class="num">0</td>
+    <td class="num">5</td>
+    <td class="num">0</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">9 Dec, 06:15</td>
+    <td>books</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#critical"/></svg> Nothing loaded</td>
+    <td class="num">0</td>
+    <td class="num">0</td>
+    <td class="num">13</td>
+    <td class="num">0</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message">price_shift is 9,900%, over the 25% limit</td>
+  </tr>
+  <tr>
+    <td class="nowrap">8 Dec, 06:15</td>
+    <td>quotes</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">50</td>
+    <td class="num">0</td>
+    <td class="num">5</td>
+    <td class="num">0</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">8 Dec, 06:15</td>
+    <td>books</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">112</td>
+    <td class="num">0</td>
+    <td class="num">13</td>
+    <td class="num">8</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">7 Dec, 06:15</td>
+    <td>quotes</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">50</td>
+    <td class="num">0</td>
+    <td class="num">5</td>
+    <td class="num">0</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">7 Dec, 06:15</td>
+    <td>books</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">112</td>
+    <td class="num">0</td>
+    <td class="num">13</td>
+    <td class="num">9</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">6 Dec, 06:15</td>
+    <td>quotes</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">50</td>
+    <td class="num">0</td>
+    <td class="num">5</td>
+    <td class="num">0</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">6 Dec, 06:15</td>
+    <td>books</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">112</td>
+    <td class="num">0</td>
+    <td class="num">13</td>
+    <td class="num">6</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">5 Dec, 06:15</td>
+    <td>quotes</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">50</td>
+    <td class="num">0</td>
+    <td class="num">5</td>
+    <td class="num">0</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">5 Dec, 06:15</td>
+    <td>books</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#critical"/></svg> Nothing loaded</td>
+    <td class="num">0</td>
+    <td class="num">0</td>
+    <td class="num">9</td>
+    <td class="num">7</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message">volume_drop is 32%, over the 30% limit</td>
+  </tr>
+  <tr>
+    <td class="nowrap">4 Dec, 06:15</td>
+    <td>quotes</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">50</td>
+    <td class="num">0</td>
+    <td class="num">5</td>
+    <td class="num">0</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">4 Dec, 06:15</td>
+    <td>books</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">112</td>
+    <td class="num">0</td>
+    <td class="num">13</td>
+    <td class="num">8</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">3 Dec, 06:15</td>
+    <td>quotes</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#warning"/></svg> Partial</td>
+    <td class="num">30</td>
+    <td class="num">0</td>
+    <td class="num">3</td>
+    <td class="num">0</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message">1 page could not be fetched</td>
+  </tr>
+  <tr>
+    <td class="nowrap">3 Dec, 06:15</td>
+    <td>books</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">112</td>
+    <td class="num">0</td>
+    <td class="num">13</td>
+    <td class="num">12</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">2 Dec, 06:15</td>
+    <td>quotes</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">50</td>
+    <td class="num">0</td>
+    <td class="num">5</td>
+    <td class="num">0</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">2 Dec, 06:15</td>
+    <td>books</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">112</td>
+    <td class="num">0</td>
+    <td class="num">13</td>
+    <td class="num">9</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">1 Dec, 06:15</td>
+    <td>quotes</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">50</td>
+    <td class="num">0</td>
+    <td class="num">5</td>
+    <td class="num">0</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">1 Dec, 06:15</td>
+    <td>books</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">112</td>
+    <td class="num">0</td>
+    <td class="num">13</td>
+    <td class="num">3</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">30 Nov, 06:15</td>
+    <td>quotes</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">50</td>
+    <td class="num">0</td>
+    <td class="num">5</td>
+    <td class="num">0</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">30 Nov, 06:15</td>
+    <td>books</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">112</td>
+    <td class="num">0</td>
+    <td class="num">13</td>
+    <td class="num">10</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">29 Nov, 06:15</td>
+    <td>quotes</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">50</td>
+    <td class="num">0</td>
+    <td class="num">5</td>
+    <td class="num">0</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">29 Nov, 06:15</td>
+    <td>books</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">112</td>
+    <td class="num">0</td>
+    <td class="num">13</td>
+    <td class="num">9</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">28 Nov, 06:15</td>
+    <td>quotes</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">50</td>
+    <td class="num">0</td>
+    <td class="num">5</td>
+    <td class="num">0</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">28 Nov, 06:15</td>
+    <td>books</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">112</td>
+    <td class="num">0</td>
+    <td class="num">13</td>
+    <td class="num">10</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">27 Nov, 06:15</td>
+    <td>quotes</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">50</td>
+    <td class="num">0</td>
+    <td class="num">5</td>
+    <td class="num">0</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">27 Nov, 06:15</td>
+    <td>books</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">112</td>
+    <td class="num">0</td>
+    <td class="num">13</td>
+    <td class="num">1</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">26 Nov, 06:15</td>
+    <td>quotes</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">50</td>
+    <td class="num">0</td>
+    <td class="num">5</td>
+    <td class="num">0</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">26 Nov, 06:15</td>
+    <td>books</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">112</td>
+    <td class="num">0</td>
+    <td class="num">13</td>
+    <td class="num">8</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">25 Nov, 06:15</td>
+    <td>quotes</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">50</td>
+    <td class="num">0</td>
+    <td class="num">5</td>
+    <td class="num">0</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  <tr>
+    <td class="nowrap">25 Nov, 06:15</td>
+    <td>books</td>
+    <td class="nowrap"><svg class="icon" aria-hidden="true"><use href="#good"/></svg> Loaded</td>
+    <td class="num">112</td>
+    <td class="num">0</td>
+    <td class="num">13</td>
+    <td class="num">0</td>
+    <td class="num">&lt;1 s</td>
+    <td class="message"></td>
+  </tr>
+  </tbody>
+</table></div>
+</details>
+</section>
+
+<section>
+<h2>Price moves</h2>
+<p class="quiet">76 rises and 58 drops. The typical move was 15%. Each is compared with the last earlier day the book was seen.</p>
+<div class="panel">
+  <div class="legend"><span><i class="key rise"></i>Books that rose</span><span><i class="key drop"></i>Books that dropped</span></div>
+  <div class="scroll"><div class="chart" style="--days:30">
+    <div class="ticks" aria-hidden="true" style="display:grid;grid-template-columns:1fr;grid-template-rows:20fr 20fr;margin:0">
+      <span style="display:flex;flex-direction:column;justify-content:space-between;margin:-6px 0"><i style="font-style:normal">20</i><i style="font-style:normal">0</i></span>
+      <span style="align-self:end;margin-bottom:-6px">20</span>
+    </div>
+    <div class="halves" role="group" aria-label="Books that rose and dropped each day" data-chart style="height:200px;grid-template-rows:20fr 20fr">
+      <div class="half up"><div class="day" role="img" tabindex="0" data-day="25 Nov" data-value="0 rises" data-note="0 drops" aria-label="25 Nov: 0 rises. 0 drops"></div>
+<div class="day" role="img" tabindex="-1" data-day="26 Nov" data-value="5 rises" data-note="1 drop" aria-label="26 Nov: 5 rises. 1 drop"><span class="bar" style="height:25.00%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="27 Nov" data-value="2 rises" data-note="20 drops" aria-label="27 Nov: 2 rises. 20 drops"><span class="bar" style="height:10.00%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="28 Nov" data-value="1 rise" data-note="1 drop" aria-label="28 Nov: 1 rise. 1 drop"><span class="bar" style="height:5.00%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="29 Nov" data-value="3 rises" data-note="0 drops" aria-label="29 Nov: 3 rises. 0 drops"><span class="bar" style="height:15.00%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="30 Nov" data-value="2 rises" data-note="0 drops" aria-label="30 Nov: 2 rises. 0 drops"><span class="bar" style="height:10.00%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="1 Dec" data-value="18 rises" data-note="1 drop" aria-label="1 Dec: 18 rises. 1 drop"><span class="bar" style="height:90.00%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="2 Dec" data-value="1 rise" data-note="3 drops" aria-label="2 Dec: 1 rise. 3 drops"><span class="bar" style="height:5.00%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="3 Dec" data-value="0 rises" data-note="0 drops" aria-label="3 Dec: 0 rises. 0 drops"></div>
+<div class="day" role="img" tabindex="-1" data-day="4 Dec" data-value="4 rises" data-note="2 drops" aria-label="4 Dec: 4 rises. 2 drops"><span class="bar" style="height:20.00%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="5 Dec" data-value="0 rises" data-note="0 drops" aria-label="5 Dec: 0 rises. 0 drops"></div>
+<div class="day" role="img" tabindex="-1" data-day="6 Dec" data-value="3 rises" data-note="1 drop" aria-label="6 Dec: 3 rises. 1 drop"><span class="bar" style="height:15.00%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="7 Dec" data-value="0 rises" data-note="3 drops" aria-label="7 Dec: 0 rises. 3 drops"></div>
+<div class="day" role="img" tabindex="-1" data-day="8 Dec" data-value="3 rises" data-note="2 drops" aria-label="8 Dec: 3 rises. 2 drops"><span class="bar" style="height:15.00%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="9 Dec" data-value="0 rises" data-note="0 drops" aria-label="9 Dec: 0 rises. 0 drops"></div>
+<div class="day" role="img" tabindex="-1" data-day="10 Dec" data-value="5 rises" data-note="2 drops" aria-label="10 Dec: 5 rises. 2 drops"><span class="bar" style="height:25.00%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="11 Dec" data-value="1 rise" data-note="6 drops" aria-label="11 Dec: 1 rise. 6 drops"><span class="bar" style="height:5.00%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="12 Dec" data-value="0 rises" data-note="0 drops" aria-label="12 Dec: 0 rises. 0 drops"></div>
+<div class="day" role="img" tabindex="-1" data-day="13 Dec" data-value="0 rises" data-note="0 drops" aria-label="13 Dec: 0 rises. 0 drops"></div>
+<div class="day" role="img" tabindex="-1" data-day="14 Dec" data-value="9 rises" data-note="1 drop" aria-label="14 Dec: 9 rises. 1 drop"><span class="bar" style="height:45.00%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="15 Dec" data-value="2 rises" data-note="1 drop" aria-label="15 Dec: 2 rises. 1 drop"><span class="bar" style="height:10.00%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="16 Dec" data-value="1 rise" data-note="6 drops" aria-label="16 Dec: 1 rise. 6 drops"><span class="bar" style="height:5.00%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="17 Dec" data-value="4 rises" data-note="0 drops" aria-label="17 Dec: 4 rises. 0 drops"><span class="bar" style="height:20.00%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="18 Dec" data-value="0 rises" data-note="3 drops" aria-label="18 Dec: 0 rises. 3 drops"></div>
+<div class="day" role="img" tabindex="-1" data-day="19 Dec" data-value="1 rise" data-note="3 drops" aria-label="19 Dec: 1 rise. 3 drops"><span class="bar" style="height:5.00%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="20 Dec" data-value="2 rises" data-note="1 drop" aria-label="20 Dec: 2 rises. 1 drop"><span class="bar" style="height:10.00%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="21 Dec" data-value="1 rise" data-note="1 drop" aria-label="21 Dec: 1 rise. 1 drop"><span class="bar" style="height:5.00%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="22 Dec" data-value="2 rises" data-note="0 drops" aria-label="22 Dec: 2 rises. 0 drops"><span class="bar" style="height:10.00%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="23 Dec" data-value="4 rises" data-note="0 drops" aria-label="23 Dec: 4 rises. 0 drops"><span class="bar" style="height:20.00%"></span></div>
+<div class="day" role="img" tabindex="-1" data-day="24 Dec" data-value="2 rises" data-note="0 drops" aria-label="24 Dec: 2 rises. 0 drops"><span class="bar" style="height:10.00%"></span></div>
+</div>
+      <div class="half down" aria-hidden="true"><div class="day" data-day="25 Nov" data-value="0 rises" data-note="0 drops"></div><div class="day" data-day="26 Nov" data-value="5 rises" data-note="1 drop"><span class="bar" style="height:5.00%"></span></div><div class="day" data-day="27 Nov" data-value="2 rises" data-note="20 drops"><span class="bar" style="height:100.00%"></span></div><div class="day" data-day="28 Nov" data-value="1 rise" data-note="1 drop"><span class="bar" style="height:5.00%"></span></div><div class="day" data-day="29 Nov" data-value="3 rises" data-note="0 drops"></div><div class="day" data-day="30 Nov" data-value="2 rises" data-note="0 drops"></div><div class="day" data-day="1 Dec" data-value="18 rises" data-note="1 drop"><span class="bar" style="height:5.00%"></span></div><div class="day" data-day="2 Dec" data-value="1 rise" data-note="3 drops"><span class="bar" style="height:15.00%"></span></div><div class="day" data-day="3 Dec" data-value="0 rises" data-note="0 drops"></div><div class="day" data-day="4 Dec" data-value="4 rises" data-note="2 drops"><span class="bar" style="height:10.00%"></span></div><div class="day" data-day="5 Dec" data-value="0 rises" data-note="0 drops"></div><div class="day" data-day="6 Dec" data-value="3 rises" data-note="1 drop"><span class="bar" style="height:5.00%"></span></div><div class="day" data-day="7 Dec" data-value="0 rises" data-note="3 drops"><span class="bar" style="height:15.00%"></span></div><div class="day" data-day="8 Dec" data-value="3 rises" data-note="2 drops"><span class="bar" style="height:10.00%"></span></div><div class="day" data-day="9 Dec" data-value="0 rises" data-note="0 drops"></div><div class="day" data-day="10 Dec" data-value="5 rises" data-note="2 drops"><span class="bar" style="height:10.00%"></span></div><div class="day" data-day="11 Dec" data-value="1 rise" data-note="6 drops"><span class="bar" style="height:30.00%"></span></div><div class="day" data-day="12 Dec" data-value="0 rises" data-note="0 drops"></div><div class="day" data-day="13 Dec" data-value="0 rises" data-note="0 drops"></div><div class="day" data-day="14 Dec" data-value="9 rises" data-note="1 drop"><span class="bar" style="height:5.00%"></span></div><div class="day" data-day="15 Dec" data-value="2 rises" data-note="1 drop"><span class="bar" style="height:5.00%"></span></div><div class="day" data-day="16 Dec" data-value="1 rise" data-note="6 drops"><span class="bar" style="height:30.00%"></span></div><div class="day" data-day="17 Dec" data-value="4 rises" data-note="0 drops"></div><div class="day" data-day="18 Dec" data-value="0 rises" data-note="3 drops"><span class="bar" style="height:15.00%"></span></div><div class="day" data-day="19 Dec" data-value="1 rise" data-note="3 drops"><span class="bar" style="height:15.00%"></span></div><div class="day" data-day="20 Dec" data-value="2 rises" data-note="1 drop"><span class="bar" style="height:5.00%"></span></div><div class="day" data-day="21 Dec" data-value="1 rise" data-note="1 drop"><span class="bar" style="height:5.00%"></span></div><div class="day" data-day="22 Dec" data-value="2 rises" data-note="0 drops"></div><div class="day" data-day="23 Dec" data-value="4 rises" data-note="0 drops"></div><div class="day" data-day="24 Dec" data-value="2 rises" data-note="0 drops"></div></div>
+    </div>
+    <div style="grid-column:2;height:6px"></div>
+    <div class="dates" aria-hidden="true">
+<span>25 Nov</span><span></span><span></span><span></span><span></span><span>30 Nov</span><span></span><span></span><span></span><span></span><span>5 Dec</span><span></span><span></span><span></span><span></span><span>10 Dec</span><span></span><span></span><span></span><span></span><span>15 Dec</span><span></span><span></span><span></span><span></span><span>20 Dec</span><span></span><span></span><span></span><span></span></div>
+
+  </div></div>
+  <details><summary>Show as a table</summary><div class="scroll"><table>
+    <thead><tr><th>Day</th><th class="num">Rose</th><th class="num">Dropped</th></tr></thead>
+    <tbody><tr><td>24 Dec</td><td class="num">2 rises</td><td class="num">0 drops</td></tr><tr><td>23 Dec</td><td class="num">4 rises</td><td class="num">0 drops</td></tr><tr><td>22 Dec</td><td class="num">2 rises</td><td class="num">0 drops</td></tr><tr><td>21 Dec</td><td class="num">1 rise</td><td class="num">1 drop</td></tr><tr><td>20 Dec</td><td class="num">2 rises</td><td class="num">1 drop</td></tr><tr><td>19 Dec</td><td class="num">1 rise</td><td class="num">3 drops</td></tr><tr><td>18 Dec</td><td class="num">0 rises</td><td class="num">3 drops</td></tr><tr><td>17 Dec</td><td class="num">4 rises</td><td class="num">0 drops</td></tr><tr><td>16 Dec</td><td class="num">1 rise</td><td class="num">6 drops</td></tr><tr><td>15 Dec</td><td class="num">2 rises</td><td class="num">1 drop</td></tr><tr><td>14 Dec</td><td class="num">9 rises</td><td class="num">1 drop</td></tr><tr><td>11 Dec</td><td class="num">1 rise</td><td class="num">6 drops</td></tr><tr><td>10 Dec</td><td class="num">5 rises</td><td class="num">2 drops</td></tr><tr><td>8 Dec</td><td class="num">3 rises</td><td class="num">2 drops</td></tr><tr><td>7 Dec</td><td class="num">0 rises</td><td class="num">3 drops</td></tr><tr><td>6 Dec</td><td class="num">3 rises</td><td class="num">1 drop</td></tr><tr><td>4 Dec</td><td class="num">4 rises</td><td class="num">2 drops</td></tr><tr><td>2 Dec</td><td class="num">1 rise</td><td class="num">3 drops</td></tr><tr><td>1 Dec</td><td class="num">18 rises</td><td class="num">1 drop</td></tr><tr><td>30 Nov</td><td class="num">2 rises</td><td class="num">0 drops</td></tr><tr><td>29 Nov</td><td class="num">3 rises</td><td class="num">0 drops</td></tr><tr><td>28 Nov</td><td class="num">1 rise</td><td class="num">1 drop</td></tr><tr><td>27 Nov</td><td class="num">2 rises</td><td class="num">20 drops</td></tr><tr><td>26 Nov</td><td class="num">5 rises</td><td class="num">1 drop</td></tr></tbody>
+  </table></div></details>
+</div>
+
+<div class="panel">
+  <h3>Biggest move for each book</h3>
+  <div class="legend" style="margin:4px 0 20px"><span><i class="key dot"></i>Before</span><span><i class="key dot rise"></i>After a rise</span><span><i class="key dot drop"></i>After a drop</span></div>
+  <div class="scroll"><table class="moves">
+    <thead><tr><th>Book</th><th class="nowrap">Day</th><th class="range"><span class="scale"><span>£0</span><span>£60</span></span></th><th class="num">Before</th><th class="num">After</th><th class="num">Change</th></tr></thead>
+    <tbody>
+    <tr>
+      <td class="book"><a href="https://shop.example/catalogue/the-copper-cartographer_98/index.html" rel="noopener noreferrer">The Copper Cartographer</a><div class="quiet">History<span class="also-day">, 27 Nov</span></div></td>
+      <td class="nowrap">27 Nov</td>
+      <td class="range"><div class="span drop" aria-hidden="true"><i style="left:62.00%;width:29.83%"></i><s class="was" style="left:91.83%"></s><s style="left:62.00%"></s></div></td>
+      <td class="num">£55.10</td>
+      <td class="num">£37.20</td>
+      <td class="num">−32%</td>
+    </tr>
+    <tr>
+      <td class="book"><a href="https://shop.example/catalogue/midnight-and-bridge_82/index.html" rel="noopener noreferrer">Midnight and Bridge</a><div class="quiet">Science<span class="also-day">, 27 Nov</span></div></td>
+      <td class="nowrap">27 Nov</td>
+      <td class="range"><div class="span drop" aria-hidden="true"><i style="left:38.45%;width:15.98%"></i><s class="was" style="left:54.43%"></s><s style="left:38.45%"></s></div></td>
+      <td class="num">£32.66</td>
+      <td class="num">£23.07</td>
+      <td class="num">−29%</td>
+    </tr>
+    <tr>
+      <td class="book"><a href="https://shop.example/catalogue/midnight-and-almanac_23/index.html" rel="noopener noreferrer">Midnight and Almanac</a><div class="quiet">Travel<span class="also-day">, 27 Nov</span></div></td>
+      <td class="nowrap">27 Nov</td>
+      <td class="range"><div class="span drop" aria-hidden="true"><i style="left:32.12%;width:12.08%"></i><s class="was" style="left:44.20%"></s><s style="left:32.12%"></s></div></td>
+      <td class="num">£26.52</td>
+      <td class="num">£19.27</td>
+      <td class="num">−27%</td>
+    </tr>
+    <tr>
+      <td class="book"><a href="https://shop.example/catalogue/harbour-and-letters_3/index.html" rel="noopener noreferrer">Harbour and Letters</a><div class="quiet">Poetry<span class="also-day">, 27 Nov</span></div></td>
+      <td class="nowrap">27 Nov</td>
+      <td class="range"><div class="span drop" aria-hidden="true"><i style="left:8.33%;width:3.07%"></i><s class="was" style="left:11.40%"></s><s style="left:8.33%"></s></div></td>
+      <td class="num">£6.84</td>
+      <td class="num">£5.00</td>
+      <td class="num">−27%</td>
+    </tr>
+    <tr>
+      <td class="book"><a href="https://shop.example/catalogue/winter-and-almanac_101/index.html" rel="noopener noreferrer">Winter and Almanac</a><div class="quiet">Travel<span class="also-day">, 27 Nov</span></div></td>
+      <td class="nowrap">27 Nov</td>
+      <td class="range"><div class="span drop" aria-hidden="true"><i style="left:61.08%;width:22.10%"></i><s class="was" style="left:83.18%"></s><s style="left:61.08%"></s></div></td>
+      <td class="num">£49.91</td>
+      <td class="num">£36.65</td>
+      <td class="num">−27%</td>
+    </tr>
+    <tr>
+      <td class="book"><a href="https://shop.example/catalogue/winter-and-tides_40/index.html" rel="noopener noreferrer">Winter and Tides</a><div class="quiet">Science<span class="also-day">, 27 Nov</span></div></td>
+      <td class="nowrap">27 Nov</td>
+      <td class="range"><div class="span drop" aria-hidden="true"><i style="left:17.50%;width:4.80%"></i><s class="was" style="left:22.30%"></s><s style="left:17.50%"></s></div></td>
+      <td class="num">£13.38</td>
+      <td class="num">£10.50</td>
+      <td class="num">−22%</td>
+    </tr>
+    <tr>
+      <td class="book"><a href="https://shop.example/catalogue/midnight-and-garden_27/index.html" rel="noopener noreferrer">Midnight and Garden</a><div class="quiet">Poetry<span class="also-day">, 27 Nov</span></div></td>
+      <td class="nowrap">27 Nov</td>
+      <td class="range"><div class="span drop" aria-hidden="true"><i style="left:67.40%;width:18.25%"></i><s class="was" style="left:85.65%"></s><s style="left:67.40%"></s></div></td>
+      <td class="num">£51.39</td>
+      <td class="num">£40.44</td>
+      <td class="num">−21%</td>
+    </tr>
+    <tr>
+      <td class="book"><a href="https://shop.example/catalogue/winter-and-atlas_90/index.html" rel="noopener noreferrer">Winter and Atlas</a><div class="quiet">Crime<span class="also-day">, 27 Nov</span></div></td>
+      <td class="nowrap">27 Nov</td>
+      <td class="range"><div class="span drop" aria-hidden="true"><i style="left:54.48%;width:13.08%"></i><s class="was" style="left:67.57%"></s><s style="left:54.48%"></s></div></td>
+      <td class="num">£40.54</td>
+      <td class="num">£32.69</td>
+      <td class="num">−19%</td>
+    </tr>
+    <tr>
+      <td class="book"><a href="https://shop.example/catalogue/salt-and-letters_55/index.html" rel="noopener noreferrer">Salt and Letters</a><div class="quiet">Fantasy<span class="also-day">, 27 Nov</span></div></td>
+      <td class="nowrap">27 Nov</td>
+      <td class="range"><div class="span drop" aria-hidden="true"><i style="left:43.15%;width:9.65%"></i><s class="was" style="left:52.80%"></s><s style="left:43.15%"></s></div></td>
+      <td class="num">£31.68</td>
+      <td class="num">£25.89</td>
+      <td class="num">−18%</td>
+    </tr>
+    <tr>
+      <td class="book"><a href="https://shop.example/catalogue/the-paper-bridge_54/index.html" rel="noopener noreferrer">The Paper Bridge</a><div class="quiet">Crime<span class="also-day">, 11 Dec</span></div></td>
+      <td class="nowrap">11 Dec</td>
+      <td class="range"><div class="span drop" aria-hidden="true"><i style="left:22.98%;width:5.02%"></i><s class="was" style="left:28.00%"></s><s style="left:22.98%"></s></div></td>
+      <td class="num">£16.80</td>
+      <td class="num">£13.79</td>
+      <td class="num">−18%</td>
+    </tr>
+    <tr>
+      <td class="book"><a href="https://shop.example/catalogue/the-lantern-cartographer_107/index.html" rel="noopener noreferrer">The Lantern Cartographer</a><div class="quiet">Travel<span class="also-day">, 27 Nov</span></div></td>
+      <td class="nowrap">27 Nov</td>
+      <td class="range"><div class="span drop" aria-hidden="true"><i style="left:29.95%;width:6.52%"></i><s class="was" style="left:36.47%"></s><s style="left:29.95%"></s></div></td>
+      <td class="num">£21.88</td>
+      <td class="num">£17.97</td>
+      <td class="num">−18%</td>
+    </tr>
+    <tr>
+      <td class="book"><a href="https://shop.example/catalogue/orchard-and-almanac_78/index.html" rel="noopener noreferrer">Orchard and Almanac</a><div class="quiet">Crime<span class="also-day">, 27 Nov</span></div></td>
+      <td class="nowrap">27 Nov</td>
+      <td class="range"><div class="span drop" aria-hidden="true"><i style="left:46.20%;width:9.85%"></i><s class="was" style="left:56.05%"></s><s style="left:46.20%"></s></div></td>
+      <td class="num">£33.63</td>
+      <td class="num">£27.72</td>
+      <td class="num">−18%</td>
+    </tr>
+    </tbody>
+  </table></div>
+</div>
+</section>
+</main>
+
+<div id="tip" role="presentation" hidden><b></b><span></span><span></span></div>
+<script>
+// Adds hover and arrow keys. Every value is also in the tables, so the page works without it.
+(() => {
+  const tip = document.getElementById("tip");
+  const [value, note, day] = tip.children;
+  let lit = [];
+  const hide = () => { tip.hidden = true; lit.forEach(c => c.classList.remove("on")); lit = []; };
+  const show = (chart, cell) => {
+    hide();
+    lit = [...chart.querySelectorAll(".day")].filter(c => c.dataset.day === cell.dataset.day);
+    lit.forEach(c => c.classList.add("on"));
+    value.textContent = cell.dataset.value;
+    note.textContent = cell.dataset.note;
+    note.hidden = !cell.dataset.note;
+    day.textContent = cell.dataset.day;
+    tip.hidden = false;
+    const at = cell.getBoundingClientRect(), top = chart.getBoundingClientRect().top;
+    const left = at.left + at.width / 2 - tip.offsetWidth / 2;
+    tip.style.left = Math.max(8, Math.min(left, innerWidth - tip.offsetWidth - 8)) + "px";
+    tip.style.top = Math.max(8, top - tip.offsetHeight - 8) + "px";
+  };
+  document.querySelectorAll("[data-chart]").forEach(chart => {
+    const stops = [...chart.querySelectorAll("[tabindex]")];
+    chart.addEventListener("pointerover", e => {
+      const cell = e.target.closest(".day");
+      if (cell) show(chart, cell);
+    });
+    chart.addEventListener("pointerleave", hide);
+    chart.addEventListener("focusin", e => show(chart, e.target));
+    chart.addEventListener("focusout", hide);
+    chart.addEventListener("keydown", e => {
+      const now = stops.indexOf(e.target);
+      const to = { ArrowLeft: now - 1, ArrowRight: now + 1, Home: 0, End: stops.length - 1 }[e.key];
+      if (now < 0 || !stops[to]) return;
+      e.preventDefault();
+      stops[now].tabIndex = -1;
+      stops[to].tabIndex = 0;
+      stops[to].focus();
+    });
+  });
+  addEventListener("scroll", hide, { passive: true });
+  addEventListener("keydown", e => { if (e.key === "Escape") hide(); });
+})();
+</script>
+</body>
+</html>

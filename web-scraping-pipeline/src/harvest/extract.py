@@ -2,14 +2,24 @@
 
 import logging
 from collections.abc import Iterator
+from typing import Protocol
 from urllib.parse import urljoin, urlsplit
 
 from bs4 import BeautifulSoup, Tag
 
-from .http import Fetcher, FetchError
+from .http import FetchError, Page
 
 log = logging.getLogger(__name__)
 Raw = dict[str, object]
+
+
+class Pages(Protocol):
+    """Where pages come from: the live site, the live site being archived, or the archive."""
+
+    retries: int
+    unchanged: int
+
+    def get(self, url: str) -> Page: ...
 
 
 class LayoutChanged(Exception):
@@ -30,14 +40,15 @@ class Source:
 
     name: str
 
-    def __init__(self, fetcher: Fetcher, url: str, max_pages: int) -> None:
-        self._fetcher, self._url, self._left = fetcher, url, max_pages
+    def __init__(self, pages: Pages, url: str, max_pages: int) -> None:
+        self._pages, self._url, self._left = pages, url, max_pages
         self._seen: set[str] = set()
         self.failed_pages: list[str] = []
         self.pages = 0
         self.truncated = False
 
-    def soup(self, url: str) -> BeautifulSoup | None:
+    def soup(self, url: str) -> tuple[str, BeautifulSoup] | None:
+        """The parsed page and its address after redirects."""
         if urlsplit(url).netloc != urlsplit(self._url).netloc or url in self._seen:
             return None
         if self._left <= 0:
@@ -46,16 +57,21 @@ class Source:
         self._seen.add(url)
         self._left -= 1
         try:
-            page = BeautifulSoup(self._fetcher.get(url), "html.parser")
+            page = self._pages.get(url)
+            if page.url != url and page.url in self._seen:
+                # Often how a site hides a missing page, so it must not look like a normal end.
+                raise FetchError(f"{url} redirects to {page.url}, which was already read")
         except FetchError as exc:
             log.error("page skipped: %s", exc)
             self.failed_pages.append(url)
             return None
+        self._seen.add(page.url)
         self.pages += 1
-        return page
+        return page.url, BeautifulSoup(page.body, "html.parser")
 
     def paged(self, url: str) -> Iterator[tuple[str, BeautifulSoup]]:
-        while page := self.soup(url):
+        while found := self.soup(url):
+            url, page = found
             yield url, page
             link = _attr(page.select_one("li.next > a"), "href")
             if not link:
@@ -70,9 +86,10 @@ class BooksSource(Source):
     name = "books"
 
     def records(self) -> Iterator[Raw]:
-        home = self.soup(self._url)
-        if home is None:
+        found = self.soup(self._url)
+        if found is None:
             return
+        base, home = found
         links = home.select("ul.nav-list ul a")
         if not links:
             raise LayoutChanged("books: no category list found")
@@ -80,7 +97,7 @@ class BooksSource(Source):
             href = _attr(link, "href")
             if not href:
                 continue
-            for url, page in self.paged(urljoin(self._url, href)):
+            for url, page in self.paged(urljoin(base, href)):
                 items = page.select("article.product_pod")
                 if not items:
                     raise LayoutChanged(f"books: no products on {url}")
