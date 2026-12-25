@@ -1,0 +1,64 @@
+.hero {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: var(--gap);
+  padding: 1.5rem var(--gap) 8.5rem; background: var(--yew); color: var(--on-yew);
+
+  .lead { color: var(--on-yew-soft); }
+  &__words { max-width: 36rem; }
+
+  &__maze { width: 100%; max-width: 44rem; margin: 0 0 0 auto;
+    figcaption { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.25rem 1.4rem; margin-top: 0.25rem; font-size: 0.925rem; color: var(--on-yew-soft); }
+
+    // The disc is a clearing cut into the yew, so its outside hedge needs a lighter edge to stand out.
+    .plan__ground { stroke: var(--gravel); stroke-width: 0.75; }
+  }
+}
+
+.key { display: inline-flex; align-items: center; gap: 0.5rem;
+  i { width: 1.4rem; height: 0; border-top: 4px solid var(--gate); }
+  &__shut { border-color: #ff7a5c !important; }
+  &__open { border-top: 3px dotted #cfae78 !important; }
+}
+
+.strip {
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.75rem; margin: -7rem 0 0; padding: 0 var(--gap); list-style: none;
+
+  &__day {
+    display: flex; flex-direction: column; width: 100%; height: 100%; padding: 0.75rem; border: 2px solid var(--line); border-radius: 3px; background: var(--panel); text-align: left; font-size: 0.95rem; line-height: 1.4;
+    &:hover { border-color: var(--ink); }
+    &[aria-pressed='true'] { border-color: var(--ink); background: var(--accent); color: var(--on-accent); }
+    &[aria-pressed='true'] .plan { --gravel: #f3ead7; --hedge: #1d4a30; --gate: #c2301c; --mound: #7fa36b; }
+  }
+  &__text { display: block; margin-top: 0.6rem; .level { display: flex; flex-wrap: wrap; gap: 0 0.45rem; font-size: 0.875rem; } }
+}
+
+.report {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: var(--gap); max-width: var(--wide); padding: clamp(2.5rem, 6vw, 5rem) var(--gap);
+
+  &__level { margin-bottom: 0.4rem; font-weight: 600; }
+  dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem var(--gap); margin: 0; }
+  dl > div { padding-top: 0.75rem; border-top: 3px solid var(--hedge); }
+  dt { font-weight: 500; }
+
+  dd { margin: 0; font: 400 clamp(2.2rem, 1.6rem + 2vw, 3.4rem) / 1.1 var(--display);
+    > span:last-child { font: 400 1rem / 1.4 var(--text); color: var(--ink-soft); }
+  }
+  &__word { font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem) !important; > span { display: block; margin-top: 0.4rem; } }
+}
+
+.trick {
+  margin: 0 var(--gap); padding: clamp(1.5rem, 4vw, 3rem) 0 0; border-top: 1px solid var(--line); max-width: var(--wide);
+  .columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 0 var(--gap); margin-bottom: 0.75rem; }
+}
+
+@media (width <= 68rem) {
+  .strip { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 10.75rem; overflow-x: auto; padding-bottom: 0.75rem; scroll-snap-type: x proximity; scroll-padding: var(--gap); li { scroll-snap-align: start; } }
+}
+
+@media (width <= 52rem) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .report { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (width <= 30rem) {
+  .report dl { grid-template-columns: minmax(0, 1fr); }
+}

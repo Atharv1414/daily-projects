@@ -1,0 +1,29 @@
+.top {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem var(--gap); padding: 0.9rem var(--gap);
+  background: var(--yew); color: var(--on-yew);
+
+  a { text-decoration: none; }
+  nav { margin-left: auto; }
+  ul { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.4rem; margin: 0; padding: 0; list-style: none; }
+  li a:not(.button) { display: inline-block; padding: 0.45rem 0; border-bottom: 2px solid transparent; &:hover, &[aria-current] { border-color: var(--accent); } }
+
+  &__name { display: flex; align-items: center; gap: 0.6rem; font: 400 1.5rem/1 var(--display);
+    svg { width: 2rem; fill: none; stroke: currentcolor; stroke-width: 2; circle { fill: var(--accent); stroke: none; } }
+  }
+  &__theme { padding: 0.45rem 0; border: 0; background: none; font-size: 0.925rem; color: var(--on-yew-soft); &:hover { color: var(--on-yew); text-decoration: underline; } }
+}
+
+.foot {
+  margin-top: clamp(3rem, 8vw, 6rem); padding: var(--gap); background: var(--yew-deep); color: var(--on-yew-soft); font-size: 0.95rem;
+  &__name { font: 400 1.4rem/1.2 var(--display); color: var(--on-yew); }
+  ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+}
+
+.page-head { padding: clamp(2rem, 5vw, 4rem) var(--gap) clamp(1rem, 3vw, 2rem); max-width: 66rem; h1 { font-size: clamp(2rem, 1.3rem + 2.6vw, 3.4rem); } }
+
+@media (width <= 44rem) {
+  .top { justify-content: space-between;
+    nav { order: 3; width: 100%; margin: 0; }
+    ul { justify-content: space-between; gap: 0.25rem 0.75rem; font-size: 0.95rem; }
+  }
+}

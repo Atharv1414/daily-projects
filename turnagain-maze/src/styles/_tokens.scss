@@ -1,0 +1,65 @@
+// Frosted lawn, clipped yew, pale gravel, and the red of the painted gates.
+@mixin daylight {
+  --ground: #e6ede9;
+  --panel: #f7faf7;
+  --ink: #12241a;
+  --ink-soft: #47594e;
+  --line: #a9bbb0;
+  --yew: #1d4a30;
+  --yew-deep: #12351f;
+  --on-yew: #f1f5ea;
+  --on-yew-soft: #c4d6c6;
+  --gravel: #f3ead7;
+  --hedge: #1d4a30;
+  --gate: #c2301c;
+  --gate-open: #a98a5c;
+  --mound: #7fa36b;
+  --thread: #e39a00;
+  --walked: #1f5fa8;
+  --accent: #f0b429;
+  --on-accent: #1c1a08;
+  --error: #a32414;
+
+  color-scheme: light;
+}
+
+// By lantern: the gravel goes dark and the hedges catch the light.
+@mixin lantern {
+  --ground: #101a15;
+  --panel: #18261e;
+  --ink: #e8efe6;
+  --ink-soft: #a9bcae;
+  --line: #40564a;
+  --yew: #16291f;
+  --yew-deep: #0b130f;
+  --on-yew: #eef3e6;
+  --on-yew-soft: #b3c6b6;
+  --gravel: #22332a;
+  --hedge: #7fb391;
+  --gate: #ff7a5c;
+  --gate-open: #a68d62;
+  --mound: #4d6b45;
+  --thread: #ffce4f;
+  --walked: #8cc4ff;
+  --accent: #f0b429;
+  --on-accent: #1c1a08;
+  --error: #ff9c86;
+
+  color-scheme: dark;
+}
+
+:root {
+  --display: 'Young Serif', georgia, serif;
+  --text: 'Onest Variable', system-ui, sans-serif;
+  --gap: clamp(1.25rem, 4vw, 3.5rem);
+  --wide: 78rem;
+
+  @include daylight;
+
+  @media (prefers-color-scheme: dark) {
+    @include lantern;
+  }
+
+  &[data-theme='light'] { @include daylight; }
+  &[data-theme='dark'] { @include lantern; }
+}

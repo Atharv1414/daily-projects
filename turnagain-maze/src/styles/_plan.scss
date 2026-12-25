@@ -1,0 +1,42 @@
+.plan {
+  display: block; width: 100%; height: auto; overflow: visible;
+
+  path, circle { vector-effect: none; }
+  &__ground { fill: var(--gravel); }
+  &__mound { fill: var(--mound); }
+  &__mound-top { fill: none; stroke: var(--gravel); stroke-width: 0.12; }
+  &__hedge { fill: none; stroke: var(--hedge); stroke-width: 0.36; stroke-linecap: round; }
+  &__gate { fill: none; stroke-width: 0.2; }
+  &__gate--shut { stroke: var(--gate); stroke-width: 0.26; }
+  &__gate--open { stroke: var(--gate-open); stroke-width: 0.13; stroke-dasharray: 0.13 0.2; }
+  &__way-in { fill: var(--accent); }
+  &__route { fill: none; stroke-width: 0.2; stroke-linecap: round; stroke-linejoin: round; }
+  &__route--short { stroke: var(--thread); }
+  &__route--walked { stroke: var(--walked); stroke-width: 0.16; opacity: 0.85; }
+  &__route--finished { stroke: var(--walked); stroke-width: 0.46; opacity: 0.7; }
+  &__route--hint { stroke: var(--thread); stroke-dasharray: 0.02 0.36; stroke-width: 0.24; }
+  &__walker { fill: var(--gate); stroke: var(--gravel); stroke-width: 0.1; }
+  &__start { fill: var(--ink-soft); }
+  &__pick { fill: transparent; cursor: pointer; }
+
+  &--small {
+    .plan__hedge { stroke-width: 0.32; }
+    .plan__gate--shut { stroke-width: 0.46; }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .plan__route[pathLength] { stroke-dasharray: 1; animation: thread 3.2s ease-in-out both; }
+  .plan__walker { transition: cx 0.18s ease-out, cy 0.18s ease-out; }
+  .hero__maze .plan__gate--shut { animation: shut 0.7s ease-out both; }
+}
+
+@keyframes thread { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+@keyframes shut { from { opacity: 0; stroke-width: 0.9; } to { opacity: 1; } }
+
+.level { display: inline-flex; align-items: center; gap: 0.45rem; white-space: nowrap;
+  &__bushes { width: 3.6rem; height: 0.75rem; flex: none; }
+  &__bush { fill: none; stroke: currentcolor; stroke-width: 1.2; opacity: 0.75; }
+  &__bush--on { fill: currentcolor; opacity: 1; }
+}
