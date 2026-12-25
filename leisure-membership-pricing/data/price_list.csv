@@ -1,0 +1,28 @@
+centre,tier,effective_from,monthly_price
+Corvane Central,off_peak,2023-04-01,24.0
+Corvane Central,standard,2023-04-01,36.0
+Corvane Central,premium,2023-04-01,48.0
+Corvane Central,concession,2023-04-01,18.0
+Corvane Central,standard,2025-07-01,39.0
+Hollinsby,off_peak,2023-04-01,24.0
+Hollinsby,standard,2023-04-01,36.0
+Hollinsby,premium,2023-04-01,48.0
+Hollinsby,concession,2023-04-01,18.0
+Marrowfield,off_peak,2023-04-01,24.0
+Marrowfield,standard,2023-04-01,36.0
+Marrowfield,premium,2023-04-01,48.0
+Marrowfield,concession,2023-04-01,18.0
+Marrowfield,standard,2025-07-01,39.0
+Pennick Vale,off_peak,2023-04-01,24.0
+Pennick Vale,standard,2023-04-01,36.0
+Pennick Vale,premium,2023-04-01,48.0
+Pennick Vale,concession,2023-04-01,18.0
+Stanbury Cross,off_peak,2023-04-01,24.0
+Stanbury Cross,standard,2023-04-01,36.0
+Stanbury Cross,premium,2023-04-01,48.0
+Stanbury Cross,concession,2023-04-01,18.0
+Wexcombe,off_peak,2023-04-01,24.0
+Wexcombe,standard,2023-04-01,36.0
+Wexcombe,premium,2023-04-01,48.0
+Wexcombe,concession,2023-04-01,18.0
+Wexcombe,standard,2025-07-01,39.0
