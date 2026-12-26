@@ -76,8 +76,9 @@ GeneratedBook generate_book(const GeneratorOptions& options) {
                 continue;
             }
             const std::size_t slot =
-                a < largest ? a
-                            : dice.below(f.options.size() + (f.choice == Choice::Optional ? 1 : 0));
+                a < largest
+                    ? a
+                    : dice.below(f.options.size() + (f.choice == Choice::Optional ? 1U : 0U));
             if (slot >= f.options.size() && f.choice == Choice::Optional && a >= largest) continue;
             OptionId pick = f.options[slot % f.options.size()];
             while (doomed[pick] != 0) pick = f.options[dice.below(f.options.size())];

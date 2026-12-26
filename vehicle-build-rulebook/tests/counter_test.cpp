@@ -56,7 +56,7 @@ TEST(Counter, VehiclesMatchBruteForceIncludingMassLimits) {
         for (const Selection& s : vehicles) ++by_mass[static_cast<std::size_t>(mass_of(book, s))];
         for (std::size_t m = 0; m < got.histogram->size(); ++m)
             ASSERT_EQ((*got.histogram)[m], by_mass[m]);
-        with_limits += book.to_text().find("mass <=") != std::string::npos ? 1 : 0;
+        with_limits += book.to_text().find("mass <=") != std::string::npos ? 1U : 0U;
     }
     EXPECT_GT(with_limits, 10U);
 }

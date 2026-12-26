@@ -46,15 +46,15 @@ void bench_rulebook() {
     std::size_t dead_found = 0;
     for (const OptionId id : g.dead) {
         dead_found +=
-            std::ranges::any_of(h.dead, [&](const DeadOption& d) { return d.option == id; }) ? 1
-                                                                                             : 0;
+            std::ranges::any_of(h.dead, [&](const DeadOption& d) { return d.option == id; }) ? 1U
+                                                                                             : 0U;
     }
     std::size_t redundant_found = 0;
     for (const RuleId id : g.redundant) {
         redundant_found +=
             std::ranges::any_of(h.redundant, [&](const RedundantRule& r) { return r.rule == id; })
-                ? 1
-                : 0;
+                ? 1U
+                : 0U;
     }
     std::printf("full health check %.0f ms: %zu of %zu planted dead options (%zu reported), ",
                 health, dead_found, g.dead.size(), h.dead.size());
@@ -62,7 +62,7 @@ void bench_rulebook() {
                 g.redundant.size(), h.redundant.size());
     std::size_t proved = 0;
     const double proving = milliseconds([&] {
-        for (const DeadOption& d : h.dead) proved += analyser->certify(d.why).valid ? 1 : 0;
+        for (const DeadOption& d : h.dead) proved += analyser->certify(d.why).valid ? 1U : 0U;
     });
     std::printf("proofs confirmed %zu of %zu in %.0f ms\n", proved, h.dead.size(), proving);
 
@@ -128,8 +128,8 @@ void bench_solver() {
             DpllResult b;
             dpll += milliseconds([&] { b = solve_dpll(cnf, kLimit); });
             decisions += b.decisions;
-            gave_up += b.result == Result::Unknown ? 1 : 0;
-            disagreements += b.result != Result::Unknown && b.result != a ? 1 : 0;
+            gave_up += b.result == Result::Unknown ? 1U : 0U;
+            disagreements += b.result != Result::Unknown && b.result != a ? 1U : 0U;
         }
         std::printf("  %3u variables: learning %8.2f ms (%6llu conflicts)", vars, cdcl / 20,
                     static_cast<unsigned long long>(conflicts / 20));

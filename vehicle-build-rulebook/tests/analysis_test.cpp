@@ -26,8 +26,8 @@ std::size_t distance(const Rulebook& book, const Selection& a, const Selection& 
     std::size_t changes = 0;
     for (const Family& f : book.families) {
         std::size_t differ = 0;
-        for (const OptionId id : f.options) differ += a.has(id) != b.has(id) ? 1 : 0;
-        changes += f.choice == Choice::Any ? differ : (differ > 0 ? 1 : 0);
+        for (const OptionId id : f.options) differ += a.has(id) != b.has(id) ? 1U : 0U;
+        changes += f.choice == Choice::Any ? differ : (differ > 0 ? 1U : 0U);
     }
     return changes;
 }
@@ -108,7 +108,7 @@ TEST(Repair, ChangesAsFewFamiliesAsPossible) {
         ASSERT_EQ(distance(book, order, fix->build), best) << seed;
         ASSERT_NE(std::ranges::find(vehicles, fix->build), vehicles.end()) << seed;
         ASSERT_EQ(fix->changes.size(), best) << seed;
-        repaired += best > 0 ? 1 : 0;
+        repaired += best > 0 ? 1U : 0U;
     }
     EXPECT_GT(repaired, 60U);
 }
