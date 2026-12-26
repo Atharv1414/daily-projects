@@ -3,7 +3,8 @@
 import logging
 import random
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
+from dataclasses import dataclass
 from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
 from urllib.parse import urljoin, urlsplit
@@ -15,6 +16,8 @@ from .config import HttpConfig
 
 log = logging.getLogger(__name__)
 RETRY_STATUS = {408, 425, 429, 500, 502, 503, 504}
+REDIRECT_STATUS = {301, 302, 303, 307, 308}
+MAX_REDIRECTS = 5
 MAX_RETRY_AFTER_S = 120
 
 
@@ -24,6 +27,15 @@ class FetchError(Exception):
 
 class RobotsDenied(FetchError):
     pass
+
+
+@dataclass(frozen=True)
+class Page:
+    url: str  # after any redirect, so relative links resolve correctly
+    body: bytes
+    etag: str | None = None
+    last_modified: str | None = None
+    unchanged: bool = False  # the server answered 304, so there is no body
 
 
 def retry_after(value: str | None, now: datetime | None = None) -> float | None:
@@ -72,22 +84,41 @@ class Fetcher:
         self._limiter = RateLimiter(config.requests_per_second, sleep=sleep)
         self._rng = rng or random.Random()
         self._robots: dict[str, RobotFileParser] = {}
-        self.requests = self.retries = 0
+        self.requests = self.retries = self.unchanged = 0
 
     def backoff(self, attempt: int) -> float:
         """Exponential back-off with full jitter, so clients do not retry in step."""
         ceiling = min(self._config.backoff_max_s, self._config.backoff_base_s * 2**attempt)
         return self._rng.uniform(0, ceiling)
 
-    def get(self, url: str) -> bytes:
-        if self._config.respect_robots:
-            self._check_robots(url)
-        status, body = self._request(url)
-        if status != 200:
-            raise FetchError(f"{url} returned {status}")
-        return body
+    def get(self, url: str, etag: str | None = None, last_modified: str | None = None) -> Page:
+        """Fetch a page. Given its validators, the server may answer that it is unchanged.
 
-    def _request(self, url: str) -> tuple[int, bytes]:
+        Redirects are followed by hand, because each hop has to stay on the same site and be
+        allowed by robots.txt.
+        """
+        asked, host = url, urlsplit(url).netloc
+        conditions = {"If-None-Match": etag, "If-Modified-Since": last_modified}
+        headers = {k: v for k, v in conditions.items() if v}
+        for _ in range(MAX_REDIRECTS + 1):
+            if urlsplit(url).netloc != host:
+                raise FetchError(f"{asked} redirects to another site: {url}")
+            if self._config.respect_robots:
+                self._check_robots(url)
+            status, reply, body = self._request(url, headers)
+            if status == 304 and headers:
+                self.unchanged += 1
+                return Page(url, b"", etag, last_modified, unchanged=True)
+            if status == 200:
+                return Page(url, body, reply.get("ETag"), reply.get("Last-Modified"))
+            if status not in REDIRECT_STATUS or not reply.get("Location"):
+                raise FetchError(f"{url} returned {status}")
+            url, headers = urljoin(url, reply["Location"]), {}  # validators were for the old URL
+        raise FetchError(f"{asked} redirected more than {MAX_REDIRECTS} times")
+
+    def _request(
+        self, url: str, headers: Mapping[str, str] | None = None
+    ) -> tuple[int, Mapping[str, str], bytes]:
         parts = urlsplit(url)
         robots = self._robots.get(f"{parts.scheme}://{parts.netloc}")
         crawl_delay = float(robots.crawl_delay(self._config.user_agent) or 0) if robots else 0.0
@@ -100,10 +131,15 @@ class Fetcher:
             wait = None
             try:
                 with self._session.get(
-                    url, timeout=self._config.timeout_s, stream=True
+                    url,
+                    headers=headers,
+                    timeout=self._config.timeout_s,
+                    stream=True,
+                    allow_redirects=False,
                 ) as response:
                     if response.status_code not in RETRY_STATUS:
-                        return response.status_code, self._read(response, url)
+                        body = self._read(response, url)
+                        return response.status_code, response.headers, body
                     problem = f"status {response.status_code}"
                     wait = retry_after(response.headers.get("Retry-After"))
             except (
@@ -134,7 +170,7 @@ class Fetcher:
         parts = urlsplit(url)
         origin = f"{parts.scheme}://{parts.netloc}"
         if origin not in self._robots:
-            status, body = self._request(urljoin(origin, "/robots.txt"))
+            status, body = self._robots_txt(urljoin(origin, "/robots.txt"))
             parser = RobotFileParser()
             if status == 200:
                 parser.parse(body.decode("utf-8", "replace").splitlines())
@@ -145,3 +181,12 @@ class Fetcher:
             self._robots[origin] = parser
         if not self._robots[origin].can_fetch(self._config.user_agent, url):
             raise RobotsDenied(f"robots.txt does not allow {url}")
+
+    def _robots_txt(self, url: str) -> tuple[int, bytes]:
+        """RFC 9309: unlike a page, robots.txt may redirect to another host."""
+        for _ in range(MAX_REDIRECTS + 1):
+            status, reply, body = self._request(url)
+            if status not in REDIRECT_STATUS or not reply.get("Location"):
+                return status, body
+            url = urljoin(url, reply["Location"])
+        raise FetchError(f"{url}: robots.txt redirected more than {MAX_REDIRECTS} times")

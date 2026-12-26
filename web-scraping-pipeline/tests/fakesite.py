@@ -1,5 +1,6 @@
 """A local website with the same markup as the real sources, plus faults on demand."""
 
+import hashlib
 import threading
 from collections import Counter
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -46,6 +47,7 @@ def pages():
 class FakeSite:
     def __init__(self):
         self.pages, self.faults, self.hits = pages(), {}, Counter()
+        self.not_modified = Counter()
         site = self
 
         class Handler(BaseHTTPRequestHandler):
@@ -59,7 +61,15 @@ class FakeSite:
                         return
                     self.reply(status, b"", headers)
                 elif self.path in site.pages:
-                    self.reply(200, site.pages[self.path].encode(), {})
+                    body = site.pages[self.path].encode()
+                    # Like the real sites: books sends validators and quotes does not.
+                    books = self.path.startswith("/catalogue/")
+                    tag = f'"{hashlib.md5(body).hexdigest()}"' if books else None
+                    if tag and self.headers.get("If-None-Match") == tag:
+                        site.not_modified[self.path] += 1
+                        self.reply(304, b"", {"ETag": tag})
+                    else:
+                        self.reply(200, body, {"ETag": tag} if tag else {})
                 else:
                     self.reply(404, b"", {})
 

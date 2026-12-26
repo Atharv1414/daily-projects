@@ -1,3 +1,7 @@
 # Daily at 06:15. Install with: crontab -e
 # Put HARVEST_MYSQL_URL in .env (chmod 600). Overlapping runs are refused by a MySQL lock.
 15 6 * * * /path/to/web-scraping-pipeline/scripts/run_scheduled.sh
+# At 08:00, say nothing if all is well. Cron emails any output to MAILTO.
+0 8 * * * out=$(/path/to/web-scraping-pipeline/scripts/run_scheduled.sh status 2>&1) || echo "$out"
+# At 08:05, refresh the HTML report.
+5 8 * * * /path/to/web-scraping-pipeline/scripts/run_scheduled.sh report --output /path/to/report.html > /dev/null
