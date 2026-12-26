@@ -1,0 +1,19 @@
+# docker compose up: MySQL 8.4 + the API on :8000. Then `cd web && npm run dev`.
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+      MYSQL_DATABASE: app
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
+      interval: 5s
+      retries: 20
+  api:
+    build: ./api
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: mysql+pymysql://root@mysql:3306/app
+    ports: ["8000:8000"]

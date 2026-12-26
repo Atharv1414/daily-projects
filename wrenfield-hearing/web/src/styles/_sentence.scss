@@ -1,0 +1,53 @@
+.sentence { margin: 0; figcaption { font-family: var(--display); min-height: 1.6em; } }
+
+.sentence__line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.3em;
+  max-width: none;
+  margin: 0 0 0.35em;
+  font-family: var(--display); font-size: clamp(2rem, 4.4vw, 3.4rem); line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.sentence__word { display: inline-flex; }
+
+// The heaviest form of the letter sits underneath, unseen, and holds the space.
+.letter {
+  position: relative;
+  display: inline-block;
+  text-align: center;
+  &::before { content: attr(data-letters); font-weight: 850; visibility: hidden; }
+  > span { position: absolute; inset: 0; transition: font-weight 160ms linear; }
+}
+
+// Something was said here.
+.letter--lost::after {
+  content: '';
+  position: absolute;
+  inset: auto 8% 0.12em;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--right);
+}
+
+.hero { padding-block: clamp(1rem, 3vw, 2.5rem) 3rem; }
+.sentence--hero .sentence__line { font-size: clamp(3.1rem, 7.9vw, 9rem); line-height: 1.06; letter-spacing: -0.045em; }
+.sentence--hero figcaption { font-size: 1.1rem; }
+
+.hero__controls {
+  display: grid;
+  gap: 0.6rem 3rem;
+  margin-block: 1.1rem 2.4rem;
+  padding-block: 1rem 0.6rem;
+  border-block: 1px solid var(--line);
+
+  @media (width >= 46rem) { grid-template-columns: 2fr 1fr; }
+}
+
+.hero__words {
+  display: grid;
+  gap: 1.2rem 4rem;
+
+  @media (width >= 60rem) { grid-template-columns: 1.15fr 1fr; }
+  p:first-child { margin-top: 0.2rem; font-size: 1.15rem; }
+}

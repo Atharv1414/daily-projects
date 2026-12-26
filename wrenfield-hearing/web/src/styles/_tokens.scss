@@ -1,0 +1,33 @@
+// The two ear colours are the convention on every hearing chart: red for right, blue for left.
+:root {
+  --ground: #e6edef;
+  --sheet: #f8fbfb;
+  --ink: #12262b;
+  --soft: #46595e;
+  --line: #b6c5c9;
+  --right: #b3202f;
+  --left: #1c55a8;
+  --deep: #12343b;
+  --on-deep: #eaf3f4;
+  --focus: #1c55a8;
+  --display: 'Epilogue Variable', 'Helvetica Neue', sans-serif;
+  --text: 'Literata Variable', georgia, serif;
+  --gutter: clamp(1.1rem, 4vw, 4rem);
+
+  color-scheme: light;
+
+  @media (prefers-color-scheme: dark) {
+    --ground: #0d1c20;
+    --sheet: #15292e;
+    --ink: #e4eef0;
+    --soft: #a9bcc1;
+    --line: #38535a;
+    --right: #ff9d94;
+    --left: #9cc4ff;
+    --deep: #dcebed;
+    --on-deep: #10262b;
+    --focus: #9cc4ff;
+
+    color-scheme: dark;
+  }
+}

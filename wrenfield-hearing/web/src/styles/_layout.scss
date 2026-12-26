@@ -1,0 +1,41 @@
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 2rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem var(--gutter);
+  font-family: var(--display);
+  nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; align-items: center; }
+  nav a:not(.button) { padding-block: 0.4rem; text-decoration: none; }
+
+  nav a:not(.button):hover,
+  nav a:not(.button)[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.35em; }
+}
+
+.masthead__name {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-decoration: none;
+  svg { width: 2.6rem; fill: none; stroke-width: 3; }
+}
+.ear-right { stroke: var(--right); }
+.ear-left { stroke: var(--left); }
+
+main { display: block; padding: 0 var(--gutter) 5rem; }
+
+.page-head { padding-block: clamp(1.5rem, 5vw, 4rem) 1.5rem; h1 { max-width: 20ch; } p { font-size: 1.15rem; } }
+
+.footer {
+  display: grid;
+  gap: 0.5rem 3rem;
+  padding: 2rem var(--gutter) 2.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+  p { margin: 0; }
+
+  @media (width >= 60rem) { grid-template-columns: 1fr 2fr; }
+}
