@@ -1,0 +1,162 @@
+# The option rulebook for an invented 3.5 tonne van, the Harrock Carrier.
+# Masses are kilograms added to the lightest van; prices are pounds before VAT.
+rulebook "Harrock Carrier 2027"
+
+family BODY "Body" one {
+  PANEL    "Panel van"
+  CREW     "Crew van, 6 seats"             mass 95   price 2400
+  CHASSIS  "Chassis cab"                              price 0
+  LUTON    "Luton box"                     mass 330  price 7900
+  TIPPER   "Single-way tipper"             mass 365  price 8600
+  DROPSIDE "Dropside"                      mass 210  price 4700
+}
+
+family LENGTH "Wheelbase and length" one {
+  L1 "Short, 3.0 m wheelbase"
+  L2 "Medium, 3.45 m wheelbase"            mass 45   price 950
+  L3 "Long, 4.03 m wheelbase"              mass 90   price 1900
+  L4 "Extra long, 4.03 m with overhang"    mass 130  price 2700
+}
+
+family ROOF "Roof height" optional {
+  H1 "Standard roof"
+  H2 "High roof"                           mass 40   price 780
+  H3 "Super-high roof"                     mass 75   price 1450
+}
+
+family DRIVE "Power unit" one {
+  D120 "2.0 diesel, 120 hp"
+  D150 "2.0 diesel, 150 hp"                mass 10   price 1150
+  D180 "2.0 diesel twin-turbo, 180 hp"     mass 30   price 2600
+  EV52 "Electric, 52 kWh"                  mass 210  price 11800
+  EV75 "Electric, 75 kWh"                  mass 340  price 17200
+}
+
+family WHEELS "Driven wheels" one {
+  FWD "Front-wheel drive"
+  RWD "Rear-wheel drive"                   mass 60   price 900
+  AWD "All-wheel drive"                    mass 110  price 3400
+}
+
+family GEARBOX "Gearbox" one {
+  MAN6 "Six-speed manual"
+  AUT8 "Eight-speed automatic"             mass 25   price 1650
+  RED1 "Single-speed reduction gear"
+}
+
+family REARAXLE "Rear axle" one {
+  SRW "Single rear wheels"
+  DRW "Twin rear wheels"                   mass 70   price 700
+}
+
+family SIDEDOOR "Side loading door" optional {
+  SD1 "Nearside sliding door"              mass 25   price 420
+  SD2 "Sliding doors both sides"           mass 50   price 890
+}
+
+family REARDOOR "Rear doors" optional {
+  RD180 "Doors opening to 180 degrees"
+  RD270 "Doors opening to 270 degrees"     mass 6    price 260
+  TAILGATE "One-piece tailgate"            mass 12   price 310
+}
+
+family TOW "Tow bar" optional {
+  TOWF "Fixed ball"                        mass 22   price 380
+  TOWD "Detachable ball"                   mass 26   price 610
+  TOWH "Heavy-duty jaw, 3.5 t"             mass 38   price 940
+}
+
+family BATTERY "Auxiliary battery" optional {
+  BAT2  "Second battery"                   mass 24   price 290
+  BAT2H "Second battery, heavy duty"       mass 31   price 410
+}
+
+family HEATER "Cab heating" optional {
+  HPRE "Fuel-fired pre-heater"             mass 9    price 820
+  HPUMP "Heat pump"                        mass 14   price 1100
+}
+
+family SAFETY "Driver assistance" one {
+  ADAS1 "Standard assistance"
+  ADAS2 "Lane keeping and blind spot"      mass 3    price 690
+  ADAS3 "Full pack with 360 camera"        mass 6    price 1850
+}
+
+family EXTRAS "Equipment" any {
+  AIRCON   "Air conditioning"              mass 18   price 850
+  BULKHEAD "Full steel bulkhead"           mass 26   price 240
+  PLYLINE  "Ply-lined load area"           mass 42   price 390
+  ROOFRACK "Roof rack and ladder"          mass 48   price 760
+  BEACONS  "Amber beacons"                 mass 5    price 330
+  INVERTER "2.3 kW mains inverter"         mass 12   price 980
+  PTO      "Power take-off"                mass 19   price 1250
+  TAILLIFT "500 kg tail lift"              mass 155  price 3200
+  FRIDGE   "Refrigerated load area"        mass 140  price 6900
+  ALARM    "Perimeter alarm"           mass 2    price 280
+  TACHO    "Digital tachograph"            mass 3    price 640
+  SPARE    "Full-size spare wheel"         mass 27   price 160
+}
+
+# --- Bodies -----------------------------------------------------------------
+rule B01 "Only vans with a metal roof have a choice of roof height": PANEL | CREW <-> H1 | H2 | H3;
+rule B02 "The Luton box needs the longer frames": LUTON -> L3 | L4;
+rule B03 "The tipper body is made for one frame length": TIPPER -> L2;
+rule B04 "The crew van needs room behind the second row": CREW -> !L1;
+rule B05 "The super-high roof is not made on the short van": H3 -> L3 | L4;
+rule B06 "Rear overhang and a standard roof fail the wind test": L4 & PANEL -> H2 | H3;
+rule B07 "Conversions are built on the rear-drive frame": LUTON | TIPPER | DROPSIDE -> RWD | AWD;
+rule B08 "Rear doors are fitted to closed vans only": RD180 | RD270 | TAILGATE <-> PANEL | CREW;
+rule B09 "Side doors are fitted to closed vans only": SD1 | SD2 -> PANEL | CREW;
+rule B10 "The one-piece tailgate is only made for low roofs": TAILGATE -> H1;
+rule B11 "The crew van needs a nearside door for the second row": CREW -> SD1 | SD2;
+
+# --- Power and drive ---------------------------------------------------------
+rule P01 "Electric vans have a reduction gear, diesels do not": EV52 | EV75 <-> RED1;
+rule P02 "The 180 hp engine is only sold with the automatic": D180 -> AUT8;
+rule P03 "All-wheel drive needs the torque of the larger diesels": AWD -> D150 | D180;
+rule P04 "The electric motor sits on the front axle": EV52 | EV75 -> FWD;
+rule P05 "The large battery does not fit the short frame": EV75 -> !L1;
+rule P06 "Twin rear wheels need a driven rear axle": DRW -> RWD | AWD;
+rule P07 "The extra-long frame needs twin rear wheels when driven from the rear": L4 & RWD -> DRW;
+rule P08 "The power take-off bolts to the manual gearbox": PTO -> MAN6;
+rule P09 "The power take-off needs at least 150 hp": PTO -> D150 | D180;
+rule P10 "All-wheel drive shares its front shaft with single rear wheels only": AWD -> SRW;
+
+# --- Towing ------------------------------------------------------------------
+rule T01 "The heavy-duty jaw needs 180 hp and a driven rear axle": TOWH -> D180 & (RWD | AWD);
+rule T02 "Towing 3.5 t brings the van under tachograph rules": TOWH -> TACHO;
+rule T03 "The tail lift hangs where a tow bar would go": TAILLIFT -> !(TOWF | TOWD | TOWH);
+rule T04 "The fixed ball fouls the one-piece tailgate": !(TOWF & TAILGATE);
+rule T05 "Electric vans are not approved for towing with twin wheels": TOWF & DRW -> !(EV52 | EV75);
+
+# --- Electrics ----------------------------------------------------------------
+rule E01 "The inverter would flatten a single battery": INVERTER -> BAT2 | BAT2H;
+rule E02 "The tail lift needs the heavy-duty battery": TAILLIFT -> BAT2H;
+rule E03 "The second battery sits where the short electric van has its inverter": !(BAT2 & EV52 & L1);
+rule E04 "There is no fuel to burn in an electric van": HPRE -> !(EV52 | EV75);
+rule E05 "The heat pump is part of the electric drivetrain": HPUMP -> EV52 | EV75;
+rule E06 "The alternator can run three heavy loads at once": atmost 3 (AIRCON, INVERTER, FRIDGE, TAILLIFT, HPRE);
+rule E07 "Beacons are wired through the assistance pack's controller": BEACONS -> ADAS2 | ADAS3;
+
+# --- Equipment ----------------------------------------------------------------
+rule X01 "The fridge is built into a high, closed load area": FRIDGE -> PANEL & (H2 | H3) & BULKHEAD;
+rule X02 "The fridge lining replaces the ply": !(FRIDGE & PLYLINE);
+rule X03 "Ply lining is for closed vans": PLYLINE -> PANEL | CREW;
+rule X04 "The roof rack will not clear a depot door on the super-high roof": ROOFRACK -> H1 | H2;
+rule X05 "The 360 camera cannot see past a ladder": !(ADAS3 & ROOFRACK);
+rule X06 "The tail lift is made for box bodies and tall vans": TAILLIFT -> LUTON | (PANEL & (H2 | H3));
+rule X07 "The spare wheel goes where the large battery is": SPARE -> !EV75;
+rule X08 "The refrigerated van needs doors that seal": FRIDGE -> RD270;
+rule X09 "The 270 degree doors swing into a side-hung ladder": RD270 -> !ROOFRACK;
+rule X10 "The refrigerated van cannot carry a roof rack": FRIDGE -> !ROOFRACK;
+
+# --- Weight -------------------------------------------------------------------
+rule W01 "At least 900 kg must be left for goods": mass <= 760;
+rule W02 "Front-drive vans carry less on the rear axle": FWD -> mass <= 640;
+
+# --- Changes during the model year ----------------------------------------------
+rule C01 "General Safety Regulation: vans registered from March need the assistance pack": ADAS2 | ADAS3 from 2027-03-01;
+rule C02 "The 120 hp engine ends production": !D120 from 2027-07-01;
+rule C03 "New spring rate cuts the front-drive limit": FWD -> mass <= 560 from 2027-03-01;
+rule C04 "Tail lifts wait for the new body controller": TAILLIFT -> D180 until 2027-06-30;
+rule C05 "The spare wheel moves inside on all-wheel drive": SPARE & AWD -> BULKHEAD from 2027-03-01;
