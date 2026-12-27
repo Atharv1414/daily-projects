@@ -1,0 +1,10 @@
+shadow_settlement:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: target/warehouse.duckdb
+      threads: 4
+      settings:
+        # A build that needs more scratch space than this fails, instead of filling the disk.
+        max_temp_directory_size: 2GB

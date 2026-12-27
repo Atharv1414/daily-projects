@@ -1,0 +1,4 @@
+loss_class,class_name,share_pct,base_factor
+LVD,Low voltage household,78,1.085
+LVB,Low voltage business,17,1.070
+HVB,High voltage business,5,1.032

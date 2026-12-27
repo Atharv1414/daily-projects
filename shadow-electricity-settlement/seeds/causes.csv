@@ -1,0 +1,7 @@
+cause_code,cause_order,cause_name,what_to_send
+after_loss,1,Customer had left,Date the new supplier took over
+missing,2,Customer missing,Date we took over the supply
+faulty_read,3,Impossible read used,The read and the capacity of the supply
+estimate_used,4,Estimate used although a read was sent,Receipt for the read file
+old_read,5,Old version of a read used,Receipt for the corrected file
+loss_class,6,Wrong loss class,Connection agreement showing the voltage

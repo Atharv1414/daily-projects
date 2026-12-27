@@ -1,0 +1,8 @@
+version: 2
+
+exposures:
+  - name: settlement_charts
+    type: analysis
+    description: The three charts in the README, drawn by scripts/charts.py.
+    owner: {name: Atharv Patil, email: noreply@users.noreply.github.com}
+    depends_on: [ref('mart_cause_summary'), ref('mart_claims'), ref('mart_read_performance')]

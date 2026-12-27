@@ -1,0 +1,123 @@
+version: 2
+
+models:
+  - name: int_working_days
+    description: Calendar with a running count of working days in England and Wales.
+    columns:
+      - name: calendar_date
+        data_tests: [unique, not_null]
+  - name: int_run_calendar
+    description: When each day is settled each time, and the last day for data.
+    data_tests:
+      - unique_combination:
+          arguments: {columns: [settlement_date, run_code]}
+  - name: int_loss_factors
+    description: The loss factor each run should use, given what had been published.
+    data_tests:
+      - unique_combination:
+          arguments: {columns: [settlement_date, run_code, loss_class, band]}
+  - name: int_rates
+    description: Everything a kilowatt-hour is multiplied by, per region, class, half-hour and run.
+    data_tests:
+      - unique_combination:
+          arguments: {columns: [settlement_date, run_code, region_code, loss_class, period_no]}
+  - name: int_shadow_inputs
+    description: Our own version of the agent's detail report. Incremental, because a run is frozen by its cut-off.
+    data_tests:
+      - unique_combination:
+          arguments: {columns: [settlement_date, run_code, meter_id]}
+  - name: int_meter_day_energy
+    description: Metered energy for every file, and for the estimate, of each meter-day.
+  - name: int_detail_differences
+    description: Meter-days where the agent's detail report and ours disagree.
+  - name: int_difference_periods
+    description: Both versions of each disagreement per half-hour.
+    columns:
+      - name: our_mwh_per_kwh
+        data_tests: [not_null]
+      - name: charged_mwh_per_kwh
+        data_tests: [not_null]
+      - name: our_kwh
+        data_tests: [not_null]
+      - name: charged_kwh
+        data_tests: [not_null]
+
+unit_tests:
+  - name: working_days_skip_weekends_and_christmas
+    model: int_working_days
+    overrides:
+      vars: {start_date: "2025-12-29", days: -475}
+    given:
+      - input: ref('bank_holidays')
+        rows:
+          - {holiday_on: "2025-12-25"}
+          - {holiday_on: "2025-12-26"}
+          - {holiday_on: "2026-01-01"}
+    expect:
+      rows:
+        - {calendar_date: "2025-12-15", is_working_day: true, working_day_no: 1}
+        - {calendar_date: "2025-12-16", is_working_day: true, working_day_no: 2}
+        - {calendar_date: "2025-12-17", is_working_day: true, working_day_no: 3}
+        - {calendar_date: "2025-12-18", is_working_day: true, working_day_no: 4}
+        - {calendar_date: "2025-12-19", is_working_day: true, working_day_no: 5}
+        - {calendar_date: "2025-12-20", is_working_day: false, working_day_no: 5}
+        - {calendar_date: "2025-12-21", is_working_day: false, working_day_no: 5}
+        - {calendar_date: "2025-12-22", is_working_day: true, working_day_no: 6}
+        - {calendar_date: "2025-12-23", is_working_day: true, working_day_no: 7}
+        - {calendar_date: "2025-12-24", is_working_day: true, working_day_no: 8}
+        - {calendar_date: "2025-12-25", is_working_day: false, working_day_no: 8}
+        - {calendar_date: "2025-12-26", is_working_day: false, working_day_no: 8}
+        - {calendar_date: "2025-12-27", is_working_day: false, working_day_no: 8}
+        - {calendar_date: "2025-12-28", is_working_day: false, working_day_no: 8}
+        - {calendar_date: "2025-12-29", is_working_day: true, working_day_no: 9}
+        - {calendar_date: "2025-12-30", is_working_day: true, working_day_no: 10}
+        - {calendar_date: "2025-12-31", is_working_day: true, working_day_no: 11}
+        - {calendar_date: "2026-01-01", is_working_day: false, working_day_no: 11}
+        - {calendar_date: "2026-01-02", is_working_day: true, working_day_no: 12}
+        - {calendar_date: "2026-01-03", is_working_day: false, working_day_no: 12}
+
+  - name: a_run_uses_the_loss_factor_known_at_its_cutoff
+    model: int_loss_factors
+    given:
+      - input: ref('int_run_calendar')
+        rows:
+          - {settlement_date: "2025-09-30", run_code: RF, cutoff_on: "2026-11-01"}
+          - {settlement_date: "2025-10-02", run_code: SF, cutoff_on: "2025-10-20"}
+          - {settlement_date: "2025-10-02", run_code: R2, cutoff_on: "2026-01-20"}
+      - input: ref('raw_loss_factors')
+        rows:
+          - {loss_class: HVB, band: day, valid_from: "2025-04-01", published_on: "2025-02-10", loss_factor: 1.03}
+          - {loss_class: HVB, band: day, valid_from: "2025-10-01", published_on: "2025-08-20", loss_factor: 1.05}
+          - {loss_class: HVB, band: day, valid_from: "2025-10-01", published_on: "2025-12-05", loss_factor: 1.04}
+    expect:
+      rows:
+        - {settlement_date: "2025-09-30", run_code: RF, loss_factor: 1.03}
+        - {settlement_date: "2025-10-02", run_code: SF, loss_factor: 1.05}
+        - {settlement_date: "2025-10-02", run_code: R2, loss_factor: 1.04}
+
+  - name: shadow_uses_the_newest_read_in_time_and_only_our_customers
+    model: int_shadow_inputs
+    overrides:
+      macros: {is_incremental: false}
+    given:
+      - input: ref('int_run_calendar')
+        rows:
+          - {settlement_date: "2025-10-02", run_code: SF, run_on: "2025-10-24", cutoff_on: "2025-10-22"}
+          - {settlement_date: "2025-10-02", run_code: R1, run_on: "2025-11-26", cutoff_on: "2025-11-24"}
+      - input: ref('raw_registrations')
+        rows:
+          - {meter_id: 1, supply_from: "2024-04-01", supply_to: null}
+          - {meter_id: 2, supply_from: "2024-04-01", supply_to: "2025-10-02"}
+          - {meter_id: 3, supply_from: "2025-10-02", supply_to: null}
+          - {meter_id: 4, supply_from: "2025-10-03", supply_to: null}
+      - input: ref('stg_read_files')
+        rows:
+          - {file_id: a1, meter_id: 1, settlement_date: "2025-10-02", version_no: 1, received_on: "2025-10-03"}
+          - {file_id: a2, meter_id: 1, settlement_date: "2025-10-02", version_no: 2, received_on: "2025-11-01"}
+          - {file_id: c1, meter_id: 3, settlement_date: "2025-10-02", version_no: 1, received_on: "2025-10-22"}
+    expect:
+      rows:
+        - {run_code: SF, meter_id: 1, file_id: a1}
+        - {run_code: R1, meter_id: 1, file_id: a2}
+        - {run_code: SF, meter_id: 3, file_id: c1}
+        - {run_code: R1, meter_id: 3, file_id: c1}

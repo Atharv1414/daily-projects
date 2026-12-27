@@ -1,0 +1,45 @@
+name: shadow_settlement
+version: "1.0.0"
+config-version: 2
+profile: shadow_settlement
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+analysis-paths: ["analyses"]
+target-path: target
+clean-targets: ["target"]
+
+vars:
+  # Eight weeks of supply. The clocks go back inside them, on 26 October 2025 (50 half-hours).
+  start_date: "2025-09-15"
+  days: 56
+  meters: 800
+  # Runs published up to this day are visible. Used to rehearse incremental loads.
+  as_at: "2026-12-24"
+  # Data must be with the settlement agent this many working days before a run is published.
+  cutoff_working_days: 2
+  # No supply on the books can draw more than this in half an hour. Above it, the unit is wrong.
+  max_kwh_per_period: 1000
+  # Claims below this are listed but not worth a letter.
+  materiality_gbp: 25
+
+seeds:
+  shadow_settlement:
+    +schema: raw
+
+models:
+  shadow_settlement:
+    generated:
+      +materialized: table
+      +schema: raw
+    staging:
+      +materialized: table
+      +schema: staging
+    intermediate:
+      +materialized: table
+      +schema: intermediate
+    marts:
+      +materialized: table
+      +schema: marts

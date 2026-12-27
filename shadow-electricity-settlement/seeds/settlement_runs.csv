@@ -1,0 +1,7 @@
+run_code,run_order,working_days,run_name,actual_energy_target_pct
+II,1,5,Interim information,
+SF,2,16,Initial settlement,90
+R1,3,39,First reconciliation,93
+R2,4,84,Second reconciliation,96
+R3,5,154,Third reconciliation,98
+RF,6,292,Final reconciliation,99

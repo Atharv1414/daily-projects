@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: sim_periods
+    description: Half-hours numbered by UK date. 48 a day, 50 when the clocks go back.
+    data_tests:
+      - unique_combination:
+          arguments: {columns: [settlement_date, period_no]}
+  - name: sim_weather
+    description: Daily mean temperature by region.
+  - name: sim_meters
+    description: The truth about every supply. Never read by the staging, intermediate or mart models.
+    columns:
+      - name: meter_id
+        data_tests: [unique, not_null]
+  - name: sim_half_hours
+    description: What every customer really used. Only tests compare against it.
+  - name: sim_faults
+    description: Mistakes planted in the settlement agent's records. Only tests compare against it.
+  - name: raw_standard_profiles
+    description: Published typical shape of use, for estimates.
+  - name: raw_registrations
+    description: Our own customer book.
+    columns:
+      - name: meter_id
+        data_tests: [unique, not_null]
+  - name: raw_read_files
+    description: One file per meter, day and version, as received, with repeats and errors.
+  - name: raw_loss_factors
+    description: Published loss factors, with the day they apply from and the day they were published.
+  - name: raw_correction_factors
+    description: Scales every supplier's volume so that a region adds up to the energy that entered it.
+  - name: raw_system_prices
+    description: Price for being short or long, per half-hour.
+  - name: raw_settlement_detail
+    description: Which meters, loss classes and read files the agent used, per run.
+    data_tests:
+      - unique_combination:
+          arguments: {columns: [settlement_date, run_code, meter_id]}
+  - name: raw_settlement_statement
+    description: The bill, by region, half-hour and run.
+    data_tests:
+      - unique_combination:
+          arguments: {columns: [settlement_date, run_code, region_code, period_no]}
+  - name: raw_contracts
+    description: Energy bought in advance.

@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: stg_read_checks
+    description: Every read file once, with the reason if it cannot be used.
+    columns:
+      - name: file_id
+        data_tests: [unique, not_null]
+      - name: meter_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('raw_registrations'), field: meter_id}
+  - name: stg_read_files
+    description: Read files that can be used for settlement.
+  - name: stg_readings
+    description: One row per file and half-hour, including files that were refused.
+  - name: stg_estimates
+    description: Use per meter and half-hour when there is no read.
+
+unit_tests:
+  - name: read_files_are_checked_once_each
+    model: stg_read_checks
+    given:
+      - input: ref('sim_periods')
+        rows:
+          - {settlement_date: "2025-09-15", period_no: 1}
+          - {settlement_date: "2025-09-15", period_no: 2}
+      - input: ref('raw_registrations')
+        rows:
+          - {meter_id: 1, assumed_annual_kwh: 3650}
+      - input: ref('raw_read_files')
+        format: sql
+        rows: |
+          select 'good' as file_id, 1 as meter_id, date '2025-09-15' as settlement_date, 1 as version_no, date '2025-09-17' as received_on, [5.0, 5.0] as readings_kwh
+          union all select 'good', 1, date '2025-09-15', 1, date '2025-09-16', [5.0, 5.0]
+          union all select 'short', 1, date '2025-09-15', 1, date '2025-09-16', [5.0]
+          union all select 'negative', 1, date '2025-09-15', 1, date '2025-09-16', [5.0, -1.0]
+          union all select 'huge', 1, date '2025-09-15', 1, date '2025-09-16', [5.0, 5000.0]
+          union all select 'watts', 1, date '2025-09-15', 1, date '2025-09-16', [600.0, 600.0]
+    expect:
+      rows:
+        - {file_id: good, times_received: 2, received_on: "2025-09-16", reject_reason: null}
+        - {file_id: short, times_received: 1, received_on: "2025-09-16", reject_reason: wrong number of half-hours}
+        - {file_id: negative, times_received: 1, received_on: "2025-09-16", reject_reason: negative use}
+        - {file_id: huge, times_received: 1, received_on: "2025-09-16", reject_reason: more than any supply can draw}
+        - {file_id: watts, times_received: 1, received_on: "2025-09-16", reject_reason: a hundred times the usual use}

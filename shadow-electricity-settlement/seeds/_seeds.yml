@@ -1,0 +1,23 @@
+version: 2
+
+seeds:
+  - name: settlement_runs
+    description: >
+      The six times each day is settled. Working days follow the classic GB timetable. The targets
+      for energy settled on real reads are this project's own, not an industry obligation.
+    config:
+      column_types: {actual_energy_target_pct: double}
+    columns:
+      - name: run_code
+        data_tests: [unique, not_null]
+  - name: bank_holidays
+    description: England and Wales, for counting working days.
+    columns:
+      - name: holiday_on
+        data_tests: [unique, not_null]
+  - name: regions
+    description: Three of the 14 regions (grid supply point groups) of Great Britain.
+  - name: loss_classes
+    description: Energy lost in the wires on the way to the meter depends on the voltage.
+  - name: causes
+    description: Why a statement can differ from our own calculation, and the evidence for a claim.

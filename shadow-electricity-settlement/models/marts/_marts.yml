@@ -1,0 +1,145 @@
+version: 2
+
+models:
+  - name: fct_settlement
+    description: Charged and shadow volume per region, half-hour and run.
+    data_tests:
+      - unique_combination:
+          arguments: {columns: [settlement_date, run_code, region_code, period_no]}
+    columns:
+      - name: charged_mwh
+        data_tests: [not_null]
+      - name: overcharged_gbp
+        description: Positive when we were charged too much. Can be negative for an overcharged volume when the price is negative.
+        data_tests: [not_null]
+  - name: fct_difference
+    description: Each disagreement with the agent, split into causes that add up.
+    data_tests:
+      - unique_combination:
+          arguments: {columns: [settlement_date, run_code, meter_id, cause_code]}
+    columns:
+      - name: cause_code
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('causes'), field: cause_code}
+  - name: mart_claims
+    description: The work list. One row per meter, cause and unbroken stretch of days.
+    columns:
+      - name: next_step
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["tell the agent: we owe", raise a formal dispute, correct in the next run]
+  - name: mart_cause_summary
+    description: Overcharges and undercharges by cause and run.
+  - name: mart_run_movement
+    description: Why the correct bill for the same days changes from run to run.
+  - name: mart_read_performance
+    description: Share of energy settled on real reads, by run.
+    columns:
+      - name: our_actual_share
+        data_tests: [not_null]
+  - name: mart_unread_meters
+    description: Meters without reads, by the energy left on estimates.
+    columns:
+      - name: priority
+        data_tests: [unique]
+  - name: mart_daily_position
+    description: Energy bought in advance against energy charged, by day, latest run.
+    columns:
+      - name: settlement_date
+        data_tests: [unique, not_null]
+  - name: mart_unexplained
+    description: Difference on the bill less the causes found. Should be nothing.
+
+unit_tests:
+  - name: a_difference_splits_into_energy_then_loss
+    model: fct_difference
+    given:
+      - input: ref('int_difference_periods')
+        rows:
+          # An estimate of 30 instead of a read of 20, and a loss factor of 1.75 instead of 1.5.
+          - {settlement_date: "2025-10-02", run_code: SF, meter_id: 1, is_ours: true, is_charged: true, our_file_id: a, charged_file_id: null, our_kwh: 20, charged_kwh: 30, our_mwh_per_kwh: 1.5, charged_mwh_per_kwh: 1.75, system_price_gbp_per_mwh: 10}
+          # Both on an estimate, with a different loss class.
+          - {settlement_date: "2025-10-02", run_code: SF, meter_id: 4, is_ours: true, is_charged: true, our_file_id: null, charged_file_id: null, our_kwh: 8, charged_kwh: 8, our_mwh_per_kwh: 1.0, charged_mwh_per_kwh: 1.5, system_price_gbp_per_mwh: 10}
+          # A customer who had left.
+          - {settlement_date: "2025-10-02", run_code: SF, meter_id: 2, is_ours: false, is_charged: true, our_file_id: null, charged_file_id: b, our_kwh: 0, charged_kwh: 5, our_mwh_per_kwh: 1.0, charged_mwh_per_kwh: 1.0, system_price_gbp_per_mwh: 10}
+          # A read we refused.
+          - {settlement_date: "2025-10-02", run_code: SF, meter_id: 3, is_ours: true, is_charged: true, our_file_id: null, charged_file_id: c, our_kwh: 4, charged_kwh: 4000, our_mwh_per_kwh: 1.0, charged_mwh_per_kwh: 1.0, system_price_gbp_per_mwh: 1}
+      - input: ref('int_detail_differences')
+        rows:
+          - {settlement_date: "2025-10-02", run_code: SF, meter_id: 1, is_ours: true, charged_file_id: null}
+          - {settlement_date: "2025-10-02", run_code: SF, meter_id: 2, is_ours: false, charged_file_id: b}
+          - {settlement_date: "2025-10-02", run_code: SF, meter_id: 3, is_ours: true, charged_file_id: c}
+          - {settlement_date: "2025-10-02", run_code: SF, meter_id: 4, is_ours: true, charged_file_id: null}
+      - input: ref('stg_read_checks')
+        format: sql
+        rows: |
+          select 'b' as file_id, cast(null as varchar) as reject_reason
+          union all select 'c', 'a hundred times the usual use'
+    expect:
+      rows:
+        - {meter_id: 1, cause_code: estimate_used, overcharged_gbp: 150}
+        - {meter_id: 1, cause_code: loss_class, overcharged_gbp: 75}
+        - {meter_id: 2, cause_code: after_loss, overcharged_gbp: 50}
+        - {meter_id: 3, cause_code: faulty_read, overcharged_gbp: 3996}
+        - {meter_id: 4, cause_code: loss_class, overcharged_gbp: 40}
+
+  - name: a_gap_in_the_days_starts_a_new_claim
+    model: mart_claims
+    overrides:
+      vars: {as_at: "2026-11-30", materiality_gbp: 25}
+    given:
+      - input: ref('int_run_calendar')
+        rows:
+          - {settlement_date: "2025-10-01", run_code: RF, run_order: 6}
+          - {settlement_date: "2025-10-02", run_code: RF, run_order: 6}
+          - {settlement_date: "2025-10-02", run_code: R3, run_order: 5}
+          - {settlement_date: "2025-10-04", run_code: R3, run_order: 5}
+      - input: ref('settlement_runs')
+        rows:
+          - {run_code: RF, run_order: 6, working_days: 2}
+      - input: ref('int_working_days')
+        rows:
+          - {calendar_date: "2025-10-01", is_working_day: true, working_day_no: 1}
+          - {calendar_date: "2025-10-02", is_working_day: true, working_day_no: 2}
+          - {calendar_date: "2025-10-04", is_working_day: true, working_day_no: 3}
+          - {calendar_date: "2026-11-25", is_working_day: true, working_day_no: 4}
+          - {calendar_date: "2026-12-01", is_working_day: true, working_day_no: 5}
+      - input: ref('causes')
+        rows:
+          - {cause_code: loss_class, cause_name: Wrong loss class, what_to_send: proof}
+      - input: ref('fct_difference')
+        rows:
+          - {settlement_date: "2025-10-01", run_code: RF, meter_id: 1, cause_code: loss_class, overcharged_mwh: 1, overcharged_gbp: 10}
+          - {settlement_date: "2025-10-02", run_code: RF, meter_id: 1, cause_code: loss_class, overcharged_mwh: 1, overcharged_gbp: 20}
+          - {settlement_date: "2025-10-02", run_code: R3, meter_id: 1, cause_code: loss_class, overcharged_mwh: 9, overcharged_gbp: 99}
+          - {settlement_date: "2025-10-04", run_code: R3, meter_id: 1, cause_code: loss_class, overcharged_mwh: 1, overcharged_gbp: 12}
+    expect:
+      rows:
+        - {from_date: "2025-10-01", to_date: "2025-10-02", days: 2, overcharged_gbp: 30, open_gbp: 0, is_worth_a_letter: true, next_step: raise a formal dispute}
+        - {from_date: "2025-10-04", to_date: "2025-10-04", days: 1, overcharged_gbp: 12, open_gbp: 12, is_worth_a_letter: false, next_step: correct in the next run}
+
+  - name: actual_share_is_a_ratio_of_energy
+    model: mart_read_performance
+    given:
+      - input: ref('int_shadow_inputs')
+        rows:
+          - {settlement_date: "2025-10-01", run_code: SF, meter_id: 1, file_id: a}
+          - {settlement_date: "2025-10-01", run_code: SF, meter_id: 2, file_id: null}
+      - input: ref('int_meter_day_energy')
+        rows:
+          - {meter_id: 1, settlement_date: "2025-10-01", file_id: a, kwh: 90}
+          - {meter_id: 1, settlement_date: "2025-10-01", file_id: null, kwh: 500}
+          - {meter_id: 2, settlement_date: "2025-10-01", file_id: null, kwh: 10}
+      - input: ref('raw_settlement_detail')
+        rows:
+          - {settlement_date: "2025-10-01", run_code: SF, meter_id: 2, file_id: null}
+          - {settlement_date: "2025-10-01", run_code: SF, meter_id: 1, file_id: a}
+      - input: ref('settlement_runs')
+        rows:
+          - {run_code: SF, run_order: 2, actual_energy_target_pct: 91}
+    expect:
+      rows:
+        - {run_code: SF, our_actual_share: 0.9, agent_actual_share: 0.9, meets_target: false}
