@@ -1,0 +1,51 @@
+// Who may see what about a student. Northmoor College Group (fictional).
+// a + b  either     a & b  both     a - b  a, but not b     a->b  follow a, then ask b
+
+type user
+
+type group {
+    relation member: user | group#member
+}
+
+type trust {
+    relation data_protection_officer: user | group#member
+}
+
+type college {
+    relation trust: trust
+    relation principal: user
+    relation staff: user | group#member
+    relation safeguarding_lead: user | group#member
+    relation safeguarding_trained: user | group#member
+}
+
+type department {
+    relation college: college
+    relation head: user
+}
+
+type course {
+    relation department: department
+    relation teacher: user | group#member
+    permission teach = teacher + department->head
+}
+
+type student {
+    relation college: college
+    relation course: course
+    relation self: user
+    relation tutor: user
+
+    // Ends on the student's 18th birthday, unless the student agrees to keep it.
+    relation guardian: user
+
+    // Staff who are family or have another personal interest.
+    relation conflict: user
+
+    permission view_profile = self + guardian + tutor + course->teach + college->staff
+    permission view_attendance = self + guardian + tutor + course->teach + college->principal
+    permission edit_marks = course->teach - conflict
+    permission view_safeguarding =
+        ((tutor & college->safeguarding_trained) + college->safeguarding_lead) - conflict
+    permission export_record = self + (college->principal - conflict)
+}

@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>gatehouse</AssemblyName>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="Gatehouse.Core" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Gatehouse.Storage\Gatehouse.Storage.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\policy\*" LinkBase="policy" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Pure rules: no database, no clock, no web. Shared settings come from Directory.Build.props. -->
+
+</Project>

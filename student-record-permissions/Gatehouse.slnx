@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Gatehouse.Core/Gatehouse.Core.csproj" />
+    <Project Path="src/Gatehouse.Storage/Gatehouse.Storage.csproj" />
+    <Project Path="src/Gatehouse.Api/Gatehouse.Api.csproj" />
+    <Project Path="src/Gatehouse.Cli/Gatehouse.Cli.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Gatehouse.Tests/Gatehouse.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,55 @@
+// Example cases. Run with: gatehouse test policy/college.gate policy/college.tests
+now 2026-10-05
+
+scenario A teacher sees students on the course, not others
+given course:maths#teacher@user:amira
+given student:s1#course@course:maths
+allow user:amira view_attendance student:s1
+allow user:amira edit_marks student:s1
+deny user:amira view_attendance student:s2
+deny user:amira view_safeguarding student:s1
+
+scenario A head of department teaches every course in it
+given department:science#head@user:hugh
+given course:physics#department@department:science
+given student:s1#course@course:physics
+allow user:hugh edit_marks student:s1
+
+scenario Cover teaching ends by itself
+given course:maths#teacher@user:cover until 2026-10-05
+given course:art#teacher@user:cover until 2026-10-06
+given student:s1#course@course:maths
+given student:s2#course@course:art
+deny user:cover view_attendance student:s1
+allow user:cover view_attendance student:s2
+
+scenario Safeguarding notes need training and a tutor group, or the lead role
+given student:s1#college@college:north
+given student:s1#tutor@user:tess
+given student:s1#tutor@user:tom
+given college:north#safeguarding_trained@group:trained#member
+given group:trained#member@user:tess
+given group:trained#member@user:other
+given college:north#safeguarding_lead@user:lena
+allow user:tess view_safeguarding student:s1
+deny user:tom view_safeguarding student:s1
+deny user:other view_safeguarding student:s1
+allow user:lena view_safeguarding student:s1
+
+scenario Family never sees safeguarding notes, whatever their job
+given student:s1#college@college:north
+given college:north#safeguarding_lead@user:lena
+given student:s1#conflict@user:lena
+deny user:lena view_safeguarding student:s1
+
+scenario A parent's access stops at 18
+given student:s1#guardian@user:mum until 2027-01-01
+given student:s2#guardian@user:mum until 2026-09-01
+allow user:mum view_attendance student:s1
+deny user:mum view_attendance student:s2
+deny user:mum view_safeguarding student:s1
+
+scenario Leads of one college do not see another college
+given college:north#safeguarding_lead@user:lena
+given student:s9#college@college:south
+deny user:lena view_safeguarding student:s9
