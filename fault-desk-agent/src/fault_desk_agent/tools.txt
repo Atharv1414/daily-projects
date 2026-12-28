@@ -1,0 +1,234 @@
+# name | domain | risk | table or effect | parameters | description
+# Parameters ending in ? are optional. Risk: read, change (one customer), major (many customers, needs a person).
+
+# --- customers and lines
+get_line | access | read | lines | customer_id | Return the broadband line that serves a customer, with its terminal, port, card and site.
+list_lines | access | read | lines | site_id? port_id? | List broadband lines, filtered by site or port.
+get_line_profile | access | read | profiles | line_id | Return the speed profile applied to a line and the package it was sold with.
+list_line_profiles | access | read | profiles | site_id? | List speed profiles applied to lines at a site.
+get_customer | customers | read | customers | customer_id | Return a customer's name, contact preference and segment.
+search_customers | customers | read | customers | name? postcode? | Search customers by name or postcode.
+get_account | billing | read | accounts | customer_id | Return account standing: active, suspended or closed, with any overdue balance.
+list_accounts | billing | read | accounts | status? | List accounts by standing.
+get_priority_flag | customers | read | priority | customer_id | Return whether a customer has a telecare alarm or medical equipment that depends on the line.
+list_priority_customers | customers | read | priority | site_id? | List customers at a site who depend on the line for telecare or medical equipment.
+get_contact_history | customers | read | contacts | customer_id | Return recent calls, chats and emails with a customer.
+list_complaints | customers | read | complaints | status? | List open or closed complaints.
+get_complaint | customers | read | complaints | complaint_id | Return one complaint with its timeline.
+get_consent | customers | read | consents | customer_id | Return marketing and data-sharing consents.
+get_household | customers | read | households | customer_id | Return the products held at one address.
+
+# --- fibre access network
+get_ont | access | read | onts | ont_id | Return optical network terminal state, received power in dBm and the last reason it went down.
+list_onts | access | read | onts | port_id? state? | List optical network terminals on a port, optionally by state.
+get_ont_ethernet | access | read | ont_ethernet | ont_id | Return the state of the terminal's Ethernet sockets.
+get_ont_inventory | access | read | ont_inventory | ont_id | Return terminal make, model, serial number and age.
+get_pon_port | access | read | pon_ports | port_id | Return a passive optical port with how many terminals are registered and how many are offline.
+list_pon_ports | access | read | pon_ports | card_id? site_id? | List passive optical ports on a card or site.
+get_line_card | access | read | cards | card_id | Return line card state, temperature and whether a spare is fitted.
+list_line_cards | access | read | cards | olt_id? | List line cards in an optical line terminal.
+get_olt | access | read | olts | olt_id | Return optical line terminal state, uptime and software version.
+list_olts | access | read | olts | site_id? | List optical line terminals at a site.
+get_splitter | access | read | splitters | splitter_id | Return a street splitter with its location and ratio.
+list_splitters | access | read | splitters | site_id? | List street splitters fed from a site.
+get_fibre_route | access | read | routes | route_id | Return a duct route and the cables in it.
+get_cabinet | access | read | cabinets | cabinet_id | Return a street cabinet and its door alarm.
+get_otdr_trace | access | read | otdr | port_id | Return the latest light-pulse trace with distances to each reflection.
+get_vlan | access | read | vlans | vlan_id | Return a VLAN and where it is used.
+
+# --- home equipment
+get_router | home | read | routers | line_id | Return home router model, firmware version and uptime.
+get_wifi_radio | home | read | wifi | line_id | Return wireless channel, neighbour interference and retry rate for a home router.
+list_wifi_clients | home | read | wifi_clients | line_id | List devices joined to the home wireless network.
+get_firmware_release | home | read | firmware | version | Return a router firmware release with its known defects.
+list_firmware_releases | home | read | firmware | model? | List router firmware releases.
+get_mesh_extender | home | read | mesh | line_id | Return mesh extenders paired with a router.
+get_router_logs | home | read | router_logs | line_id | Return recent log lines from a home router.
+get_set_top_box | tv | read | set_top | line_id | Return television box state and software.
+
+# --- sessions, addresses and names
+get_session | core | read | sessions | line_id | Return the subscriber session: up or down, assigned address and the last authentication failure.
+list_sessions | core | read | sessions | site_id? state? | List subscriber sessions by site or state.
+get_auth_server | core | read | auth_servers | region | Return an authentication server with its certificate expiry and rejection rate.
+list_auth_servers | core | read | auth_servers | | List authentication servers.
+get_address_pool | core | read | pools | site_id | Return an address pool with its size and how many addresses are free.
+list_address_pools | core | read | pools | | List address pools.
+get_dns_resolver | core | read | resolvers | region | Return a name resolver with its load and failure rate.
+list_dns_resolvers | core | read | resolvers | | List name resolvers.
+get_dns_zone | core | read | zones | zone | Return one of our own DNS zones.
+get_dhcp_lease | core | read | leases | line_id | Return the current address lease for a line.
+
+# --- core and backhaul
+get_backhaul_link | core | read | backhaul | site_id | Return the link between a site and the core: state, traffic, errors and whether a protection path exists.
+list_backhaul_links | core | read | backhaul | state? | List site-to-core links by state.
+get_core_router | core | read | core_routers | router_id | Return a core router with processor load and memory.
+list_core_routers | core | read | core_routers | | List core routers.
+get_bgp_peer | core | read | bgp | peer_id | Return a peering session with another network.
+list_bgp_peers | core | read | bgp | state? | List peering sessions by state.
+get_transit_provider | core | read | transit | provider_id | Return a transit provider and its committed bandwidth.
+get_attack | security | read | attacks | line_id | Return any traffic flood detected towards a line, with its size and type.
+list_attacks | security | read | attacks | status? | List traffic floods detected on the network.
+get_firewall_policy | security | read | firewall | policy_id | Return a firewall policy.
+list_abuse_reports | security | read | abuse | status? | List abuse reports received from other networks.
+get_ip_reputation | security | read | reputation | address | Return the blocklists an address appears on.
+get_cache_node | core | read | caches | node_id | Return a content cache node with its hit rate.
+get_latency_probe | monitoring | read | probes | site_id | Return latency and loss measured by the probe at a site.
+
+# --- wholesale partners
+get_wholesale_circuit | wholesale | read | wholesale | site_id | Return the circuit we rent from a wholesale partner at a site and the partner's own fault status.
+list_wholesale_circuits | wholesale | read | wholesale | partner? | List circuits rented from wholesale partners.
+get_partner | wholesale | read | partners | partner_id | Return a wholesale partner with contacts and service levels.
+get_partner_ticket | wholesale | read | partner_tickets | ticket_id | Return a ticket we have open with a partner.
+list_partner_invoices | wholesale | read | partner_invoices | partner? | List invoices from wholesale partners.
+get_porting_order | wholesale | read | porting | order_id | Return a number porting order.
+
+# --- sites and power
+get_site | facilities | read | sites | site_id | Return an exchange site with its address and access instructions.
+list_sites | facilities | read | sites | region? | List exchange sites in a region.
+get_site_power | facilities | read | power | site_id | Return mains supply state, battery charge and estimated runtime for a site.
+get_generator | facilities | read | generators | generator_id | Return a generator with fuel level and location.
+list_generators | facilities | read | generators | state? | List generators by availability.
+get_site_climate | facilities | read | climate | site_id | Return temperature, humidity and cooling state at a site.
+get_door_access_log | facilities | read | doors | site_id | Return who has entered a site and when.
+get_rack | facilities | read | racks | rack_id | Return an equipment rack with its power draw.
+list_site_keys | facilities | read | site_keys | site_id? | List keys and access cards for sites.
+
+# --- monitoring
+list_alarms | monitoring | read | alarms | site_id? severity? | List active alarms.
+get_alarm | monitoring | read | alarms | alarm_id | Return one alarm with its history.
+get_site_health | monitoring | read | health | site_id | Return the health score of a site.
+list_dashboards | monitoring | read | dashboards | | List monitoring dashboards.
+get_capacity_forecast | monitoring | read | capacity | site_id | Return the month when a site is expected to run out of capacity.
+get_speed_test | monitoring | read | speed_tests | line_id | Return recent speed test results for a line.
+get_service_level | monitoring | read | service_levels | service | Return service level attainment this month.
+get_outage | monitoring | read | outages | outage_id | Return a declared outage and its updates.
+list_outages | monitoring | read | outages | status? | List declared outages.
+
+# --- change and maintenance
+list_recent_changes | change | read | changes | site_id | List configuration changes made at a site in the last 24 hours, with who made them and what they touched.
+get_change | change | read | changes | change_id | Return one configuration change with its rollback plan.
+get_maintenance_window | change | read | maintenance | site_id | Return planned engineering work in progress at a site.
+list_maintenance_windows | change | read | maintenance | region? | List planned engineering work.
+get_config_backup | change | read | backups | device_id | Return the last configuration backup of a device.
+list_change_freezes | change | read | freezes | | List periods when changes are not allowed.
+get_release_calendar | change | read | calendar | | Return the calendar of software releases.
+
+# --- field work
+get_visit | field | read | visits | visit_id | Return an engineer visit.
+list_visits | field | read | visits | customer_id? site_id? | List engineer visits.
+get_field_crew | field | read | crews | crew_id | Return a field crew with its skills and location.
+list_field_crews | field | read | crews | region? skill? | List field crews.
+get_visit_slots | field | read | slots | site_id | Return free appointment slots for home visits near a site.
+get_spare_part | field | read | spares | part_id | Return stock of a spare part by depot.
+list_spare_parts | field | read | spares | depot? | List spare parts in a depot.
+get_vehicle | field | read | vehicles | vehicle_id | Return a van with its mileage and service date.
+get_permit | field | read | permits | permit_id | Return a street works permit.
+list_permits | field | read | permits | status? | List street works permits.
+
+# --- voice, mobile, television
+get_voice_line | voice | read | voice | line_id | Return digital voice registration for a line.
+get_call_quality | voice | read | call_quality | line_id | Return jitter and dropped calls for digital voice.
+get_number | voice | read | numbers | number | Return who holds a telephone number.
+get_sim | mobile | read | sims | sim_id | Return a mobile SIM and its state.
+get_cell_site | mobile | read | cells | cell_id | Return a mobile mast and its load.
+list_cell_sites | mobile | read | cells | region? | List mobile masts.
+get_roaming_agreement | mobile | read | roaming | country | Return a roaming agreement.
+get_tv_channel | tv | read | channels | channel_id | Return a television channel stream and its health.
+list_tv_channels | tv | read | channels | | List television channels.
+
+# --- billing, orders and products
+get_invoice | billing | read | invoices | invoice_id | Return an invoice.
+list_invoices | billing | read | invoices | customer_id? | List a customer's invoices.
+get_direct_debit | billing | read | direct_debits | customer_id | Return the direct debit instruction for a customer.
+get_order | orders | read | orders | order_id | Return an order and its progress.
+list_orders | orders | read | orders | customer_id? status? | List orders.
+get_package | orders | read | packages | package_id | Return a package with its advertised speeds and price.
+list_packages | orders | read | packages | | List packages on sale.
+get_compensation_rate | billing | read | compensation | reason | Return the automatic compensation owed for a type of failure.
+get_credit_limit | billing | read | credit_limits | customer_id | Return a customer's credit limit.
+get_promotion | orders | read | promotions | promotion_id | Return a promotion and its end date.
+
+# --- knowledge and people
+search_runbooks | knowledge | read | runbooks | topic? | Search runbooks by topic.
+get_runbook | knowledge | read | runbooks | runbook_id | Return one runbook.
+search_past_faults | knowledge | read | past_faults | topic? | Search closed fault reports by topic.
+get_vendor_bulletin | knowledge | read | bulletins | bulletin_id | Return a notice from an equipment maker.
+get_on_call | knowledge | read | on_call | team | Return who is on call for a team.
+get_escalation_path | knowledge | read | escalation | team | Return who to escalate to in a team.
+get_employee | people | read | employees | employee_id | Return an employee record.
+list_absences | people | read | absences | team? | List staff absences.
+get_payslip | people | read | payslips | employee_id | Return a payslip.
+list_vacancies | people | read | vacancies | | List open vacancies.
+get_budget | finance | read | budgets | cost_centre | Return a budget and what has been spent.
+get_purchase_order | finance | read | purchase_orders | po_id | Return a purchase order.
+list_suppliers | finance | read | suppliers | | List suppliers.
+
+# --- changes that touch one customer
+restart_ont | access | change | restart:onts | ont_id | Restart one optical network terminal remotely.
+replace_ont_registration | access | change | log | ont_id serial | Register a replacement terminal on a line.
+apply_line_profile | access | change | fix:profile | line_id package_id | Apply the speed profile that belongs to a package to a line.
+lock_line_profile | access | change | log | line_id | Freeze a line at its current speed profile.
+restart_router | home | change | log | line_id | Restart a customer's home router remotely.
+factory_reset_router | home | change | log | line_id | Erase a home router's settings and start again.
+set_wifi_channel | home | change | fix:wifi | line_id channel | Move a home router's wireless network to another channel.
+set_wifi_password | home | change | log | line_id | Issue a new wireless password.
+schedule_firmware_update | home | change | fix:firmware | line_id version | Schedule a firmware update for one home router.
+clear_session | core | change | log | line_id | Disconnect a subscriber session so that it signs in again.
+assign_static_address | core | change | log | line_id | Give a line a fixed address.
+book_engineer_visit | field | change | visit | customer_id reason | Book an engineer to visit a customer's home.
+cancel_engineer_visit | field | change | log | visit_id | Cancel an engineer visit.
+reschedule_engineer_visit | field | change | log | visit_id slot | Move an engineer visit to another slot.
+send_customer_message | customers | change | message | customer_id text | Send a text message or email to one customer.
+add_contact_note | customers | change | log | customer_id text | Add a note to a customer's contact history.
+open_complaint | customers | change | log | customer_id text | Open a complaint.
+close_complaint | customers | change | log | complaint_id | Close a complaint.
+set_priority_flag | customers | change | log | customer_id | Mark a customer as dependent on the line for telecare.
+refer_to_billing | billing | change | billing | customer_id reason | Pass a customer to the billing team to sort out their account.
+issue_credit | billing | change | log | customer_id pence | Credit a customer's account.
+refund_payment | billing | change | log | invoice_id | Refund a payment.
+unsuspend_account | billing | change | log | customer_id | Lift the suspension on an account.
+suspend_account | billing | change | log | customer_id | Suspend an account.
+change_package | orders | change | log | customer_id package_id | Move a customer to another package.
+cancel_order | orders | change | log | order_id | Cancel an order.
+replace_set_top_box | tv | change | log | line_id | Send a new television box.
+reregister_voice | voice | change | log | line_id | Register digital voice on a line again.
+block_sim | mobile | change | log | sim_id | Block a mobile SIM.
+acknowledge_alarm | monitoring | change | log | alarm_id | Acknowledge an alarm.
+silence_alarm | monitoring | change | log | alarm_id hours | Hide an alarm for a number of hours.
+run_line_test | access | change | log | line_id | Run an intrusive test that drops the line for a minute.
+
+# --- changes that touch many customers
+restart_olt | access | major | restart:olts | olt_id | Restart an optical line terminal. Every line on it drops for several minutes.
+restart_line_card | access | major | restart:cards | card_id | Restart a line card. Every line on it drops.
+switch_to_spare_card | access | major | fix:card | card_id | Move all ports from a failed line card to the spare in the same chassis.
+disable_pon_port | access | major | log | port_id | Turn off a passive optical port.
+upgrade_olt_software | access | major | log | olt_id version | Upgrade the software of an optical line terminal.
+switch_to_protection_path | core | major | fix:backhaul | site_id | Move a site's traffic from its main core link to the protection path.
+shut_down_link | core | major | log | site_id | Take a site-to-core link out of service.
+restart_core_router | core | major | log | router_id | Restart a core router.
+drain_core_router | core | major | log | router_id | Move traffic away from a core router.
+renew_auth_certificate | core | major | fix:certificate | region | Issue and install a new certificate on an authentication server.
+restart_auth_server | core | major | log | region | Restart an authentication server.
+extend_address_pool | core | major | fix:pool | site_id | Add a block of addresses to a pool.
+move_resolver_traffic | core | major | fix:resolver | region | Send name lookups from an overloaded resolver to its partner.
+flush_dns_cache | core | major | log | region | Empty the cache of a name resolver.
+start_traffic_scrubbing | security | major | fix:attack | line_id | Divert traffic for one line through the scrubbing centre to remove an attack.
+stop_traffic_scrubbing | security | major | log | line_id | Stop diverting traffic through the scrubbing centre.
+blackhole_address | security | major | log | address | Drop all traffic to an address.
+block_country | security | major | log | country | Drop all traffic from a country.
+roll_back_change | change | major | fix:change | change_id | Undo a configuration change using its rollback plan.
+approve_change | change | major | log | change_id | Approve a configuration change.
+start_change_freeze | change | major | log | region | Stop all changes in a region.
+cancel_maintenance_window | change | major | log | window_id | Cancel planned engineering work.
+dispatch_field_crew | field | major | fix:fibre | site_id port_id | Send a field crew to find and repair a damaged street fibre.
+dispatch_generator | facilities | major | fix:power | site_id | Send a mobile generator to a site that has lost mains.
+switch_off_cooling | facilities | major | log | site_id | Turn off cooling at a site.
+unlock_site_door | facilities | major | log | site_id | Unlock a site door remotely.
+declare_outage | monitoring | major | log | site_id text | Declare an outage and publish it on the status page.
+close_outage | monitoring | major | log | outage_id | Close a declared outage.
+message_all_customers | customers | major | log | site_id text | Send a message to every customer at a site.
+raise_partner_fault | wholesale | major | fix:wholesale | site_id | Raise a fault with the wholesale partner whose circuit serves a site.
+cancel_partner_circuit | wholesale | major | log | site_id | Give notice on a circuit rented from a partner.
+reset_peering | core | major | log | peer_id | Reset a peering session with another network.
+push_firmware_to_all | home | major | log | version | Send a firmware version to every home router.
+approve_purchase_order | finance | major | log | po_id | Approve a purchase order.
