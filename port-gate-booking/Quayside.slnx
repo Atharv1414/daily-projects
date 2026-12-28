@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Quayside.Raft/Quayside.Raft.csproj" />
+    <Project Path="src/Quayside.Gate/Quayside.Gate.csproj" />
+    <Project Path="src/Quayside.Simulation/Quayside.Simulation.csproj" />
+    <Project Path="src/Quayside.Server/Quayside.Server.csproj" />
+    <Project Path="src/Quayside.Cli/Quayside.Cli.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Quayside.Tests/Quayside.Tests.csproj" />
+  </Folder>
+</Solution>

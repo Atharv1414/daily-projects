@@ -1,0 +1,31 @@
+# Three servers on one machine, for trying it out. The keys here are for that only.
+x-server: &server
+  build: .
+  environment: &settings
+    Gate__Members__0__Id: 1
+    Gate__Members__0__Url: http://gate1:8080
+    Gate__Members__1__Id: 2
+    Gate__Members__1__Url: http://gate2:8080
+    Gate__Members__2__Id: 3
+    Gate__Members__2__Url: http://gate3:8080
+    Gate__ClusterKey: try-it-out-cluster-key
+    Gate__ApiKeys__0__Key: demo-haulier
+    Gate__ApiKeys__0__Name: Marram Haulage
+    Gate__ApiKeys__0__Access: Haulier
+    Gate__ApiKeys__1__Key: demo-planner
+    Gate__ApiKeys__1__Name: Yard planner
+    Gate__ApiKeys__1__Access: Planner
+
+services:
+  gate1:
+    <<: *server
+    environment: { <<: *settings, Gate__Id: 1 }
+    ports: ["5301:8080"]
+  gate2:
+    <<: *server
+    environment: { <<: *settings, Gate__Id: 2 }
+    ports: ["5302:8080"]
+  gate3:
+    <<: *server
+    environment: { <<: *settings, Gate__Id: 3 }
+    ports: ["5303:8080"]

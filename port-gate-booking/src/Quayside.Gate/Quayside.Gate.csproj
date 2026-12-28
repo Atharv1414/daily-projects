@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Quayside.Simulation" />
+    <InternalsVisibleTo Include="Quayside.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Quayside.Raft\Quayside.Raft.csproj" />
+  </ItemGroup>
+
+</Project>

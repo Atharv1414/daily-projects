@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>quayside</AssemblyName>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="..\Quayside.Server\Quayside.Server.csproj" />
+    <ProjectReference Include="..\Quayside.Simulation\Quayside.Simulation.csproj" />
+  </ItemGroup>
+
+</Project>

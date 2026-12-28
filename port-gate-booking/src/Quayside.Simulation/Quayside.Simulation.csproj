@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Quayside.Gate\Quayside.Gate.csproj" />
+  </ItemGroup>
+
+</Project>
