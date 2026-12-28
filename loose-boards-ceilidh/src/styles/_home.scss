@@ -1,0 +1,258 @@
+@use 'mixins' as *;
+
+.hero {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+
+  .caller {
+    display: grid;
+    gap: 0.8rem 2rem;
+    padding: 1rem var(--edge) 1.2rem;
+  }
+
+  @include from(60rem) {
+    grid-template: minmax(0, 1fr) auto / minmax(0, 11fr) minmax(0, 13fr);
+    min-height: min(50rem, 92vh);
+
+    .caller {
+      grid-column: 1 / -1;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+    }
+
+    .caller__words {
+      min-height: 2.5em;
+      align-content: center;
+    }
+
+    .caller__bars {
+      grid-column: 1 / -1;
+      grid-row: 1;
+    }
+  }
+}
+
+// Somebody else's badminton court.
+.hero__lines {
+  position: relative;
+  grid-area: 1 / 1 / 2 / -1;
+  margin: 1.4rem -6rem 1.4rem calc(var(--edge) * 0.42);
+  border: 5px solid var(--court);
+  opacity: 0.75;
+
+  &::before {
+    position: absolute;
+    inset: 0 auto 0 44%;
+    width: 5px;
+    background: var(--court);
+    content: '';
+  }
+
+  @media (width < 60rem) {
+    display: none;
+  }
+}
+
+.hero__words {
+  position: relative;
+  align-self: center;
+  padding: clamp(1.8rem, 5vw, 4rem) var(--edge) 0;
+  color: var(--on-board);
+
+  h1 {
+    color: inherit;
+    font-size: clamp(2.7rem, 1.6rem + 4.4vw, 5.4rem);
+    font-weight: 800;
+    line-height: 0.98;
+  }
+
+  em {
+    display: block;
+    margin-top: 0.18em;
+    color: var(--robin);
+    font-size: 0.62em;
+    font-style: normal;
+  }
+
+  p {
+    max-width: 40ch;
+    font-size: 1.2rem;
+    font-weight: 500;
+  }
+
+  @include from(60rem) {
+    grid-area: 1 / 1;
+    padding-block: 3rem;
+    padding-right: 0;
+  }
+}
+
+.hero__floor {
+  position: relative;
+  height: min(100vw, 34rem);
+  min-width: 0;
+  padding: 0.5rem;
+
+  @include from(60rem) {
+    grid-area: 1 / 2;
+    height: auto;
+    min-height: 0;
+
+    .floor {
+      position: absolute;
+      inset: 0.5rem 1rem;
+      width: calc(100% - 2rem);
+      height: calc(100% - 1rem);
+    }
+  }
+}
+
+.caller__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+
+  .button--play {
+    min-width: 6.6rem;
+    border-color: var(--curtain-ink);
+    background: var(--curtain-ink);
+    color: var(--curtain);
+  }
+}
+
+.caller__name {
+  color: inherit;
+}
+
+.drawings {
+  padding: clamp(3rem, 7vw, 6rem) var(--edge) clamp(2rem, 5vw, 4rem);
+}
+
+.drawings__intro {
+  max-width: 46rem;
+  margin-bottom: 2rem;
+
+  p {
+    font-size: 1.2rem;
+  }
+}
+
+.key {
+  font-weight: 700;
+}
+
+.key--lark {
+  color: var(--lark);
+}
+
+.key--robin {
+  color: var(--robin);
+}
+
+// Seven pictures pinned along one wall, the way a school hall does it: not quite level.
+.drawings__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.8rem 1.2rem;
+
+  @include from(40rem) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  @include from(72rem) {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+
+    li:nth-child(even) {
+      margin-top: 2.6rem;
+    }
+  }
+}
+
+.drawing {
+  display: grid;
+  color: inherit;
+  line-height: 1.25;
+  text-decoration: none;
+
+  .emblem {
+    margin-bottom: 0.7rem;
+  }
+
+  &:hover .drawing__name {
+    text-decoration: underline;
+  }
+
+  @include moving {
+    &:hover .trail,
+    &:focus-visible .trail {
+      animation: walk 3.2s cubic-bezier(0.4, 0, 0.4, 1);
+      stroke-dasharray: 1;
+    }
+  }
+}
+
+.drawing__name {
+  color: var(--heading);
+  font: 700 1.25rem/1.15 var(--display);
+}
+
+.drawing__shape {
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+@keyframes walk {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.split {
+  display: grid;
+  gap: 3rem;
+  padding: clamp(2rem, 5vw, 4rem) var(--edge) clamp(3rem, 8vw, 6rem);
+
+  @include from(56rem) {
+    grid-template-columns: 7fr 5fr;
+    gap: 6rem;
+  }
+}
+
+.night {
+  display: grid;
+  gap: 1.1rem;
+  margin-bottom: 1.5rem;
+  font-size: 1.2rem;
+
+  li {
+    max-width: 52ch;
+    padding-left: 1.2rem;
+    border-left: 0.5rem solid var(--board);
+  }
+
+  b {
+    color: var(--heading);
+  }
+}
+
+.dates {
+  li {
+    display: grid;
+    padding-block: 0.75rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  time {
+    font-weight: 700;
+  }
+
+  span {
+    color: var(--muted);
+  }
+}

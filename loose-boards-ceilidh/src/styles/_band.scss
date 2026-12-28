@@ -1,0 +1,65 @@
+@use 'mixins' as *;
+
+.people {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 2.5rem 2rem;
+  margin-bottom: clamp(3rem, 8vw, 6rem);
+
+  svg {
+    width: 7.5rem;
+    margin-bottom: 0.8rem;
+  }
+
+  h2 {
+    margin-bottom: 0.1em;
+    font-size: 1.5rem;
+  }
+}
+
+.people__part {
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.i-a {
+  fill: var(--robin);
+}
+
+.i-b {
+  fill: var(--board);
+}
+
+.i-c {
+  fill: var(--lark);
+}
+
+.i-line {
+  fill: none;
+  stroke: var(--on-board);
+  stroke-width: 2;
+}
+
+.questions {
+  max-width: 46rem;
+
+  details {
+    border-top: 1px solid var(--rule);
+
+    &:last-of-type {
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--rule);
+    }
+  }
+
+  summary {
+    padding-block: 0.8rem;
+    cursor: pointer;
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+
+  details p {
+    padding-left: 1.2rem;
+  }
+}

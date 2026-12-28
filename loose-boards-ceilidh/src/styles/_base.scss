@@ -1,0 +1,150 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 1rem;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 1.125rem/1.55 var(--text);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.5em;
+  color: var(--heading);
+  font-family: var(--display);
+  font-weight: 700;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 1.6rem + 3.6vw, 4.4rem);
+}
+
+h2 {
+  font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.3rem);
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+p {
+  margin: 0 0 1em;
+  max-width: 62ch;
+}
+
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: var(--link);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+
+  &:hover {
+    text-decoration-thickness: 0.16em;
+  }
+}
+
+button,
+input,
+select,
+textarea {
+  color: inherit;
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--lark);
+  outline-offset: 3px;
+}
+
+main:focus {
+  outline: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 2.9rem;
+  padding: 0.45em 1.2em;
+  border: 2px solid var(--curtain);
+  background: var(--curtain);
+  color: var(--curtain-ink);
+  cursor: pointer;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+
+  // A button is a floorboard, and this one is loose.
+  &:hover {
+    transform: rotate(-1.2deg);
+  }
+
+  svg {
+    width: 0.9em;
+    height: 0.9em;
+    fill: currentcolor;
+  }
+}
+
+.button--quiet {
+  border-color: currentcolor;
+  background: transparent;
+  color: inherit;
+}
+
+.page {
+  max-width: calc(78.25rem + 2 * var(--edge));
+  margin-inline: auto;
+  padding: clamp(2rem, 6vw, 4.5rem) var(--edge);
+}
+
+.page__head {
+  margin-bottom: clamp(1.5rem, 4vw, 3rem);
+
+  p {
+    max-width: 48ch;
+    font-size: 1.25rem;
+  }
+}
+
+input[type='range'] {
+  width: 100%;
+  height: 2rem;
+  margin: 0;
+  accent-color: var(--robin);
+}

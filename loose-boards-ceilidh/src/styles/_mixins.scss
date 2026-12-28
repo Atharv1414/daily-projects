@@ -1,0 +1,11 @@
+@mixin from($width) {
+  @media (width >= #{$width}) {
+    @content;
+  }
+}
+
+@mixin moving {
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}

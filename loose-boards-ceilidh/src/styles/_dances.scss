@@ -1,0 +1,248 @@
+@use 'mixins' as *;
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2.5rem;
+
+  button {
+    min-height: 2.75rem;
+    padding: 0.35em 1em;
+    border: 2px solid var(--rule);
+    background: transparent;
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--ink);
+    }
+
+    &[aria-pressed='true'] {
+      border-color: var(--curtain);
+      background: var(--curtain);
+      color: var(--curtain-ink);
+    }
+  }
+}
+
+.repertoire {
+  display: grid;
+  gap: clamp(2rem, 5vw, 3.5rem) 4rem;
+
+  > li {
+    display: grid;
+    grid-template-columns: minmax(6rem, 12rem) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  h2 {
+    margin-bottom: 0.15em;
+  }
+
+  @include from(68rem) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @media (width < 34rem) {
+    > li {
+      grid-template-columns: 1fr;
+    }
+
+    .emblem {
+      width: 60%;
+    }
+  }
+}
+
+.repertoire__shape {
+  color: var(--muted);
+}
+
+.meters,
+.facts {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.meter {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 19rem;
+}
+
+.meter__boards {
+  display: flex;
+  gap: 3px;
+
+  i {
+    width: 1.5rem;
+    height: 0.6rem;
+    border: 1.5px solid var(--on-board);
+  }
+
+  .is-on {
+    background: var(--robin);
+  }
+}
+
+// ---- One dance ----
+
+.study {
+  display: grid;
+
+  @include from(64rem) {
+    grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+  }
+}
+
+.study__floor {
+  height: min(100vw, 78vh);
+  padding: 0.5rem;
+
+  @include from(64rem) {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+}
+
+.study__side {
+  padding: clamp(1.5rem, 4vw, 3rem) var(--edge);
+
+  h1 {
+    font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3.6rem);
+  }
+}
+
+.study__back {
+  margin-bottom: 0.6rem;
+}
+
+.deck {
+  margin: 1.5rem 0 2.5rem;
+
+  .caller {
+    display: grid;
+    gap: 0.8rem;
+    padding: 1rem 1.2rem;
+  }
+
+  // Room for the longest call, so the controls stay where they are.
+  .caller__words {
+    min-height: 3.8em;
+  }
+}
+
+.deck__seek {
+  display: grid;
+  margin-top: 0.8rem;
+
+  span {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.deck__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem 1.2rem;
+
+  .button--play {
+    min-width: 6.6rem;
+  }
+}
+
+.field-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  select {
+    min-height: 2.75rem;
+    padding: 0.2em 0.5em;
+    border: 2px solid var(--muted);
+    background: var(--paper);
+  }
+}
+
+.tick {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+
+  input {
+    width: 1.3rem;
+    height: 1.3rem;
+    accent-color: var(--robin);
+  }
+}
+
+.figures {
+  margin-bottom: 2.5rem;
+
+  li {
+    border-top: 1px solid var(--rule);
+  }
+
+  button {
+    display: grid;
+    grid-template-columns: 3.4rem minmax(0, 1fr);
+    gap: 0 0.8rem;
+    width: 100%;
+    padding: 0.7rem 0.6rem;
+    border: 0;
+    border-left: 0.4rem solid transparent;
+    background: none;
+    cursor: pointer;
+    line-height: 1.35;
+    text-align: left;
+
+    &:hover {
+      background: var(--paper);
+    }
+
+    &[aria-current] {
+      border-left-color: var(--robin);
+      background: var(--paper);
+    }
+  }
+}
+
+.figures__bars {
+  grid-row: span 2;
+  color: var(--heading);
+  font: 700 1.5rem/1.1 var(--display);
+
+  span {
+    display: block;
+    color: var(--muted);
+    font: 400 0.95rem/1.1 var(--text);
+  }
+}
+
+.figures__name {
+  font-weight: 700;
+}
+
+.figures__say {
+  color: var(--muted);
+}
+
+.facts {
+  margin-bottom: 2rem;
+
+  > div:not(.meter) {
+    display: flex;
+    justify-content: space-between;
+    max-width: 19rem;
+
+    dd {
+      font-weight: 700;
+    }
+  }
+}

@@ -1,0 +1,47 @@
+// A village hall: pale walls, a curtain, a sprung floor with somebody else's badminton court on it.
+:root {
+  --ground: #e7eef5;
+  --paper: #fbfdff;
+  --ink: #1f1722;
+  --muted: #4c4656;
+  --rule: #b8c5d3;
+  --curtain: #5c0f1e;
+  --curtain-ink: #fff1e2;
+  --heading: #5c0f1e;
+  --link: #8a1328;
+  --lark: #0b4f6c;
+  --robin: #ad142d;
+  --board: #e8c188;
+  --board-gap: #d6ab6c;
+  --on-board: #4a0915;
+  --court: #fff;
+  --head: #2b1a14;
+  --wrong: #a3122a;
+  --display: 'Sansita Swashed Variable', 'Trebuchet MS', sans-serif;
+  --text: 'Sofia Sans Variable', 'Segoe UI', sans-serif;
+  --edge: clamp(1rem, 4vw, 3.5rem);
+
+  color-scheme: light;
+
+  @media (prefers-color-scheme: dark) {
+    --ground: #141a24;
+    --paper: #1d2532;
+    --ink: #eef1f6;
+    --muted: #b4bdcb;
+    --rule: #3c485a;
+    --curtain: #420a15;
+    --curtain-ink: #ffe9d2;
+    --heading: #ffb9a6;
+    --link: #ffb9a6;
+    --lark: #8fd8f2;
+    --robin: #ffa29b;
+    --board: #573a20;
+    --board-gap: #482f19;
+    --on-board: #ffe6c7;
+    --court: #a58c6d;
+    --head: #fbe3c8;
+    --wrong: #ffaaa0;
+
+    color-scheme: dark;
+  }
+}
