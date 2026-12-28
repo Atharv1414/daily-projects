@@ -95,6 +95,7 @@ describe('booking', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Ask for this date' }))
     const summary = screen.getByRole('alert')
     expect(within(summary).getByRole('heading')).toHaveTextContent('5 things to fix')
+    expect(summary).toHaveFocus()
     await userEvent.click(within(summary).getByRole('link', { name: /Your name/ }))
     expect(screen.getByLabelText('Your name')).toHaveFocus()
     expect(screen.getByLabelText('Your name')).toHaveAccessibleDescription('Enter your name.')

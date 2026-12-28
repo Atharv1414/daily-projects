@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { DISTANCES, NOTICE_DAYS, addDays, check, isTaken, longDate, nearestFree, pounds, quote, today } from '../booking/booking.js'
 import { findDance } from '../dance/dances.js'
 import { readPlan, writePlan } from '../evening/planner.js'
@@ -32,9 +32,16 @@ export default function Book() {
   const [form, setForm] = useState(EMPTY)
   const [errors, setErrors] = useState({})
   const [sent, setSent] = useState(null)
+  const [attempts, setAttempts] = useState(0)
   const summary = useRef(null)
   const now = today()
   const earliest = addDays(now, NOTICE_DAYS)
+
+  // Focus moves as part of showing the answer. A frame later could take it back from somebody who has
+  // already followed a link to a field.
+  useEffect(() => {
+    if (attempts > 0) summary.current?.focus()
+  }, [attempts])
 
   const set = (key) => (e) => setForm({ ...form, [key]: e.target.value })
   const pick = (date) => {
@@ -45,13 +52,10 @@ export default function Book() {
     e.preventDefault()
     const found = check(form, now)
     setErrors(found)
-    if (Object.keys(found).length > 0) {
-      requestAnimationFrame(() => summary.current?.focus())
-      return
-    }
+    setAttempts(attempts + 1)
+    if (Object.keys(found).length > 0) return
     setSent({ ...form, price: quote({ ...form, ...plan }) })
     window.scrollTo(0, 0)
-    requestAnimationFrame(() => summary.current?.focus())
   }
 
   if (sent) {
