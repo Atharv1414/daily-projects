@@ -1,0 +1,336 @@
+{
+  "welds": 120000,
+  "defect_rate": 0.044908333333333335,
+  "split": {
+    "train": 65156,
+    "calibration": 28074,
+    "test": 26770
+  },
+  "models": {
+    "heat input rule": {
+      "average_precision": 0.07478580529409783,
+      "average_precision_low": 0.06626972305718384,
+      "average_precision_high": 0.08528896705996153,
+      "roc_auc": 0.5095127723710838,
+      "defects_caught_at_10pct": 0.1725125268432355,
+      "defects_caught_at_25pct": 0.3020758768790265
+    },
+    "logistic regression": {
+      "average_precision": 0.14476513662504437,
+      "average_precision_low": 0.1316977062259,
+      "average_precision_high": 0.16192386340284481,
+      "roc_auc": 0.7116289104005602,
+      "defects_caught_at_10pct": 0.31281317108088763,
+      "defects_caught_at_25pct": 0.5397279885468862
+    },
+    "gradient boosting": {
+      "average_precision": 0.21371043734081882,
+      "average_precision_low": 0.19235146366440148,
+      "average_precision_high": 0.2400956143923354,
+      "roc_auc": 0.7500823010588957,
+      "defects_caught_at_10pct": 0.3851109520400859,
+      "defects_caught_at_25pct": 0.5948460987831067
+    }
+  },
+  "gradient_boosting_minus_rule": {
+    "average_precision_difference": 0.138924632046721,
+    "ci_low": 0.11964718537732597,
+    "ci_high": 0.15915836125970248
+  },
+  "calibration": {
+    "brier": 0.04545272456109103,
+    "expected_calibration_error": 0.005577000253656516
+  },
+  "leakage": {
+    "grouped_temporal_average_precision": 0.21371043734081882,
+    "grouped_temporal_base_rate": 0.05218528203212552,
+    "grouped_temporal_lift": 4.095224343316907,
+    "grouped_temporal_roc_auc": 0.7500823010588957,
+    "random_split_average_precision": 0.17785871140531112,
+    "random_split_base_rate": 0.046566666666666666,
+    "random_split_lift": 3.8194426214454786,
+    "random_split_roc_auc": 0.7473470090424812,
+    "lift_inflation": -0.2757817218714287
+  },
+  "labelling": {
+    "target_average_precision": 0.10253918808047417,
+    "strategies": {
+      "uncertainty": {
+        "final_average_precision": 0.1528545565612819,
+        "final_average_precision_spread": 0.004209697357298125,
+        "labels_to_match_random": 1400.0,
+        "runs_that_never_matched": 0,
+        "positives_bought": 376.0
+      },
+      "diversity": {
+        "final_average_precision": 0.12211799968104316,
+        "final_average_precision_spread": 0.006213261980812761,
+        "labels_to_match_random": 1533.3333333333333,
+        "runs_that_never_matched": 0,
+        "positives_bought": 144.66666666666666
+      },
+      "committee": {
+        "final_average_precision": 0.1558648157677525,
+        "final_average_precision_spread": 0.004100025713028839,
+        "labels_to_match_random": 1400.0,
+        "runs_that_never_matched": 0,
+        "positives_bought": 374.3333333333333
+      },
+      "random": {
+        "final_average_precision": 0.10253918808047417,
+        "final_average_precision_spread": 0.009052634655821479,
+        "labels_to_match_random": 1000.0,
+        "runs_that_never_matched": 2,
+        "positives_bought": 110.0
+      },
+      "uncertainty+diversity": {
+        "final_average_precision": 0.1546398814648653,
+        "final_average_precision_spread": 0.009081318540500918,
+        "labels_to_match_random": 1133.3333333333333,
+        "runs_that_never_matched": 0,
+        "positives_bought": 345.6666666666667
+      },
+      "positive": {
+        "final_average_precision": 0.14954649522581584,
+        "final_average_precision_spread": 0.002405949427971675,
+        "labels_to_match_random": 1666.6666666666667,
+        "runs_that_never_matched": 0,
+        "positives_bought": 367.0
+      }
+    }
+  },
+  "inspection": {
+    "controlled": {
+      "threshold": 0.01906900109127279,
+      "calibration_miss_rate": 0.08540630182421227,
+      "bound": 0.09958972604375559,
+      "limit": 0.1,
+      "delta": 0.05,
+      "inspects_everything": false,
+      "test_miss_rate": 0.0816034359341446,
+      "test_inspection_rate": 0.734665670526709
+    },
+    "naive": {
+      "threshold": 0.020553055831404293,
+      "test_miss_rate": 0.09878310665712241,
+      "test_inspection_rate": 0.6974598431079567
+    },
+    "policies": [
+      {
+        "name": "inspect everything",
+        "welds": 26770,
+        "inspected": 26770,
+        "inspection_rate": 1.0,
+        "defects": 1397,
+        "defects_found": 1397,
+        "defects_missed": 0,
+        "miss_rate": 0.0,
+        "inspection_cost_gbp": 1204650.0,
+        "escape_cost_gbp": 0.0,
+        "total_cost_gbp": 1204650.0
+      },
+      {
+        "name": "inspect nothing",
+        "welds": 26770,
+        "inspected": 0,
+        "inspection_rate": 0.0,
+        "defects": 1397,
+        "defects_found": 0,
+        "defects_missed": 1397,
+        "miss_rate": 1.0,
+        "inspection_cost_gbp": 0.0,
+        "escape_cost_gbp": 1187450.0,
+        "total_cost_gbp": 1187450.0
+      },
+      {
+        "name": "random 25%",
+        "welds": 26770,
+        "inspected": 6602,
+        "inspection_rate": 0.24661935001867763,
+        "defects": 1397,
+        "defects_found": 362,
+        "defects_missed": 1035,
+        "miss_rate": 0.740873299928418,
+        "inspection_cost_gbp": 297090.0,
+        "escape_cost_gbp": 879750.0,
+        "total_cost_gbp": 1176840.0
+      },
+      {
+        "name": "naive threshold",
+        "welds": 26770,
+        "inspected": 18671,
+        "inspection_rate": 0.6974598431079567,
+        "defects": 1397,
+        "defects_found": 1259,
+        "defects_missed": 138,
+        "miss_rate": 0.09878310665712241,
+        "inspection_cost_gbp": 840195.0,
+        "escape_cost_gbp": 117300.0,
+        "total_cost_gbp": 957495.0
+      },
+      {
+        "name": "risk-controlled",
+        "welds": 26770,
+        "inspected": 19667,
+        "inspection_rate": 0.734665670526709,
+        "defects": 1397,
+        "defects_found": 1283,
+        "defects_missed": 114,
+        "miss_rate": 0.0816034359341446,
+        "inspection_cost_gbp": 885015.0,
+        "escape_cost_gbp": 96900.0,
+        "total_cost_gbp": 981915.0
+      },
+      {
+        "name": "cheapest (hindsight)",
+        "welds": 26770,
+        "inspected": 8206,
+        "inspection_rate": 0.30653716847217033,
+        "defects": 1397,
+        "defects_found": 917,
+        "defects_missed": 480,
+        "miss_rate": 0.3435934144595562,
+        "inspection_cost_gbp": 369270.0,
+        "escape_cost_gbp": 408000.0,
+        "total_cost_gbp": 777270.0
+      },
+      {
+        "name": "risk-controlled by group",
+        "welds": 26770,
+        "inspected": 20065,
+        "inspection_rate": 0.7495330593948449,
+        "defects": 1397,
+        "defects_found": 1287,
+        "defects_missed": 110,
+        "miss_rate": 0.07874015748031496,
+        "inspection_cost_gbp": 902925.0,
+        "escape_cost_gbp": 93500.0,
+        "total_cost_gbp": 996425.0
+      }
+    ],
+    "groups": [
+      {
+        "band": "medium (8-16mm)",
+        "welds": 16683,
+        "defects": 728,
+        "marginal_miss_rate": 0.10576923076923077,
+        "marginal_inspection_rate": 0.6982557094047833,
+        "mondrian_miss_rate": 0.10302197802197802,
+        "mondrian_inspection_rate": 0.7022717736618114,
+        "has_own_threshold": true
+      },
+      {
+        "band": "thick (16mm+)",
+        "welds": 1993,
+        "defects": 76,
+        "marginal_miss_rate": 0.02631578947368421,
+        "marginal_inspection_rate": 0.7636728549924736,
+        "mondrian_miss_rate": 0.0,
+        "mondrian_inspection_rate": 0.9297541394882087,
+        "has_own_threshold": true
+      },
+      {
+        "band": "thin (<8mm)",
+        "welds": 8094,
+        "defects": 593,
+        "marginal_miss_rate": 0.05902192242833052,
+        "marginal_inspection_rate": 0.8025698047936743,
+        "mondrian_miss_rate": 0.05902192242833052,
+        "mondrian_inspection_rate": 0.8025698047936743,
+        "has_own_threshold": true
+      }
+    ]
+  },
+  "drift": {
+    "defect_rate_before": 0.042295548384858266,
+    "defect_rate_after": 0.05164445239586129,
+    "stale": {
+      "threshold": 0.017401912062461323,
+      "calibration_miss_rate": 0.08450704225352113,
+      "miss_rate_after_change": 0.07274826789838337,
+      "inspection_rate_after_change": 0.7485463816083728
+    },
+    "refreshed": {
+      "threshold": 0.016811539989671925,
+      "miss_rate_after_change": 0.06299212598425197,
+      "inspection_rate_after_change": 0.7625326858423609
+    },
+    "blind_to_supplier": {
+      "threshold": 0.017401912062461323,
+      "calibration_miss_rate": 0.08450704225352113,
+      "miss_rate_after_change": 0.07274826789838337,
+      "inspection_rate_after_change": 0.7485463816083728,
+      "thin_joint_miss_rate_after_change": 0.07537012113055182,
+      "thin_joint_inspection_rate": 0.7521342068691682
+    },
+    "cell_rollout": {
+      "levels": [
+        {
+          "promise": 0.1,
+          "threshold": 0.015515417099056763,
+          "same_cells_miss_rate": 0.08165829145728644,
+          "same_cells_inspection_rate": 0.7418260676156584,
+          "new_cell_miss_rate": 0.07161572052401746,
+          "new_cell_inspection_rate": 0.7579938240860643,
+          "promise_held": true
+        },
+        {
+          "promise": 0.3,
+          "threshold": 0.027405922383828486,
+          "same_cells_miss_rate": 0.271356783919598,
+          "same_cells_inspection_rate": 0.4386120996441281,
+          "new_cell_miss_rate": 0.23755458515283842,
+          "new_cell_inspection_rate": 0.44531327821496164,
+          "promise_held": true
+        }
+      ],
+      "new_cell_defect_rate": 0.05702759238968025,
+      "calibration_defect_rate": 0.044261565836298936
+    },
+    "findings": [
+      {
+        "feature": "wire_feed_m_min",
+        "psi": 0.1363087244099534,
+        "ks": 0.15093786954422128,
+        "reference_mean": 7.036301956961902,
+        "current_mean": 7.475884263591602
+      },
+      {
+        "feature": "voltage_v",
+        "psi": 0.05514241783479454,
+        "ks": 0.09894445220746312,
+        "reference_mean": 19.490902476791653,
+        "current_mean": 19.832529151866375
+      },
+      {
+        "feature": "arc_stability",
+        "psi": 0.03831576690607853,
+        "ks": 0.07728960500183268,
+        "reference_mean": 0.8285046737167691,
+        "current_mean": 0.8144247237563984
+      },
+      {
+        "feature": "heat_input_kj_mm",
+        "psi": 0.003297459943635457,
+        "ks": 0.02385797607470852,
+        "reference_mean": 0.40300357557831523,
+        "current_mean": 0.41077605267236256
+      },
+      {
+        "feature": "joint_thickness_mm",
+        "psi": 0.0005345035051465542,
+        "ks": 0.008053966076577823,
+        "reference_mean": 10.199267027078866,
+        "current_mean": 10.229548087713782
+      },
+      {
+        "feature": "current_a",
+        "psi": 0.000487880168403239,
+        "ks": 0.00749421968588837,
+        "reference_mean": 205.1727298862989,
+        "current_mean": 205.50544931252477
+      }
+    ]
+  },
+  "seconds": 178.2
+}
