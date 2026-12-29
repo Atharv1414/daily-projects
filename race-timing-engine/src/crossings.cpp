@@ -1,6 +1,7 @@
 #include "rt/crossings.hpp"
 
 #include <algorithm>
+#include <vector>
 
 namespace rt {
 

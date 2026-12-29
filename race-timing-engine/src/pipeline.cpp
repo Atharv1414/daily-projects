@@ -1,7 +1,9 @@
 #include "rt/pipeline.hpp"
 
 #include <algorithm>
+#include <cstddef>
 #include <utility>
+#include <vector>
 
 #include "rt/rng.hpp"
 
@@ -13,8 +15,8 @@ constexpr std::size_t kChunkSize = 512;
 }  // namespace
 
 struct IngestPipeline::Shard {
-    explicit Shard(const Course& course, std::size_t capacity)
-        : collector(course), capacity(capacity) {}
+    Shard(const Course& course, std::size_t queue_capacity)
+        : collector(course), capacity(queue_capacity) {}
 
     CrossingCollector collector;
     std::size_t capacity;

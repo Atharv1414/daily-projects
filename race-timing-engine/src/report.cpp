@@ -2,8 +2,12 @@
 
 #include <algorithm>
 #include <array>
+#include <cmath>
+#include <cstddef>
 #include <cstdio>
 #include <sstream>
+#include <string>
+#include <vector>
 
 namespace rt {
 namespace {

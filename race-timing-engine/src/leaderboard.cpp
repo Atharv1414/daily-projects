@@ -2,7 +2,10 @@
 
 #include <algorithm>
 #include <bit>
+#include <cstddef>
 #include <map>
+#include <string>
+#include <vector>
 
 namespace rt {
 

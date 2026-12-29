@@ -1,9 +1,12 @@
 #include "rt/clock.hpp"
 
 #include <algorithm>
+#include <array>
 #include <cctype>
 #include <cmath>
+#include <cstddef>
 #include <cstdio>
+#include <string>
 #include <string_view>
 #include <vector>
 

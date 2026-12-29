@@ -1,7 +1,9 @@
 #include "rt/chain.hpp"
 
 #include <algorithm>
+#include <cstddef>
 #include <limits>
+#include <vector>
 
 namespace rt {
 namespace {
