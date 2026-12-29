@@ -1,0 +1,108 @@
+version: 2
+
+models:
+  - name: stg_booking_events
+    description: >
+      The reservation system's event log, de-duplicated on event id, with the channel tidied and
+      money in pounds. One row per event that really happened.
+    columns:
+      - name: event_id
+        description: The source system's id. Unique after re-sent deliveries are dropped.
+        data_tests: [unique, not_null]
+      - name: booking_ref
+        data_tests: [not_null]
+      - name: event_type
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["CREATED", "AMENDED", "CANCELLED"]
+      - name: channel
+        description: Sales channel, upper-cased, with missing values as UNKNOWN.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["WEB", "PHONE", "OTA", "UNKNOWN"]
+      - name: nights
+        data_tests: [not_null]
+      - name: deliveries
+        description: How many times this event arrived. Over one means the feed re-sent it.
+        data_tests: [not_null]
+
+  - name: stg_parks
+    description: The four parks, with each season's opening window.
+    columns:
+      - name: park_id
+        data_tests: [not_null]
+      - name: park_name
+        data_tests: [not_null]
+
+  - name: stg_units
+    description: Pitches and holiday homes, with whether they can be let.
+    columns:
+      - name: unit_id
+        data_tests: [unique, not_null]
+      - name: unit_grade
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["LODGE", "CARAVAN", "POD", "TOURING"]
+
+  - name: stg_rate_cards
+    description: Published nightly rates by park, grade and season band, with validity dates.
+    columns:
+      - name: nightly_rate_pence
+        data_tests: [not_null]
+
+  - name: stg_season_nights
+    description: One row per night with its season band and Saturday trading week.
+    columns:
+      - name: stay_date
+        data_tests: [unique, not_null]
+      - name: season_band
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["PEAK", "HIGH", "MID", "LOW"]
+      - name: trading_week_start
+        data_tests: [not_null]
+
+unit_tests:
+  - name: stg_booking_events_drops_resent_deliveries_and_tidies_channel
+    description: A re-sent event is one event; 'web' and 'WEB' are the same channel.
+    model: stg_booking_events
+    given:
+      - input: ref('raw_booking_events')
+        rows:
+          - {event_id: 11, booking_ref: WB0100001, event_type: CREATED, event_at: "2026-03-01 09:00:00", park_id: 1, unit_grade: LODGE, arrival_date: "2026-07-25", nights: 7, adults: 2, children: 2, channel: "web", promo_code: null, total_price_pence: 150000, source_system: RESERVATIONS}
+          - {event_id: 11, booking_ref: WB0100001, event_type: CREATED, event_at: "2026-03-01 09:00:00", park_id: 1, unit_grade: LODGE, arrival_date: "2026-07-25", nights: 7, adults: 2, children: 2, channel: "web", promo_code: null, total_price_pence: 150000, source_system: RESERVATIONS}
+          - {event_id: 21, booking_ref: WB0100002, event_type: CREATED, event_at: "2026-03-02 10:00:00", park_id: 1, unit_grade: POD, arrival_date: "2026-08-01", nights: 3, adults: 2, children: 0, channel: null, promo_code: null, total_price_pence: 24000, source_system: RESERVATIONS}
+    expect:
+      rows:
+        - {event_id: 11, channel: WEB, deliveries: 2, total_price_gbp: 1500.00, party_size: 4, departure_date: "2026-08-01", is_plausible: true}
+        - {event_id: 21, channel: UNKNOWN, deliveries: 1, total_price_gbp: 240.00, party_size: 2, departure_date: "2026-08-04", is_plausible: true}
+
+  - name: stg_booking_events_marks_an_event_dated_after_arrival_as_implausible
+    description: A booking taken after the guests arrived is a keying error, not a sale.
+    model: stg_booking_events
+    given:
+      - input: ref('raw_booking_events')
+        rows:
+          - {event_id: 31, booking_ref: WB0100003, event_type: AMENDED, event_at: "2026-08-10 09:00:00", park_id: 2, unit_grade: CARAVAN, arrival_date: "2026-08-01", nights: 7, adults: 2, children: 0, channel: "PHONE", promo_code: null, total_price_pence: 90000, source_system: RESERVATIONS}
+    expect:
+      rows:
+        - {event_id: 31, lead_days: -9, is_plausible: false}
+
+  - name: stg_season_nights_puts_a_night_in_its_saturday_week
+    description: Trading weeks run Saturday to Saturday, not Monday to Monday.
+    model: stg_season_nights
+    given:
+      - input: ref('raw_season_weeks')
+        rows:
+          - {stay_date: "2026-08-01", iso_week: 31, month_number: 8, day_of_week: 6, is_school_holiday: true, season_band: PEAK}
+          - {stay_date: "2026-08-03", iso_week: 32, month_number: 8, day_of_week: 1, is_school_holiday: true, season_band: PEAK}
+    expect:
+      rows:
+        - {stay_date: "2026-08-01", trading_week_start: "2026-08-01", is_weekend: true}
+        - {stay_date: "2026-08-03", trading_week_start: "2026-08-01", is_weekend: false}

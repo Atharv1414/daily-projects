@@ -1,0 +1,36 @@
+version: 2
+
+exposures:
+  - name: revenue_meeting_pack
+    label: Weekly revenue meeting pack
+    type: dashboard
+    maturity: high
+    url: https://example.invalid/park-yield/revenue-meeting
+    description: >
+      The Monday revenue meeting: group and park pace against last season, occupancy and RevPAN by
+      month and grade, the cancellation curve, and the weeks that sold out too early. Every figure
+      comes from the governed summary so that the park totals and the month columns agree.
+    owner:
+      name: Revenue team
+      email: revenue@example.invalid
+    depends_on:
+      - ref('mart_yield_summary')
+      - ref('fct_pace_weekly')
+      - ref('fct_cancellation_curve')
+      - ref('mart_stranded_nights')
+
+  - name: park_manager_weekly
+    label: Park manager weekly sheet
+    type: analysis
+    maturity: medium
+    url: https://example.invalid/park-yield/park-manager
+    description: >
+      One park's trade: occupancy and rate by grade and week, bookings taken this week, and the
+      empty nights that cannot be sold to a normal stay.
+    owner:
+      name: Revenue team
+      email: revenue@example.invalid
+    depends_on:
+      - ref('fct_occupancy_night')
+      - ref('fct_booking')
+      - ref('mart_stranded_nights')

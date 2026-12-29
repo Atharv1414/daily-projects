@@ -1,0 +1,138 @@
+version: 2
+
+models:
+  - name: int_booking_versions
+    description: >
+      Every version of every booking with the window of time it was the truth: the slowly-changing
+      history the reservation system does not keep. Gap-free by construction.
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]
+      - name: booking_ref
+        data_tests: [not_null]
+      - name: valid_from
+        data_tests: [not_null]
+      - name: valid_to
+        data_tests: [not_null]
+      - name: version_number
+        data_tests: [not_null]
+
+  - name: int_booking_current
+    description: One row per booking as it stands today, cancellations included.
+    columns:
+      - name: booking_ref
+        data_tests: [unique, not_null]
+      - name: park_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_parks')
+                field: park_id
+      - name: season_year
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [2025, 2026]
+
+  - name: int_unit_nights
+    description: Lettable units by park, grade and night, counted only while the park is open.
+    columns:
+      - name: units_available
+        data_tests: [not_null]
+
+  - name: int_booking_nights
+    description: >
+      One row per night sold, priced at the rate card in force when the booking was taken, with
+      the money spread across the nights in proportion to each night's list price.
+    columns:
+      - name: night_revenue_gbp
+        data_tests: [not_null]
+      - name: list_rate_gbp
+        data_tests: [not_null]
+
+unit_tests:
+  - name: int_booking_versions_closes_each_version_at_the_next_event
+    description: >
+      Three events make three versions; the first two are closed by the next, the last is open and
+      current, and the cancellation takes the booking off the books.
+    model: int_booking_versions
+    given:
+      - input: ref('stg_booking_events')
+        rows:
+          - {event_id: 11, booking_ref: WB1, event_type: CREATED, event_at: "2026-03-01 09:00:00", event_on: "2026-03-01", park_id: 1, unit_grade: LODGE, arrival_date: "2026-07-25", departure_date: "2026-08-01", nights: 7, adults: 2, children: 2, party_size: 4, channel: WEB, promo_code: null, total_price_gbp: 1500.00, lead_days: 146, is_plausible: true}
+          - {event_id: 12, booking_ref: WB1, event_type: AMENDED, event_at: "2026-04-02 11:00:00", event_on: "2026-04-02", park_id: 1, unit_grade: LODGE, arrival_date: "2026-07-25", departure_date: "2026-08-03", nights: 9, adults: 2, children: 3, party_size: 5, channel: WEB, promo_code: null, total_price_gbp: 1850.00, lead_days: 114, is_plausible: true}
+          - {event_id: 13, booking_ref: WB1, event_type: CANCELLED, event_at: "2026-07-01 08:00:00", event_on: "2026-07-01", park_id: 1, unit_grade: LODGE, arrival_date: "2026-07-25", departure_date: "2026-08-01", nights: 7, adults: 2, children: 2, party_size: 4, channel: WEB, promo_code: null, total_price_gbp: 0.00, lead_days: 24, is_plausible: true}
+    expect:
+      rows:
+        - {event_id: 11, version_number: 1, valid_from: "2026-03-01 09:00:00", valid_to: "2026-04-02 11:00:00", is_current: false, is_on_the_books: true, booked_on: "2026-03-01", booking_lead_days: 146}
+        - {event_id: 12, version_number: 2, valid_from: "2026-04-02 11:00:00", valid_to: "2026-07-01 08:00:00", is_current: false, is_on_the_books: true, booked_on: "2026-03-01", booking_lead_days: 146}
+        - {event_id: 13, version_number: 3, valid_from: "2026-07-01 08:00:00", valid_to: "2099-12-31 00:00:00", is_current: true, is_on_the_books: false, booked_on: "2026-03-01", booking_lead_days: 146}
+
+  - name: int_booking_versions_orders_an_amendment_that_arrived_first_correctly
+    description: >
+      An amendment stamped before its creation still has to come second: the event id breaks the
+      tie in the order the source system issued them.
+    model: int_booking_versions
+    given:
+      - input: ref('stg_booking_events')
+        rows:
+          - {event_id: 22, booking_ref: WB2, event_type: AMENDED, event_at: "2026-03-01 09:00:00", event_on: "2026-03-01", park_id: 2, unit_grade: POD, arrival_date: "2026-06-06", departure_date: "2026-06-10", nights: 4, adults: 2, children: 0, party_size: 2, channel: WEB, promo_code: null, total_price_gbp: 320.00, lead_days: 97, is_plausible: true}
+          - {event_id: 21, booking_ref: WB2, event_type: CREATED, event_at: "2026-03-01 09:00:00", event_on: "2026-03-01", park_id: 2, unit_grade: POD, arrival_date: "2026-06-06", departure_date: "2026-06-09", nights: 3, adults: 2, children: 0, party_size: 2, channel: WEB, promo_code: null, total_price_gbp: 240.00, lead_days: 97, is_plausible: true}
+    expect:
+      rows:
+        - {event_id: 21, version_number: 1, is_current: false, first_event_type: CREATED}
+        - {event_id: 22, version_number: 2, is_current: true, first_event_type: CREATED}
+
+  - name: int_booking_nights_spreads_the_price_by_each_nights_list_rate
+    description: >
+      A stay that straddles the end of the school holidays carries its discount where it was
+      given: the peak night takes more of the money than the mid-season one.
+    model: int_booking_nights
+    given:
+      - input: ref('int_booking_current')
+        rows:
+          - {booking_ref: WB3, park_id: 1, unit_grade: POD, season_year: 2026, booked_on: "2026-05-01", arrival_date: "2026-08-30", departure_date: "2026-09-01", nights: 2, party_size: 2, channel: WEB, promo_code: null, total_price_gbp: 150.00, booking_lead_days: 121, is_cancelled: false}
+      - input: ref('stg_season_nights')
+        rows:
+          - {stay_date: "2026-08-30", season_band: PEAK, trading_week_start: "2026-08-29", is_weekend: false, is_school_holiday: true}
+          - {stay_date: "2026-08-31", season_band: MID, trading_week_start: "2026-08-29", is_weekend: false, is_school_holiday: false}
+      - input: ref('stg_rate_cards')
+        rows:
+          - {park_id: 1, unit_grade: POD, season_band: PEAK, valid_from: "2025-10-01", valid_to: "2099-12-31", nightly_rate_gbp: 100.00, nightly_rate_pence: 10000, rate_card_version: 2}
+          - {park_id: 1, unit_grade: POD, season_band: MID, valid_from: "2025-10-01", valid_to: "2099-12-31", nightly_rate_gbp: 50.00, nightly_rate_pence: 5000, rate_card_version: 2}
+    expect:
+      rows:
+        - {booking_ref: WB3, stay_date: "2026-08-30", night_number: 1, list_rate_gbp: 100.00, booking_list_gbp: 150.00, night_revenue_gbp: 100.00}
+        - {booking_ref: WB3, stay_date: "2026-08-31", night_number: 2, list_rate_gbp: 50.00, booking_list_gbp: 150.00, night_revenue_gbp: 50.00}
+
+  - name: int_booking_nights_holds_the_rate_card_that_applied_when_the_booking_was_taken
+    description: >
+      A guest who booked before the October repricing keeps the old card even though they arrive
+      long after the new one came in.
+    model: int_booking_nights
+    given:
+      - input: ref('int_booking_current')
+        rows:
+          - {booking_ref: WB4, park_id: 1, unit_grade: POD, season_year: 2026, booked_on: "2025-08-15", arrival_date: "2026-07-25", departure_date: "2026-07-26", nights: 1, party_size: 2, channel: WEB, promo_code: null, total_price_gbp: 90.00, booking_lead_days: 344, is_cancelled: false}
+      - input: ref('stg_season_nights')
+        rows:
+          - {stay_date: "2026-07-25", season_band: PEAK, trading_week_start: "2026-07-25", is_weekend: true, is_school_holiday: true}
+      - input: ref('stg_rate_cards')
+        rows:
+          - {park_id: 1, unit_grade: POD, season_band: PEAK, valid_from: "2024-10-01", valid_to: "2025-09-30", nightly_rate_gbp: 90.00, nightly_rate_pence: 9000, rate_card_version: 1}
+          - {park_id: 1, unit_grade: POD, season_band: PEAK, valid_from: "2025-10-01", valid_to: "2099-12-31", nightly_rate_gbp: 100.00, nightly_rate_pence: 10000, rate_card_version: 2}
+    expect:
+      rows:
+        - {booking_ref: WB4, stay_date: "2026-07-25", rate_card_version: 1, list_rate_gbp: 90.00, night_revenue_gbp: 90.00}
+
+  - name: int_booking_current_keeps_only_the_live_version
+    model: int_booking_current
+    given:
+      - input: ref('int_booking_versions')
+        rows:
+          - {booking_ref: WB5, event_id: 51, event_type: CREATED, version_number: 1, first_event_type: CREATED, booked_on: "2026-02-01", valid_from: "2026-02-01 09:00:00", valid_to: "2026-03-01 09:00:00", is_current: false, is_on_the_books: true, park_id: 3, unit_grade: CARAVAN, arrival_date: "2026-06-06", departure_date: "2026-06-13", nights: 7, adults: 2, children: 1, party_size: 3, channel: WEB, promo_code: null, total_price_gbp: 700.00, booking_lead_days: 125}
+          - {booking_ref: WB5, event_id: 52, event_type: AMENDED, version_number: 2, first_event_type: CREATED, booked_on: "2026-02-01", valid_from: "2026-03-01 09:00:00", valid_to: "2099-12-31 00:00:00", is_current: true, is_on_the_books: true, park_id: 3, unit_grade: CARAVAN, arrival_date: "2026-06-06", departure_date: "2026-06-16", nights: 10, adults: 2, children: 1, party_size: 3, channel: WEB, promo_code: null, total_price_gbp: 980.00, booking_lead_days: 125}
+    expect:
+      rows:
+        - {booking_ref: WB5, nights: 10, total_price_gbp: 980.00, versions: 2, was_amended: true, is_cancelled: false, season_year: 2026}

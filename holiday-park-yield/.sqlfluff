@@ -1,0 +1,22 @@
+[sqlfluff]
+templater = dbt
+dialect = duckdb
+max_line_length = 100
+# structure.column_order: unit tests read better grouped by meaning than alphabetically.
+# aliasing.unused: a table alias on a VALUES clause is how its columns are named, so it is used
+# even where the rule cannot see it.
+exclude_rules = structure.column_order, aliasing.unused
+
+[sqlfluff:templater:dbt]
+project_dir = .
+profiles_dir = .
+
+[sqlfluff:indentation]
+indent_unit = space
+tab_space_size = 4
+
+[sqlfluff:rules:capitalisation.keywords]
+capitalisation_policy = lower
+
+[sqlfluff:rules:capitalisation.functions]
+extended_capitalisation_policy = lower

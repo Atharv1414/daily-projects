@@ -1,0 +1,145 @@
+version: 2
+
+models:
+  - name: dim_park
+    description: The parks, one row per park and season, with the season's opening window.
+    columns:
+      - name: park_id
+        data_tests: [not_null]
+      - name: season_nights
+        data_tests: [not_null]
+
+  - name: dim_unit_grade
+    description: Conformed grade dimension with how many units there are and how many can be let.
+    columns:
+      - name: units_lettable
+        data_tests: [not_null]
+
+  - name: dim_date
+    description: >
+      The trading calendar: season band, Saturday trading week, week of season and school
+      holidays, for the 2025 and 2026 seasons.
+    columns:
+      - name: stay_date
+        data_tests: [unique, not_null]
+      - name: week_of_season
+        data_tests: [not_null]
+
+  - name: fct_booking
+    description: One row per booking as it stands, with its value, discount and lead time.
+    columns:
+      - name: booking_ref
+        data_tests: [unique, not_null]
+      - name: realised_gbp
+        data_tests: [not_null]
+      - name: park_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_park')
+                field: park_id
+      - name: lead_weeks
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]
+                quote: false
+
+  - name: fct_occupancy_night
+    description: >
+      Park, grade and night: units available, units occupied, revenue, ADR and revenue per
+      available night. Occupancy is capped at capacity, with any overhang reported beside it.
+    columns:
+      - name: occupancy_pct
+        data_tests: [not_null]
+      - name: units_available
+        data_tests: [not_null]
+
+  - name: fct_pace_weekly
+    description: >
+      What was on the books for each trading week, at every week on the way to it, beside the
+      same week of the previous season. Built from the booking version history.
+    columns:
+      - name: weeks_out
+        data_tests: [not_null]
+      - name: nights_on_books
+        data_tests: [not_null]
+
+  - name: fct_cancellation_curve
+    description: Cancellations and the value they released, by how much notice was given.
+    columns:
+      - name: cancellations
+        data_tests: [not_null]
+      - name: notice_band
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["after arrival", "0-1 weeks", "1-4 weeks", "4-12 weeks", "over 12 weeks"]
+
+  - name: mart_stranded_nights
+    description: >
+      Runs of empty nights between full ones. A gap of one or two nights with full weeks either
+      side cannot be sold to anybody wanting a normal stay.
+    columns:
+      - name: gap_nights
+        data_tests: [not_null]
+
+  - name: mart_yield_summary
+    description: >
+      The governed KPI layer: occupancy, ADR, RevPAN, discount, cancellation rate, length of stay
+      and lead time, computed once for every level of park, grade, month and season.
+    columns:
+      - name: occupancy_pct
+        data_tests: [not_null]
+      - name: season_year
+        data_tests: [not_null]
+
+unit_tests:
+  - name: fct_occupancy_night_caps_occupancy_and_reports_the_overhang
+    description: >
+      Twelve pods with fourteen bookings is 100% occupancy and two overbooked, not 117%.
+    model: fct_occupancy_night
+    given:
+      - input: ref('int_unit_nights')
+        rows:
+          - {park_id: 3, unit_grade: POD, stay_date: "2026-08-01", trading_week_start: "2026-08-01", season_band: PEAK, season_year: 2026, is_weekend: true, is_school_holiday: true, units_available: 12}
+          - {park_id: 3, unit_grade: LODGE, stay_date: "2026-08-01", trading_week_start: "2026-08-01", season_band: PEAK, season_year: 2026, is_weekend: true, is_school_holiday: true, units_available: 10}
+      - input: ref('int_booking_nights')
+        rows:
+          - {booking_ref: A, park_id: 3, unit_grade: POD, stay_date: "2026-08-01", night_revenue_gbp: 90.00, list_rate_gbp: 100.00, party_size: 2}
+          - {booking_ref: B, park_id: 3, unit_grade: POD, stay_date: "2026-08-01", night_revenue_gbp: 90.00, list_rate_gbp: 100.00, party_size: 2}
+          - {booking_ref: C, park_id: 3, unit_grade: POD, stay_date: "2026-08-01", night_revenue_gbp: 90.00, list_rate_gbp: 100.00, party_size: 2}
+          - {booking_ref: D, park_id: 3, unit_grade: POD, stay_date: "2026-08-01", night_revenue_gbp: 90.00, list_rate_gbp: 100.00, party_size: 2}
+          - {booking_ref: E, park_id: 3, unit_grade: POD, stay_date: "2026-08-01", night_revenue_gbp: 90.00, list_rate_gbp: 100.00, party_size: 2}
+          - {booking_ref: F, park_id: 3, unit_grade: POD, stay_date: "2026-08-01", night_revenue_gbp: 90.00, list_rate_gbp: 100.00, party_size: 2}
+          - {booking_ref: G, park_id: 3, unit_grade: POD, stay_date: "2026-08-01", night_revenue_gbp: 90.00, list_rate_gbp: 100.00, party_size: 2}
+          - {booking_ref: H, park_id: 3, unit_grade: POD, stay_date: "2026-08-01", night_revenue_gbp: 90.00, list_rate_gbp: 100.00, party_size: 2}
+          - {booking_ref: I, park_id: 3, unit_grade: POD, stay_date: "2026-08-01", night_revenue_gbp: 90.00, list_rate_gbp: 100.00, party_size: 2}
+          - {booking_ref: J, park_id: 3, unit_grade: POD, stay_date: "2026-08-01", night_revenue_gbp: 90.00, list_rate_gbp: 100.00, party_size: 2}
+          - {booking_ref: K, park_id: 3, unit_grade: POD, stay_date: "2026-08-01", night_revenue_gbp: 90.00, list_rate_gbp: 100.00, party_size: 2}
+          - {booking_ref: L, park_id: 3, unit_grade: POD, stay_date: "2026-08-01", night_revenue_gbp: 90.00, list_rate_gbp: 100.00, party_size: 2}
+          - {booking_ref: M, park_id: 3, unit_grade: POD, stay_date: "2026-08-01", night_revenue_gbp: 90.00, list_rate_gbp: 100.00, party_size: 2}
+          - {booking_ref: N, park_id: 3, unit_grade: POD, stay_date: "2026-08-01", night_revenue_gbp: 90.00, list_rate_gbp: 100.00, party_size: 2}
+    expect:
+      rows:
+        - {park_id: 3, unit_grade: POD, stay_date: "2026-08-01", nights_sold: 14, units_occupied: 12, units_overbooked: 2, occupancy_pct: 100.00, adr_gbp: 90.00, revpan_gbp: 105.00, is_full: true}
+        - {park_id: 3, unit_grade: LODGE, stay_date: "2026-08-01", nights_sold: 0, units_occupied: 0, units_overbooked: 0, occupancy_pct: 0.00, adr_gbp: null, revpan_gbp: 0.00, is_full: false}
+
+  - name: mart_stranded_nights_finds_a_single_night_wedged_between_full_weeks
+    description: >
+      One empty night with three full nights either side is stranded; a three-night gap is a short
+      break somebody would take.
+    model: mart_stranded_nights
+    given:
+      - input: ref('fct_occupancy_night')
+        rows:
+          - {park_id: 1, unit_grade: LODGE, season_year: 2026, stay_date: "2026-07-25", trading_week_start: "2026-07-25", season_band: PEAK, units_available: 10, units_occupied: 10, is_full: true}
+          - {park_id: 1, unit_grade: LODGE, season_year: 2026, stay_date: "2026-07-26", trading_week_start: "2026-07-25", season_band: PEAK, units_available: 10, units_occupied: 10, is_full: true}
+          - {park_id: 1, unit_grade: LODGE, season_year: 2026, stay_date: "2026-07-27", trading_week_start: "2026-07-25", season_band: PEAK, units_available: 10, units_occupied: 10, is_full: true}
+          - {park_id: 1, unit_grade: LODGE, season_year: 2026, stay_date: "2026-07-28", trading_week_start: "2026-07-25", season_band: PEAK, units_available: 10, units_occupied: 7, is_full: false}
+          - {park_id: 1, unit_grade: LODGE, season_year: 2026, stay_date: "2026-07-29", trading_week_start: "2026-07-25", season_band: PEAK, units_available: 10, units_occupied: 10, is_full: true}
+          - {park_id: 1, unit_grade: LODGE, season_year: 2026, stay_date: "2026-07-30", trading_week_start: "2026-07-25", season_band: PEAK, units_available: 10, units_occupied: 10, is_full: true}
+          - {park_id: 1, unit_grade: LODGE, season_year: 2026, stay_date: "2026-07-31", trading_week_start: "2026-07-25", season_band: PEAK, units_available: 10, units_occupied: 10, is_full: true}
+    expect:
+      rows:
+        - {park_id: 1, unit_grade: LODGE, season_year: 2026, gap_starts_on: "2026-07-28", gap_ends_on: "2026-07-28", gap_nights: 1, empty_unit_nights: 3, full_nights_before: 3, full_nights_after: 3, is_stranded: true}
