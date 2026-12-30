@@ -1,0 +1,76 @@
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.75rem;
+  align-items: center;
+  padding: .8rem var(--gap);
+  background: var(--hero);
+  color: var(--on-hero);
+
+  a, button { color: inherit; }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.4rem;
+  }
+
+  li a {
+    display: inline-block;
+    padding: .6rem 0;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover, &[aria-current] {
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+    }
+  }
+
+  :focus-visible { outline-color: currentcolor; }
+
+  &__plate {
+    padding: .38rem .7rem .3rem;
+    border-radius: 3px;
+    background: var(--black);
+    color: #fff !important;
+    font: 400 1.6rem/1 var(--plate);
+    letter-spacing: .02em;
+    text-decoration: none;
+  }
+
+  &__lamp {
+    min-height: 2.75rem;
+    margin-left: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: .18em;
+    cursor: pointer;
+  }
+}
+
+.foot {
+  padding: 2.5rem var(--gap);
+  border-top: 1px solid var(--rule);
+  color: var(--soft);
+
+  &__plate {
+    color: var(--ink);
+    font: 400 1.6rem/1 var(--plate);
+  }
+}
+
+@media (width <= 760px) {
+  .top__lamp { order: 1; }
+
+  .top nav {
+    order: 2;
+    width: 100%;
+  }
+
+  .top ul { justify-content: space-between; gap: 0 .8rem; }
+  .top li { font-size: .98rem; }
+}

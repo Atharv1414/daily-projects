@@ -1,0 +1,73 @@
+/* Colours come from the box itself: distant-signal yellow, enamel plates, and the paint code of the levers. */
+@mixin daylight {
+  --ground: #fff;
+  --band: #e6e9ee;
+  --hero: #f4bf1a;
+  --on-hero: #15181d;
+  --ink: #15181d;
+  --soft: #474e59;
+  --rule: #aab1bc;
+  --board: #f8f9fa;
+  --board-ink: #15181d;
+  --track: #8b939f;
+  --set: #15181d;
+  --road: #c9ced6;
+  --road-mark: #fff;
+  --brick: #94402f;
+  --roof: #3d444f;
+  --glass: #bcdcea;
+  --floor: #2b3a37;
+  --floor-ink: #fff;
+  --link: #123f86;
+  --wrong: #a30f18;
+  --focus: #123f86;
+
+  color-scheme: light;
+}
+
+@mixin lamplight {
+  --ground: #10231f;
+  --band: #18312c;
+  --hero: #1d3f38;
+  --on-hero: #f6efda;
+  --ink: #f1efe6;
+  --soft: #bccac4;
+  --rule: #4c6a62;
+  --board: #0c1a17;
+  --board-ink: #f1efe6;
+  --track: #6d837c;
+  --set: #f6efda;
+  --road: #2f4741;
+  --road-mark: #6d837c;
+  --brick: #7d3a2c;
+  --roof: #53635e;
+  --glass: #f5cd62;
+  --floor: #0a1513;
+  --floor-ink: #f1efe6;
+  --link: #f5cd62;
+  --wrong: #ffb1a6;
+  --focus: #f5cd62;
+
+  color-scheme: dark;
+}
+
+:root {
+  --red: #b5121b;
+  --yellow: #f4bf1a;
+  --blue: #1c56a6;
+  --black: #1b1e24;
+  --brown: #70462a;
+  --white: #f3f3ef;
+  --plate: "League Gothic", "Arial Narrow", sans-serif;
+  --text: "Cabin Variable", "Gill Sans", sans-serif;
+  --gap: clamp(1rem, 4vw, 3rem);
+
+  @include daylight;
+
+  @media (prefers-color-scheme: dark) {
+    @include lamplight;
+  }
+}
+
+:root[data-theme="light"] { @include daylight; }
+:root[data-theme="dark"] { @include lamplight; }

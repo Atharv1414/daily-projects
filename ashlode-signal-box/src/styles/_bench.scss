@@ -1,0 +1,215 @@
+@use 'sass:list';
+
+$paint: (
+  distant: (var(--yellow), #15181d),
+  stop: (var(--red), #fff),
+  points: (var(--black), #fff),
+  lock: (var(--blue), #fff),
+  gates: (var(--brown), #fff),
+  spare: (var(--white), #15181d),
+);
+
+.bench {
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--floor);
+  color: var(--floor-ink);
+  box-shadow: 0 0 0 1px var(--floor);
+}
+
+.line {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--board);
+  color: var(--board-ink);
+
+  text {
+    fill: currentcolor;
+    font: 600 17px var(--text);
+  }
+
+  path { fill: none; }
+
+  &__road { stroke: var(--road); stroke-width: 34; }
+  &__road-mark { stroke: var(--road-mark); stroke-width: 2; stroke-dasharray: 10 8; }
+  &__track { stroke: var(--track); stroke-width: 4; }
+  &__set { stroke: var(--set); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+  &__roof { fill: var(--roof) !important; }
+  &__glass { fill: var(--glass); }
+  &__bars { stroke: var(--board); stroke-width: 2; }
+  &__brick { fill: var(--brick); }
+  &__places text { font: 400 25px var(--plate); }
+}
+
+.signal {
+  &__post { stroke: currentcolor; stroke-width: 3; }
+
+  &__arm {
+    transition: transform .28s cubic-bezier(.3, 1.6, .6, 1);
+
+    path { fill: var(--red); stroke: var(--board); stroke-width: 1; }
+    .signal__stripe { fill: #fff; stroke: none; }
+    &--distant path { fill: var(--yellow); stroke: #15181d; }
+    &--distant .signal__stripe { fill: #15181d; }
+  }
+}
+
+.gates {
+  > g { transition: transform .5s ease-in-out; }
+  path { stroke: currentcolor; stroke-width: 4; }
+  circle { fill: var(--red); }
+}
+
+.train {
+  rect { fill: #7a1f2b; }
+  &__engine rect { fill: #17543c; }
+  &__cab { fill: #17543c !important; }
+  &__glass { fill: #ffe9a8 !important; }
+  &__load { fill: #a9a497 !important; }
+  &--stone .train__car rect { fill: #59616c; }
+}
+
+.frame {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: 0 2px;
+  padding: 1.4rem clamp(.5rem, 2vw, 2rem) .4rem;
+}
+
+.lever {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: 0 0 .5rem;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: inherit;
+  font: 500 .82rem/1.2 var(--text);
+  cursor: pointer;
+
+  &:focus-visible { outline-color: #fff; outline-offset: -2px; }
+
+  &__slot {
+    display: grid;
+    place-items: end center;
+    width: 100%;
+    height: clamp(8rem, 13vw, 10.5rem);
+    border-bottom: 10px solid #55635f;
+    perspective: 420px;
+  }
+
+  &__arm {
+    position: relative;
+    display: block;
+    width: clamp(15px, 1.7vw, 22px);
+    height: 94%;
+    border-radius: 3px 3px 0 0;
+    background: linear-gradient(#e9edf0 0 30%, #9aa3a8 30% 32%, var(--paint) 32%);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 40%);
+    transform: rotateX(8deg);
+    transform-origin: bottom;
+    transition: transform .32s cubic-bezier(.3, 1.35, .6, 1);
+
+    /* The catch handle behind the grip. */
+    &::before {
+      position: absolute;
+      top: 6%;
+      right: -5px;
+      width: 4px;
+      height: 24%;
+      border-radius: 2px;
+      background: #aeb7bb;
+      content: "";
+    }
+  }
+
+  &__plate {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: var(--paint);
+    color: var(--on-paint);
+    font: 400 1.25rem/1 var(--plate);
+    transform: translateX(-50%);
+  }
+
+  &__name {
+    display: block;
+    min-height: 3.6em;
+    padding: .5rem .15rem 0;
+    overflow-wrap: anywhere;
+    hyphens: manual;
+  }
+
+  &:hover &__name { text-decoration: underline; }
+  &--pulled &__arm { transform: rotateX(-52deg); }
+  &--refused &__arm { animation: clunk .3s linear; }
+
+  &--stopping { background: rgb(255 255 255 / 18%); }
+
+  &--next {
+    background: rgb(244 191 26 / 26%);
+    box-shadow: inset 0 0 0 3px var(--yellow);
+  }
+}
+
+@each $kind, $colours in $paint {
+  .lever--#{$kind}, .chip--#{$kind} {
+    --paint: #{list.nth($colours, 1)};
+    --on-paint: #{list.nth($colours, 2)};
+  }
+}
+
+@keyframes clunk {
+  25% { transform: rotateX(-4deg); }
+  50% { transform: rotateX(10deg); }
+  75% { transform: rotateX(2deg); }
+}
+
+.bench__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .8rem 2rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: .8rem clamp(1rem, 2vw, 2rem) 1.1rem;
+}
+
+.bench__says {
+  flex: 1 1 24rem;
+  min-height: 3.2em;
+  margin: 0;
+  max-width: 70ch;
+
+  &--no { font-weight: 700; }
+}
+
+.bench__tools { display: flex; flex-wrap: wrap; gap: .6rem; }
+.bench :focus-visible { outline-color: #fff; }
+
+@media (width <= 760px) {
+  .line text { font-size: 30px; }
+  .line__places text { font-size: 36px; }
+  .frame { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .9rem 2px; }
+  .lever__slot { height: 7rem; }
+
+  /* No room for names here: the line under the frame says them, and screen readers still get them. */
+  .lever__name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
