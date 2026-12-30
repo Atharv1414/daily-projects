@@ -1,0 +1,4 @@
+executed_at,order_id,side,isin,quantity,price,currency,gbp_per_unit,commission_gbp,stamp_duty_gbp,account_type
+2023-06-08T09:12:00Z,N-1,buy,GB00PENTLA07,6000,72.50,GBX,,3.99,21.75,general
+2022-01-19T15:40:00Z,N-2,buy,US00KEELSO01,120,166.23,USD,0.7340,3.99,0.00,general
+2025-01-22T16:05:00Z,N-4,sell,US00KEELSO01,100,223.83,USD,0.8120,3.99,0.00,general
