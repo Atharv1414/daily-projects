@@ -1,0 +1,48 @@
+// Porcelain and slate: the colours of a glaze room, not of a brand deck. Warm tones
+// are kept for the glaze swatches themselves, so a warm colour on this site always
+// means a real glaze.
+
+:root {
+  --paper: #eef1f2;
+  --panel: #f8fafa;
+  --panel-sunk: #e3e8ea;
+  --ink: #16242c;
+  --ink-soft: #465a65;
+  --line: #ccd6da;
+  --line-strong: #8ca1a9;
+  --kiln: #2f4651;
+  --kiln-bright: #41606e;
+  --celadon: #2f6650;
+  --ember: #a84a26;
+  --warn: #7a4f0c;
+  --focus: #15618a;
+  --shadow: 14px 14px 0 rgb(22 36 44 / 7%);
+  --radius: 4px;
+  --rail: 15rem;
+
+  color-scheme: light;
+
+  @media (prefers-color-scheme: dark) {
+    --paper: #101a1f;
+    --panel: #18252c;
+    --panel-sunk: #0b1317;
+    --ink: #e4edf0;
+    --ink-soft: #a7bac3;
+    --line: #2b3d46;
+    --line-strong: #5a747f;
+    --kiln: #9cc0ce;
+    --kiln-bright: #bcd9e4;
+    --celadon: #7cc0a5;
+    --ember: #e5956f;
+    --warn: #e2b762;
+    --focus: #7cc9f2;
+    --shadow: 14px 14px 0 rgb(0 0 0 / 28%);
+
+    color-scheme: dark;
+  }
+}
+
+$bp-phone: 32rem;
+$bp-tablet: 48rem;
+$bp-desk: 64rem;
+$bp-wide: 82rem;

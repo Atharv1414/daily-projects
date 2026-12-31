@@ -1,0 +1,237 @@
+{
+  "generated_by": "api/src/stillwater_api/firing.py",
+  "contract_version": 1,
+  "cone_thresholds": {
+    "08": 1.5021345473734374e-61,
+    "06": 6.8439646002819515e-59,
+    "04": 3.8127534364662093e-56,
+    "02": 2.1442791189728598e-54,
+    "1": 5.135839373557998e-53,
+    "5": 3.399049982505475e-51,
+    "6": 6.217280099284726e-50,
+    "7": 2.338507385630159e-49,
+    "9": 1.1539368386061454e-48,
+    "10": 7.299824304915252e-48
+  },
+  "peak_needed": {
+    "08": {
+      "15": 933.4,
+      "60": 945.0,
+      "150": 952.8
+    },
+    "06": {
+      "15": 986.4,
+      "60": 999.0,
+      "150": 1007.5
+    },
+    "04": {
+      "15": 1046.1,
+      "60": 1060.0,
+      "150": 1069.3
+    },
+    "02": {
+      "15": 1087.3,
+      "60": 1102.0,
+      "150": 1111.9
+    },
+    "1": {
+      "15": 1121.5,
+      "60": 1137.0,
+      "150": 1147.4
+    },
+    "5": {
+      "15": 1169.4,
+      "60": 1186.0,
+      "150": 1197.2
+    },
+    "6": {
+      "15": 1204.6,
+      "60": 1222.0,
+      "150": 1233.7
+    },
+    "7": {
+      "15": 1221.2,
+      "60": 1239.0,
+      "150": 1251.0
+    },
+    "9": {
+      "15": 1241.7,
+      "60": 1260.0,
+      "150": 1272.3
+    },
+    "10": {
+      "15": 1266.1,
+      "60": 1285.0,
+      "150": 1297.7
+    }
+  },
+  "cases": [
+    {
+      "name": "reference ramp to cone 6, no hold",
+      "glaze_firing": true,
+      "segments": [
+        {
+          "to_c": 600,
+          "rate_c_per_hour": 100,
+          "hold_minutes": 0
+        },
+        {
+          "to_c": 1222,
+          "rate_c_per_hour": 60,
+          "hold_minutes": 0
+        }
+      ],
+      "expected": {
+        "peak_c": 1222,
+        "total_minutes": 970.0,
+        "cone_reached": "6",
+        "cone_equivalent": 6.0,
+        "cone_margin_c": 0.0,
+        "warnings": [
+          "short_soak"
+        ]
+      }
+    },
+    {
+      "name": "studio glaze firing, 15 minute soak",
+      "glaze_firing": true,
+      "segments": [
+        {
+          "to_c": 120,
+          "rate_c_per_hour": 60,
+          "hold_minutes": 30
+        },
+        {
+          "to_c": 600,
+          "rate_c_per_hour": 100,
+          "hold_minutes": 0
+        },
+        {
+          "to_c": 1162,
+          "rate_c_per_hour": 150,
+          "hold_minutes": 0
+        },
+        {
+          "to_c": 1222,
+          "rate_c_per_hour": 60,
+          "hold_minutes": 15
+        }
+      ],
+      "expected": {
+        "peak_c": 1222,
+        "total_minutes": 717.8,
+        "cone_reached": "6",
+        "cone_equivalent": 6.59,
+        "cone_margin_c": 0.0,
+        "warnings": []
+      }
+    },
+    {
+      "name": "rushed: 250 C/h through the inversion, no soak",
+      "glaze_firing": true,
+      "segments": [
+        {
+          "to_c": 600,
+          "rate_c_per_hour": 250,
+          "hold_minutes": 0
+        },
+        {
+          "to_c": 1222,
+          "rate_c_per_hour": 150,
+          "hold_minutes": 0
+        }
+      ],
+      "expected": {
+        "peak_c": 1222,
+        "total_minutes": 388.0,
+        "cone_reached": "5",
+        "cone_equivalent": 5.68,
+        "cone_margin_c": 24.8,
+        "warnings": [
+          "quartz_inversion_rate",
+          "short_soak"
+        ]
+      }
+    },
+    {
+      "name": "low and slow: cone 6 reached at 1200 C with a two hour hold",
+      "glaze_firing": true,
+      "segments": [
+        {
+          "to_c": 600,
+          "rate_c_per_hour": 100,
+          "hold_minutes": 0
+        },
+        {
+          "to_c": 1200,
+          "rate_c_per_hour": 60,
+          "hold_minutes": 120
+        }
+      ],
+      "expected": {
+        "peak_c": 1200,
+        "total_minutes": 1068.0,
+        "cone_reached": "6",
+        "cone_equivalent": 6.46,
+        "cone_margin_c": -22.0,
+        "warnings": []
+      }
+    },
+    {
+      "name": "bisque to cone 06",
+      "glaze_firing": false,
+      "segments": [
+        {
+          "to_c": 120,
+          "rate_c_per_hour": 50,
+          "hold_minutes": 60
+        },
+        {
+          "to_c": 600,
+          "rate_c_per_hour": 80,
+          "hold_minutes": 0
+        },
+        {
+          "to_c": 999,
+          "rate_c_per_hour": 60,
+          "hold_minutes": 10
+        }
+      ],
+      "expected": {
+        "peak_c": 999,
+        "total_minutes": 949.0,
+        "cone_reached": "06",
+        "cone_equivalent": -5.77,
+        "cone_margin_c": 0.0,
+        "warnings": []
+      }
+    },
+    {
+      "name": "does not reach any cone",
+      "glaze_firing": true,
+      "segments": [
+        {
+          "to_c": 600,
+          "rate_c_per_hour": 100,
+          "hold_minutes": 0
+        },
+        {
+          "to_c": 900,
+          "rate_c_per_hour": 60,
+          "hold_minutes": 0
+        }
+      ],
+      "expected": {
+        "peak_c": 900,
+        "total_minutes": 648.0,
+        "cone_reached": null,
+        "cone_equivalent": -9.0,
+        "cone_margin_c": 0.0,
+        "warnings": [
+          "short_soak",
+          "no_cone"
+        ]
+      }
+    }
+  ]
+}

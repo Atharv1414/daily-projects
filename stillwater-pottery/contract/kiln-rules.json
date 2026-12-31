@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "studio": "Stillwater Pottery, Hebble Mill, Yorkshire",
+  "notes": "The one file the website and the API both read. Cone temperatures are the Orton self-supporting figures for a 60 C/h final ramp; the heatwork model is calibrated against them.",
+  "heatwork": {
+    "model": "single-Arrhenius integral of exp(-Ea/RT) dt, minutes above the floor",
+    "apparent_activation_energy_j_per_mol": 1440000,
+    "gas_constant_j_per_mol_k": 8.314,
+    "floor_c": 500,
+    "reference_rate_c_per_hour": 60,
+    "step_minutes": 1
+  },
+  "cones": [
+    { "cone": "08", "temperature_c": 945, "use": "bisque, low" },
+    { "cone": "06", "temperature_c": 999, "use": "bisque, standard" },
+    { "cone": "04", "temperature_c": 1060, "use": "earthenware glaze" },
+    { "cone": "02", "temperature_c": 1102, "use": "earthenware glaze, hard" },
+    { "cone": "1", "temperature_c": 1137, "use": "midrange, low" },
+    { "cone": "5", "temperature_c": 1186, "use": "midrange glaze" },
+    { "cone": "6", "temperature_c": 1222, "use": "midrange glaze, standard" },
+    { "cone": "7", "temperature_c": 1239, "use": "midrange, hard" },
+    { "cone": "9", "temperature_c": 1260, "use": "stoneware glaze" },
+    { "cone": "10", "temperature_c": 1285, "use": "stoneware, reduction" }
+  ],
+  "limits": {
+    "quartz_inversion_c": [550, 600],
+    "max_rate_through_inversion_c_per_hour": 120,
+    "cristobalite_inversion_c": [200, 250],
+    "max_rate_c_per_hour": 300,
+    "max_segments": 8,
+    "max_hold_minutes": 180,
+    "min_soak_minutes_for_glaze": 10,
+    "max_peak_c": 1300
+  },
+  "kilns": [
+    {
+      "id": "beatrice",
+      "name": "Beatrice",
+      "description": "Top-loading electric, 120 litres, the workhorse",
+      "capacity_litres": 120,
+      "max_cone": "6"
+    },
+    {
+      "id": "walter",
+      "name": "Walter",
+      "description": "Front-loading electric, 220 litres, goes to stoneware",
+      "capacity_litres": 220,
+      "max_cone": "10"
+    },
+    {
+      "id": "nook",
+      "name": "The Nook",
+      "description": "Test kiln, 18 litres, glaze tiles and small work",
+      "capacity_litres": 18,
+      "max_cone": "10"
+    }
+  ],
+  "booking": {
+    "max_litres_per_member_per_firing": 25,
+    "min_litres": 1,
+    "max_pieces": 20,
+    "member_reference_pattern": "^SW-[0-9]{4}$",
+    "idempotency_key_length": [8, 64],
+    "cancellation_hours_before": 24
+  },
+  "firing_types": [
+    { "id": "bisque", "name": "Bisque", "typical_cone": "06", "unglazed": true },
+    { "id": "glaze", "name": "Glaze", "typical_cone": "6", "unglazed": false },
+    { "id": "stoneware", "name": "Stoneware glaze", "typical_cone": "9", "unglazed": false }
+  ]
+}

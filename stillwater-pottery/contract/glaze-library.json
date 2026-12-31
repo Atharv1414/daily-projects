@@ -1,0 +1,921 @@
+{
+  "generated_by": "api/src/stillwater_api/glazes.py",
+  "glazes": [
+    {
+      "id": "clear-gloss-none",
+      "name": "Hebble Clear Gloss",
+      "base": "clear gloss",
+      "finish": "gloss",
+      "colourant": "none",
+      "cones": [
+        "04",
+        "02",
+        "1",
+        "5",
+        "6"
+      ],
+      "flux": 0.42,
+      "stabiliser": 0.11,
+      "glass": 0.47,
+      "opacity": 0.05,
+      "colour": "#e8e4d8",
+      "food_safe": true,
+      "notes": "Clear gloss base."
+    },
+    {
+      "id": "clear-gloss-red",
+      "name": "Stillwater Iron",
+      "base": "clear gloss",
+      "finish": "gloss",
+      "colourant": "red iron oxide",
+      "cones": [
+        "04",
+        "02",
+        "1",
+        "5",
+        "6"
+      ],
+      "flux": 0.42,
+      "stabiliser": 0.11,
+      "glass": 0.47,
+      "opacity": 0.05,
+      "colour": "#b59176",
+      "food_safe": true,
+      "notes": "Clear gloss base with 6% red iron oxide."
+    },
+    {
+      "id": "clear-gloss-cobalt",
+      "name": "Mill Pond Blue",
+      "base": "clear gloss",
+      "finish": "gloss",
+      "colourant": "cobalt carbonate",
+      "cones": [
+        "04",
+        "02",
+        "1",
+        "5",
+        "6"
+      ],
+      "flux": 0.42,
+      "stabiliser": 0.11,
+      "glass": 0.47,
+      "opacity": 0.05,
+      "colour": "#c6c9c9",
+      "food_safe": true,
+      "notes": "Clear gloss base with 2% cobalt carbonate."
+    },
+    {
+      "id": "clear-gloss-copper",
+      "name": "Weaver Green",
+      "base": "clear gloss",
+      "finish": "gloss",
+      "colourant": "copper carbonate",
+      "cones": [
+        "04",
+        "02",
+        "1",
+        "5",
+        "6"
+      ],
+      "flux": 0.42,
+      "stabiliser": 0.11,
+      "glass": 0.47,
+      "opacity": 0.05,
+      "colour": "#b6c7b8",
+      "food_safe": false,
+      "notes": "Clear gloss base with 3% copper carbonate."
+    },
+    {
+      "id": "clear-gloss-rutile",
+      "name": "Tarn Rutile",
+      "base": "clear gloss",
+      "finish": "gloss",
+      "colourant": "rutile",
+      "cones": [
+        "04",
+        "02",
+        "1",
+        "5",
+        "6"
+      ],
+      "flux": 0.42,
+      "stabiliser": 0.11,
+      "glass": 0.47,
+      "opacity": 0.05,
+      "colour": "#cfbc9a",
+      "food_safe": true,
+      "notes": "Clear gloss base with 5% rutile."
+    },
+    {
+      "id": "satin-white-none",
+      "name": "Weaver Satin White",
+      "base": "satin white",
+      "finish": "satin",
+      "colourant": "none",
+      "cones": [
+        "1",
+        "5",
+        "6",
+        "7"
+      ],
+      "flux": 0.33,
+      "stabiliser": 0.19,
+      "glass": 0.48,
+      "opacity": 0.72,
+      "colour": "#efeae0",
+      "food_safe": true,
+      "notes": "Satin white base."
+    },
+    {
+      "id": "satin-white-red",
+      "name": "Tarn Iron",
+      "base": "satin white",
+      "finish": "satin",
+      "colourant": "red iron oxide",
+      "cones": [
+        "1",
+        "5",
+        "6",
+        "7"
+      ],
+      "flux": 0.33,
+      "stabiliser": 0.19,
+      "glass": 0.48,
+      "opacity": 0.72,
+      "colour": "#b89479",
+      "food_safe": true,
+      "notes": "Satin white base with 6% red iron oxide."
+    },
+    {
+      "id": "satin-white-cobalt",
+      "name": "Fieldhead Blue",
+      "base": "satin white",
+      "finish": "satin",
+      "colourant": "cobalt carbonate",
+      "cones": [
+        "1",
+        "5",
+        "6",
+        "7"
+      ],
+      "flux": 0.33,
+      "stabiliser": 0.19,
+      "glass": 0.48,
+      "opacity": 0.72,
+      "colour": "#ccced0",
+      "food_safe": true,
+      "notes": "Satin white base with 2% cobalt carbonate."
+    },
+    {
+      "id": "satin-white-copper",
+      "name": "Clough Green",
+      "base": "satin white",
+      "finish": "satin",
+      "colourant": "copper carbonate",
+      "cones": [
+        "1",
+        "5",
+        "6",
+        "7"
+      ],
+      "flux": 0.33,
+      "stabiliser": 0.19,
+      "glass": 0.48,
+      "opacity": 0.72,
+      "colour": "#bbccbe",
+      "food_safe": false,
+      "notes": "Satin white base with 3% copper carbonate."
+    },
+    {
+      "id": "satin-white-rutile",
+      "name": "Bywater Rutile",
+      "base": "satin white",
+      "finish": "satin",
+      "colourant": "rutile",
+      "cones": [
+        "1",
+        "5",
+        "6",
+        "7"
+      ],
+      "flux": 0.33,
+      "stabiliser": 0.19,
+      "glass": 0.48,
+      "opacity": 0.72,
+      "colour": "#d3bf9e",
+      "food_safe": true,
+      "notes": "Satin white base with 5% rutile."
+    },
+    {
+      "id": "satin-white-manganese",
+      "name": "Hebble Plum",
+      "base": "satin white",
+      "finish": "satin",
+      "colourant": "manganese dioxide",
+      "cones": [
+        "1",
+        "5",
+        "6",
+        "7"
+      ],
+      "flux": 0.33,
+      "stabiliser": 0.19,
+      "glass": 0.48,
+      "opacity": 0.72,
+      "colour": "#b9aeac",
+      "food_safe": false,
+      "notes": "Satin white base with 4% manganese dioxide."
+    },
+    {
+      "id": "dolomite-matt-none",
+      "name": "Clough Dolomite Matt",
+      "base": "dolomite matt",
+      "finish": "matt",
+      "colourant": "none",
+      "cones": [
+        "5",
+        "6",
+        "7",
+        "9"
+      ],
+      "flux": 0.26,
+      "stabiliser": 0.27,
+      "glass": 0.47,
+      "opacity": 0.86,
+      "colour": "#e3dccd",
+      "food_safe": false,
+      "notes": "Dolomite matt base."
+    },
+    {
+      "id": "dolomite-matt-red",
+      "name": "Bywater Iron",
+      "base": "dolomite matt",
+      "finish": "matt",
+      "colourant": "red iron oxide",
+      "cones": [
+        "5",
+        "6",
+        "7",
+        "9"
+      ],
+      "flux": 0.26,
+      "stabiliser": 0.27,
+      "glass": 0.47,
+      "opacity": 0.86,
+      "colour": "#b38d71",
+      "food_safe": false,
+      "notes": "Dolomite matt base with 6% red iron oxide."
+    },
+    {
+      "id": "dolomite-matt-cobalt",
+      "name": "Hebble Blue",
+      "base": "dolomite matt",
+      "finish": "matt",
+      "colourant": "cobalt carbonate",
+      "cones": [
+        "5",
+        "6",
+        "7",
+        "9"
+      ],
+      "flux": 0.26,
+      "stabiliser": 0.27,
+      "glass": 0.47,
+      "opacity": 0.86,
+      "colour": "#c2c2c0",
+      "food_safe": false,
+      "notes": "Dolomite matt base with 2% cobalt carbonate."
+    },
+    {
+      "id": "dolomite-matt-copper",
+      "name": "Stillwater Green",
+      "base": "dolomite matt",
+      "finish": "matt",
+      "colourant": "copper carbonate",
+      "cones": [
+        "5",
+        "6",
+        "7",
+        "9"
+      ],
+      "flux": 0.26,
+      "stabiliser": 0.27,
+      "glass": 0.47,
+      "opacity": 0.86,
+      "colour": "#b2c2b0",
+      "food_safe": false,
+      "notes": "Dolomite matt base with 3% copper carbonate."
+    },
+    {
+      "id": "dolomite-matt-rutile",
+      "name": "Mill Pond Rutile",
+      "base": "dolomite matt",
+      "finish": "matt",
+      "colourant": "rutile",
+      "cones": [
+        "5",
+        "6",
+        "7",
+        "9"
+      ],
+      "flux": 0.26,
+      "stabiliser": 0.27,
+      "glass": 0.47,
+      "opacity": 0.86,
+      "colour": "#ccb794",
+      "food_safe": false,
+      "notes": "Dolomite matt base with 5% rutile."
+    },
+    {
+      "id": "dolomite-matt-manganese",
+      "name": "Weaver Plum",
+      "base": "dolomite matt",
+      "finish": "matt",
+      "colourant": "manganese dioxide",
+      "cones": [
+        "5",
+        "6",
+        "7",
+        "9"
+      ],
+      "flux": 0.26,
+      "stabiliser": 0.27,
+      "glass": 0.47,
+      "opacity": 0.86,
+      "colour": "#b2a5a0",
+      "food_safe": false,
+      "notes": "Dolomite matt base with 4% manganese dioxide."
+    },
+    {
+      "id": "celadon-none",
+      "name": "Stillwater Celadon",
+      "base": "celadon",
+      "finish": "gloss",
+      "colourant": "none",
+      "cones": [
+        "6",
+        "7",
+        "9",
+        "10"
+      ],
+      "flux": 0.4,
+      "stabiliser": 0.13,
+      "glass": 0.47,
+      "opacity": 0.18,
+      "colour": "#bcd0c0",
+      "food_safe": true,
+      "notes": "Celadon base."
+    },
+    {
+      "id": "celadon-red",
+      "name": "Mill Pond Iron",
+      "base": "celadon",
+      "finish": "gloss",
+      "colourant": "red iron oxide",
+      "cones": [
+        "6",
+        "7",
+        "9",
+        "10"
+      ],
+      "flux": 0.4,
+      "stabiliser": 0.13,
+      "glass": 0.47,
+      "opacity": 0.18,
+      "colour": "#a1886b",
+      "food_safe": true,
+      "notes": "Celadon base with 6% red iron oxide."
+    },
+    {
+      "id": "celadon-cobalt",
+      "name": "Weaver Blue",
+      "base": "celadon",
+      "finish": "gloss",
+      "colourant": "cobalt carbonate",
+      "cones": [
+        "6",
+        "7",
+        "9",
+        "10"
+      ],
+      "flux": 0.4,
+      "stabiliser": 0.13,
+      "glass": 0.47,
+      "opacity": 0.18,
+      "colour": "#a2b8b6",
+      "food_safe": true,
+      "notes": "Celadon base with 2% cobalt carbonate."
+    },
+    {
+      "id": "celadon-copper",
+      "name": "Tarn Green",
+      "base": "celadon",
+      "finish": "gloss",
+      "colourant": "copper carbonate",
+      "cones": [
+        "6",
+        "7",
+        "9",
+        "10"
+      ],
+      "flux": 0.4,
+      "stabiliser": 0.13,
+      "glass": 0.47,
+      "opacity": 0.18,
+      "colour": "#96b9a7",
+      "food_safe": false,
+      "notes": "Celadon base with 3% copper carbonate."
+    },
+    {
+      "id": "celadon-rutile",
+      "name": "Fieldhead Rutile",
+      "base": "celadon",
+      "finish": "gloss",
+      "colourant": "rutile",
+      "cones": [
+        "6",
+        "7",
+        "9",
+        "10"
+      ],
+      "flux": 0.4,
+      "stabiliser": 0.13,
+      "glass": 0.47,
+      "opacity": 0.18,
+      "colour": "#b7b08d",
+      "food_safe": true,
+      "notes": "Celadon base with 5% rutile."
+    },
+    {
+      "id": "celadon-manganese",
+      "name": "Clough Plum",
+      "base": "celadon",
+      "finish": "gloss",
+      "colourant": "manganese dioxide",
+      "cones": [
+        "6",
+        "7",
+        "9",
+        "10"
+      ],
+      "flux": 0.4,
+      "stabiliser": 0.13,
+      "glass": 0.47,
+      "opacity": 0.18,
+      "colour": "#999d98",
+      "food_safe": false,
+      "notes": "Celadon base with 4% manganese dioxide."
+    },
+    {
+      "id": "tenmoku-none",
+      "name": "Tarn Tenmoku",
+      "base": "tenmoku",
+      "finish": "gloss",
+      "colourant": "none",
+      "cones": [
+        "9",
+        "10"
+      ],
+      "flux": 0.44,
+      "stabiliser": 0.1,
+      "glass": 0.46,
+      "opacity": 0.3,
+      "colour": "#3a241a",
+      "food_safe": true,
+      "notes": "Tenmoku base."
+    },
+    {
+      "id": "tenmoku-red",
+      "name": "Fieldhead Iron",
+      "base": "tenmoku",
+      "finish": "gloss",
+      "colourant": "red iron oxide",
+      "cones": [
+        "9",
+        "10"
+      ],
+      "flux": 0.44,
+      "stabiliser": 0.1,
+      "glass": 0.46,
+      "opacity": 0.3,
+      "colour": "#65391e",
+      "food_safe": true,
+      "notes": "Tenmoku base with 6% red iron oxide."
+    },
+    {
+      "id": "tenmoku-rutile",
+      "name": "Hebble Rutile",
+      "base": "tenmoku",
+      "finish": "gloss",
+      "colourant": "rutile",
+      "cones": [
+        "9",
+        "10"
+      ],
+      "flux": 0.44,
+      "stabiliser": 0.1,
+      "glass": 0.46,
+      "opacity": 0.3,
+      "colour": "#6f5231",
+      "food_safe": true,
+      "notes": "Tenmoku base with 5% rutile."
+    },
+    {
+      "id": "ash-none",
+      "name": "Bywater Ash",
+      "base": "ash",
+      "finish": "satin",
+      "colourant": "none",
+      "cones": [
+        "9",
+        "10"
+      ],
+      "flux": 0.48,
+      "stabiliser": 0.12,
+      "glass": 0.4,
+      "opacity": 0.22,
+      "colour": "#9aa38a",
+      "food_safe": true,
+      "notes": "Ash base."
+    },
+    {
+      "id": "ash-red",
+      "name": "Hebble Iron",
+      "base": "ash",
+      "finish": "satin",
+      "colourant": "red iron oxide",
+      "cones": [
+        "9",
+        "10"
+      ],
+      "flux": 0.48,
+      "stabiliser": 0.12,
+      "glass": 0.4,
+      "opacity": 0.22,
+      "colour": "#917352",
+      "food_safe": true,
+      "notes": "Ash base with 6% red iron oxide."
+    },
+    {
+      "id": "ash-cobalt",
+      "name": "Stillwater Blue",
+      "base": "ash",
+      "finish": "satin",
+      "colourant": "cobalt carbonate",
+      "cones": [
+        "9",
+        "10"
+      ],
+      "flux": 0.48,
+      "stabiliser": 0.12,
+      "glass": 0.4,
+      "opacity": 0.22,
+      "colour": "#869389",
+      "food_safe": true,
+      "notes": "Ash base with 2% cobalt carbonate."
+    },
+    {
+      "id": "ash-copper",
+      "name": "Mill Pond Green",
+      "base": "ash",
+      "finish": "satin",
+      "colourant": "copper carbonate",
+      "cones": [
+        "9",
+        "10"
+      ],
+      "flux": 0.48,
+      "stabiliser": 0.12,
+      "glass": 0.4,
+      "opacity": 0.22,
+      "colour": "#7d987f",
+      "food_safe": false,
+      "notes": "Ash base with 3% copper carbonate."
+    },
+    {
+      "id": "ash-rutile",
+      "name": "Weaver Rutile",
+      "base": "ash",
+      "finish": "satin",
+      "colourant": "rutile",
+      "cones": [
+        "9",
+        "10"
+      ],
+      "flux": 0.48,
+      "stabiliser": 0.12,
+      "glass": 0.4,
+      "opacity": 0.22,
+      "colour": "#a4986f",
+      "food_safe": true,
+      "notes": "Ash base with 5% rutile."
+    },
+    {
+      "id": "ash-manganese",
+      "name": "Tarn Plum",
+      "base": "ash",
+      "finish": "satin",
+      "colourant": "manganese dioxide",
+      "cones": [
+        "9",
+        "10"
+      ],
+      "flux": 0.48,
+      "stabiliser": 0.12,
+      "glass": 0.4,
+      "opacity": 0.22,
+      "colour": "#838075",
+      "food_safe": false,
+      "notes": "Ash base with 4% manganese dioxide."
+    },
+    {
+      "id": "shino-none",
+      "name": "Mill Pond Shino",
+      "base": "shino",
+      "finish": "satin",
+      "colourant": "none",
+      "cones": [
+        "9",
+        "10"
+      ],
+      "flux": 0.3,
+      "stabiliser": 0.24,
+      "glass": 0.46,
+      "opacity": 0.65,
+      "colour": "#d9b894",
+      "food_safe": true,
+      "notes": "Shino base."
+    },
+    {
+      "id": "shino-red",
+      "name": "Weaver Iron",
+      "base": "shino",
+      "finish": "satin",
+      "colourant": "red iron oxide",
+      "cones": [
+        "9",
+        "10"
+      ],
+      "flux": 0.3,
+      "stabiliser": 0.24,
+      "glass": 0.46,
+      "opacity": 0.65,
+      "colour": "#ae7d56",
+      "food_safe": true,
+      "notes": "Shino base with 6% red iron oxide."
+    },
+    {
+      "id": "shino-cobalt",
+      "name": "Tarn Blue",
+      "base": "shino",
+      "finish": "satin",
+      "colourant": "cobalt carbonate",
+      "cones": [
+        "9",
+        "10"
+      ],
+      "flux": 0.3,
+      "stabiliser": 0.24,
+      "glass": 0.46,
+      "opacity": 0.65,
+      "colour": "#baa591",
+      "food_safe": true,
+      "notes": "Shino base with 2% cobalt carbonate."
+    },
+    {
+      "id": "shino-copper",
+      "name": "Fieldhead Green",
+      "base": "shino",
+      "finish": "satin",
+      "colourant": "copper carbonate",
+      "cones": [
+        "9",
+        "10"
+      ],
+      "flux": 0.3,
+      "stabiliser": 0.24,
+      "glass": 0.46,
+      "opacity": 0.65,
+      "colour": "#aba786",
+      "food_safe": false,
+      "notes": "Shino base with 3% copper carbonate."
+    },
+    {
+      "id": "shino-rutile",
+      "name": "Clough Rutile",
+      "base": "shino",
+      "finish": "satin",
+      "colourant": "rutile",
+      "cones": [
+        "9",
+        "10"
+      ],
+      "flux": 0.3,
+      "stabiliser": 0.24,
+      "glass": 0.46,
+      "opacity": 0.65,
+      "colour": "#c7a374",
+      "food_safe": true,
+      "notes": "Shino base with 5% rutile."
+    },
+    {
+      "id": "shino-manganese",
+      "name": "Bywater Plum",
+      "base": "shino",
+      "finish": "satin",
+      "colourant": "manganese dioxide",
+      "cones": [
+        "9",
+        "10"
+      ],
+      "flux": 0.3,
+      "stabiliser": 0.24,
+      "glass": 0.46,
+      "opacity": 0.65,
+      "colour": "#ab8e7c",
+      "food_safe": false,
+      "notes": "Shino base with 4% manganese dioxide."
+    },
+    {
+      "id": "honey-none",
+      "name": "Fieldhead Honey",
+      "base": "honey",
+      "finish": "gloss",
+      "colourant": "none",
+      "cones": [
+        "04",
+        "02",
+        "1"
+      ],
+      "flux": 0.45,
+      "stabiliser": 0.12,
+      "glass": 0.43,
+      "opacity": 0.1,
+      "colour": "#c98a3c",
+      "food_safe": true,
+      "notes": "Honey base."
+    },
+    {
+      "id": "honey-red",
+      "name": "Clough Iron",
+      "base": "honey",
+      "finish": "gloss",
+      "colourant": "red iron oxide",
+      "cones": [
+        "04",
+        "02",
+        "1"
+      ],
+      "flux": 0.45,
+      "stabiliser": 0.12,
+      "glass": 0.43,
+      "opacity": 0.1,
+      "colour": "#a7672e",
+      "food_safe": true,
+      "notes": "Honey base with 6% red iron oxide."
+    },
+    {
+      "id": "honey-rutile",
+      "name": "Stillwater Rutile",
+      "base": "honey",
+      "finish": "gloss",
+      "colourant": "rutile",
+      "cones": [
+        "04",
+        "02",
+        "1"
+      ],
+      "flux": 0.45,
+      "stabiliser": 0.12,
+      "glass": 0.43,
+      "opacity": 0.1,
+      "colour": "#be8a44",
+      "food_safe": true,
+      "notes": "Honey base with 5% rutile."
+    }
+  ],
+  "layer_cases": [
+    {
+      "under": "satin-white-none",
+      "over": "satin-white-cobalt",
+      "cone": "6",
+      "expected": {
+        "verdict": "good",
+        "finish": "satin",
+        "colour": "#d2d3d3",
+        "run_risk": 0.0,
+        "crawl_risk": 0.38,
+        "notes": [
+          "a safe pair at this cone; expect a soft break where they overlap"
+        ]
+      }
+    },
+    {
+      "under": "dolomite-matt-none",
+      "over": "dolomite-matt-red",
+      "cone": "6",
+      "expected": {
+        "verdict": "watch",
+        "finish": "matt",
+        "colour": "#ba997f",
+        "run_risk": 0.0,
+        "crawl_risk": 1.0,
+        "notes": [
+          "two thick stiff layers tend to crawl; apply the second thinly",
+          "not for food surfaces: copper or manganese in the recipe"
+        ]
+      }
+    },
+    {
+      "under": "celadon-none",
+      "over": "clear-gloss-none",
+      "cone": "6",
+      "expected": {
+        "verdict": "watch",
+        "finish": "gloss",
+        "colour": "#d5dbce",
+        "run_risk": 0.56,
+        "crawl_risk": 0.0,
+        "notes": [
+          "likely to run: stilt it, or keep the overlap above the foot"
+        ]
+      }
+    },
+    {
+      "under": "tenmoku-none",
+      "over": "celadon-none",
+      "cone": "6",
+      "expected": {
+        "verdict": "no",
+        "finish": "gloss",
+        "colour": "#8b8f81",
+        "run_risk": 0.6,
+        "crawl_risk": 0.0,
+        "notes": [
+          "Tarn Tenmoku is not rated for cone 6; it will stay dry and rough",
+          "likely to run: stilt it, or keep the overlap above the foot"
+        ]
+      }
+    },
+    {
+      "under": "celadon-none",
+      "over": "dolomite-matt-none",
+      "cone": "6",
+      "expected": {
+        "verdict": "good",
+        "finish": "matt",
+        "colour": "#dddacb",
+        "run_risk": 0.0,
+        "crawl_risk": 0.0,
+        "notes": [
+          "not for food surfaces: copper or manganese in the recipe"
+        ]
+      }
+    },
+    {
+      "under": "shino-none",
+      "over": "tenmoku-red",
+      "cone": "9",
+      "expected": {
+        "verdict": "good",
+        "finish": "satin",
+        "colour": "#8b6345",
+        "run_risk": 0.17,
+        "crawl_risk": 0.0,
+        "notes": [
+          "a safe pair at this cone; expect a soft break where they overlap"
+        ]
+      }
+    },
+    {
+      "under": "satin-white-none",
+      "over": "celadon-none",
+      "cone": "6",
+      "expected": {
+        "verdict": "good",
+        "finish": "satin",
+        "colour": "#cfdacc",
+        "run_risk": 0.09,
+        "crawl_risk": 0.0,
+        "notes": [
+          "a safe pair at this cone; expect a soft break where they overlap"
+        ]
+      }
+    },
+    {
+      "under": "clear-gloss-none",
+      "over": "honey-red",
+      "cone": "04",
+      "expected": {
+        "verdict": "watch",
+        "finish": "gloss",
+        "colour": "#c29a74",
+        "run_risk": 0.77,
+        "crawl_risk": 0.0,
+        "notes": [
+          "likely to run: stilt it, or keep the overlap above the foot"
+        ]
+      }
+    }
+  ]
+}
