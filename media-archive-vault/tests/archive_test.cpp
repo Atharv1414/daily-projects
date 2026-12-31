@@ -327,9 +327,10 @@ TEST_F(ArchiveTest, AnObjectSurvivesLosingAWholeRack) {
     const auto data = programme(8 * 2048 * 2);
     ASSERT_TRUE(archive.put("news.mxf", data).ok());
     // One shard per rack, so taking out four whole racks costs exactly four shards.
-    for (const std::string& rack : {"r1", "r2", "r3", "r4"}) {
-        archive.store().take_offline(rack + "d1");
-        archive.store().take_offline(rack + "d2");
+    for (const char* rack : {"r1", "r2", "r3", "r4"}) {
+        const std::string name(rack);
+        archive.store().take_offline(name + "d1");
+        archive.store().take_offline(name + "d2");
     }
     auto fetched = archive.get("news.mxf");
     ASSERT_TRUE(fetched.ok()) << fetched.error().describe();

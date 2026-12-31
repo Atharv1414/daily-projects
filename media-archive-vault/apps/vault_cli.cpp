@@ -102,7 +102,9 @@ int run_demo(std::span<const std::string> args) {
     }
 
     std::cout << "\n  a rack loses power and three more disks die with it\n";
-    for (const std::string& device : {"r1d1", "r2d1", "r3d2", "r4d1"}) {
+    // const char* rather than const std::string&: a braced list of literals would
+    // bind each element to a temporary string, which GCC rightly refuses.
+    for (const char* device : {"r1d1", "r2d1", "r3d2", "r4d1"}) {
         archive.store().take_offline(device);
     }
     const auto& name = programmes.front().name;
