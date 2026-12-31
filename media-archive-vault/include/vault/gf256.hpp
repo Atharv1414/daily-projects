@@ -31,9 +31,9 @@ consteval Tables build_tables() {
     for (std::uint16_t i = 0; i < 255; ++i) {
         t.exp[i] = static_cast<std::uint8_t>(x);
         t.log[static_cast<std::size_t>(x)] = static_cast<std::uint8_t>(i);
-        x <<= 1;
+        x = static_cast<std::uint16_t>(x << 1);
         if ((x & 0x100U) != 0) {
-            x ^= kPolynomial;
+            x = static_cast<std::uint16_t>(x ^ kPolynomial);
         }
     }
     for (std::uint16_t i = 255; i < 512; ++i) {

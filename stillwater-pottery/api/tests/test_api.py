@@ -278,13 +278,39 @@ def test_the_validator_refuses_a_malformed_member_reference(database):
         )
 
 
+def _pad_diary(database, rows: int = 3_000) -> None:
+    """A query planner will happily scan two dozen documents. Padding the collection
+    is what makes the choice of index visible in the plan."""
+    from datetime import UTC, datetime, timedelta
+
+    base = datetime(2030, 1, 1, tzinfo=UTC)
+    database["firings"].insert_many(
+        [
+            {
+                "_id": f"pad-{index}",
+                "kiln_id": "walter",
+                "type": "glaze",
+                "cone": "6" if index % 3 else "9",
+                "status": "done",
+                "starts_at": base + timedelta(days=index),
+                "capacity_litres": 220.0,
+                "booked_litres": 0.0,
+                "remaining_litres": 220.0,
+                "bookings": [],
+            }
+            for index in range(rows)
+        ]
+    )
+
+
 @requires_mongo
 @pytest.mark.mongo
 def test_the_diary_index_is_actually_used(database):
+    _pad_diary(database)
     plan = database["firings"].find({"status": "open", "cone": "6"}).explain()
-    stage = plan["queryPlanner"]["winningPlan"]
-    assert "IXSCAN" in str(stage), stage
-    assert "open_by_cone" in str(stage)
+    winning = str(plan["queryPlanner"]["winningPlan"])
+    assert "IXSCAN" in winning, winning
+    assert "open_by_cone" in winning, winning
 
 
 @requires_mongo
@@ -348,5 +374,8 @@ def test_a_receipt_key_can_only_be_claimed_once(database):
 @requires_mongo
 @pytest.mark.mongo
 def test_the_booking_reference_index_is_used_for_cancellation(database):
+    _pad_diary(database)
     plan = database["firings"].find({"bookings.reference": "SF-AAAAAA"}).explain()
-    assert "booking_reference" in str(plan["queryPlanner"]["winningPlan"])
+    winning = str(plan["queryPlanner"]["winningPlan"])
+    assert "IXSCAN" in winning, winning
+    assert "booking_reference" in winning, winning

@@ -55,7 +55,13 @@ FIRING_SCHEMA: dict[str, Any] = {
                     "properties": {
                         "reference": {"bsonType": "string"},
                         "member": {"bsonType": "string", "pattern": "^SW-[0-9]{4}$"},
-                        "litres": {"bsonType": ["double", "int"], "exclusiveMinimum": 0},
+                        # MongoDB follows draft-4 here: exclusiveMinimum is a flag
+                        # on minimum, not a value of its own.
+                        "litres": {
+                            "bsonType": ["double", "int"],
+                            "minimum": 0,
+                            "exclusiveMinimum": True,
+                        },
                         "pieces": {"bsonType": "int", "minimum": 1},
                     },
                 },
