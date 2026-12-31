@@ -1,0 +1,38 @@
+[project]
+name = "westmoor-grants-case"
+version = "1.0.0"
+description = "Business case for grant pipeline triage and restricted fund allocation at a UK charity"
+requires-python = ">=3.12"
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8",
+  "ruff>=0.5",
+  "hypothesis>=6.100",
+  "scipy>=1.12",
+]
+
+[project.scripts]
+westmoor-case = "westmoor_grants.report:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
