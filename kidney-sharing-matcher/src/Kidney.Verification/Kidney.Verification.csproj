@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Deliberately does not reference the optimiser: the checker must not share its code. -->
+  <ItemGroup>
+    <ProjectReference Include="..\Kidney.Domain\Kidney.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.12" />
+    <EmbeddedResource Include="Migrations\*.sql" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Kidney.Domain\Kidney.Domain.csproj" />
+    <ProjectReference Include="..\Kidney.Optimiser\Kidney.Optimiser.csproj" />
+    <ProjectReference Include="..\Kidney.Verification\Kidney.Verification.csproj" />
+  </ItemGroup>
+
+</Project>

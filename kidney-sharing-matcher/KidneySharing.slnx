@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Kidney.Domain/Kidney.Domain.csproj" />
+    <Project Path="src/Kidney.Optimiser/Kidney.Optimiser.csproj" />
+    <Project Path="src/Kidney.Verification/Kidney.Verification.csproj" />
+    <Project Path="src/Kidney.Application/Kidney.Application.csproj" />
+    <Project Path="src/Kidney.Api/Kidney.Api.csproj" />
+    <Project Path="src/Kidney.Cli/Kidney.Cli.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Kidney.Tests/Kidney.Tests.csproj" />
+  </Folder>
+</Solution>
