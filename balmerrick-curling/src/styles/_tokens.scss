@@ -1,0 +1,65 @@
+/* Ice blue, the aubergine of the painted rings, and the two handle colours. Nothing else. */
+@mixin lights-on {
+  --ground: #d6ebf3;
+  --panel: #fff;
+  --ink: #24103d;
+  --soft: #54436b;
+  --rule: #93b4c4;
+  --ice: #f4fbfd;
+  --pebble: #d5e8ef;
+  --ring: #3a1a5e;
+  --middle: #cf1f31;
+  --line: #24103d;
+  --hog: #cf1f31;
+  --red: #cf1f31;
+  --on-red: #fff;
+  --yellow: #ffc81f;
+  --on-yellow: #24103d;
+  --link: #8d1029;
+  --good: #1a6b45;
+  --wrong: #a3102a;
+  --focus: #24103d;
+  --cell-down: #d9b23a;
+
+  color-scheme: light;
+}
+
+@mixin lights-down {
+  --ground: #1c0c31;
+  --panel: #2a1645;
+  --ink: #f0eaf8;
+  --soft: #c5b6da;
+  --rule: #6a5488;
+  --ice: #cfe2ea;
+  --pebble: #b6ced9;
+  --ring: #3a1a5e;
+  --middle: #b91b2c;
+  --line: #24103d;
+  --hog: #b91b2c;
+  --red: #cf1f31;
+  --on-red: #fff;
+  --yellow: #ffc81f;
+  --on-yellow: #24103d;
+  --link: #ffd452;
+  --good: #7fe0ae;
+  --wrong: #ffb0b4;
+  --focus: #ffd452;
+  --cell-down: #b18f2c;
+
+  color-scheme: dark;
+}
+
+:root {
+  --shout: "Unbounded Variable", "Arial Black", sans-serif;
+  --text: "Red Hat Text Variable", "Segoe UI", sans-serif;
+  --edge: clamp(1rem, 4vw, 3.5rem);
+
+  @include lights-on;
+
+  @media (prefers-color-scheme: dark) {
+    @include lights-down;
+  }
+}
+
+:root[data-theme="light"] { @include lights-on; }
+:root[data-theme="dark"] { @include lights-down; }

@@ -1,0 +1,47 @@
+.sheet {
+  display: block;
+  width: 100%;
+  height: auto;
+
+  &--aim { cursor: crosshair; touch-action: pan-x pinch-zoom; }
+  &__ice { fill: var(--ice); }
+  &__pebble { fill: var(--pebble); }
+  &__line { fill: none; stroke: var(--line); stroke-width: .02; opacity: .55; }
+  &__hog { fill: none; stroke: var(--hog); stroke-width: .1; }
+
+  &__ring {
+    &--0 { fill: var(--ring); }
+    &--1 { fill: var(--ice); }
+    &--2 { fill: var(--middle); }
+    &--3 { fill: var(--ice); }
+  }
+
+  &__path {
+    fill: none;
+    stroke: #0b7f95;
+    stroke-width: .05;
+    stroke-dasharray: .14 .1;
+    stroke-linecap: round;
+    paint-order: stroke;
+  }
+
+  &__aim { stroke: #24103d; stroke-width: .016; fill: none; }
+  &__brush { stroke: #24103d; stroke-width: .07; stroke-linecap: round; fill: none; }
+  &__sweepers { stroke: #24103d; stroke-width: .05; stroke-linecap: round; fill: none; }
+
+  &--whole & {
+    &__line { stroke-width: .05; }
+    &__path { stroke-width: .12; stroke-dasharray: .4 .3; }
+  }
+}
+
+.stone {
+  &__shade { fill: #24103d; opacity: .22; }
+  &__rock { fill: #8f979c; stroke: #3d444a; stroke-width: .016; }
+  &--red &__cap { fill: #cf1f31; stroke: #fff; stroke-width: .012; }
+  &--yellow &__cap { fill: #ffc81f; stroke: #24103d; stroke-width: .012; }
+  &--red &__grip { fill: #fff; }
+  &--yellow &__grip { fill: none; stroke: #24103d; stroke-width: .03; }
+}
+
+.sheet--whole .stone { transform-box: fill-box; }
