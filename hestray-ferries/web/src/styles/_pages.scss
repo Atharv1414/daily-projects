@@ -1,0 +1,166 @@
+.page {
+  padding-top: clamp(2rem, 5vw, 4rem);
+
+  > * + * { margin-top: 1.5rem; }
+  > .lead { margin-top: 1rem; }
+}
+
+// Front page
+.hero__words {
+  display: grid;
+  gap: 0.8rem 4rem;
+  align-items: end;
+  padding-block: clamp(1.8rem, 4vw, 3.5rem) clamp(1.2rem, 2.5vw, 2rem);
+}
+.hero h1 { font-size: clamp(3.4rem, 1.5rem + 9vw, 8.5rem); line-height: 0.92; }
+
+@media (width >= 58rem) { .hero__words { grid-template-columns: auto minmax(20rem, 27rem); justify-content: space-between; } }
+
+.hero__deck { background: var(--water); border-block: 3px solid var(--ink); }
+.hero__ship { max-width: 92rem; margin-inline: auto; padding: clamp(0.8rem, 2vw, 1.6rem) clamp(0.4rem, 2vw, 2rem); }
+.hero__try { display: grid; gap: 2rem 4rem; padding-top: clamp(1.5rem, 3vw, 2.5rem); }
+.hero__answer { display: grid; gap: 1.1rem; align-content: start; justify-items: start; }
+.hero__answer .verdict { width: 100%; }
+
+@media (width >= 58rem) { .hero__try { grid-template-columns: 3fr 2fr; } }
+
+.free strong { display: block; font: 400 2.6rem / 1.1 var(--display); }
+
+.ways,
+.promise { margin-top: clamp(3.5rem, 8vw, 7rem); }
+.ways__list { margin-top: 1.4rem; border-top: 3px solid var(--ink); }
+
+.way {
+  display: grid;
+  gap: 0.1rem 2rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--rule);
+  color: inherit;
+  text-decoration: none;
+
+  &:hover .way__where { text-decoration: underline; }
+}
+.way__time { font: 400 1.9rem / 1.2 var(--display); }
+.way__where { font-size: 1.15em; font-weight: 800; }
+
+@media (width >= 48rem) { .way { grid-template-columns: 9rem 16rem 1fr; align-items: baseline; } }
+
+.promise { display: grid; gap: 1.2rem 4rem; }
+.promise__text { display: grid; gap: 1rem; justify-items: start; }
+
+@media (width >= 58rem) { .promise { grid-template-columns: 2fr 3fr; } }
+
+// Sailings
+.route-pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  align-items: end;
+
+  label { display: grid; gap: 0.3rem; flex: 1 1 9rem; max-width: 16rem; font-weight: 700; }
+
+  select,
+  .swap { min-height: 2.9rem; padding: 0.4rem 0.8rem; border: 2px solid var(--soft); border-radius: 3px; background: var(--panel); }
+  .swap { cursor: pointer; }
+}
+
+.days legend span { margin-left: 0.6rem; color: var(--soft); font-size: 0.9em; font-weight: 400; }
+.days__row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.6rem; }
+
+@media (width >= 58rem) { .days__row { grid-template-columns: repeat(14, minmax(0, 1fr)); } }
+
+.days__day {
+  position: relative;
+
+  input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+}
+
+.days__face {
+  display: grid;
+  justify-items: center;
+  padding: 0.5rem 0.2rem;
+  border: 2px solid transparent;
+  border-radius: 3px;
+  background: var(--panel);
+  font-size: 0.85em;
+  line-height: 1.3;
+
+  b { font-size: 1.25em; }
+}
+.days__bar { position: relative; width: 1rem; height: 3rem; margin-bottom: 0.3rem; background: var(--water); }
+.days__bar i { position: absolute; inset: auto 0 0; background: var(--deck); }
+.days__day:hover .days__face { border-color: var(--ink); }
+.days__day input:checked + .days__face { border-color: #10282b; background: var(--yours); color: #10282b; }
+.days__day input:checked + .days__face .days__bar { background: #fff3c4; }
+.days__day input:focus-visible + .days__face { outline: 3px solid var(--link); outline-offset: 2px; }
+
+.sailings { margin-block: 1rem; border-top: 3px solid var(--ink); }
+
+.sailing {
+  display: grid;
+  gap: 0.7rem 2rem;
+  align-items: center;
+  padding-block: 1.1rem;
+  border-bottom: 1px solid var(--rule);
+}
+.sailing__time strong { display: block; font: 400 2.2rem / 1.1 var(--display); }
+.sailing--closed { color: var(--soft); }
+
+.room {
+  display: flex;
+  gap: 0.5rem;
+
+  li { flex: 1; padding: 0.4rem 0.7rem; border-left: 5px solid var(--deck); background: var(--good-wash); color: var(--ink); font-weight: 700; line-height: 1.3; }
+  li span { display: block; font-size: 0.88em; font-weight: 400; }
+  .room--no { border-color: var(--bad); background: var(--bad-wash); }
+}
+
+@media (width >= 58rem) { .sailing { grid-template-columns: 15rem 1fr 7.5rem 9.5rem; } }
+
+// Booking
+.book { display: grid; gap: 2rem 4rem; }
+
+.book__trip,
+.book__you { display: grid; gap: 1.3rem; align-content: start; }
+.fare strong { font: 400 2.2rem / 1.1 var(--display); }
+
+@media (width >= 58rem) { .book { grid-template-columns: 3fr 2fr; } }
+
+.lookup {
+  display: grid;
+  gap: 1rem;
+  align-items: end;
+  max-width: 46rem;
+}
+
+@media (width >= 40rem) { .lookup { grid-template-columns: 1fr 1fr auto; } }
+
+// The deck and the islands
+.split { display: grid; gap: 1.2rem 4rem; }
+.page > .split { margin-top: clamp(2.5rem, 6vw, 4.5rem); }
+.split p { margin-top: 0.8rem; }
+
+@media (width >= 58rem) { .split { grid-template-columns: 2fr 3fr; } }
+
+.map {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--water);
+
+  text { fill: var(--ink); font: 400 30px var(--display); }
+  .map__small { font: 700 22px var(--text); }
+  .map__ashore { fill: var(--paint); }
+}
+.map__land { fill: var(--deck); }
+.map__water { fill: none; stroke: var(--soft); stroke-width: 3; opacity: 0.5; }
+.map__route { fill: none; stroke: var(--ink); stroke-width: 5; stroke-dasharray: 16 12; }
+.map__pier { fill: var(--yours); stroke: #10282b; stroke-width: 4; }
+
+.place { display: grid; gap: 0.8rem 4rem; padding-block: 2rem; border-bottom: 1px solid var(--rule); }
+.place ul { margin-block: 0.8rem; }
+.place li { padding-left: 1.3rem; position: relative; }
+.place li::before { content: ''; position: absolute; left: 0; top: 0.65em; width: 0.7rem; height: 3px; background: var(--deck); }
+.place__head p { margin-top: 0.4rem; color: var(--soft); }
+
+@media (width >= 58rem) { .place { grid-template-columns: 2fr 3fr; } }

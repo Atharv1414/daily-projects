@@ -1,0 +1,47 @@
+// Painted steel, white lane lines, and one yellow for whatever is yours.
+:root {
+  --page: #e7eeec;
+  --panel: #fbfdfc;
+  --ink: #10282b;
+  --soft: #42595b;
+  --rule: #a9bdb9;
+  --link: #0b5563;
+  --deck: #1d5a4e;
+  --deck-low: #164639;
+  --hull: #27393c;
+  --hull-text: #e9f2ef;
+  --paint: #f3f7f4;
+  --near: #f3f7f4;
+  --far: #8cc7dc;
+  --yours: #ffd23c;
+  --bad: #9c2b1b;
+  --bad-wash: #fbe5df;
+  --good-wash: #d5eadf;
+  --water: #c3d8dc;
+  --display: 'Saira Stencil One', 'Arial Black', sans-serif;
+  --text: 'Mulish Variable', 'Segoe UI', sans-serif;
+  --step: clamp(1rem, 0.94rem + 0.3vw, 1.125rem);
+  --gutter: clamp(1rem, 4vw, 3rem);
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0d1c1f;
+    --panel: #15292c;
+    --ink: #e8f1ee;
+    --soft: #a9bfbd;
+    --rule: #3b5457;
+    --link: #8fd3e6;
+    --deck: #1b5347;
+    --deck-low: #133c31;
+    --hull: #2e4347;
+    --bad: #ffab98;
+    --bad-wash: #43211b;
+    --good-wash: #173f33;
+    --water: #1c3b43;
+
+    color-scheme: dark;
+  }
+}

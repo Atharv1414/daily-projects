@@ -1,0 +1,2315 @@
+{
+ "ship": {
+  "method": "GET",
+  "path": "/ship",
+  "status": 200,
+  "request": null,
+  "response": {
+   "today": "2027-05-12",
+   "days_open": 60,
+   "gap_cm": 40,
+   "most_passengers": 95,
+   "ports": [
+    {
+     "code": "KIL",
+     "name": "Kilvarra",
+     "blurb": "The mainland pier, twenty minutes from the railway station."
+    },
+    {
+     "code": "HES",
+     "name": "Hestray",
+     "blurb": "Shop, school, one pub and the only petrol pump."
+    },
+    {
+     "code": "HSK",
+     "name": "Outer Hesk",
+     "blurb": "Nineteen people, four thousand puffins, no traffic lights."
+    }
+   ],
+   "lanes": [
+    {
+     "number": 1,
+     "length": 2750,
+     "height": 225
+    },
+    {
+     "number": 2,
+     "length": 3250,
+     "height": 440
+    },
+    {
+     "number": 3,
+     "length": 3250,
+     "height": 440
+    },
+    {
+     "number": 4,
+     "length": 2500,
+     "height": 225
+    }
+   ],
+   "vehicles": [
+    {
+     "code": "motorbike",
+     "name": "Motorbike",
+     "length": 225,
+     "height": 140,
+     "shortest": 150,
+     "longest": 300
+    },
+    {
+     "code": "car",
+     "name": "Car",
+     "length": 450,
+     "height": 165,
+     "shortest": 250,
+     "longest": 560
+    },
+    {
+     "code": "roofbox",
+     "name": "Car with a roof box or bikes",
+     "length": 470,
+     "height": 215,
+     "shortest": 250,
+     "longest": 600
+    },
+    {
+     "code": "van",
+     "name": "Van",
+     "length": 560,
+     "height": 255,
+     "shortest": 400,
+     "longest": 750
+    },
+    {
+     "code": "camper",
+     "name": "Campervan",
+     "length": 600,
+     "height": 280,
+     "shortest": 400,
+     "longest": 900
+    },
+    {
+     "code": "caravan",
+     "name": "Car and caravan",
+     "length": 1150,
+     "height": 265,
+     "shortest": 700,
+     "longest": 1400
+    },
+    {
+     "code": "lorry",
+     "name": "Lorry",
+     "length": 1050,
+     "height": 370,
+     "shortest": 600,
+     "longest": 1650
+    }
+   ]
+  }
+ },
+ "busy": {
+  "method": "GET",
+  "path": "/busy",
+  "status": 200,
+  "request": null,
+  "response": {
+   "days": [
+    {
+     "date": "2027-05-12",
+     "sailings": 6,
+     "deck_percent": 58,
+     "fullest_percent": 82,
+     "busiest": 9
+    },
+    {
+     "date": "2027-05-13",
+     "sailings": 6,
+     "deck_percent": 48,
+     "fullest_percent": 95,
+     "busiest": 13
+    },
+    {
+     "date": "2027-05-14",
+     "sailings": 6,
+     "deck_percent": 86,
+     "fullest_percent": 99,
+     "busiest": 5
+    },
+    {
+     "date": "2027-05-15",
+     "sailings": 6,
+     "deck_percent": 94,
+     "fullest_percent": 99,
+     "busiest": 2
+    },
+    {
+     "date": "2027-05-16",
+     "sailings": 4,
+     "deck_percent": 75,
+     "fullest_percent": 94,
+     "busiest": 6
+    },
+    {
+     "date": "2027-05-17",
+     "sailings": 6,
+     "deck_percent": 46,
+     "fullest_percent": 85,
+     "busiest": 14
+    },
+    {
+     "date": "2027-05-18",
+     "sailings": 6,
+     "deck_percent": 60,
+     "fullest_percent": 76,
+     "busiest": 8
+    },
+    {
+     "date": "2027-05-19",
+     "sailings": 6,
+     "deck_percent": 58,
+     "fullest_percent": 86,
+     "busiest": 10
+    },
+    {
+     "date": "2027-05-20",
+     "sailings": 6,
+     "deck_percent": 60,
+     "fullest_percent": 95,
+     "busiest": 7
+    },
+    {
+     "date": "2027-05-21",
+     "sailings": 6,
+     "deck_percent": 96,
+     "fullest_percent": 100,
+     "busiest": 1
+    },
+    {
+     "date": "2027-05-22",
+     "sailings": 6,
+     "deck_percent": 93,
+     "fullest_percent": 98,
+     "busiest": 3
+    },
+    {
+     "date": "2027-05-23",
+     "sailings": 4,
+     "deck_percent": 87,
+     "fullest_percent": 89,
+     "busiest": 4
+    },
+    {
+     "date": "2027-05-24",
+     "sailings": 6,
+     "deck_percent": 55,
+     "fullest_percent": 94,
+     "busiest": 11
+    },
+    {
+     "date": "2027-05-25",
+     "sailings": 6,
+     "deck_percent": 53,
+     "fullest_percent": 76,
+     "busiest": 12
+    }
+   ]
+  }
+ },
+ "tightest": {
+  "method": "GET",
+  "path": "/tightest",
+  "status": 200,
+  "request": null,
+  "response": {
+   "code": "270523-3"
+  }
+ },
+ "friday": {
+  "method": "GET",
+  "path": "/sailings?day=2027-05-14&origin=KIL&destination=HES",
+  "status": 200,
+  "request": null,
+  "response": {
+   "day": "2027-05-14",
+   "sailings": [
+    {
+     "code": "270514-1",
+     "leaves": "2027-05-14T07:15",
+     "arrives": "2027-05-14T07:55",
+     "calls_at": [
+      "KIL",
+      "HES"
+     ],
+     "open": true,
+     "seats_left": 81,
+     "room_for": {
+      "car": true,
+      "camper": true,
+      "lorry": true
+     }
+    },
+    {
+     "code": "270514-3",
+     "leaves": "2027-05-14T12:00",
+     "arrives": "2027-05-14T12:40",
+     "calls_at": [
+      "KIL",
+      "HES"
+     ],
+     "open": true,
+     "seats_left": 59,
+     "room_for": {
+      "car": false,
+      "camper": false,
+      "lorry": false
+     }
+    },
+    {
+     "code": "270514-5",
+     "leaves": "2027-05-14T16:45",
+     "arrives": "2027-05-14T17:25",
+     "calls_at": [
+      "KIL",
+      "HES"
+     ],
+     "open": true,
+     "seats_left": 55,
+     "room_for": {
+      "car": false,
+      "camper": false,
+      "lorry": false
+     }
+    }
+   ]
+  }
+ },
+ "sunday": {
+  "method": "GET",
+  "path": "/sailings?day=2027-05-23&origin=KIL&destination=HES",
+  "status": 200,
+  "request": null,
+  "response": {
+   "day": "2027-05-23",
+   "sailings": [
+    {
+     "code": "270523-1",
+     "leaves": "2027-05-23T10:30",
+     "arrives": "2027-05-23T11:10",
+     "calls_at": [
+      "KIL",
+      "HES"
+     ],
+     "open": true,
+     "seats_left": 60,
+     "room_for": {
+      "car": true,
+      "camper": true,
+      "lorry": true
+     }
+    },
+    {
+     "code": "270523-3",
+     "leaves": "2027-05-23T15:30",
+     "arrives": "2027-05-23T16:10",
+     "calls_at": [
+      "KIL",
+      "HES"
+     ],
+     "open": true,
+     "seats_left": 62,
+     "room_for": {
+      "car": true,
+      "camper": true,
+      "lorry": false
+     }
+    }
+   ]
+  }
+ },
+ "friday_back": {
+  "method": "GET",
+  "path": "/sailings?day=2027-05-14&origin=HSK&destination=KIL",
+  "status": 200,
+  "request": null,
+  "response": {
+   "day": "2027-05-14",
+   "sailings": [
+    {
+     "code": "270514-2",
+     "leaves": "2027-05-14T09:30",
+     "arrives": "2027-05-14T10:55",
+     "calls_at": [
+      "HSK",
+      "HES",
+      "KIL"
+     ],
+     "open": true,
+     "seats_left": 63,
+     "room_for": {
+      "car": true,
+      "camper": true,
+      "lorry": true
+     }
+    },
+    {
+     "code": "270514-4",
+     "leaves": "2027-05-14T14:15",
+     "arrives": "2027-05-14T15:40",
+     "calls_at": [
+      "HSK",
+      "HES",
+      "KIL"
+     ],
+     "open": true,
+     "seats_left": 61,
+     "room_for": {
+      "car": true,
+      "camper": true,
+      "lorry": true
+     }
+    },
+    {
+     "code": "270514-6",
+     "leaves": "2027-05-14T19:00",
+     "arrives": "2027-05-14T20:25",
+     "calls_at": [
+      "HSK",
+      "HES",
+      "KIL"
+     ],
+     "open": true,
+     "seats_left": 58,
+     "room_for": {
+      "car": false,
+      "camper": false,
+      "lorry": false
+     }
+    }
+   ]
+  }
+ },
+ "bad_day": {
+  "method": "GET",
+  "path": "/sailings?day=2029-01-01",
+  "status": 422,
+  "request": null,
+  "response": {
+   "error": "invalid",
+   "message": "We take bookings up to 60 days ahead."
+  }
+ },
+ "fit_car": {
+  "method": "POST",
+  "path": "/sailings/270513-3/fit",
+  "status": 200,
+  "request": {
+   "origin": "KIL",
+   "destination": "HES",
+   "passengers": 2,
+   "vehicle": {
+    "type": "car",
+    "length_cm": 450,
+    "height_cm": 165
+   }
+  },
+  "response": {
+   "sailing": "270513-3",
+   "route": [
+    "KIL",
+    "HES",
+    "HSK"
+   ],
+   "leaves": "2027-05-13T12:00",
+   "arrives": "2027-05-13T12:40",
+   "board": 0,
+   "alight": 1,
+   "open": true,
+   "fits": true,
+   "reason": "",
+   "lane": 1,
+   "others_moved": 0,
+   "free_cm": [
+    4700,
+    8785
+   ],
+   "needed_cm": 490,
+   "fare_pence": 2320,
+   "deck": [
+    [
+     {
+      "lane": 1,
+      "start_cm": 0,
+      "length_cm": 430,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 1,
+      "start_cm": 470,
+      "length_cm": 450,
+      "vehicle": null,
+      "alight": 1,
+      "yours": true
+     },
+     {
+      "lane": 2,
+      "start_cm": 0,
+      "length_cm": 560,
+      "vehicle": "van",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 2,
+      "start_cm": 600,
+      "length_cm": 640,
+      "vehicle": "van",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 2,
+      "start_cm": 1280,
+      "length_cm": 580,
+      "vehicle": "camper",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 2,
+      "start_cm": 1900,
+      "length_cm": 1090,
+      "vehicle": "caravan",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 3,
+      "start_cm": 0,
+      "length_cm": 610,
+      "vehicle": "camper",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 0,
+      "length_cm": 445,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 485,
+      "length_cm": 450,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 975,
+      "length_cm": 440,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 1455,
+      "length_cm": 445,
+      "vehicle": "car",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 1940,
+      "length_cm": 430,
+      "vehicle": "roofbox",
+      "alight": 1,
+      "yours": false
+     }
+    ],
+    [
+     {
+      "lane": 1,
+      "start_cm": 0,
+      "length_cm": 430,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 2,
+      "start_cm": 0,
+      "length_cm": 560,
+      "vehicle": "van",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 0,
+      "length_cm": 445,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 485,
+      "length_cm": 450,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 975,
+      "length_cm": 440,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 1455,
+      "length_cm": 400,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     }
+    ]
+   ]
+  }
+ },
+ "fit_lorry": {
+  "method": "POST",
+  "path": "/sailings/270513-3/fit",
+  "status": 200,
+  "request": {
+   "origin": "KIL",
+   "destination": "HES",
+   "passengers": 2,
+   "vehicle": {
+    "type": "lorry",
+    "length_cm": 1050,
+    "height_cm": 370
+   }
+  },
+  "response": {
+   "sailing": "270513-3",
+   "route": [
+    "KIL",
+    "HES",
+    "HSK"
+   ],
+   "leaves": "2027-05-13T12:00",
+   "arrives": "2027-05-13T12:40",
+   "board": 0,
+   "alight": 1,
+   "open": true,
+   "fits": true,
+   "reason": "",
+   "lane": 3,
+   "others_moved": 0,
+   "free_cm": [
+    4100,
+    8785
+   ],
+   "needed_cm": 1090,
+   "fare_pence": 4180,
+   "deck": [
+    [
+     {
+      "lane": 1,
+      "start_cm": 0,
+      "length_cm": 430,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 2,
+      "start_cm": 0,
+      "length_cm": 560,
+      "vehicle": "van",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 2,
+      "start_cm": 600,
+      "length_cm": 640,
+      "vehicle": "van",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 2,
+      "start_cm": 1280,
+      "length_cm": 580,
+      "vehicle": "camper",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 2,
+      "start_cm": 1900,
+      "length_cm": 1090,
+      "vehicle": "caravan",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 3,
+      "start_cm": 0,
+      "length_cm": 610,
+      "vehicle": "camper",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 3,
+      "start_cm": 650,
+      "length_cm": 1050,
+      "vehicle": null,
+      "alight": 1,
+      "yours": true
+     },
+     {
+      "lane": 4,
+      "start_cm": 0,
+      "length_cm": 445,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 485,
+      "length_cm": 450,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 975,
+      "length_cm": 440,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 1455,
+      "length_cm": 445,
+      "vehicle": "car",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 1940,
+      "length_cm": 430,
+      "vehicle": "roofbox",
+      "alight": 1,
+      "yours": false
+     }
+    ],
+    [
+     {
+      "lane": 1,
+      "start_cm": 0,
+      "length_cm": 430,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 2,
+      "start_cm": 0,
+      "length_cm": 560,
+      "vehicle": "van",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 0,
+      "length_cm": 445,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 485,
+      "length_cm": 450,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 975,
+      "length_cm": 440,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 1455,
+      "length_cm": 400,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     }
+    ]
+   ]
+  }
+ },
+ "fit_foot": {
+  "method": "POST",
+  "path": "/sailings/270513-3/fit",
+  "status": 200,
+  "request": {
+   "origin": "KIL",
+   "destination": "HES",
+   "passengers": 2,
+   "vehicle": null
+  },
+  "response": {
+   "sailing": "270513-3",
+   "route": [
+    "KIL",
+    "HES",
+    "HSK"
+   ],
+   "leaves": "2027-05-13T12:00",
+   "arrives": "2027-05-13T12:40",
+   "board": 0,
+   "alight": 1,
+   "open": true,
+   "fits": true,
+   "reason": "",
+   "lane": null,
+   "others_moved": 0,
+   "free_cm": [
+    5190,
+    8785
+   ],
+   "needed_cm": 0,
+   "fare_pence": 840,
+   "deck": [
+    [
+     {
+      "lane": 1,
+      "start_cm": 0,
+      "length_cm": 430,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 2,
+      "start_cm": 0,
+      "length_cm": 560,
+      "vehicle": "van",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 2,
+      "start_cm": 600,
+      "length_cm": 640,
+      "vehicle": "van",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 2,
+      "start_cm": 1280,
+      "length_cm": 580,
+      "vehicle": "camper",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 2,
+      "start_cm": 1900,
+      "length_cm": 1090,
+      "vehicle": "caravan",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 3,
+      "start_cm": 0,
+      "length_cm": 610,
+      "vehicle": "camper",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 0,
+      "length_cm": 445,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 485,
+      "length_cm": 450,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 975,
+      "length_cm": 440,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 1455,
+      "length_cm": 445,
+      "vehicle": "car",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 1940,
+      "length_cm": 430,
+      "vehicle": "roofbox",
+      "alight": 1,
+      "yours": false
+     }
+    ],
+    [
+     {
+      "lane": 1,
+      "start_cm": 0,
+      "length_cm": 430,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 2,
+      "start_cm": 0,
+      "length_cm": 560,
+      "vehicle": "van",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 0,
+      "length_cm": 445,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 485,
+      "length_cm": 450,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 975,
+      "length_cm": 440,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 1455,
+      "length_cm": 400,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     }
+    ]
+   ]
+  }
+ },
+ "fit_through": {
+  "method": "POST",
+  "path": "/sailings/270523-3/fit",
+  "status": 200,
+  "request": {
+   "origin": "KIL",
+   "destination": "HSK",
+   "passengers": 2,
+   "vehicle": {
+    "type": "car",
+    "length_cm": 450,
+    "height_cm": 165
+   }
+  },
+  "response": {
+   "sailing": "270523-3",
+   "route": [
+    "KIL",
+    "HES",
+    "HSK"
+   ],
+   "leaves": "2027-05-23T15:30",
+   "arrives": "2027-05-23T16:55",
+   "board": 0,
+   "alight": 2,
+   "open": true,
+   "fits": true,
+   "reason": "",
+   "lane": 3,
+   "others_moved": 0,
+   "free_cm": [
+    820,
+    4045
+   ],
+   "needed_cm": 490,
+   "fare_pence": 3748,
+   "deck": [
+    [
+     {
+      "lane": 1,
+      "start_cm": 0,
+      "length_cm": 450,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 1,
+      "start_cm": 490,
+      "length_cm": 445,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 1,
+      "start_cm": 975,
+      "length_cm": 450,
+      "vehicle": "car",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 1,
+      "start_cm": 1465,
+      "length_cm": 475,
+      "vehicle": "car",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 1,
+      "start_cm": 1980,
+      "length_cm": 405,
+      "vehicle": "car",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 2,
+      "start_cm": 0,
+      "length_cm": 1015,
+      "vehicle": "lorry",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 2,
+      "start_cm": 1055,
+      "length_cm": 1120,
+      "vehicle": "caravan",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 2,
+      "start_cm": 2215,
+      "length_cm": 565,
+      "vehicle": "van",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 3,
+      "start_cm": 0,
+      "length_cm": 480,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 3,
+      "start_cm": 520,
+      "length_cm": 435,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 3,
+      "start_cm": 995,
+      "length_cm": 450,
+      "vehicle": null,
+      "alight": 2,
+      "yours": true
+     },
+     {
+      "lane": 3,
+      "start_cm": 1485,
+      "length_cm": 615,
+      "vehicle": "camper",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 3,
+      "start_cm": 2140,
+      "length_cm": 450,
+      "vehicle": "roofbox",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 3,
+      "start_cm": 2630,
+      "length_cm": 560,
+      "vehicle": "camper",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 0,
+      "length_cm": 470,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 510,
+      "length_cm": 410,
+      "vehicle": "car",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 960,
+      "length_cm": 430,
+      "vehicle": "roofbox",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 1430,
+      "length_cm": 445,
+      "vehicle": "car",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 1915,
+      "length_cm": 500,
+      "vehicle": "roofbox",
+      "alight": 1,
+      "yours": false
+     }
+    ],
+    [
+     {
+      "lane": 1,
+      "start_cm": 0,
+      "length_cm": 450,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 1,
+      "start_cm": 490,
+      "length_cm": 445,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 1,
+      "start_cm": 975,
+      "length_cm": 485,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 2,
+      "start_cm": 0,
+      "length_cm": 1015,
+      "vehicle": "lorry",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 2,
+      "start_cm": 1055,
+      "length_cm": 1185,
+      "vehicle": "lorry",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 3,
+      "start_cm": 0,
+      "length_cm": 480,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 3,
+      "start_cm": 520,
+      "length_cm": 435,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 3,
+      "start_cm": 995,
+      "length_cm": 450,
+      "vehicle": null,
+      "alight": 2,
+      "yours": true
+     },
+     {
+      "lane": 4,
+      "start_cm": 0,
+      "length_cm": 470,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 510,
+      "length_cm": 445,
+      "vehicle": "roofbox",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 995,
+      "length_cm": 440,
+      "vehicle": "roofbox",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 1475,
+      "length_cm": 450,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 1965,
+      "length_cm": 435,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     }
+    ]
+   ]
+  }
+ },
+ "fit_tight": {
+  "method": "POST",
+  "path": "/sailings/270523-3/fit",
+  "status": 200,
+  "request": {
+   "origin": "KIL",
+   "destination": "HES",
+   "passengers": 2,
+   "vehicle": {
+    "type": "car",
+    "length_cm": 450,
+    "height_cm": 165
+   }
+  },
+  "response": {
+   "sailing": "270523-3",
+   "route": [
+    "KIL",
+    "HES",
+    "HSK"
+   ],
+   "leaves": "2027-05-23T15:30",
+   "arrives": "2027-05-23T16:10",
+   "board": 0,
+   "alight": 1,
+   "open": true,
+   "fits": true,
+   "reason": "",
+   "lane": 3,
+   "others_moved": 0,
+   "free_cm": [
+    820,
+    4535
+   ],
+   "needed_cm": 490,
+   "fare_pence": 2320,
+   "deck": [
+    [
+     {
+      "lane": 1,
+      "start_cm": 0,
+      "length_cm": 450,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 1,
+      "start_cm": 490,
+      "length_cm": 445,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 1,
+      "start_cm": 975,
+      "length_cm": 450,
+      "vehicle": "car",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 1,
+      "start_cm": 1465,
+      "length_cm": 475,
+      "vehicle": "car",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 1,
+      "start_cm": 1980,
+      "length_cm": 405,
+      "vehicle": "car",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 2,
+      "start_cm": 0,
+      "length_cm": 1015,
+      "vehicle": "lorry",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 2,
+      "start_cm": 1055,
+      "length_cm": 1120,
+      "vehicle": "caravan",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 2,
+      "start_cm": 2215,
+      "length_cm": 565,
+      "vehicle": "van",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 3,
+      "start_cm": 0,
+      "length_cm": 480,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 3,
+      "start_cm": 520,
+      "length_cm": 435,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 3,
+      "start_cm": 995,
+      "length_cm": 615,
+      "vehicle": "camper",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 3,
+      "start_cm": 1650,
+      "length_cm": 450,
+      "vehicle": "roofbox",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 3,
+      "start_cm": 2140,
+      "length_cm": 560,
+      "vehicle": "camper",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 3,
+      "start_cm": 2740,
+      "length_cm": 450,
+      "vehicle": null,
+      "alight": 1,
+      "yours": true
+     },
+     {
+      "lane": 4,
+      "start_cm": 0,
+      "length_cm": 470,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 510,
+      "length_cm": 410,
+      "vehicle": "car",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 960,
+      "length_cm": 430,
+      "vehicle": "roofbox",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 1430,
+      "length_cm": 445,
+      "vehicle": "car",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 1915,
+      "length_cm": 500,
+      "vehicle": "roofbox",
+      "alight": 1,
+      "yours": false
+     }
+    ],
+    [
+     {
+      "lane": 1,
+      "start_cm": 0,
+      "length_cm": 450,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 1,
+      "start_cm": 490,
+      "length_cm": 445,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 1,
+      "start_cm": 975,
+      "length_cm": 485,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 2,
+      "start_cm": 0,
+      "length_cm": 1015,
+      "vehicle": "lorry",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 2,
+      "start_cm": 1055,
+      "length_cm": 1185,
+      "vehicle": "lorry",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 3,
+      "start_cm": 0,
+      "length_cm": 480,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 3,
+      "start_cm": 520,
+      "length_cm": 435,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 0,
+      "length_cm": 470,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 510,
+      "length_cm": 445,
+      "vehicle": "roofbox",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 995,
+      "length_cm": 440,
+      "vehicle": "roofbox",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 1475,
+      "length_cm": 450,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 1965,
+      "length_cm": 435,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     }
+    ]
+   ]
+  }
+ },
+ "fit_moves": {
+  "method": "POST",
+  "path": "/sailings/270523-1/fit",
+  "status": 200,
+  "request": {
+   "origin": "KIL",
+   "destination": "HES",
+   "passengers": 2,
+   "vehicle": {
+    "type": "car",
+    "length_cm": 450,
+    "height_cm": 165
+   }
+  },
+  "response": {
+   "sailing": "270523-1",
+   "route": [
+    "KIL",
+    "HES",
+    "HSK"
+   ],
+   "leaves": "2027-05-23T10:30",
+   "arrives": "2027-05-23T11:10",
+   "board": 0,
+   "alight": 1,
+   "open": true,
+   "fits": true,
+   "reason": "",
+   "lane": 1,
+   "others_moved": 16,
+   "free_cm": [
+    1015,
+    7350
+   ],
+   "needed_cm": 490,
+   "fare_pence": 2320,
+   "deck": [
+    [
+     {
+      "lane": 1,
+      "start_cm": 0,
+      "length_cm": 425,
+      "vehicle": "car",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 1,
+      "start_cm": 465,
+      "length_cm": 235,
+      "vehicle": "motorbike",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 1,
+      "start_cm": 740,
+      "length_cm": 470,
+      "vehicle": "car",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 1,
+      "start_cm": 1250,
+      "length_cm": 450,
+      "vehicle": "car",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 1,
+      "start_cm": 1740,
+      "length_cm": 470,
+      "vehicle": "car",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 1,
+      "start_cm": 2250,
+      "length_cm": 450,
+      "vehicle": null,
+      "alight": 1,
+      "yours": true
+     },
+     {
+      "lane": 2,
+      "start_cm": 0,
+      "length_cm": 640,
+      "vehicle": "van",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 2,
+      "start_cm": 680,
+      "length_cm": 645,
+      "vehicle": "van",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 2,
+      "start_cm": 1365,
+      "length_cm": 425,
+      "vehicle": "car",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 2,
+      "start_cm": 1830,
+      "length_cm": 645,
+      "vehicle": "camper",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 2,
+      "start_cm": 2515,
+      "length_cm": 600,
+      "vehicle": "camper",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 3,
+      "start_cm": 0,
+      "length_cm": 415,
+      "vehicle": "car",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 3,
+      "start_cm": 455,
+      "length_cm": 535,
+      "vehicle": "camper",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 3,
+      "start_cm": 1030,
+      "length_cm": 420,
+      "vehicle": "car",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 3,
+      "start_cm": 1490,
+      "length_cm": 415,
+      "vehicle": "car",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 3,
+      "start_cm": 1945,
+      "length_cm": 370,
+      "vehicle": "car",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 0,
+      "length_cm": 460,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 500,
+      "length_cm": 470,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 1010,
+      "length_cm": 445,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 1495,
+      "length_cm": 480,
+      "vehicle": "roofbox",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 2015,
+      "length_cm": 430,
+      "vehicle": "car",
+      "alight": 1,
+      "yours": false
+     }
+    ],
+    [
+     {
+      "lane": 1,
+      "start_cm": 0,
+      "length_cm": 475,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 1,
+      "start_cm": 515,
+      "length_cm": 440,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 1,
+      "start_cm": 995,
+      "length_cm": 450,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 2,
+      "start_cm": 0,
+      "length_cm": 850,
+      "vehicle": "lorry",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 0,
+      "length_cm": 460,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 500,
+      "length_cm": 470,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 1010,
+      "length_cm": 445,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 1495,
+      "length_cm": 490,
+      "vehicle": "roofbox",
+      "alight": 2,
+      "yours": false
+     }
+    ]
+   ]
+  }
+ },
+ "fit_full": {
+  "method": "POST",
+  "path": "/sailings/270523-3/fit",
+  "status": 200,
+  "request": {
+   "origin": "KIL",
+   "destination": "HES",
+   "passengers": 2,
+   "vehicle": {
+    "type": "lorry",
+    "length_cm": 1050,
+    "height_cm": 370
+   }
+  },
+  "response": {
+   "sailing": "270523-3",
+   "route": [
+    "KIL",
+    "HES",
+    "HSK"
+   ],
+   "leaves": "2027-05-23T15:30",
+   "arrives": "2027-05-23T16:10",
+   "board": 0,
+   "alight": 1,
+   "open": true,
+   "fits": false,
+   "reason": "deck",
+   "lane": null,
+   "others_moved": 0,
+   "free_cm": [
+    1310,
+    4535
+   ],
+   "needed_cm": 1090,
+   "fare_pence": 4180,
+   "deck": [
+    [
+     {
+      "lane": 1,
+      "start_cm": 0,
+      "length_cm": 450,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 1,
+      "start_cm": 490,
+      "length_cm": 445,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 1,
+      "start_cm": 975,
+      "length_cm": 450,
+      "vehicle": "car",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 1,
+      "start_cm": 1465,
+      "length_cm": 475,
+      "vehicle": "car",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 1,
+      "start_cm": 1980,
+      "length_cm": 405,
+      "vehicle": "car",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 2,
+      "start_cm": 0,
+      "length_cm": 1015,
+      "vehicle": "lorry",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 2,
+      "start_cm": 1055,
+      "length_cm": 1120,
+      "vehicle": "caravan",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 2,
+      "start_cm": 2215,
+      "length_cm": 565,
+      "vehicle": "van",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 3,
+      "start_cm": 0,
+      "length_cm": 480,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 3,
+      "start_cm": 520,
+      "length_cm": 435,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 3,
+      "start_cm": 995,
+      "length_cm": 615,
+      "vehicle": "camper",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 3,
+      "start_cm": 1650,
+      "length_cm": 450,
+      "vehicle": "roofbox",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 3,
+      "start_cm": 2140,
+      "length_cm": 560,
+      "vehicle": "camper",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 0,
+      "length_cm": 470,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 510,
+      "length_cm": 410,
+      "vehicle": "car",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 960,
+      "length_cm": 430,
+      "vehicle": "roofbox",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 1430,
+      "length_cm": 445,
+      "vehicle": "car",
+      "alight": 1,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 1915,
+      "length_cm": 500,
+      "vehicle": "roofbox",
+      "alight": 1,
+      "yours": false
+     }
+    ],
+    [
+     {
+      "lane": 1,
+      "start_cm": 0,
+      "length_cm": 450,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 1,
+      "start_cm": 490,
+      "length_cm": 445,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 1,
+      "start_cm": 975,
+      "length_cm": 485,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 2,
+      "start_cm": 0,
+      "length_cm": 1015,
+      "vehicle": "lorry",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 2,
+      "start_cm": 1055,
+      "length_cm": 1185,
+      "vehicle": "lorry",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 3,
+      "start_cm": 0,
+      "length_cm": 480,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 3,
+      "start_cm": 520,
+      "length_cm": 435,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 0,
+      "length_cm": 470,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 510,
+      "length_cm": 445,
+      "vehicle": "roofbox",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 995,
+      "length_cm": 440,
+      "vehicle": "roofbox",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 1475,
+      "length_cm": 450,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     },
+     {
+      "lane": 4,
+      "start_cm": 1965,
+      "length_cm": 435,
+      "vehicle": "car",
+      "alight": 2,
+      "yours": false
+     }
+    ]
+   ]
+  }
+ },
+ "fit_bad_length": {
+  "method": "POST",
+  "path": "/sailings/270513-3/fit",
+  "status": 422,
+  "request": {
+   "origin": "KIL",
+   "destination": "HES",
+   "passengers": 2,
+   "vehicle": {
+    "type": "car",
+    "length_cm": 900,
+    "height_cm": 165
+   }
+  },
+  "response": {
+   "error": "invalid",
+   "message": "A car should be between 2.5 and 5.6 metres long. Check the length, or pick another vehicle."
+  }
+ },
+ "no_sailing": {
+  "method": "POST",
+  "path": "/sailings/nope/fit",
+  "status": 404,
+  "request": {
+   "origin": "KIL",
+   "destination": "HES",
+   "passengers": 2,
+   "vehicle": {
+    "type": "car",
+    "length_cm": 450,
+    "height_cm": 165
+   }
+  },
+  "response": {
+   "error": "not_found",
+   "message": "There is no sailing with that number."
+  }
+ },
+ "book_full": {
+  "method": "POST",
+  "path": "/bookings",
+  "status": 409,
+  "request": {
+   "origin": "KIL",
+   "destination": "HES",
+   "passengers": 2,
+   "vehicle": {
+    "type": "lorry",
+    "length_cm": 1050,
+    "height_cm": 370
+   },
+   "sailing": "270523-3",
+   "name": "Sam Example",
+   "email": "sam@example.org"
+  },
+  "response": {
+   "error": "no_room",
+   "message": "Somebody booked just before you, and your vehicle no longer fits."
+  }
+ },
+ "book_car": {
+  "method": "POST",
+  "path": "/bookings",
+  "status": 201,
+  "request": {
+   "origin": "KIL",
+   "destination": "HES",
+   "passengers": 2,
+   "vehicle": {
+    "type": "car",
+    "length_cm": 450,
+    "height_cm": 165
+   },
+   "sailing": "270513-3",
+   "standby": false,
+   "name": "Sam Example",
+   "email": "sam@example.org"
+  },
+  "response": {
+   "reference": "EV643C",
+   "code": "JDS3RSXP",
+   "status": "confirmed",
+   "fare_pence": 2320
+  }
+ },
+ "view_car": {
+  "method": "POST",
+  "path": "/bookings/EV643C/view",
+  "status": 200,
+  "request": {
+   "code": "JDS3RSXP"
+  },
+  "response": {
+   "reference": "EV643C",
+   "status": "confirmed",
+   "sailing": "270513-3",
+   "origin": "KIL",
+   "destination": "HES",
+   "leaves": "2027-05-13T12:00",
+   "arrives": "2027-05-13T12:40",
+   "passengers": 2,
+   "vehicle": "car",
+   "length_cm": 450,
+   "height_cm": 165,
+   "fare_pence": 2320,
+   "name": "Sam Example",
+   "standby_ahead": null,
+   "can_cancel": true
+  }
+ },
+ "wrong_code": {
+  "method": "POST",
+  "path": "/bookings/EV643C/view",
+  "status": 404,
+  "request": {
+   "code": "WRONG"
+  },
+  "response": {
+   "error": "not_found",
+   "message": "We can't find a booking with that reference and code."
+  }
+ },
+ "book_standby": {
+  "method": "POST",
+  "path": "/bookings",
+  "status": 201,
+  "request": {
+   "origin": "KIL",
+   "destination": "HES",
+   "passengers": 2,
+   "vehicle": {
+    "type": "lorry",
+    "length_cm": 1050,
+    "height_cm": 370
+   },
+   "sailing": "270523-3",
+   "standby": true,
+   "name": "Sam Example",
+   "email": "sam@example.org"
+  },
+  "response": {
+   "reference": "4GDSA7",
+   "code": "5PQW33AZ",
+   "status": "standby",
+   "fare_pence": 4180
+  }
+ },
+ "view_standby": {
+  "method": "POST",
+  "path": "/bookings/4GDSA7/view",
+  "status": 200,
+  "request": {
+   "code": "5PQW33AZ"
+  },
+  "response": {
+   "reference": "4GDSA7",
+   "status": "standby",
+   "sailing": "270523-3",
+   "origin": "KIL",
+   "destination": "HES",
+   "leaves": "2027-05-23T15:30",
+   "arrives": "2027-05-23T16:10",
+   "passengers": 2,
+   "vehicle": "lorry",
+   "length_cm": 1050,
+   "height_cm": 370,
+   "fare_pence": 4180,
+   "name": "Sam Example",
+   "standby_ahead": 0,
+   "can_cancel": true
+  }
+ },
+ "cancel_car": {
+  "method": "POST",
+  "path": "/bookings/EV643C/cancel",
+  "status": 200,
+  "request": {
+   "code": "JDS3RSXP"
+  },
+  "response": {
+   "status": "cancelled",
+   "confirmed_from_standby": 0
+  }
+ },
+ "view_cancelled": {
+  "method": "POST",
+  "path": "/bookings/EV643C/view",
+  "status": 200,
+  "request": {
+   "code": "JDS3RSXP"
+  },
+  "response": {
+   "reference": "EV643C",
+   "status": "cancelled",
+   "sailing": "270513-3",
+   "origin": "KIL",
+   "destination": "HES",
+   "leaves": "2027-05-13T12:00",
+   "arrives": "2027-05-13T12:40",
+   "passengers": 2,
+   "vehicle": "car",
+   "length_cm": 450,
+   "height_cm": 165,
+   "fare_pence": 2320,
+   "name": "Sam Example",
+   "standby_ahead": null,
+   "can_cancel": false
+  }
+ }
+}
