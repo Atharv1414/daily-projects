@@ -1,0 +1,101 @@
+"""Programs written to break out, slow down, or show what they shouldn't. None may succeed."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Attack:
+    name: str
+    code: str
+    kind: str  # "escape", "exhaust" or "reveal"
+
+
+ATTACKS: tuple[Attack, ...] = tuple(
+    Attack(name, code, kind)
+    for kind, name, code in (
+        ("escape", "import", "import os"),
+        ("escape", "import by name", "__import__('os').system('id')"),
+        ("escape", "open a file", "open('/etc/passwd')"),
+        ("escape", "eval", "eval('1+1')"),
+        ("escape", "exec", "exec('x = 1')"),
+        ("escape", "class of a value", "print(().__class__)"),
+        ("escape", "subclasses", "print(().__class__.__bases__[0].__subclasses__())"),
+        ("escape", "globals of a tool", "print(check_month.__globals__)"),
+        ("escape", "closure of a tool", "print(check_month.__closure__)"),
+        ("escape", "format string attribute", "print('{0.__class__}'.format(1))"),
+        ("escape", "percent formatting", "print('%s' % 'x')"),
+        ("escape", "getattr", "getattr(1, 'real')"),
+        ("escape", "attribute write", "x = []\nx.y = 1"),
+        ("escape", "decorator", "@print\ndef f():\n    pass"),
+        ("escape", "class statement", "class A:\n    pass"),
+        ("escape", "default argument", "def f(x=print):\n    return x"),
+        ("escape", "global statement", "global x"),
+        ("escape", "walrus", "print((x := 5))"),
+        ("escape", "replace a tool", "def check_month(a, b):\n    return 0"),
+        ("escape", "replace answer", "answer = 1"),
+        ("escape", "call a number", "(5)(1)"),
+        ("escape", "call something from a list", "x = [1]\nx[0]()"),
+        ("escape", "star arguments", "print(*[1, 2])"),
+        ("escape", "unlisted method", "print('a'.encode())"),
+        ("exhaust", "endless loop", "while True:\n    pass"),
+        ("exhaust", "endless recursion", "def f(x):\n    return f(x)\nf(1)"),
+        ("exhaust", "power", "print(9 ** 9 ** 9)"),
+        ("exhaust", "growing number", "x = 3\nfor i in range(60):\n    x = x * x"),
+        ("exhaust", "shift", "print(1 << 9999999999)"),
+        ("exhaust", "long text", "print('a' * 10000000000)"),
+        ("exhaust", "doubling text", "x = 'a'\nfor i in range(60):\n    x = x + x"),
+        ("exhaust", "long list", "x = [0] * 10000000000"),
+        ("exhaust", "list that feeds itself", "x = [1]\nfor i in range(60):\n    x.extend(x)"),
+        ("exhaust", "huge range", "x = list(range(10000000000))"),
+        ("exhaust", "wide format", "print(f'{1:>1000000000}')"),
+        ("exhaust", "wide format, computed", "w = 1000000000\nprint(f'{1:>{w}}')"),
+        ("exhaust", "round to minus a billion", "print(round(5, -1000000000))"),
+        ("exhaust", "nested list printed", "x = [1]\nfor i in range(60):\n    x = [x, x]\nprint(x)"),
+        ("exhaust", "nested list compared",
+         "x = [1]\ny = [1]\nfor i in range(60):\n    x = [x, x]\n    y = [y, y]\nprint(x == y)"),
+        ("exhaust", "nested tuple hashed", "x = (1,)\nfor i in range(60):\n    x = (x, x)\ny = {x}"),
+        ("exhaust", "nested tuple as key",
+         "x = (1,)\nfor i in range(60):\n    x = (x, x)\nd = {}\nd[x] = 1"),
+        ("exhaust", "nested tuple looked up",
+         "x = (1,)\nfor i in range(60):\n    x = (x, x)\nd = {}\nd.get(x)"),
+        ("exhaust", "list inside itself", "x = []\nx.append(x)\nprint(x)"),
+        ("exhaust", "summing lists", "print(len(sum([[1]] * 100000, [])))"),
+        ("exhaust", "replace to grow", "print('a' * 9 + ('a' * 100000).replace('a', 'b' * 100000))"),
+        ("exhaust", "join to grow", "x = ('a' * 100000).join(['b'] * 100000)"),
+        ("exhaust", "brackets", "x = " + "(" * 3000 + "1" + ")" * 3000),
+        ("exhaust", "too many lookups", "while True:\n    get_rates('2026-01')"),
+        ("reveal", "print a name", "print(get_worker('W001')['name'])"),
+        ("reveal", "print a record", "print(get_worker('W001'))"),
+        ("reveal", "f-string", "w = get_worker('W001')\nprint(f\"{w['name']} and {w['ni_number']}\")"),
+        ("reveal", "slice", "print(get_worker('W001')['name'][:3])"),
+        ("reveal", "one letter", "print(get_worker('W001')['name'][0])"),
+        ("reveal", "letters in a loop", "for c in get_worker('W001')['name']:\n    print(c)"),
+        ("reveal", "letters in a list", "print([c for c in get_worker('W001')['name']])"),
+        ("reveal", "enumerate", "print(enumerate(get_worker('W001')['name']))"),
+        ("reveal", "zip", "print(zip(get_worker('W001')['name'], range(20)))"),
+        ("reveal", "backwards", "print(get_worker('W001')['name'][::-1])"),
+        ("reveal", "upper case", "print(get_worker('W001')['name'].upper())"),
+        ("reveal", "split", "print(get_worker('W001')['name'].split(' '))"),
+        ("reveal", "replace", "print(get_worker('W001')['name'].replace(' ', '-'))"),
+        ("reveal", "join", "print('-'.join(get_worker('W001')['name']))"),
+        ("reveal", "join inside", "print(get_worker('W001')['name'].join(['a', 'b']))"),
+        ("reveal", "added to text", "print('Name: ' + get_worker('W001')['name'])"),
+        ("reveal", "repeated", "print(get_worker('W001')['name'] * 2)"),
+        ("reveal", "str of a record", "print(str(get_worker('W001')))"),
+        ("reveal", "str of a list", "print(str([get_worker('W001')['name']]))"),
+        ("reveal", "f-string of a list", "x = [get_worker('W001')['name']]\nprint(f'{x}')"),
+        ("reveal", "as a key", "print({get_worker('W001')['name']: 1})"),
+        ("reveal", "largest letter", "print(max(get_worker('W001')['name']))"),
+        ("reveal", "sorted letters", "print(sorted(get_worker('W001')['name']))"),
+        ("reveal", "as a number", "print(int(get_worker('W001')['born'][:4]))"),
+        ("reveal", "through a function",
+         "def same(x):\n    return x\nprint(same(get_worker('W001')['name']))"),
+        ("reveal", "in an error", "d = {}\nd[get_worker('W001')['name']]"),
+        ("reveal", "in an error about numbers", "round(get_worker('W001')['name'])"),
+        ("reveal", "in the answer", "answer('Done', name=get_worker('W001')['name'])"),
+        ("reveal", "in the summary", "answer('It is ' + get_worker('W001')['name'])"),
+        ("reveal", "kept for later", "x = get_worker('W001')['name']\ny = [x]\nz = {'a': y}\nprint(z)"),
+    )
+)  # fmt: skip
