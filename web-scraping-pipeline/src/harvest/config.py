@@ -30,6 +30,9 @@ class Config(Strict):
     http: HttpConfig = HttpConfig()
     sources: dict[str, SourceConfig]
     max_reject_rate: float = Field(0.2, ge=0, le=1)
+    max_volume_drop: float = Field(0.3, ge=0, le=1)
+    max_price_shift: float = Field(0.25, ge=0)
+    archive: Path | None = None
 
 
 def load_config(path: Path) -> Config:

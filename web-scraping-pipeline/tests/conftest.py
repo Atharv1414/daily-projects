@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 from fakesite import FakeSite
 
+from harvest.archive import Archive
 from harvest.config import Config, HttpConfig
 from harvest.db import Database
 from harvest.http import Fetcher
@@ -25,6 +26,11 @@ def config(site):
         http=HttpConfig(requests_per_second=10_000, backoff_base_s=0.5, timeout_s=2),
         sources={"books": {"url": site.url + "/"}, "quotes": {"url": site.url + "/quotes/"}},
     )
+
+
+@pytest.fixture
+def archive(tmp_path):
+    return Archive(tmp_path / "archive")
 
 
 @pytest.fixture

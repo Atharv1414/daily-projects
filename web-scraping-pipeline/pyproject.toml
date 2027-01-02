@@ -4,12 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "web-scraping-pipeline"
-version = "1.0.0"
+version = "1.1.0"
 description = "Fault-tolerant web scraping ETL into MySQL"
 requires-python = ">=3.11"
 dependencies = [
   "beautifulsoup4>=4.12",
   "cryptography>=43",
+  "jinja2>=3.1",
   "pydantic>=2.8",
   "pymysql>=1.1.1",
   "pyyaml>=6",
@@ -24,6 +25,8 @@ harvest = "harvest.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+[tool.setuptools.package-data]
+harvest = ["templates/*.html"]
 [tool.ruff]
 line-length = 100
 [tool.ruff.lint]

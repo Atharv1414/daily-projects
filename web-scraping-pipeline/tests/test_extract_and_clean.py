@@ -41,6 +41,22 @@ def test_one_bad_page_does_not_stop_the_rest(site, fetcher):
     assert len(source.failed_pages) == 1
 
 
+def test_a_missing_page_hidden_by_a_redirect_is_a_failure(site, fetcher):
+    # The site sends a lost category to the home page instead of answering 404.
+    site.faults["/catalogue/category/poetry/index.html"] = [(302, {"Location": "/"})]
+    source = books(site, fetcher)
+    assert len(list(source.records())) == 3
+    assert len(source.failed_pages) == 1
+
+
+def test_links_resolve_against_the_redirected_address(site, fetcher):
+    site.pages["/v2/catalogue/index.html"] = site.pages["/"].replace(
+        "/catalogue/", "../../catalogue/"
+    )
+    site.faults["/"] = [(302, {"Location": "/v2/catalogue/index.html"})]
+    assert len(list(books(site, fetcher).records())) == 5
+
+
 def test_layout_change_is_detected(site, fetcher):
     site.pages["/"] = "<html>redesigned</html>"
     with pytest.raises(LayoutChanged):
