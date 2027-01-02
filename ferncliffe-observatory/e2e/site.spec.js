@@ -62,7 +62,8 @@ test('book a public evening end to end', async ({ page }) => {
   const ref = (await page.locator('.confirmation__ref strong').textContent()).trim()
 
   await page.getByRole('link', { name: 'Back to all dates' }).click()
-  await expect(page.getByText(ref)).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Visit the observatory' })).toBeVisible()
+  await expect(page.getByText(ref, { exact: true })).toBeVisible()
   const after = await page.locator('.session').first().locator('.session__left').textContent()
   expect(Number.parseInt(after, 10)).toBe(Number.parseInt(before, 10) - 4)
   await page.getByRole('button', { name: `Cancel ${ref}` }).click()
